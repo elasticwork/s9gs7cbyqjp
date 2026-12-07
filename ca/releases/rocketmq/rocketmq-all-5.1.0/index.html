@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rocketmq rocketmq-all-5.1.0 — STAGS NextStack</title><meta name="description" content="[ISSUE #5069] polish the startup of proxy; can specify parameters on the command line of proxy · [ISSUE #5097] Fix illegal reflective access · Sync DLedger version in Bazel scripts · Sync commons-lang3 version for Bazel"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/rocketmq/rocketmq-all-5.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="rocketmq rocketmq-all-5.1.0 — STAGS NextStack"><meta property="og:description" content="[ISSUE #5069] polish the startup of proxy; can specify parameters on the command line of proxy · [ISSUE #5097] Fix illegal reflective access · Sync DLedger version in Bazel scripts · Sync commons-lang3 version for Bazel"><meta property="og:url" content="https://www.stags.cn/ca/releases/rocketmq/rocketmq-all-5.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/rocketmq/rocketmq-all-5.1.0/#article","headline":"rocketmq rocketmq-all-5.1.0 release notes","datePublished":"2023-02-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/rocketmq"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/rocketmq">rocketmq</a> </nav> <h1 class="detail-title"> <span class="p">rocketmq</span> rocketmq-all-5.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>5219 paraules · 24 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--release">alliberar</span> <span><span class="k">Publicat</span>Feb 20, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener"> <span class="k">Font</span>apache/rocketmq </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/rocketmq/rocketmq-all-5.1.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/rocketmq/rocketmq-all-5.1.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>rocketmq rocketmq-all-5.1.0</h1>
+<h2>Què ha canviat</h2>
+<ul>
+<li>[NÚMERO #5069] polir l'inici del proxy; pot especificar paràmetres a la línia d'ordres del proxy per @xdkxlk a https://github.com/apache/rocketmq/pull/5083</li>
+<li>[Núm. 5097] Arregla l'accés reflectant il·legal de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5098</li>
+<li>Sincronitza la versió DLedger en scripts Bazel de @lizhanhui a https://github.com/apache/rocketmq/pull/5102</li>
+<li>Sincronitza la versió commons-lang3 per a Bazel de @lizhanhui a https://github.com/apache/rocketmq/pull/5103</li>
+<li>[Núm. 5108] Afegiu l'estil de comprovació a 3.2.0 de @aaron-ai a https://github.com/apache/rocketmq/pull/5109</li>
+<li>S'ha corregit la barreja de signes de puntuació en documents en anglès per @zhaowenshuai011 a https://github.com/apache/rocketmq/pull/5086</li>
+<li>[PROBLEMA #5104] Neteja la propietat PROPERTY_TIMER_DELAY_MS si no és el missatge del temporitzador de @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5105</li>
+<li>Actualitza FileRegionEncoder.java per @lfz757077613 a https://github.com/apache/rocketmq/pull/5111</li>
+<li>[Núm. 5106]Fer ProxyStartupTest portàtil per @lizhanhui a https://github.com/apache/rocketmq/pull/5107</li>
+<li>Actualitza pom.xml per @lfz757077613 a https://github.com/apache/rocketmq/pull/5115</li>
+<li>Actualitza deploy_guide.md per @lizhanhui a https://github.com/apache/rocketmq/pull/5099</li>
+<li>Bump snakeyaml de 1.30 a 1.31 de @dependabot a https://github.com/apache/rocketmq/pull/5084</li>
+<li>[PROBLEMA #5047]Modifica el valor predeterminat de l'atribut MessageStoreConfig maxTopicLength per @mxsm a https://github.com/apache/rocketmq/pull/5048</li>
+<li>[NÚMERO 5100] Recupereu l'optimització de la sol·licitud d'extracció #2885 de @RongtongJin a https://github.com/apache/rocketmq/pull/5101</li>
+<li>[PROBLEMA #5095] [Remoting-A] Admet el registre de distribució rpc en el protocol de telecomunicació per @lizhimins a https://github.com/apache/rocketmq/pull/5114</li>
+<li>[Núm. 5116]Feu portàtil PlainAccessControlFlowTest per @lizhanhui a https://github.com/apache/rocketmq/pull/5117</li>
+<li>[Núm. 5091] [Botiga-A] Accelera la inicialització del corredor carregant simultàniament ConsumeQueue de @lizhimins a https://github.com/apache/rocketmq/pull/5093</li>
+<li>[PROBLEMA #5119]Projecte de millora d'infra: corregir els casos de prova restants al mòdul ACL de @lizhanhui a https://github.com/apache/rocketmq/pull/5120</li>
+<li>[ISSUE#5039] localHostName() s'encalla quan es construeix l'objecte BrokerIdentity per @TheR1sing3un a https://github.com/apache/rocketmq/pull/5110</li>
+<li>[Núm. 5124] Reverteix les signatures dels mètodes públics a 'org.apache.rocketmq.namesrv.NamesrvStartup' de @caigy a https://github.com/apache/rocketmq/pull/5125</li>
+<li>[NÚMERO 5089] Delegació de la configuració de la botiga de connectors per part del corredor per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5090</li>
+<li>[Núm. 5132] Utilitzeu StandardCharsets.UTF_8 com a conjunt de caràcters predeterminat per obtenir bytes quan s... per @renyansongno1 a https://github.com/apache/rocketmq/pull/5140</li>
+<li>[NÚMERO 5134] Elimina l'exemple de consumidor d'extracció inútil de @azhsmesos a https://github.com/apache/rocketmq/pull/5139</li>
+<li>[NÚMERO #5131] Tanqueu el productor després que @totalo enviï el missatge a https://github.com/apache/rocketmq/pull/5142</li>
+<li>[Núm. 5133] Utilitzeu StandardCharsets.UTF_8 com a conjunt de caràcters predeterminat a la demostració del productor unidireccional de @selectbook a https://github.com/apache/rocketmq/pull/5145</li>
+<li>[PROBLEMA #5135] Formateu la cadena ERROR_MESSAGE per @islongfei a https://github.com/apache/rocketmq/pull/5144</li>
+<li>[PROBLEMA #5136] elimina els paràmetres innecessaris de @RapperCL a https://github.com/apache/rocketmq/pull/5143</li>
+<li>[Núm. 5130] Utilitzeu la darrera versió de rocketmq com a exemple al fitxer readme de @security00 a https://github.com/apache/rocketmq/pull/5146</li>
+<li>[PROBLEMA #5095] [Remoting-C] Admet la informació d'excepció del fil de sortida al registre d'errors de @lizhimins a https://github.com/apache/rocketmq/pull/5129</li>
+<li>[NÚMERO 5149] remove:org/apache/rocketmq/example/simple/TestProducer.java de @liyijuan a https://github.com/apache/rocketmq/pull/5155</li>
+<li>[PROBLEMA #4634] arregla l'estil de codi al mòdul namesrv per @PansonPanson a https://github.com/apache/rocketmq/pull/5159</li>
+<li>[NÚMERO 5163] Actualitzeu la descripció de readme sobre SDK basat en comandaments remots per @aaron-ai a https://github.com/apache/rocketmq/pull/5164</li>
+<li>Augmenta la quantitat d'operació a Github Acció de ranci per @aaron-ai a https://github.com/apache/rocketmq/pull/5167</li>
+<li>El llançament de 5.0.0 obre la fusió temporal per mantenir l'identificador de commit de llançament de @odbozhou a https://github.com/apache/rocketmq/pull/5175</li>
+<li>[Núm. 5168] Llençament 5.0.0 merge release-5.0.0 per desenvolupar per @odbozhou a https://github.com/apache/rocketmq/pull/5169</li>
+<li>[PROBLEMA #5095] [Remoting-D] No gestionar més sol·licituds quan la capacitat d'escriptura del canal canvia a no escrivible per @lizhimins a https://github.com/apache/rocketmq/pull/5176</li>
+<li>[Núm. 5151] Redueix la redundant for bucles per @RapperCL a https://github.com/apache/rocketmq/pull/5154</li>
+<li>[PROBLEMA #5177] Arreglar NPE a AclUtils#combineBytes de @zhiliatom a https://github.com/apache/rocketmq/pull/5178</li>
+<li>[Núm. 5179] Crida al mètode Math.abs() redundant, judici i assignació repetida de @RapperCL a https://github.com/apache/rocketmq/pull/5181</li>
+<li>[PROBLEMA #5051]Elimineu GroupCommitService#run fragment de codi sincronitzat per @mxsm a https://github.com/apache/rocketmq/pull/5052</li>
+<li>[NÚMERO 5138] No llenceu excepcions a la comanda de demostració del productor de @alexcao2018 a https://github.com/apache/rocketmq/pull/5185</li>
+<li>[NÚMERO 4902]fix-warmMappedFile: col·loqueu un punt segur abans del bucle, l'efecte de processament té prioritat sobre la repòs de @isysc1 a https://github.com/apache/rocketmq/pull/4903</li>
+<li>[PROBLEMA #5126]Feu que totes les proves del mòdul ACL passin a Windows per @lizhanhui a https://github.com/apache/rocketmq/pull/5127</li>
+<li>[PROBLEMA #5180] Admet la resolució de domini per obtenir l'adreça del servidor de noms per @lizhimins a https://github.com/apache/rocketmq/pull/5189</li>
+<li>[NÚMERO 5191] Actualitza la insígnia de @aaron-ai a https://github.com/apache/rocketmq/pull/5192</li>
+<li>Desactiva el botó de combinació de @aaron-ai a https://github.com/apache/rocketmq/pull/5190</li>
+<li>[Núm. 5095] [Comandant a distància-B] Admet el proxy de mitjons en la comunicació remota de client de @lizhimins a https://github.com/apache/rocketmq/pull/5123</li>
+<li>[PROBLEMA #5198] Arreglar NPE al subcomandament ClusterList de @lizhimins a https://github.com/apache/rocketmq/pull/5199</li>
+<li>[Núm. 5122] Habilita l'estil de verificació per al codi de prova (mòdul rocketmq-broker) per @nowinkeyy a https://github.com/apache/rocketmq/pull/5193</li>
+<li>[Núm. 5195] escriu dades directament quan no hi ha temesLlista de publicació per @xdkxlk a https://github.com/apache/rocketmq/pull/5196</li>
+<li>[PROBLEMA #5201]Utilitzeu la sol·licitud d'extracció per substituir l'objectiu de la sol·licitud d'extracció per @lizhanhui a https://github.com/apache/rocketmq/pull/5202</li>
+<li>[Núm. 5121]Afegiu GitHub Action Pipeline per automatitzar el llançament de les instantànies de RocketMQ per @tsunghanjacktsai a https://github.com/apache/rocketmq/pull/5118</li>
+<li>[PROBLEMA #5152] Canvieu el nivell de registre d'errors a error per @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5153</li>
+<li>[Núm. 5206] Habilita l'estil de verificació per al codi de prova （rocketmq-client） per @nowinkeyy a https://github.com/apache/rocketmq/pull/5211</li>
+<li>[Núm. 5212] Habilita l'estil de verificació per al codi de prova （rocketmq-common） per @nowinkeyy a https://github.com/apache/rocketmq/pull/5215</li>
+<li>[PROBLEMA #5210] Arreglar el document d'inici ràpid del controlador d'algun error de comanda de @mxsm a https://github.com/apache/rocketmq/pull/5217</li>
+<li>[Núm. 5216] Habilita l'estil de verificació per al codi de prova (rocketmq-controller, rocketmq-remoting i rocketmq-proxy) per @nowinkeyy a https://github.com/apache/rocketmq/pull/5218</li>
+<li>[Núm. 5219] Habilita l'estil de verificació per al codi de prova (rocketmq-acl i rocketmq-tools) per @nowinkeyy a https://github.com/apache/rocketmq/pull/5220</li>
+<li>[Núm. 5214] compatible amb rocketmq-mqtt desplaçat per @DongyuanPan a https://github.com/apache/rocketmq/pull/5208</li>
+<li>[Núm. 5221] Habilita l'estil de verificació per al codi de prova (rocketmq-store) per @nowinkeyy a https://github.com/apache/rocketmq/pull/5222</li>
+<li>[Núm. 5223] Habilita l'estil de verificació per al codi de prova (rocketmq-test) per @nowinkeyy a https://github.com/apache/rocketmq/pull/5224</li>
+<li>[PROBLEMA #5162] Arreglar l'error sobre el càlcul maxFilterMessageCount de DefaultMessageStore per @Knowden a https://github.com/apache/rocketmq/pull/5171</li>
+<li>[PROBLEMA #5231] Optimitzar el codi de missatge de reputació. per @echooymxq a https://github.com/apache/rocketmq/pull/5229</li>
+<li>[PROBLEMA #5236] arregla la classe de càrrega de ServiceProvider per @RapperCL a https://github.com/apache/rocketmq/pull/5237</li>
+<li>[PROBLEMA #5238] Solucioneu el problema de les estadístiques de tps incorrectes del node esclau sota BCQ per @RongtongJin a https://github.com/apache/rocketmq/pull/5239</li>
+<li>[PROBLEMA #4658] elimina la lògica redundant de @zhiliatom a https://github.com/apache/rocketmq/pull/5245</li>
+<li>[NÚMERO 5254] Optimització propera del flux per @RapperCL a https://github.com/apache/rocketmq/pull/5255</li>
+<li>[NÚMERO 5095] Afegeix una prova de control remot de @lizhimins a https://github.com/apache/rocketmq/pull/5251</li>
+<li>[Núm. 5020] Afegeix la funció find_java_home a l'script de l'eina de @Slideee a https://github.com/apache/rocketmq/pull/5024</li>
+<li>[Núm. 5205] Activa l'estil de verificació per al codi de prova (rocketmq-logging) per @byj520-lang a https://github.com/apache/rocketmq/pull/5258</li>
+<li>[PROBLEMA #5265] Ajusteu la lògica imbricada per reduir el nombre de missatges de consulta de comprovació de @zhiliatom a https://github.com/apache/rocketmq/pull/5266</li>
+<li>[PROBLEMA #5267] corregeix l'error d'anàlisi dels arguments de la línia d'ordres a mqbroker per @xdkxlk a https://github.com/apache/rocketmq/pull/5269</li>
+<li>correcció (s): actualitzeu org.yaml:snakeyaml a 1.32 per @vvsd a https://github.com/apache/rocketmq/pull/5264</li>
+<li>[Núm. 5272] Arreglar NPE a CI per @lizhanhui a https://github.com/apache/rocketmq/pull/5273</li>
+<li>[PROBLEMA #5274] Solucioneu el problema que l'AutoSwitchRoleIntegrationTest és descabellat per @RongtongJin a https://github.com/apache/rocketmq/pull/5277</li>
+<li>[PROBLEMA #5270] surt amb 1 quan no hi hagi cap procés per tancar @xdkxlk a https://github.com/apache/rocketmq/pull/5271</li>
+<li>afegiu una etiqueta per al hacktoberfest de @ShannonDing a https://github.com/apache/rocketmq/pull/5249</li>
+<li>[Núm. 5276] Utilitzeu el port de recollida del SO per @lizhanhui a https://github.com/apache/rocketmq/pull/5280</li>
+<li>[PROBLEMA #5285] Admet arguments vm per establir el valor useTLS. per @echooymxq a https://github.com/apache/rocketmq/pull/5286</li>
+<li>[PROBLEMA #5278]Modifica el document de comentaris del mètode MessageStoreConfig#isTransientStorePoolEnable per @mxsm a https://github.com/apache/rocketmq/pull/5284</li>
+<li>[PROBLEMA #5281]Unificar els paràmetres d'entrada de la línia d'ordres en tots els programes de prova de pressió per @zhangjidi2016 a https://github.com/apache/rocketmq/pull/5283</li>
+<li>[Núm. 5204] Habilita l'estil de verificació per al codi de prova (tot el mòdul) per @nowinkeyy a https://github.com/apache/rocketmq/pull/5297</li>
+<li>[PROBLEMA #5305] corregeix l'error de memòria cau de TopicRouteService del proxy de @fuyou001 a https://github.com/apache/rocketmq/pull/5306</li>
+<li>[Núm. 5298]Estil de codi polonès per a jdk8+ de @mxsm a https://github.com/apache/rocketmq/pull/5308</li>
+<li>[Núm. 5291] Optimitzar el NettyRemotingServer. per @echooymxq a https://github.com/apache/rocketmq/pull/5299</li>
+<li>[PROBLEMA #5292] [RIP-48] Admet la compensació de restabliment del costat del servidor per millorar la taxa d'èxit de @lizhimins a https://github.com/apache/rocketmq/pull/5293</li>
+<li>[PROBLEMA #5288] Arregla el mecanisme de càrrega predeterminat d'AccessValidator per @caigy a https://github.com/apache/rocketmq/pull/5289</li>
+<li>[Núm. 5311] Afegeix preShutdown per a l'apagada de gràcia de @drpmma a https://github.com/apache/rocketmq/pull/5194</li>
+<li>[NÚMERO 3799] afegeix una política d'eliminació de compactació de @ltamber a https://github.com/apache/rocketmq/pull/5260</li>
+<li>[Núm. 5313] Optimitza ReceiptHandleProcessor i GrpcChannelManager per @drpmma a https://github.com/apache/rocketmq/pull/5275</li>
+<li>[5315]desactiva la compensació de confirmació si no s'activa la confirmació automàtica de @lizhiboo a https://github.com/apache/rocketmq/pull/5316</li>
+<li>[Núm. 5322] millora de la disponibilitat de rutes temàtiques de SDK per @fuyou001 a https://github.com/apache/rocketmq/pull/5323</li>
+<li>[PROBLEMA #3905] Admet bname al protocol per a 5.0 client per @drpmma a https://github.com/apache/rocketmq/pull/5334</li>
+<li>[Núm. 5227] Les notificacions directes de github a la llista de correu de confirmació de @zhouxinyu a https://github.com/apache/rocketmq/pull/5341</li>
+<li>[Núm. 5339] Corregiu l'error del document BrokerContainer de @RongtongJin a https://github.com/apache/rocketmq/pull/5340</li>
+<li>Actualitzeu la versió proto a 2.0.1 i adapteu-vos per analitzar la informació dlq. de @lollipopjin a https://github.com/apache/rocketmq/pull/5343</li>
+<li>[PROBLEMA #5332]Elimineu el camp privat printTimes de DefaultMessageStore que @mxsm mai utilitza a https://github.com/apache/rocketmq/pull/5336</li>
+<li>Afegiu una prova d'unitat per a ConsumerProcessor per @drpmma a https://github.com/apache/rocketmq/pull/5352</li>
+<li>[PROBLEMA #5324]Substitueix la classe obsoleta PosixParser per DefaultParser per a CLI per @mxsm a https://github.com/apache/rocketmq/pull/5325</li>
+<li>[NÚMERO ##5354] Implementar el marc de mètriques de corredor de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5355</li>
+<li>[Núm. 5348] [RIP-48] Admet la gestió de desplaçaments del costat del servidor en mode de consum d'emissió per @lizhimins a https://github.com/apache/rocketmq/pull/5349</li>
+<li>[Núm. 5370] Actualitza commons-cli:commons-cli a 1.5.0 per @mxsm a https://github.com/apache/rocketmq/pull/5371</li>
+<li>[PROBLEMA #5376] Corregiu l'ús de la configuració del corredor timerMaxDelaySec per @SSS-K a https://github.com/apache/rocketmq/pull/5377</li>
+<li>[PROBLEMA #5374]S'ha solucionat la cancel·lació del registre perquè s'ha eliminat el nou mestre. per @echooymxq a https://github.com/apache/rocketmq/pull/5375</li>
+<li>[PROBLEMA #5372] elimina la segona trucada del mètode d'apagada de fileWatchService per @thezp a https://github.com/apache/rocketmq/pull/5379</li>
+<li>[Núm. 5364] [RIP 51] Admet changeInvisibleTime per a pop ordenat per @xdkxlk a https://github.com/apache/rocketmq/pull/5367</li>
+<li>[Núm. 5012] admet escaping missatges transaccionals de @caigy a https://github.com/apache/rocketmq/pull/5062</li>
+<li>[NÚMERO #3799]procés de compactació principal per @ltamber a https://github.com/apache/rocketmq/pull/5351</li>
+<li>[PROBLEMA #5381]Optimitza els comentaris merge_rocketmq_pr.py a la branca de desenvolupament per @pipi18 a https://github.com/apache/rocketmq/pull/5389</li>
+<li>[PROBLEMA #5373]sortida namesrv bindaddress quan comença per @xiaoyifang a https://github.com/apache/rocketmq/pull/5369</li>
+<li>[PROBLEMA #5393] Solucioneu el problema que TransactionMessageIT no pot passar CI per @RongtongJin a https://github.com/apache/rocketmq/pull/5394</li>
+<li>[Núm. 5390] per no imprimir cap registre inútil a PopReviveService de @xdkxlk a https://github.com/apache/rocketmq/pull/5391</li>
+<li>[NÚMERO 5356] [RIP 48] Presenta el concepte de missatges preparats i en vol de @lizhimins a https://github.com/apache/rocketmq/pull/5357</li>
+<li>[PROBLEMA #5402] per no descomprimir el messageBody quan rep missatges de reintentar a PopReviveService per @xdkxlk a https://github.com/apache/rocketmq/pull/5403</li>
+<li>[PROBLEMA #5331]S'ha solucionat la causa NPE estable del son de ConsumeQueueTest. per @echooymxq a https://github.com/apache/rocketmq/pull/5397</li>
+<li>[Núm. 5386][RIP-50]Missatge de transacció RocketMQ Millora del missatge OP del lot de @Focus-rth a https://github.com/apache/rocketmq/pull/5386</li>
+<li>[PROBLEMA #5307] Elimina les declaracions redundants if de @nowinkeyy a https://github.com/apache/rocketmq/pull/5314</li>
+<li>[Núm. 5408] pot saltar-se el ck quan no es pot trobar el ck coincident durant molt de temps per @xdkxlk a https://github.com/apache/rocketmq/pull/5409</li>
+<li>[NÚMERO 5354] [RIP-46] Implementeu el marc de mètriques de proxy per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5407</li>
+<li>[PROBLEMA #5310]La comprovació de la signatura del missatge ha fallat per @zhangjidi2016 a https://github.com/apache/rocketmq/pull/5319</li>
+<li>[PROBLEMA #5424] arregla l'excepció nul·la i l'error de desbordament de matriu al mètode getHalfMsg de @RapperCL a https://github.com/apache/rocketmq/pull/5425</li>
+<li>[PROBLEMA #5426] Solucioneu el problema del format d'impressió de resultats de mqadmin updateTopic CLI per @mxsm a https://github.com/apache/rocketmq/pull/5427</li>
+<li>[NÚMERO 5415] arregla els registres duplicats de @RapperCL a https://github.com/apache/rocketmq/pull/5416</li>
+<li>[Núm. 5413] Modifiqueu el tipus llarg de l'atribut AutoSwitchHAClient currentReceivedEpoch a int per @mxsm a https://github.com/apache/rocketmq/pull/5414</li>
+<li>[Núm. 5365] [RIP 51] Afegeix un mecanisme de notificació per a l'ordre pop de @xdkxlk a https://github.com/apache/rocketmq/pull/5387</li>
+<li>[PROBLEMA #5452] L'etiqueta de correcció &quot;@maven//:com_google_guava_guava&quot; es duplica a l'atribut &quot;deps&quot; de la regla &quot;tests&quot; per passar CI per @RongtongJin a https://github.com/apache/rocketmq/pull/5451</li>
+<li>[PROBLEMA #5443] Corregiu l'informe de ServiceProvider NPE que enganya els usuaris quan @RongtongJin no troba cap fitxer de recursos a https://github.com/apache/rocketmq/pull/5450</li>
+<li>implementar mètriques d'estadístiques de corredor i mètriques de sol·licitud de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5449</li>
+<li>[PROBLEMA #5453]Combineu la informació del registre d'errors de parseDelayLevel per @mxsm a https://github.com/apache/rocketmq/pull/5454</li>
+<li>[Núm. 5344] Arregleu les canonades CI de Windows i Mac per @lizhanhui a https://github.com/apache/rocketmq/pull/5345</li>
+<li>[PROBLEMA#5331] Solucionar que les finestres no poden moure fitxers quan s'aplica a mm. per @echooymxq a https://github.com/apache/rocketmq/pull/5434</li>
+<li>[Núm. 5458] Activa les comprovacions a Windows i MacOS per @lizhanhui a https://github.com/apache/rocketmq/pull/5459</li>
+<li>[PROBLEMA #5430] Elimina la comprovació nul·la redundant de @fndejan a https://github.com/apache/rocketmq/pull/5467</li>
+<li>[PROBLEMA #5437] Afegeix informació de registre per al consumidor push quan l'execució del ganxo ha fallat per @humkum a https://github.com/apache/rocketmq/pull/5468</li>
+<li>[RIP-48] Admet la compensació de restabliment al costat del servidor per al missatge pop de @lizhimins a https://github.com/apache/rocketmq/pull/5457</li>
+<li>[PROBLEMA #5446]Modifica el nom de registre de ScheduleMessageService RocketmqStore a RocketmqBroker per @mxsm a https://github.com/apache/rocketmq/pull/5447</li>
+<li>[ISSUE#5404] modifiqueu el nom de la variable whichItemWorst a randomItem per resoldre l'ambigüitat de @jasonjavaYY a https://github.com/apache/rocketmq/pull/5436</li>
+<li>Declarar la versió de dependència a les propietats de maven per @aaron-ai a https://github.com/apache/rocketmq/pull/5489</li>
+<li>[PROBLEMA #5493] correcció: npe causat per obtenir l'element per desplaçament lògic si l'objectiu logicQueueMappingItem estava obsolet per @humkum a https://github.com/apache/rocketmq/pull/5494</li>
+<li>[Núm. 5490] afegeix la visualització de mètriques i corregeix la prova d'unitat de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5491</li>
+<li>[PROBLEMA #5358]S'ha solucionat l'URL del concepte bàsic de l'error de @GOODBOY008 a https://github.com/apache/rocketmq/pull/5253</li>
+<li>[Núm. 5281]Optimitzeu la sortida dels resultats de pressió per @zhangjidi2016 a https://github.com/apache/rocketmq/pull/5282</li>
+<li>[PROBLEMA #5482] Elimineu ClientRequestProcessor#getRouteInfoByTopic el judici lògic no vàlid de @mxsm a https://github.com/apache/rocketmq/pull/5488</li>
+<li>[Núm. 5449] [RIP-46] implementar mètriques d'estadístiques de telecomunicacions per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5487</li>
+<li>[NÚMERO 5481] Disminueix la probabilitat de consum repetit del missatge caducat de @aaron-ai a https://github.com/apache/rocketmq/pull/5483</li>
+<li>Elimina els intents innecessaris a sendMessageBack per @aaron-ai a https://github.com/apache/rocketmq/pull/5501</li>
+<li>[Núm. 5449] [RIP-46] afegeix la connexió client i consumeix mètriques de retard de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5505</li>
+<li>invertir la dependència entre el mòdul remot i comú de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5503</li>
+<li>[Núm. 5509] Utilitzeu Mockito per llançar directament TimeoutException mitjançant la configuració de @lizhanhui a https://github.com/apache/rocketmq/pull/5510</li>
+<li>[PROBLEMA #5512] Omet les interfícies de xarxa innecessàries. per @echooymxq a https://github.com/apache/rocketmq/pull/5513</li>
+<li>[PROBLEMA #5499]Elimineu el registre d'atributs estàtics no utilitzats de BrokerHousekeepingService per @mxsm a https://github.com/apache/rocketmq/pull/5500</li>
+<li>[PROBLEMA #5294]corregir l'optimització del camí ClassLoad per @RapperCL a https://github.com/apache/rocketmq/pull/5295</li>
+<li>[NÚMERO 5506] Afegeix un tema de creació als documents de @drpmma a https://github.com/apache/rocketmq/pull/5522</li>
+<li>[Núm. 5511] Arreglar l'inici del servidor intermediari llançant NullPointerException per @mxsm a https://github.com/apache/rocketmq/pull/5514</li>
+<li>[Problema #5448] [RIP-46] Implementeu mètriques per a la botiga de missatges predeterminada per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5528</li>
+<li>[PROBLEMA #5526] Correcció: l'atribut del tema es substituirà per null per @humkum a https://github.com/apache/rocketmq/pull/5527</li>
+<li>[Núm. 5484] Substituïu el mòdul de registre amb el registre ombrejat per @aaron-ai a https://github.com/apache/rocketmq/pull/5524</li>
+<li>Correcció [PROBLEMA #5532]: la configuració predeterminada de MQAdminExt socksProxy no té cap efecte per part de @supercym a https://github.com/apache/rocketmq/pull/5533</li>
+<li>@asia-zengtao no ha de ignorar InterruptedException a https://github.com/apache/rocketmq/pull/5515</li>
+<li>Reverteix &quot;[Núm. 5484] Substitueix el mòdul de registre amb el registre ombrejat (núm. 55... de @zhouxinyu a https://github.com/apache/rocketmq/pull/5537</li>
+<li>[PROBLEMA #5157]Optimitza el protocol de dades de AutoSwitchHAConnection HandShake per @mxsm a https://github.com/apache/rocketmq/pull/5182</li>
+<li>[Núm. 5534] Relaxeu el temps d'espera de BatchConsumeQueueTest de @lizhanhui a https://github.com/apache/rocketmq/pull/5535</li>
+<li>[Problema núm. 4330] Solucioneu alguns comentaris a DefaultElectPolicy per @hzh0425 a https://github.com/apache/rocketmq/pull/5546</li>
+<li>[PROBLEMA #5536] correcció: el servidor de noms de versió nova hauria de ser compatible amb l'agent de la versió antiga de @humkum a https://github.com/apache/rocketmq/pull/5539</li>
+<li>[PROBLEMA #5544]Substitueix el mètode obsolet DLedgerServer#getdLedgerLeaderElector per @mxsm a https://github.com/apache/rocketmq/pull/5545</li>
+<li>[PROBLEMA #5549] Mou la capçalera del controlador a la capa superior per @RongtongJin a https://github.com/apache/rocketmq/pull/5550</li>
+<li>[Núm. 5542] Solucioneu el problema futur de la cursa de dades de consumerProcessor lockBatchMQ per @drpmma a https://github.com/apache/rocketmq/pull/5543</li>
+<li>[PROBLEMA #5484] Substituïu el mòdul de registre amb el registre ombrejat de @aaron-ai a https://github.com/apache/rocketmq/pull/5540</li>
+<li>correcció (sec): actualitzeu com.alibaba:fastjson a 1.2.83 per @pen4 a https://github.com/apache/rocketmq/pull/5547</li>
+<li>[PROBLEMA #5471] Arreglar AutoSwitchRoleIntegrationTest encara experimenta errors aleatoris de @RongtongJin a https://github.com/apache/rocketmq/pull/5475</li>
+<li>Actualitza l'identificador de grup del registre de rocketmq per @aaron-ai a https://github.com/apache/rocketmq/pull/5564</li>
+<li>[Problema núm. 5558] Arreglar errors ortogràfics a DLedgerController per @hzh0425 a https://github.com/apache/rocketmq/pull/5559</li>
+<li>[Núm. 5566] Arreglar la prova escamosa d'AutoSwitchHATest de @RongtongJin a https://github.com/apache/rocketmq/pull/5567</li>
+<li>[PROBLEMA #5560] @zhangjidi2016 passa els paràmetres del mètode en un ordre incorrecte a https://github.com/apache/rocketmq/pull/5561</li>
+<li>[Problema #5572]Elimineu la introducció inútil a BrokerInfo de @hzh0425 a https://github.com/apache/rocketmq/pull/5573</li>
+<li>[NÚMERO 5448] optimitzar les mètriques al processador pop per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5580</li>
+<li>[PROBLEMA #5576]Optimitza el mètode UtilAll#getPid per @mxsm a https://github.com/apache/rocketmq/pull/5582</li>
+<li>[PROBLEMA #5577] Optimitzeu la compilació de sendMessageContext i eviteu l'anàlisi de sol·licituds repetides innecessàries per part de @RongtongJin a https://github.com/apache/rocketmq/pull/5578</li>
+<li>[PROBLEMA #5562] Restableix la lògica d'execució consumeOffset en un bloc catch， i no s'executa en circumstàncies normals per @zhangjidi2016 a https://github.com/apache/rocketmq/pull/5563</li>
+<li>[Problema núm. 5569]Elecció de prioritat del corredor de suport per al mode de controlador per @hzh0425 a https://github.com/apache/rocketmq/pull/5548</li>
+<li>[Núm. 5531] Aplica MDC en mode de contenidor de corredor per @aaron-ai a https://github.com/apache/rocketmq/pull/5587</li>
+<li>[Núm. 5309] arregla la prova escamosa NormalMsgDelayIT de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5591</li>
+<li>[PROBLEMA #5593] Habiliteu AbortProcessException per interrompre RPCHook per @RongtongJin a https://github.com/apache/rocketmq/pull/5594</li>
+<li>[PROBLEMA #5602] Elimina l'atribut de registre inútil de BrokerConfig per @mxsm a https://github.com/apache/rocketmq/pull/5603</li>
+<li>Solucioneu el problema de registre dleger per @aaron-ai a https://github.com/apache/rocketmq/pull/5607</li>
+<li>[PROBLEMA #4487]El trackType és incorrecte quan el consumidor està subscrit a la difusió. de @zhangjidi2016 a https://github.com/apache/rocketmq/pull/5609</li>
+<li>Arregla la prova TimerMessageStoreTest TimerFlowControl de @drpmma a https://github.com/apache/rocketmq/pull/5610</li>
+<li>[NÚMERO 5605]Introdueix l'estimació d'etiquetes per al càlcul de retard per part de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5606</li>
+<li>[PROBLEMA #5303]S'ha resolt el problema d'autenticació no vàlid de l'enviament de missatges per lots per part de @zhangjidi2016 a https://github.com/apache/rocketmq/pull/5608</li>
+<li>[Núm. 5595] Afegeix validateSystemTopicWhenUpdateTopic de @drpmma a https://github.com/apache/rocketmq/pull/5596</li>
+<li>[PROBLEMA #5616] Arreglar l'error d'escriptura de l'accés del registre del punt de control POP de @francisoliverlee a https://github.com/apache/rocketmq/pull/5597</li>
+<li>[PROBLEMA #5623]La correcció no es pot carregar org.sfl4j.LoggerFactory quan s'utilitza mqnamesrv start per @mxsm a https://github.com/apache/rocketmq/pull/5624</li>
+<li>[NÚMERO 5621] Bazel: habiliteu totes les proves al mòdul de la botiga per @lizhanhui a https://github.com/apache/rocketmq/pull/5622</li>
+<li>[PROBLEMA #5617] Arregla l'advertència i la dependència de Bazel de @lizhanhui a https://github.com/apache/rocketmq/pull/5618</li>
+<li>Optimitzeu la interfície i el mètode proxy per @drpmma a https://github.com/apache/rocketmq/pull/5628</li>
+<li>Afegiu un altre identificador per a la notificació de @drpmma a https://github.com/apache/rocketmq/pull/5629</li>
+<li>[PROBLEMA #5634] La compensació del consumidor persistent no s'hauria de desactivar quan @RongtongJin desactiva la confirmació automàtica a https://github.com/apache/rocketmq/pull/5635</li>
+<li>[Núm. 5626] Optimitza DefaultMessageStore#getEarliestMessageTime i DefaultMessag... per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5627</li>
+<li>[Núm. 5637] Intenta fer que la prova d'integració de rols automàtica sigui més estable per @RongtongJin a https://github.com/apache/rocketmq/pull/5638</li>
+<li>[Núm. 5639] @RongtongJin va desaprovar els mètodes ambigus del consumidor lleuger d'extracció a https://github.com/apache/rocketmq/pull/5640</li>
+<li>Optimitza el maneig json al missatge pop de @lizhimins a https://github.com/apache/rocketmq/pull/5643</li>
+<li>[PROBLEMA #5647]Polish PullMessageService nom del paràmetre d'alguns mètodes per @mxsm a https://github.com/apache/rocketmq/pull/5650</li>
+<li>[NÚMERO 5568] Admet grups de llarga durada i tema per al consum en mode pop per part de @lizhimins a https://github.com/apache/rocketmq/pull/5611</li>
+<li>[PROBLEMA #5644] Arreglar un error que fa que el tema estàtic no pugui passar per @RongtongJin a https://github.com/apache/rocketmq/pull/5645</li>
+<li>[PROBLEMA #5583] correcció de la prova ReceiptHandleProcessorTest#testRenewReceiptHandleWhenTimeout per @xdkxlk a https://github.com/apache/rocketmq/pull/5652</li>
+<li>[NÚMERO 5654] calcular missatges de vol per a pop per @xdkxlk a https://github.com/apache/rocketmq/pull/5655</li>
+<li>[ISSUSE #5589] registre de subscripció a partir de la sol·licitud de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5590</li>
+<li>[PROBLEMA #5659] Elimineu la sortida del registre d'errors redundants de @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5662</li>
+<li>[NÚMERO 5644] Fes que el tema estàtic sigui IT per passar per @RongtongJin a https://github.com/apache/rocketmq/pull/5666</li>
+<li>[PROBLEMA #5651]S'ha solucionat l'impossibilitat d'enviar missatges normalment a causa de la desconnexió d'HA per part de @mxsm a https://github.com/apache/rocketmq/pull/5667</li>
+<li>[PROBLEMA #5670]Afegiu una nota a l'exemple de TimerMessage de @mxsm a https://github.com/apache/rocketmq/pull/5671</li>
+<li>[Núm. 5668] Comentaris polonès d'AutoSwitchHAClient i AutoSwitchHAConnection de @mxsm a https://github.com/apache/rocketmq/pull/5669</li>
+<li>[Núm. 5660] optimitzeu LagCalculationIT per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5661</li>
+<li>[Núm. 5392] [RIP-55] Admet el protocol de comunicació remota al mòdul proxy rocketmq de @drpmma a https://github.com/apache/rocketmq/pull/5575</li>
+<li>[PROBLEMA #5631]optimitzeu ReplicasInfoManager#registerBroker lògica per @mxsm a https://github.com/apache/rocketmq/pull/5633</li>
+<li>[Núm. 5676] Suport per al registre dinàmic en mòduls de proxy i controlador per @mxsm a https://github.com/apache/rocketmq/pull/5677</li>
+<li>[PROBLEMA #5673]Afegiu l'script de la plataforma Windows com a inici ràpid del controlador per @mxsm a https://github.com/apache/rocketmq/pull/5674</li>
+<li>[Núm. 5686] Comentari polonès de ReplicasInfoManager i atribut de registre estàtic de @mxsm a https://github.com/apache/rocketmq/pull/5687</li>
+<li>[PROBLEMA #5692]Les capçaleres del controlador polonès toString de @mxsm a https://github.com/apache/rocketmq/pull/5693</li>
+<li>[NÚMERO 5695] Optimitzar l'inici del corredor per @lizhimins a https://github.com/apache/rocketmq/pull/5696</li>
+<li>[PROBLEMA #5688]Afegiu el fitxer de configuració xml de registre al directori de configuració de distribució per @mxsm a https://github.com/apache/rocketmq/pull/5689</li>
+<li>[Núm. 5701] [RIP-46] Introduïu el tema de reintentar i l'estimació de retard per al càlcul de retard. per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5702</li>
+<li>[PROBLEMA #5726] verifyDelay hauria de trencar el bucle quan coincideixi amb el missatge retardat de @xiaoyifang a https://github.com/apache/rocketmq/pull/5727</li>
+<li>[Núm. 5730] Tradueix el xinès a l'anglès al document API_Reference_DefaultMQProducer.md de @mxsm a https://github.com/apache/rocketmq/pull/5731</li>
+<li>[PROBLEMA #5732] Arregla l'enllaç StaticTopic que no s'ha trobat a cn README.md per @mxsm a https://github.com/apache/rocketmq/pull/5733</li>
+<li>[PROBLEMA #5724]Afegiu xml de registre del mòdul proxy al directori de distribució per @mxsm a https://github.com/apache/rocketmq/pull/5725</li>
+<li>Especifiqueu el fitxer de configuració de retrocés a l'script d'inici per @aaron-ai a https://github.com/apache/rocketmq/pull/5735</li>
+<li>[PROBLEMA #5712] Solucioneu la detecció de batecs cardíacs no vàlida després de canviar el controlador per @RongtongJin a https://github.com/apache/rocketmq/pull/5711</li>
+<li>[Núm. 5754] [RIP-57] Afegeix interfícies asíncrones a MessageStore per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5755</li>
+<li>[PROBLEMA #5778] corregir l'error a compensateSubscribeData de @yuz10 a https://github.com/apache/rocketmq/pull/5777</li>
+<li>[PROBLEMA #5763] afegeix el mètode d'etiqueta de subscripció * predeterminat per @lybuestc a https://github.com/apache/rocketmq/pull/5764</li>
+<li>[PROBLEMA #5699] elimina la definició de codi duplicat de UtilAll.isBlank per @xiaoyifang a https://github.com/apache/rocketmq/pull/5700</li>
+<li>[PROBLEMA #5783] Corregiu l'avís de compilació de @lizhanhui a https://github.com/apache/rocketmq/pull/5784</li>
+<li>[PROBLEMA #5780]Substituïu el mètode obsolet getdLedgerLeaderElector de DLedgerServer per getDLedgerLeaderElector per @mxsm a https://github.com/apache/rocketmq/pull/5781</li>
+<li>[Núm. 5785] Controlador de traducció de document xinès deploy.md a document anglès de @mxsm a https://github.com/apache/rocketmq/pull/5786</li>
+<li>[PROBLEMA #5776] Elimina les comprovacions de cadenes buides duplicades per @yx9o a https://github.com/apache/rocketmq/pull/5775</li>
+<li>Admet la votació llarga al proxy rocketmq al protocol de @drpmma a https://github.com/apache/rocketmq/pull/5788</li>
+<li>[PROBLEMA #5770]Controlador de traducció quick_start.md document xinès a document anglès per @mxsm a https://github.com/apache/rocketmq/pull/5771</li>
+<li>[NÚMERA #5793]Traducció de document xinès QuorumACK.md a document anglès i document cn polit per @mxsm a https://github.com/apache/rocketmq/pull/5794</li>
+<li>[PROBLEMA #5791] Arreglar l'enllaç del controlador deploy.md i quick_start.md no correcte per @mxsm a https://github.com/apache/rocketmq/pull/5792</li>
+<li>[Núm. 5789]Control de traducció document design.md document xinès a document anglès de @mxsm a https://github.com/apache/rocketmq/pull/5790</li>
+<li>[PROBLEMA #5741]Especifiqueu el fitxer de configuració de tornada de sessió a la línia d'ordres cmd per a la plataforma Windows per @mxsm a https://github.com/apache/rocketmq/pull/5744</li>
+<li>[PROBLEMA #5714] Solucioneu el problema que l'agent no pot funcionar normalment quan transientStorePool=true en mode controlador per @RongtongJin a https://github.com/apache/rocketmq/pull/5722</li>
+<li>[PROBLEMA #5802]Optimitza HashMap i HashSet invoca el mètode de canvi de mida per @mxsm a https://github.com/apache/rocketmq/pull/5803</li>
+<li>[PROBLEMA #5809]Substitueix sincronitzat amb ReentrantReadWriteLock a AutoSwitchHAService per @mxsm a https://github.com/apache/rocketmq/pull/5810</li>
+<li>[PROBLEMA #5813] Arregla el bloqueig de la cua de temes que no es desbloqueja en el mode de consum pop per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5815</li>
+<li>[PROBLEMA #5812] Solucioneu el problema que @RongtongJin no pot utilitzar normalment el tema estàtic a https://github.com/apache/rocketmq/pull/5811</li>
+<li>[PROBLEMA #5766] Corregiu el possible NPE a client el missatge net caducat de @xiaoyifang a https://github.com/apache/rocketmq/pull/5769</li>
+<li>[NÚMERO 5821] Elimineu el xinès innecessari al document QuorumACK.md. per @yx9o a https://github.com/apache/rocketmq/pull/5822</li>
+<li>[Núm. 5819] arregla la prova escamosa PullRequestHoldServiceTest de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5820</li>
+<li>[Núm. 5823] Afegeix el tema de supressió a la interfície de la botiga de missatges per @lizhimins a https://github.com/apache/rocketmq/pull/5824</li>
+<li>[PROBLEMA #5823] Corregiu l'eliminació del tema a la interfície de la botiga de missatges per @lizhimins a https://github.com/apache/rocketmq/pull/5828</li>
+<li>[Núm. 5830] correcció d'error a GetMessageResult#getMessageCount per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5831</li>
+<li>Eliminar bazel-compile de les comprovacions d'estat requerides temporalment per @RongtongJin a https://github.com/apache/rocketmq/pull/5765</li>
+<li>[PROBLEMA #5829] arregla l'URL del codecov a README per @mahaitao617 a https://github.com/apache/rocketmq/pull/5833</li>
+<li>[PROBLEMA #5704]Optimitzeu l'inici del servidor de noms quan enableControllerInNamesrv de NamesrvConfig sigui fals per @mxsm a https://github.com/apache/rocketmq/pull/5707</li>
+<li>[Núm. 5837] Obsoleta MessageStore#checkInDiskByConsumeOffset per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5840</li>
+<li>Corregiu el càlcul restNum en mode de consum pop per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5843</li>
+<li>[ISSUE #5839] Code.ILLEGAL_POLLING_TIME no és compatible amb gRPC Client &lt;=5.0.2 de @aaron-ai a https://github.com/apache/rocketmq/pull/5841</li>
+<li>[PROBLEMA #5816] soluciona el problema que no es retorna cap resposta quan no es configura cap paràmetre per a l'ordre brokerStatus de @frinda a https://github.com/apache/rocketmq/pull/5818</li>
+<li>[PROBLEMA #5832] Corregiu consumerCount augmentant rapidly sense enviar el missatge de @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5834</li>
+<li>[PROBLEMA #5847] Arreglar el despertar al NotificationProcessor per @drpmma a https://github.com/apache/rocketmq/pull/5848</li>
+<li>[PROBLEMA #5869] Elimineu la lògica de verificació innecessària del mètode consumerSendMsgBack de @RongtongJin a https://github.com/apache/rocketmq/pull/5868</li>
+<li>[PROBLEMA #5862] elimina el grup de productors fora de línia a Proxy per @xdkxlk a https://github.com/apache/rocketmq/pull/5865</li>
+<li>[PROBLEMA #5507]Millora la velocitat de l'anàlisi d'AttributeParser#parseToMap per @mxsm a https://github.com/apache/rocketmq/pull/5508</li>
+<li>[Núm. 5804]Optimitza BrokerStatsManager#incTopicPutLatency crea statsKey per @mxsm a https://github.com/apache/rocketmq/pull/5805</li>
+<li>[PROBLEMA #5708]Fix NamesrvStartup no pot imprimir la configuració quan s'utilitza l'ordre -p de @mxsm a https://github.com/apache/rocketmq/pull/5709</li>
+<li>[Núm. 5863] implementar metadades de la botiga en nivells per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5864</li>
+<li>[PROBLEMA #5872] Ignoreu testChangeRoleManyTimes a AutoSwitchHATest, ja que @RongtongJin és estable a https://github.com/apache/rocketmq/pull/5871</li>
+<li>[PROBLEMA #5852] No creeu PlainAccessValidator quan activeu el proxy i aclEnable sigui fals per @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5854</li>
+<li>[RIP-48] No es compromet el desplaçament quan el corredor té un desplaçament del servidor al missatge de confirmació de @lizhimins a https://github.com/apache/rocketmq/pull/5878</li>
+<li>[PROBLEMA #5740] Arreglar util.getIP de vegades escolliu localhost sobre IP LAN. per @RagingSpud a https://github.com/apache/rocketmq/pull/5856</li>
+<li>[PROBLEMA #5880]Elimineu l'atribut inútil TOPIC_KEY_SPLITTER a la classe MessageClientIDSetter de @mxsm a https://github.com/apache/rocketmq/pull/5881</li>
+<li>[PROBLEMA #5874] implementar la cua de fitxers per a l'emmagatzematge en nivells per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5875</li>
+<li>[NÚMERO 5847] Lògica de reflector a NotificationProcessor de @drpmma a https://github.com/apache/rocketmq/pull/5888</li>
+<li>[PROBLEMA #5885]S'ha solucionat l'URL de les PMF de classe FAQurl incorrecte per @mxsm a https://github.com/apache/rocketmq/pull/5886</li>
+<li>[Núm. 5897] Informació d'excepció polonesa quan @Oliverwqcwrw ja s'ha afegit l'agent al contenidor del corredor a https://github.com/apache/rocketmq/pull/5898</li>
+<li>[Problema núm. 5891] Implementeu la interfície MessageStore per a la botiga en nivells per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5892</li>
+<li>[PROBLEMA #5859]Optimitza el format String# a DefaultMQProducerImpl per @mxsm a https://github.com/apache/rocketmq/pull/5870</li>
+<li>[PROBLEMA #5900] Solucioneu el problema de no es pot eliminar el corredor amb èxit quan un error d'apagada de @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5901</li>
+<li>[PROBLEMA #5902] Corregiu l'avís de tornada de sessió de @aaron-ai a https://github.com/apache/rocketmq/pull/5903</li>
+<li>[PROBLEMA #5905] arregla el fitxer de configuració que desapareix després de l'error de vm per @yuz10 a https://github.com/apache/rocketmq/pull/5906</li>
+<li>[PROBLEMA #5876] arreglar la fuga de recursos a DefaultLitePullConsumerTest de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5877</li>
+<li>[PROBLEMA #5921] Admet la resolució de domini per obtenir l'adreça del controlador per @RongtongJin a https://github.com/apache/rocketmq/pull/5922</li>
+<li>[PROBLEMA #5916] La correcció disponibleNamesrvAddrMap no pot eliminar l'adreça antiga del servidor de noms per @RongtongJin a https://github.com/apache/rocketmq/pull/5917</li>
+<li>[Núm. 5913] GetSyncStateSetSubCommand també pot imprimir que l'agent no es troba a SyncStateSet per @RongtongJin a https://github.com/apache/rocketmq/pull/5935</li>
+<li>Actualitza rocketmq-logging a 1.0.1 per @aaron-ai a https://github.com/apache/rocketmq/pull/5946</li>
+<li>[PROBLEMA #5949]Elimineu les llicències duplicades de classe TopicQueueMappingInfo de @mxsm a https://github.com/apache/rocketmq/pull/5950</li>
+<li>Actualitza la versió del connector de muntatge de maven a 3.4.2 de @lizhimins a https://github.com/apache/rocketmq/pull/5951</li>
+<li>[PROBLEMA #5929] Solucioneu el problema que l'agent envia el batec del cor al controlador amb freqüència causant el bloqueig del fil quan la partició de xarxa de @RongtongJin a https://github.com/apache/rocketmq/pull/5930</li>
+<li>[PROBLEMA #5953] calcula el rendiment del missatge de reintent en mode de consum pop per @ShadowySpirits a https://github.com/apache/rocketmq/pull/5954</li>
+<li>[Núm. 5961] refactor: simplifiqueu getPID per @xdshent a https://github.com/apache/rocketmq/pull/5962</li>
+<li>[Núm. 5923] Afegeix un exemple de proveïdor de serveis de backend d'emmagatzematge en nivells de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5926</li>
+<li>[PROBLEMA #5963] Traieu la classe d'excepció inútil: MQRedirectException de @socutes a https://github.com/apache/rocketmq/pull/5964</li>
+<li>Corregiu la inicialització de lmqTopicQueueTable per @pingww a https://github.com/apache/rocketmq/pull/5968</li>
+<li>Solucioneu el registre de ledger per @aaron-ai a https://github.com/apache/rocketmq/pull/5959</li>
+<li>[PROBLEMA #5860] establiu el valor de la comanda quan creeu o actualitzeu el tema per @Slideee a https://github.com/apache/rocketmq/pull/5861</li>
+<li>[PROBLEMA #5939]Ajusta el nivell d'impressió del registre de bloqueig del codi de captura MQClientInstance#sendHeartbeatToAllBroker des de la informació fins a l'avís de @mxsm a https://github.com/apache/rocketmq/pull/5940</li>
+<li>[PROBLEMA #5924]Optimitza el mètode UtilAll#sleep per @mxsm a https://github.com/apache/rocketmq/pull/5925</li>
+<li>[Núm. 5986] optimitzeu el codi de classe BrokerOuterAPITest de @hardyfish a https://github.com/apache/rocketmq/pull/5988</li>
+<li>[PROBLEMA #5971] Feu que els registres interns relacionats amb el llibre de registre del controlador s'imprimeixin en un fitxer per separat per @RongtongJin a https://github.com/apache/rocketmq/pull/5972</li>
+<li>[Núm. 5969] Elimina el duplicat deleteUnusedStats al processador d'administració per @zhiliatom a https://github.com/apache/rocketmq/pull/5973</li>
+<li>[Núm. 5847] Afegeix checkBlock per a hasMsgFromQueue per @drpmma a https://github.com/apache/rocketmq/pull/5981</li>
+<li>[NÚMERO 5983] Millora el codi de control de flux d'assistència al consumidor per @RongtongJin a https://github.com/apache/rocketmq/pull/5984</li>
+<li>[NÚMERA #5896] fet: afegeix un exemple de consumidor pop de @mahaitao617 a https://github.com/apache/rocketmq/pull/5991</li>
+<li>[PROBLEMA #5942] Corregiu el recompte de productes inclou la quantitat del tema del sistema per @Oliverwqcwrw a https://github.com/apache/rocketmq/pull/5943</li>
+<li>[PROBLEMA #5999]Corregiu l'error d'ortografia dels comentaris de TopicQueueMappingUtils de @mxsm a https://github.com/apache/rocketmq/pull/6000</li>
+<li>[PROBLEMA #5996]optimitzeu el codi de classe RemotingSerializable per @hardyfish a https://github.com/apache/rocketmq/pull/5998</li>
+<li>[Núm. 5994] [RIP-46] afegeix mètriques de pop i temporitzador de @ShadowySpirits a https://github.com/apache/rocketmq/pull/5995</li>
+<li>[PROBLEMA #6012] canvieu el tipus de queueId a int de PopCheckPoint per @xdkxlk a https://github.com/apache/rocketmq/pull/6013</li>
+<li>[PROBLEMA #5941] Solucioneu el problema que l'acl no es carrega quan el proxy comença per @zzjcool a https://github.com/apache/rocketmq/pull/5944</li>
+<li>[PROBLEMA #5975] La correcció de getUserTopicConfig Impl conté el tema del sistema de @dingshuangxi888 a https://github.com/apache/rocketmq/pull/5976</li>
+<li>[PROBLEMA #6021] Corregiu l'avís de configuració de tornada de sessió del servidor de noms de @aaron-ai a https://github.com/apache/rocketmq/pull/6022</li>
+<li>Corregiu el readme de l'emmagatzematge en nivells per @ShadowySpirits a https://github.com/apache/rocketmq/pull/6018</li>
+<li>[Núm. 6010] refactor: eviteu el judici de condició redundant en bucle per @xdshent a https://github.com/apache/rocketmq/pull/6011</li>
+<li>[PROBLEMA #6007]Elimineu el judici inútil si @coderbruis a https://github.com/apache/rocketmq/pull/6008</li>
+<li>[Núm. 6019] va simplificar el mètode d'anàlisi PlainAccessResource per @hardyfish a https://github.com/apache/rocketmq/pull/6020</li>
+<li>[PROBLEMA #5907]optimitzeu la captura d'intent per evitar que @mxsm falli l'inici de ConcurrentHashMapUtils a https://github.com/apache/rocketmq/pull/5908</li>
+<li>[PROBLEMA #6033] modifica el mètode TraceContext toString per @hardyfish a https://github.com/apache/rocketmq/pull/6034</li>
+<li>[PROBLEMA #5979]S'ha corregit l'URL de les PMF incorrectes a la classe FAQUrl de @mxsm a https://github.com/apache/rocketmq/pull/6035</li>
+<li>[PROBLEMA #6043] optimitzeu el codi del mètode DefaultLitePullConsumerImpl isSetEqual per @hardyfish a https://github.com/apache/rocketmq/pull/6044</li>
+<li>[Núm. 6055] refactor: substituïu el bucle amb <code>putAll</code> i correcció d'errors ortogràfics per @xdshent a https://github.com/apache/rocketmq/pull/6056</li>
+<li>[PROBLEMA #6051] elimina les definicions de variables redundants de @hardyfish a https://github.com/apache/rocketmq/pull/6052</li>
+<li>[PROBLEMA #6045] Solucioneu el problema que la compensació final de l'entrada obtinguda per getBrokerEpoch és incorrecta per @RongtongJin a https://github.com/apache/rocketmq/pull/6049</li>
+<li>[NÚM. 5927] Afegeix un document cn de la guia de desplegament de proxy per @mxsm a https://github.com/apache/rocketmq/pull/5928</li>
+<li>[ISSUE #6036]Optimitzeu PULL_REQUEST_TEMPLATE.md de @mxsm a https://github.com/apache/rocketmq/pull/6037</li>
+<li>[Núm. 5884] Comprovació simultània de missatges de CommitLog de @nowinkeyy a https://github.com/apache/rocketmq/pull/5887</li>
+<li>[Núm. 6063] Document de desplegament del mode de controlador polonès de @RongtongJin a https://github.com/apache/rocketmq/pull/6064</li>
+<li>[NÚMERO 6030] Prepareu-vos per llançar Apache RocketMQ 5.0.1 de @drpmma a https://github.com/apache/rocketmq/pull/6065</li>
+<li>[RIP-41] Afegeix la prova E2E a CI per @deepsola a https://github.com/apache/rocketmq/pull/6004</li>
+<li>[PROBLEMA #6047] Admet el mode permissiu TLS per a 5.x client de @xdkxlk a https://github.com/apache/rocketmq/pull/6048</li>
+<li>[PROBLEMA #6069]S'ha solucionat l'URL de l'enllaç del controlador DLedger README.md incorrecte per @mxsm a https://github.com/apache/rocketmq/pull/6070</li>
+<li>[NÚMERO 6030] Prepareu-vos per llançar Apache RocketMQ 5.1.0 de @drpmma a https://github.com/apache/rocketmq/pull/6072</li>
+<li>Millora menor per als registres i mètriques de @ShadowySpirits a https://github.com/apache/rocketmq/pull/6066</li>
+<li>[PROBLEMA #6073] elimina la referència estàtica de @hardyfish a https://github.com/apache/rocketmq/pull/6074</li>
+<li>[PROBLEMA #6077] soluciona els problemes que @hardyfish podria fer que messageStore no fos nul a https://github.com/apache/rocketmq/pull/6078</li>
+<li>[Núm. 6080] suprimeix la comprovació nul·la sense sentit de MQAdminImpl de @hardyfish a https://github.com/apache/rocketmq/pull/6081</li>
+<li>[Núm. 6082] simplifica el procés MQClientAPIImpl SendResponse per @hardyfish a https://github.com/apache/rocketmq/pull/6083</li>
+<li>[PROBLEMA #6084] s'ha solucionat una errada d'ortografia de @WSYwsy22 a https://github.com/apache/rocketmq/pull/6075</li>
+<li>[Núm. 6085] Arregla un error ortogràfic de @agoodjuice a https://github.com/apache/rocketmq/pull/6067</li>
+<li>[PROBLEMA #5941] Afegeix proxyConfig enableAclRpcHookForClusterMode per @drpmma a https://github.com/apache/rocketmq/pull/6079</li>
+<li>[PROBLEMA #5947]Optimitza RouteInfoManager#pickupTopicRouteData crea el codi BrokerData per @mxsm a https://github.com/apache/rocketmq/pull/5948</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@renyansongno1 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5140</li>
+<li>@azhsmesos va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5139</li>
+<li>@selectbook va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5145</li>
+<li>@islongfei va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5144</li>
+<li>@RapperCL va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5143</li>
+<li>@security00 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5146</li>
+<li>@liyijuan va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5155</li>
+<li>@alexcao2018 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5185</li>
+<li>@isysc1 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/4903</li>
+<li>@nowinkeyy va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5193</li>
+<li>@DongyuanPan va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5208</li>
+<li>@Knowden va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5171</li>
+<li>@Slideee va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5024</li>
+<li>@byj520-lang va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5258</li>
+<li>@vvsd va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5264</li>
+<li>@SSS-K va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5377</li>
+<li>@xiaoyifang va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5369</li>
+<li>@Focus-rth va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5386</li>
+<li>@fndejan va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5467</li>
+<li>@jasonjavaYY va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5436</li>
+<li>@GOODBOY008 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5253</li>
+<li>@asia-zengtao va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5515</li>
+<li>@pen4 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5547</li>
+<li>@lybuestc va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5764</li>
+<li>@yx9o va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5775</li>
+<li>@mahaitao617 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5833</li>
+<li>@frinda va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5818</li>
+<li>@RagingSpud va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5856</li>
+<li>@socutes va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5964</li>
+<li>@zzjcool va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/5944</li>
+<li>@deepsola va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/6004</li>
+<li>@WSYwsy22 va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/6075</li>
+<li>@agoodjuice va fer la seva primera contribució a https://github.com/apache/rocketmq/pull/6067
+** Changelog complet**: https://github.com/apache/rocketmq/compare/rocketmq-all-5.0.0...rocketmq-all-5.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/apache/rocketmq">apache/rocketmq</a> · <code>rocketmq-all-5.1.0</code> · 2023-02-20 · <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.1.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/rocketmq/rocketmq-all-4.9.5"> <span class="k">← A continuació</span> <span class="t">rocketmq-all-4.9.5</span> </a> <a href="/releases/rocketmq/rocketmq-all-5.0.0"> <span class="k">Anterior →</span> <span class="t">rocketmq-all-5.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.1.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener"> <span>apache/rocketmq</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/rocketmq/rocketmq-all-5.5.1"> <span class="v">rocketmq-all-5.5.1</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.5.0"> <span class="v">rocketmq-all-5.5.0</span> <span class="d">26-04-10</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.4.0"> <span class="v">rocketmq-all-5.4.0</span> <span class="d">25-12-24</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.4"> <span class="v">rocketmq-all-5.3.4</span> <span class="d">25-11-27</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.3"> <span class="v">rocketmq-all-5.3.3</span> <span class="d">25-05-07</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.2"> <span class="v">rocketmq-all-5.3.2</span> <span class="d">25-03-08</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.1"> <span class="v">rocketmq-all-5.3.1</span> <span class="d">24-09-25</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.0"> <span class="v">rocketmq-all-5.3.0</span> <span class="d">24-07-17</span> </a> </li> </ul> <a href="/ca/releases/rocketmq" class="mono rail-all"> Veure-ho tot 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

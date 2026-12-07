@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v19.1.0 — STAGS NextStack</title><meta name="description" content="Added standby tools support through Agent.setStandbyTools() and AgentContext.standbyTools, allowing tools to remain inactive until a request explicitly enables tool use."><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/oh-my-pi/19.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v19.1.0 — STAGS NextStack"><meta property="og:description" content="Added standby tools support through Agent.setStandbyTools() and AgentContext.standbyTools, allowing tools to remain inactive until a request explicitly enables tool use."><meta property="og:url" content="https://www.stags.cn/ca/releases/oh-my-pi/19.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/oh-my-pi/19.1.0/#article","headline":"oh-my-pi v19.1.0 release notes","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/oh-my-pi/19.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-pi/19.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-pi/19.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-pi/19.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-pi/19.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-pi/19.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-pi/19.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-pi/19.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-pi/19.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-pi/19.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-pi/19.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-pi/19.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-pi/19.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-pi/19.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-pi/19.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-pi/19.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-pi/19.1.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-pi/19.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-pi/19.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-pi/19.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-pi/19.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-pi/19.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-pi/19.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-pi/19.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-pi/19.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-pi/19.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-pi/19.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-pi/19.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-pi/19.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-pi/19.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-pi/19.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-pi/19.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-pi/19.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-pi/19.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/oh-my-pi">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v19.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>5732 paraules · 27 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Nov 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span class="k">Font</span>can1357/oh-my-pi </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-pi/19.1.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/oh-my-pi/19.1.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-pi v19.1.0</h1>
+<h2>@oh-my-pi/pi-agent-core</h2>
+<h3>Afegit</h3>
+<ul>
+<li>S'ha afegit suport d'eines d'espera mitjançant <code>Agent.setStandbyTools()</code> i <code>AgentContext.standbyTools</code>, que permet que les eines romanguin inactives fins que una sol·licitud permeti explícitament l'ús de l'eina.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>Afegit</h3>
+<ul>
+<li>S'han afegit ganxos de proveïdor (<code>setProviderHooks</code> a <code>@oh-my-pi/pi-ai/provider-hooks</code>), que substitueixen l'adaptador de flux d'un proveïdor o la generació d'imatges mentre els seus models mantenen el seu api.</li>
+<li>S'ha afegit una pertorbació de l'indicador d'activació: la prosa d'indicadors visibles en el model i les descripcions d'eines utilitzen una redacció per instal·lació escollida d'un grup de paràfrasis compromès que cobreix totes les línies estàtiques del sistema i de l'eina. Els models ho permeten amb l'eix <code>prompt-perturbation</code> KDL; <code>OMP_PROMPT_PERTURBATION=1</code>/<code>0</code> força l'activació o l'apagada.</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>El proveïdor de Cursor reenvia <code>bash</code> en lloc de <code>write</code> perquè es puguin finalitzar les previsualitzacions escèniques</li>
+<li>Augment dels valors predeterminats del control de flux del proveïdor de 5 a 15 minuts, evitant que les finalitzacions lentes d'una sola vegada s'interrompin prematurament.</li>
+<li>Protecció de raonament de Gemini ampliada per permetre seqüències de planificació més llargues abans de la interrupció.</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>Les botigues de credencials recolzades per corredors ara detecten un inici de sessió a les botigues de corredors, però no serveixen i el mantenen al <code>agent.db</code> local (<code>HybridAuthCredentialStore</code>) en lloc de perdre'l a la següent instantània; un <code>RemoteAuthCredentialStore</code> només per a corredors falla la càrrega amb <code>AuthBrokerUnservedProviderError</code>.</li>
+<li>Les sol·licituds OpenAI Codex ja no envien les capçaleres <code>session_id</code> i <code>conversation_id</code>; la sessió només surt com a <code>session-id</code>, com el Codex CLI, de manera que els servidors intermediaris que rebutgen els noms de capçalera de subratllat (Envoy, valors predeterminats de nginx) els passen (<a href="https://github.com/can1357/oh-my-pi/issues/20018">#20018</a>)</li>
+<li>S'ha conservat l'estructura de conversa prevista quan un missatge d'usuari segueix el resultat d'una eina per als models que dobleguen els missatges de l'usuari després dels resultats de l'eina.</li>
+<li>Les sol·licituds de LiteLLM ara giren a una altra clau API configurada quan una resposta de pressupost 422 superat desactiva la clau actual. (<a href="https://github.com/can1357/oh-my-pi/issues/19860">#19860</a>)</li>
+<li>Les sol·licituds del sistema GPT-6.2 s'envien ara com a missatges de desenvolupadors líders a través de servidors intermediaris de respostes de tercers, permetent l'emmagatzematge en memòria cau i evitant càrrecs d'entrada de taxa completa innecessaris en torns posteriors. (<a href="https://github.com/openai/codex/issues/62312">openai/codex#62312</a>)</li>
+<li>Millora de la detecció del mode de pensament en els formats de sol·licitud, evitant reintents innecessaris i recordant correctament els formats acceptats o rebutjats pel servidor. (<a href="https://github.com/can1357/oh-my-pi/pull/19758">#19758</a> per <a href="https://github.com/eggpeat">@eggpeat</a>)</li>
+<li>Els errors d'actualització de l'autenticació que podrien fer que un testimoni d'accés caduqui abans del següent reintent apareixen ara amb un avís en lloc de romandre visibles només als registres de depuració. (<a href="https://github.com/can1357/oh-my-pi/pull/19590">#19590</a> per <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Les finalitzacions de xat ara conserven el raonament retornat només a <code>reasoning_details</code>, inclòs el raonament de Bifrost Gemini. (<a href="https://github.com/can1357/oh-my-pi/pull/19595">#19595</a> per <a href="https://github.com/Xytronix">@Xytronix</a>)</li>
+<li>Ara l'esgotament de la quota antigravetat s'informa com un error de límit de velocitat 429, la qual cosa permet que els reintents configurats, la rotació de credencials i el comportament de reserva del model s'apliquin correctament en lloc de tractar la resposta com a text de l'assistent. (<a href="https://github.com/can1357/oh-my-pi/pull/19382">#19382</a> per <a href="https://github.com/gimso2x">@gimso2x</a>)</li>
+<li>Les sol·licituds antròpiques ara conserven l'emmagatzematge a la memòria cau d'avís quan les eines s'activen més tard en una conversa, evitant reescriptures innecessàries de la memòria cau de la transcripció i de la sol·licitud del sistema. (<a href="https://github.com/can1357/oh-my-pi/issues/19826">#19826</a>)</li>
+</ul>
+<h2>@oh-my-pi/browser-relay</h2>
+<h3>Canvis de ruptura</h3>
+<ul>
+<li>L'extensió omp ara utilitza un identificador d'extensió de Chrome fixat i es connecta al relé del navegador mitjançant el seu amfitrió natiu. Torneu a instal·lar l'extensió mitjançant el flux &quot;Càrrega desempaquetat&quot; de Chrome; el port de relé i les opcions de testimoni s'han eliminat.</li>
+</ul>
+<h3>Afegit</h3>
+<ul>
+<li>S'ha afegit un tauler lateral de Chrome amb selecció de models de sessió, dreceres de rol, controls de pensament, dreceres d'entrada, cua de missatges i controls d'interrupció d'execució.</li>
+<li>S'han afegit funcions d'interacció del navegador, com ara superposicions de pàgines, selecció d'imatges i elements, Teach, dreceres programades i exportació de GIF.</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>El tauler lateral de Chrome mostra etiquetes breus per als passos de l'eina amb intencions estructurades.</li>
+<li>L'extensió ara manté actualitzades les instal·lacions registrades a través de les actualitzacions d'omp i les recàrregues quan estan inactius.</li>
+<li>Els ports de relé del navegador s'assignen automàticament i es descobreixen localment pel terminal clients, mentre que els xats de la barra lateral continuen utilitzant la seva connexió existent.</li>
+<li>Les sessions del panell lateral ara controlen el navegador Chrome connectat directament en lloc d'obrir un navegador sense capçalera independent.</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>S'ha millorat la recuperació del relé perquè Chrome es torni a connectar automàticament quan l'amfitrió natiu no estigui disponible o s'interrompi una connexió obsoleta.</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>Canvis de ruptura</h3>
+<ul>
+<li>S'ha eliminat el proveïdor d'OAuth Gemini CLI integrat (<code>google-gemini-cli</code>). Google Antigravity i Antigravity CLI continuen disponibles.</li>
+</ul>
+<h3>Afegit</h3>
+<ul>
+<li>S'han afegit regles del proveïdor de temps d'execució (<code>setRuntimeProviderRule</code> a <code>compat/cascade</code>). Apliquen directives KDL als models d'un proveïdor, guanyen llaços amb regles agrupades i esborran la memòria cau derivada de regles quan canvien.</li>
+<li>S'ha afegit l'eix del catàleg <code>prompt-perturbation</code>, que opta a un proveïdor o model per a la parafrasejada d'indicadors per instal·lació.</li>
+<li>S'ha afegit la marca de compatibilitat <code>uncached-instructions</code> per als models GPT-6.2 a tots els amfitrions, desplaçant les sol·licituds del sistema fora del camp Respostes <code>instructions</code> sense memòria cau.</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>S'ha solucionat l'actualització del model Vercel AI Gateway perquè els models públics es puguin descobrir quan una clau API emmagatzemada ha caducat.</li>
+<li>S'han corregit els models d'OpenRouter que requereixen raonament però no anuncien nivells d'esforç; les sol·licituds que inhabilitin el pensament ara utilitzen l'esforç de raonament recolzat més baix en lloc de fracassar.</li>
+<li>S'han corregit els models Gemini 4 (Argó, Carboni, Hidrogen i Neó) que fallaven amb respostes buides malformades quan els missatges arribaven immediatament després dels resultats de l'eina.</li>
+<li>S'han actualitzat els preus dels models de cursor que s'han publicat recentment perquè utilitzin les tarifes per testimoni documentades en lloc d'informar-se com a gratuïts.</li>
+<li>S'ha corregit la memòria cau de la versió del Codex client perquè el seu fitxer de memòria cau s'emmagatzemi al directori configurat <code>$XDG_CACHE_HOME/omp</code>.</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Canvis de ruptura</h3>
+<ul>
+<li>S'han substituït els dispositius d'eines <code>xd://</code> per ordres d'eines: les eines que s'utilitzen rarament ara s'executen com a ordres bash (<code>&lt;tool&gt; --help</code>, <code>&lt;tool&gt; &lt;args&gt;</code>) mentre que <code>bash</code> està actiu i són eines normals en cas contrari.</li>
+<li>S'ha canviat el nom de la configuració de <code>tools.xdev</code>, <code>tools.xdevDocs</code>, <code>tools.xdevInlineDevices</code> i <code>tools.xdevNotices</code> a <code>tools.commands</code>, <code>tools.commandDocs</code>, <code>tools.commandInline</code> i <code>tools.commandNotices</code></li>
+<li>Les visualitzacions prèvies per fases, l'enviament de plans i els informes de control de qualitat automàtica ara utilitzen les ordres <code>resolve</code>, <code>reject</code>, <code>propose</code> i <code>report_issue</code>, i els temes de documentació d'eines moguts de <code>xd://&lt;tool&gt;/&lt;topic&gt;</code> a <code>help://&lt;tool&gt;/&lt;topic&gt;</code></li>
+<li>S'ha eliminat la configuració <code>tui.completeScrollback</code>; Les files de transcripció cobertes per l'HUD, els diàlegs o l'esborrany ara sempre es mouen al desplaçament enrere i l'entrada torna a la fila inferior quan es tanquen les superposicions.</li>
+<li>S'han substituït les exportacions autònomes de la memòria cau d'eines i el transport MCP SDK i s'han eliminat les opcions del gestor de polítiques de reconnexió i la memòria cau MCP <code>DeferredMCPTool</code> més. Ara s'accedeix als servidors MCP a través de l'amfitrió MCP APIs.</li>
+<li>L'allotjament de retransmissió del navegador ara s'executa a través de l'amfitrió natiu de l'extensió omp mentre Chrome està obert. S'han eliminat l'ordre del servidor <code>omp browser-relay</code> sota demanda i les seves opcions <code>--port</code>, <code>--token</code> i <code>--no-group</code>; <code>browser.relayUrl</code> roman disponible per als relés reenviats des d'una altra màquina. Torneu a carregar l'extensió omp una vegada després de l'actualització o reinicieu Chrome.</li>
+<li>S'ha canviat <code>archive.search(query)</code> per cercar títols de sessions, resums inactius i contingut d'usuari/assistent a tot l'historial i retornar els registres de sessions coincidents; utilitzeu <code>archive.prompts({ query })</code> per a cerques només de sol·licitud. Les cerques coincideixen amb els termes de la consulta al començament de les paraules.</li>
+<li>Els amfitrions RPC han de gestionar l'eina <code>ask</code> com una sol·licitud completa de formulari HTML <code>form</code> i respondre amb les dades enviades o la cancel·lació; les indicacions camp per camp ja no s'emeten.</li>
+</ul>
+<h3>Afegit</h3>
+<ul>
+<li>Les extensions poden fer-se càrrec d'un proveïdor integrat mitjançant <code>registerProvider</code>: <code>stream</code> substitueix el seu adaptador de sol·licitud, <code>generateImage</code> la seva generació d'imatges i <code>webSearch</code> la seva sol·licitud de cerca a terra i <code>discoverModels</code> la seva sol·licitud de descobriment de models. <code>rules</code> estableix directives de regles KDL (com ara <code>prompt-perturbation</code>) per als seus models.</li>
+<li>S'ha afegit el mode d'edició <code>magic</code>, que accepta descripcions de canvis amb pics de Markdown agrupades sota els encapçalaments <code># path</code> i utilitza un model o funció ràpid configurable per generar i aplicar pedaços. Admet descripcions concises de substitució de blocs, supressió, moviment i canvi de nom d'identificadors, i presenta les diferències resultants.</li>
+<li>S'han afegit controls de model de sessió remota mitjançant RPC, inclòs el selector de models, el nivell de pensament i la selecció de rols, el pensament <code>auto</code> i ordres per reprendre, avortar mentre s'envien missatges a la cua o continuar amb l'agent amfitrió. Els convidats de col·laboració ara poden continuar, interrompre i posar en cua les sol·licituds de seguiment de l'amfitrió.</li>
+<li>S'ha afegit suport per al mode de configuració Unicode (<code>v</code>) en expressions regulars <code>secrets.yml</code> delimitades per barres.</li>
+<li>S'han mogut els servidors MCP al dimoni omp, amb compartició de processos opcional entre sessions, inici mandros, tancament inactiu, memòria cau de descobriment compartida i estat <code>/mcp list</code> inclosa informació de procés i sessió. Configura l'ús compartit amb <code>mcp.shared</code> i l'apagada inactiva amb <code>mcp.idleStopMinutes</code>.</li>
+<li>S'ha afegit compatibilitat amb la revisió del protocol MCP 2026-07-28, inclosa la descoberta de servidors, metadades per sol·licitud, rondes d'entrada d'arrel, subscripcions i controls de memòria cau, tot mantenint la compatibilitat amb els servidors que requereixen l'enllaç d'inicialització.</li>
+<li>S'ha afegit la integració nativa del relé del navegador per a l'extensió de Chrome, incloses les sessions del tauler lateral, la instal·lació i la sincronització de l'extensió, el registre automàtic del perfil i les superposicions d'accions a la pestanya. Les sessions del tauler lateral romanen separades de les llistes de sessions de la sessió recent, <code>--continue</code> i ACP, tret que es reprèn explícitament.</li>
+<li>S'ha afegit una variant d'estat d'extensió de color a <code>omp gallery --segment status</code>.</li>
+<li>S'han afegit notificacions i estat d'espera quan un programa que s'executa en un bash <code>pty</code> està esperant l'entrada del teclat, com ara una contrasenya o un missatge de confirmació; desactiva les notificacions amb <code>pty.notify</code>.</li>
+<li>L'Eval <code>completion()</code> ara registra els fotogrames de proveïdor en brut per a la inspecció de <code>/debug</code> i desa els fotogrames de les trucades fallides com a fitxers de registre al directori d'artefactes de sessió.</li>
+<li>S'ha afegit <code>parentToolCallId</code> als esdeveniments de l'extensió <code>tool_call</code> i <code>tool_result</code> perquè les trucades d'eines imbricades es puguin associar amb la cel·la d'eval o l'eina definida pel nucli que les va enviar.</li>
+<li>S'ha afegit una indexació de cerca de transcripcions de text complet per a <code>archive.search</code>, que cobreix els missatges de l'usuari i de l'assistent a l'historial de sessions.</li>
+<li>Els fitxers de sessió ara registren les sol·licituds d'aprovació i els seus resultats, cosa que permet que els taulers i les barres laterals es mostrin quan una sessió està esperant l'aprovació de l'eina.</li>
+<li>S'ha afegit visibilitat en directe a la sortida redirigida a fitxers mitjançant treballs de fons, inclosos els fluxos de treball, el full de treball, els ginys de feina i les targetes d'ordres; seleccionar una ordre mostra la sortida de la seva canalització o flux redirigit rellevant.</li>
+<li>S'ha afegit Binary Ninja com a backend desmuntador per a les vistes d'anàlisi de lectura i l'espai de noms <code>dsm</code>. Seleccioneu-lo amb <code>disassembler.backend = binja</code> i configureu la seva instal·lació amb <code>binja.installDir</code> o <code>$BN_INSTALL_DIR</code>.</li>
+<li>Cli El fet d'aconseguir el segment de límit d'ús als amfitrions de terminals natius com ara Tern obre ara <code>/usage</code>. Si canvieu la configuració de la safata dels agents de Tern, es canvia immediatament entre les targetes de safata i els comptadors d'agent en execució i de treball sense reiniciar omp.</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>Les imatges que imprimeix una ordre com a gràfics de gatet o sixel es guarden en un fitxer temporal i s'enllaçen a la sortida bash, a més d'adjuntar-se</li>
+<li><code>generate_image</code> torna les seves imatges com a fitxers adjunts</li>
+<li>Les trucades de l'eina Spotlight utilitzen <code>Label: detail</code>; L'activitat només mostra l'etiqueta, mentre que la classificació de la sortida utilitza la intenció completa.</li>
+<li>Rendiment d'expressió regular millorat per a les exploracions TTSR i de redacció secreta, inclosa l'acceleració SIMD i la concordança de candidats més ràpida, sense canviar la semàntica de concordança.</li>
+<li>Rendiment millorat en llistar sessions a tots els projectes, especialment amb milers de directoris de projectes.</li>
+<li>El <code>wait</code> interactiu ara espera fins a quatre minuts a la seva primera trucada per a treballs en segon pla en lloc de tornar després de cinc segons.</li>
+<li>S'ha actualitzat el nom MCP OAuth client a <code>Codex</code>.</li>
+<li>Va fer que els intents automàtics siguin menys perjudicials: els intents fallits queden fora de la transcripció, l'estat dels reintents explica el motiu i la recuperació correcta només deixa una breu indicació.</li>
+<li>Les confirmacions selectives ara atribueixen els canvis de l'eina d'edició i de l'intèrpret d'ordres amb més precisió, distingeixen els canvis de programa externs per revisar-los i utilitzen un diari de canvis substancialment més petit. Les visualitzacions prèvies de confirmació de llarga línia ara ressalten només les paraules canviades mentre es conserven el pedaç original.</li>
+<li>Les regles TTSR que no poden interrompre la transmissió en temps real s'avaluen al final de la resposta, el raonament o la trucada d'eina rellevants, reduint el treball innecessari alhora que es conserven les coincidències i els recordatoris.</li>
+<li>Eval <code>completion()</code> ara accepta agents de model etiquetats per l'usuari, com ara models fixats amb <code>^model</code>, i utilitza el seu nivell d'esforç etiquetat.</li>
+<li><code>read</code> reconeix els fitxers <code>.i64</code> i <code>.idb</code> recolzats per SQLite com a bases de dades IDA i informa clarament les discrepàncies entre el desmuntador i el backend.</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>Una targeta d'eines deixada sense acabar per un flux que no s'ha completat mai ja no manté la resta de la transcripció fora del desplaçament enrere i s'aprima a files d'una línia; es tanca quan comença la següent resposta</li>
+<li>Spotlight manté passatges rellevants breus de múltiples cossos de funcions grans juntament amb les seves signatures, fins i tot quan es torna a tallar un esquema de codi.</li>
+<li>Ara s'espera un restabliment del límit d'ús dins de <code>retry.maxDelayMs</code> fins i tot sense cap capçalera <code>Retry-After</code>.</li>
+<li>L'inici de sessió mentre un agent d'autenticació està configurat ja no informa d'èxit per a un proveïdor que l'agent emmagatzema però que no serveix (com ara un agent més antic que posa en pausa); l'inici de sessió es manté al <code>agent.db</code> d'aquesta màquina, sobreviu als reinicis i l'inici de sessió/inici de sessió ara anomena on es van desar les credencials.</li>
+<li>Spotlight manté més línies d'alta rellevància amb els seus veïns en resultats llargs i grans contorns de codi, alhora que conserva les coincidències d'intencions visibles dins del pressupost de la finestra.</li>
+<li>S'han corregit les targetes de la safata Tern i les visualitzacions prèvies en directe dels subagents que mostraven trucades obsoletes, models o estats de pensament mentre s'executava un agent o després d'un canvi de model; Les targetes completades ara conserven el model i el nivell de pensament utilitzats.</li>
+<li>S'han corregit les sessions del tauler lateral d'extensió que inicien el navegador propi d'omp en lloc de conduir només la finestra de Chrome de l'usuari.</li>
+<li>Els peus de pàgina de resposta i els controls de còpia conservats a Tern després de reprendre, compactar o reconstruir una transcripció.</li>
+<li>S'ha impedit que <code>--continue</code> i <code>autoResume</code> s'adjuntin a una sessió que s'està escrivint actualment per un altre procés omp.</li>
+<li>S'han afegit informes de progrés visibles mentre <code>/handoff</code> escriu el seu resum.</li>
+<li>S'ha corregit l'accés als fitxers només al núvol a les ubicacions de macOS iCloud Drive, Desktop &amp; Documents, Google Drive i Dropbox.</li>
+<li>S'ha evitat la condició patològica de TTSR i les expressions regulars de redacció secreta de sessions o peticions de congelació.</li>
+<li>S'ha corregit el maneig de la memòria cau d'indicadors per als subagents i les sessions despertades per IRC, els ganxos de context de les quals proporcionen un missatge inicial.</li>
+<li>Millora de la sortida de camins de l'intèrpret d'ordres <code>rg</code> i <code>fd</code> i el maneig d'opcions per adaptar-se a les seves eines natives, inclosos els camins que comencen per <code>-</code>, la sortida separada per null i els prefixos explícits del directori actual.</li>
+<li>S'ha solucionat la validació d'edició descuidada i la concordança de blocs per a accions incompletes, expressions numèriques <code>||</code>, finals de bloc imbricats o parcials, comentaris JSDoc i capçaleres hashline amb espais en blanc al final.</li>
+<li>S'ha solucionat el descobriment de la configuració MCP d'OpenCode v2 des de <code>mcp.servers</code> tot preservant el suport per a les entrades planes heretades de <code>mcp</code>.</li>
+<li>S'han corregit les ordres <code>ovnfs</code> quan <code>ovnfs.path</code> conté barres invertides, espais o caràcters <code>$</code> de Windows.</li>
+<li>S'ha aturat l'inici fallit del navegador per registrar credencials d'URL, cadenes de consulta, codis de dispositiu OAuth o fragments.</li>
+<li>S'ha corregit <code>web_search</code> per respectar l'ordre de cerca i les exclusions configurades per a la sessió actual.</li>
+<li>S'ha corregit l'actualització MCP OAuth per als servidors de Microsoft Entra on el client també és el recurs; les credencials desades anteriorment poden requerir un <code>/mcp reauth</code>.</li>
+<li>S'ha corregit la resolució del model per a les variants de ruta OpenRouter utilitzades pels subagents i rols per trucada.</li>
+<li>S'ha corregit la redacció secreta a les sessions compartides perquè el raonament xifrat pel proveïdor no es mantingui inesperadament.</li>
+<li>S'ha corregit la gestió de l'aprovació de bash per a ordres compostes amb assignacions d'entorn i senyaladors, incloses les regles d'autorització de comodins.</li>
+<li>S'han corregit les confirmacions selectives quan el HEAD canvia durant un ganxo de confirmació i quan les edicions de diversos escriptors es reordenen o es superposen; Els canvis ambigus s'envien ara per revisar-los en lloc de duplicar-se o aplicar-los de manera silenciosa.</li>
+<li>S'han corregit els registres d'arxiu per incloure totes les claus documentades amb <code>null</code> per als valors que falten.</li>
+<li>S'han corregit els fitxers de registre de sessió buits innecessaris per a la sortida en línia de bash/eval i la recuperació del temps d'espera de la sol·licitud.</li>
+<li>S'han millorat els suggeriments de <code>read</code> per als selectors de línies, intervals i columnes i s'han conservat les metadades de la línia d'origen per a lectures de text convertides i en memòria.</li>
+<li>S'han corregit les curses del cicle de vida de l'agent que implicaven identificacions duplicades, missatges pendents, tancament i reactivació.</li>
+<li>S'ha corregit el maneig de les pestanyes del navegador als motors CDP que utilitzen connexions separades per pàgina, inclosa la recuperació després dels temps d'espera o de les sortides dels treballadors.</li>
+<li>S'han corregit els informes d'interacció del navegador per a clicks només superposats, marcs ocults que contenen SVG o MathML en línia i camps de cerca que s'actualitzen en esdeveniments clau.</li>
+<li>S'ha solucionat la inspecció de l'ús de l'ordinador del navegador de les finestres de macOS minimitzades i les finestres de Windows Chrome, Edge i Electron totalment cobertes.</li>
+<li>S'ha solucionat que <code>/goal</code> a Anthropic reescrivia innecessàriament l'indicador i la transcripció del sistema en memòria cau.</li>
+<li>S'han solucionat els subagents de tasques aïllades als repositoris de Git nu, rebutjant-los abans i identificant els arbres de treball disponibles en lloc de començar sense un arbre de treball utilitzable.</li>
+<li>S'han corregit les compilacions del relé del navegador Nix per obtenir totes les dependències sense tornar al registre npm.</li>
+<li>S'ha corregit l'extensió, el connector, l'eina personalitzada, el ganxo, l'ordre i la càrrega de l'script compartit per als camins que contenien <code>?</code>, amb un error útil per identificar el camí i el remei.</li>
+</ul>
+<h2>@oh-my-pi/collab-web</h2>
+<h3>Afegit</h3>
+<ul>
+<li>Col·laboració de convidats millorada APIs: <code>GuestClient.sendPrompt</code> ara admet l'enviament d'imatges, mentre que <code>sendResume</code>, <code>sendDeliverQueue</code> i l'opció <code>followUp</code> permeten continuar l'agent de l'amfitrió, interrompre'l per lliurar missatges a la cua o posar a la cua un missatge de seguiment.</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>Les ordres de l'eina s'executen dins d'una trucada de bash com a targetes imbricades sota la targeta bash</li>
+<li>Les targetes d'eines a les sessions compartides i les exportacions HTML mostren etiquetes d'intencions breus en lloc d'instruccions detallades de classificació.</li>
+</ul>
+<h2>@oh-my-pi/pi-mnemopi</h2>
+<h3>Arreglat</h3>
+<ul>
+<li>Millora dels diagnòstics quan falla un proveïdor d'incrustació configurat, fent que els errors del proveïdor siguin visibles als registres alhora que es preserva el comportament de reserva existent.</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Afegit</h3>
+<ul>
+<li>S'han afegit ordres de sessió proporcionades per l'amfitrió a <code>Shell.run</code> (<code>commands</code>) i <code>shellReservedCommandNames()</code></li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>S'ha solucionat que els scripts <code>sed</code> agrupats, com ara <code>1{h;d};2{G}</code>, es rebutjaven quan cap punt i coma precedeix una clau de tancament.</li>
+<li>S'ha solucionat que el complement natiu no es carregava quan <code>HOME</code>, <code>PI_NATIVES_DIR</code> o la ruta d'instal·lació conté <code>?</code>.</li>
+<li><code>commitCreate()</code> ara informa d'un error <code>HeadMoved</code> quan <code>HEAD</code> canvia després de la comprovació de HEAD esperada, inclosos els canvis fets per un ganxo <code>commit-msg</code>.</li>
+<li>S'han corregit les lectures de la finestra de macOS per a les finestres minimitzades perquè la finestra sol·licitada es mantingui inspeccionable sense ser restaurada o substituïda per una finestra germana; els menús i les ordres no disponibles ara informen <code>WindowUnavailable</code>.</li>
+<li>S'han corregit les captures de Windows i els arbres d'accessibilitat que informaven incorrectament de finestres de Chromium i Electron totalment cobertes com a actuals; ara informen <code>covered</code> quan aquestes aplicacions deixen de dibuixar mentre estan cobertes.</li>
+<li>S'ha solucionat el Windows <code>computer</code> <code>setValue</code> que portava les finestres clàssiques del quadre de text Win32 i WinForms en primer pla i hi dirigia l'entrada posterior del teclat.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Canvis de ruptura</h3>
+<ul>
+<li>S'han retirat els <code>ComposerPreferences.completeScrollback</code>, <code>TranscriptContainer.completeScrollback</code> i <code>Composer.setRunActive</code> API, juntament amb les opcions <code>transientChrome</code>, <code>selfClearingChrome</code> i <code>billedChrome</code> de <code>Composer.setRuntimeChildren</code>. La jubilació ara utilitza constantment l'alçada que deixa el crom a la pantalla.</li>
+<li>S'han mogut <code>convertImageToPng</code>, <code>convertImageToPngShared</code>, <code>cachedPngConversion</code> i <code>imagePayloadKey</code> de <code>@oh-my-pi/pi-tui/chat/image-loading</code> a <code>@oh-my-pi/pi-tui/png-conversion</code>.</li>
+<li>S'ha substituït <code>OutputSinkOptions.artifactPath</code> i <code>artifactId</code> per la devolució de trucada <code>allocateArtifact</code> (<code>ArtifactAllocator</code>), que assigna un artefacte només quan la sortida supera la seva visualització en línia.</li>
+<li>S'ha eliminat el mòdul <code>windows-altgr</code>; La recuperació de Windows AltGr ara la proporciona <code>translateWindowsAltGrSequence</code> a <code>@oh-my-pi/pi-natives</code>.</li>
+</ul>
+<h3>Afegit</h3>
+<ul>
+<li>L'editor ara mostra els canvis descrits per al mode <code>magic</code> com a Markdown a la transcripció mentre espera que el model d'aplicació torni les diferències finals.</li>
+<li>La interfície d'usuari ara respon als esdeveniments del terminal <code>features</code> sense esperar un nou missatge de salutació.</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>Les ordres d'eina s'executen dins d'una representació de crida bash com a targetes d'eines imbricades a la targeta bash</li>
+<li>L'activitat de l'eina i els títols de treball mostren l'etiqueta breu d'una intenció estructurada; l'inspector de Spotlight encara exposa la sol·licitud completa.</li>
+<li>S'ha millorat el disseny de la transcripció al voltant dels informes acoblats, les preguntes d'espera, les llistes de finalització, els diàlegs, les llistes de tasques pendents, els taulers de subagents, els missatges en cua i altres chromes de la pantalla inferior perquè el contingut visible i les files recuperades es comporten de manera més previsible.</li>
+<li>Les targetes natives de xat i de cerca web ara presenten els resultats i les fonts d'eines amb més claredat, com ara fragments de pàgines ampliables, títols de diverses línies i una graella de fonts unificades.</li>
+<li>L'entrada VT de la consola de Windows i el maneig d'AltGr ara utilitzen la integració de terminal nativa.</li>
+<li>Els treballs en segon pla i l'execució d'ordres de Bash ara proporcionen una sortida en directe i específica de cada pas per a canalitzacions, redireccions i etapes d'ordres, amb controls per canviar de flux o seguir la sortida en directe. Les targetes de feina també mostren el pas de l'ordre actiu i metadades més compactes.</li>
+<li>Els peus de pàgina d'ordres Bash ara utilitzen un disseny compacte basat en icones per a la temporització, l'estat de sortida, els detalls del treball i el procés, els artefactes i els minimitzadors.</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>S'ha corregit la congelació de la TUI al 100% de la CPU mentre es transmetia text que comença amb una línia en blanc seguida d'una línia que conté <code>|</code>.</li>
+<li>S'ha solucionat la congelació de la TUI quan es dibuixava una taula els números de la qual es desbordaven (<code>1e400</code>, una capçalera <code>p999…</code> amb centenars de dígits, un canvi de <code>1e-300 → 1e300</code>) o se situaven per sobre de 2^53 i només difereixen lleugerament.</li>
+<li>S'ha solucionat la congelació de l'editor quan s'escriu un recompte de vim amb centenars de dígits; compta ara amb un límit de 99.999.</li>
+<li>S'ha solucionat la congelació del mode d'entrada de Windows en un registre clau amb un nombre de repeticions impossiblement gran.</li>
+<li>S'ha corregit el salt de caràcters cap enrere (<code>Ctrl+Alt+]</code>) a l'inici d'una línia per trobar el propi caràcter del cursor en lloc de cercar línies anteriors.</li>
+<li>S'ha corregit la detecció de temes clars dins de Zellij quan el terminal informa d'un fons clar.</li>
+<li>S'han conservat els colors de primer pla personalitzats i els estils de text en els segments de línia d'estat mentre es continua aplicant el color d'accent als estats sense estil.</li>
+<li>S'ha corregit les files de transcripció i les targetes d'eines que desapareixeven o apareixien truncades quan les superposicions i els panells estaven oberts.</li>
+<li>S'ha solucionat el parpelleig del cursor als terminals del gatet durant les actualitzacions del spinner.</li>
+<li>S'han conservat els colors de fons a les files truncades mentre es desplaça.</li>
+<li>S'ha corregit la representació d'imatges WebP i JPEG com a espais buits als terminals compatibles amb gràfics de Kitty quan es mostraven a través d'un <code>Image</code> nu.</li>
+<li>S'ha millorat la gestió de la sortida del terminal, de manera que els repintats grans es mantenen segurs per a les files i els escriptors de terminals lents o no disponibles ja no congelen l'entrada.</li>
+<li>Es conserven els controls <code>__proto__</code> preemplenats o ocults quan es demanen el temps d'espera dels formularis HTML.</li>
+<li>Ara s'envia un formulari de pregunta d'una sola pregunta a la primera premsa d'Intro.</li>
+<li>S'han millorat els formularis de preguntes del terminal natiu, de manera que respondre preguntes llargues ja no fa que la targeta sencera canviï la mida i s'atura en cada moviment.</li>
+</ul>
+<h2>@oh-my-pi/pi-utils</h2>
+<h3>Afegit</h3>
+<ul>
+<li>S'ha afegit <code>LinearRegExp</code> (<code>@oh-my-pi/pi-utils/regex</code>), un motor d'expressions regulars compatible amb JavaScript que evita el retrocés catastròfic, amb suport per a modificadors d'àmbit, modes i propietats Unicode, operacions de conjunt Unicode, repeticions grans i diccionaris literals, recomptes de blocs d'amplada fixa i classes de caràcters addicionals.</li>
+<li>S'ha afegit <code>RegexStream</code> per detectar coincidències d'expressió regular en el text rebut de manera incremental en trossos.</li>
+<li>S'ha afegit <code>getCodexClientVersionPath()</code> per localitzar el registre de memòria cau de la versió del Codex client al directori <code>$XDG_CACHE_HOME/omp</code> inicialitzat.</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>Rendiment millorat de <code>LinearRegExp</code> per a exploracions i cerques que incloguin delimitadors, referències de paraules, literals o sufixos requerits, retrospectiva i alfabets de caràcters grans.</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>S'ha corregit l'aturada de l'extracció RAR4 durant segons per filtre als arxius que declaren un recompte de canals de filtre delta fora de rang; ara aquests arxius es rebutgen com a corruptes.</li>
+<li>S'ha corregit <code>formatAge</code> per mostrar durades d'un any o més en anys, com ara <code>23y ago</code>, en lloc de mesos.</li>
+</ul>
+<h2>@oh-my-pi/pi-wire</h2>
+<h3>Afegit</h3>
+<ul>
+<li>S'ha afegit <code>toolIntentLabel</code> per mostrar el prefix breu d'una intenció de trucada d'eina estructurada.</li>
+<li>S'han afegit passos d'ordres de shell clickable amb selecció de sortida i ressaltat visual del pas que es mostra actualment.</li>
+<li>S'ha afegit un esdeveniment de terminal <code>features</code> per notificar a clients quan canvien la configuració del terminal.</li>
+<li>S'ha afegit assistència per a convidats de col·laboració per reprendre sessions i lliurar missatges a la cua, a més d'indicacions <code>followUp</code>.</li>
+</ul>
+<h2>Què ha canviat</h2>
+<ul>
+<li>correcció (agent de codificació): desencadena esdeveniments clau després d'omplir un navegador per a pàgines que cerquen a la tecla de @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19748</li>
+<li>Preserva la ubicació d'inserció a les substitucions no seleccionades per @baekjosh a https://github.com/can1357/oh-my-pi/pull/19786</li>
+<li>Explica els selectors de línies numèriques mal formats en lloc d'informar d'un fitxer que falta per @baekjosh a https://github.com/can1357/oh-my-pi/pull/19821</li>
+<li>correcció (ai): esgotament de la quota de superfície antigravetat CLI com a 429 en lloc del text de resposta de @gimso2x a https://github.com/can1357/oh-my-pi/pull/19382</li>
+<li>correcció (vcs): informe d'errors de commit CAS com a HeadMoved per @eggpeat a https://github.com/can1357/oh-my-pi/pull/19393</li>
+<li>correcció (tasca): accepta les variants de ruta OpenRouter com a models per trucada per @YibaiMeng a https://github.com/can1357/oh-my-pi/pull/19575</li>
+<li>fix(ai): avisa quan una fallada d'actualització del corredor supera el testimoni d'accés de @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19590</li>
+<li>correcció (ai): manteniu el text i les signatures de raonament_detalls quan finalitzi el xat per @Xytronix a https://github.com/can1357/oh-my-pi/pull/19595</li>
+<li>fix(coding-agent): manteniu la nota d'omissió d'imatge als resultats de l'ordinador de Respostes desallotjades per @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19611</li>
+<li>correcció (tui): manté el fons a les files de desplaçament truncades per @yuzu-octopus a https://github.com/can1357/oh-my-pi/pull/19632</li>
+<li>correcció (navegador): mantenint les pestanyes vives als motors CDP que abasten pàgines per connexió per @azais-corentin a https://github.com/can1357/oh-my-pi/pull/19658</li>
+<li>fix(bash): permet les assignacions d'env inicial permeses i les marques -c/-e a les cadenes &amp;&amp; compostes per @asuffield a https://github.com/can1357/oh-my-pi/pull/19681</li>
+<li>correcció (mnemopi): registre d'errors personalitzats del proveïdor d'inserció per @justinsmorganHHC a https://github.com/can1357/oh-my-pi/pull/19706</li>
+<li>corregir (llegir): conserva la paginació per al text limitat a la memòria de @justinsmorganHHC a https://github.com/can1357/oh-my-pi/pull/19707</li>
+<li>fix(tui): mantenint els colors de l'extensió al segment d'estat per @robfeldmann a https://github.com/can1357/oh-my-pi/pull/19727</li>
+<li>fix(ai): manteniu els formats de pensament acceptats després de fallades parcials de la sonda per @eggpeat a https://github.com/can1357/oh-my-pi/pull/19758</li>
+<li>fix(natives,coding-agent): va carregar el complement des d'un camí que conté &quot;?&quot; i es va negar &quot;?&quot; rutes de mòduls amb la raó de @sjawhar a https://github.com/can1357/oh-my-pi/pull/19763</li>
+<li>correcció (catàleg): resol la versió codex-client a XDG_CACHE per @Parsifa1 a https://github.com/can1357/oh-my-pi/pull/19776</li>
+<li>correcció (agent de codificació): reutilitza la memòria cau del transpiler de Bun per a extensions sense canvis en els llançaments de @enieuwy a https://github.com/can1357/oh-my-pi/pull/16600</li>
+<li>feat(coding-agent): registre les sol·licituds d'aprovació de l'eina al fitxer de sessió de @baekjosh a https://github.com/can1357/oh-my-pi/pull/18837</li>
+<li>docs(trobar): aclarir que el mode automàtic admet jutges natius de @baekjosh a https://github.com/can1357/oh-my-pi/pull/19816</li>
+<li>proesa (commit): mostra les edicions dins de llargues línies a les visualitzacions prèvies de l'esborrany de @baekjosh a https://github.com/can1357/oh-my-pi/pull/19817</li>
+<li>Exposeu l'identificador de trucada d'eval adjunt als ganxos d'eines imbricades per @baekjosh a https://github.com/can1357/oh-my-pi/pull/19823</li>
+<li>Eviteu que les confirmacions selectives dupliquin paràgrafs ja compromesos després d'una reordenació per part de @baekjosh a https://github.com/can1357/oh-my-pi/pull/19824</li>
+<li>correcció (ordinador): conserva l'accés de només lectura a les finestres de macOS minimitzades per @baekjosh a https://github.com/can1357/oh-my-pi/pull/19825</li>
+<li>correcció (agent de codificació): preservar l'adopció de substitució durant la reactivació en fred per part de @JustasMasiulis a https://github.com/can1357/oh-my-pi/pull/19846</li>
+<li>correcció (agent de codificació): rebutja les manetes de l'agent obsolet després d'estacionar o reobrir per @JustasMasiulis a https://github.com/can1357/oh-my-pi/pull/19845</li>
+<li>correcció (agent de codificació): manté les credencials fora dels diagnòstics de l'obridor d'URL de @JustasMasiulis a https://github.com/can1357/oh-my-pi/pull/19844</li>
+<li>fet (agent de codificació): afegiu el backend del desensamblador Binary Ninja per @m4ul3r a https://github.com/can1357/oh-my-pi/pull/19752</li>
+<li>correcció (tasca): va rebutjar l'aïllament d'un contenidor de dipòsit nu per part de @roboomp a https://github.com/can1357/oh-my-pi/pull/19798</li>
+<li>correcció (natius): escriviu els valors d'edició de Windows sense activar la seva finestra per @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19814</li>
+<li>fix(ai): les eines en espera declarades ajornats de la primera sol·licitud antròpica per @roboomp a https://github.com/can1357/oh-my-pi/pull/19827</li>
+<li>correcció (tui): envieu a Kitty un PNG per a fonts d'imatge que no siguin PNG per @jaredlyon a https://github.com/can1357/oh-my-pi/pull/19829</li>
+<li>fix(web-search): va evitar que web_search ignorés la configuració de la sessió per part de @BUR4KBEY a https://github.com/can1357/oh-my-pi/pull/19837</li>
+<li>Correcció (catàleg): preu actual de la llista de cursors i mantenir el carril Grok de 500K sense límit per @fenilmodi00 a https://github.com/can1357/oh-my-pi/pull/19842</li>
+<li>correcció (mcp): repetiu els àmbits de la subvenció original en l'actualització d'OAuth per @jerry153fish a https://github.com/can1357/oh-my-pi/pull/19855</li>
+<li>feat(rpc): permet que els amfitrions RPC representin el formulari HTML de l'eina de pregunta sencer per @pasquale95 a https://github.com/can1357/oh-my-pi/pull/18646</li>
+<li>correcció (espera): la feina interactiva iniciada espera a la finestra superior per @H4vC a https://github.com/can1357/oh-my-pi/pull/19873</li>
+<li>fix(ovnfs): va mantenir un Windows ovnfs.path executable des de bash per @H4vC a https://github.com/can1357/oh-my-pi/pull/19874</li>
+<li>Fix(coding-agent): ignora l'activitat obsoleta després de la reutilització de l'identificador de l'agent de tasca per part de @JustasMasiulis a https://github.com/can1357/oh-my-pi/pull/19886</li>
+<li>correcció (agent de codificació): informe de les capçaleres de la línia hash encoixinada a les rutes de ganxo d'edició per @JustasMasiulis a https://github.com/can1357/oh-my-pi/pull/19885</li>
+<li>correcció (nix): regenera bun.nix per a enviaments de relé del navegador per @shaunkh a https://github.com/can1357/oh-my-pi/pull/19999</li>
+<li>fix(ast): informe dels objectius de fitxers anomenats pel seu propi camí per @eggpeat a https://github.com/can1357/oh-my-pi/pull/20025</li>
+<li>docs(env): imatge correcta i guia de credencials de cerca web per @eggpeat a https://github.com/can1357/oh-my-pi/pull/20027</li>
+<li>fix(ai): mantenia els informes d'ús persistents quan una extensió registra el primer adaptador d'ús d'un proveïdor per @ahsanatha a https://github.com/can1357/oh-my-pi/pull/20030</li>
+<li>fix(coding-agent): va evitar que @roboomp sobreescrigués els avisos d'informació d'extensió a https://github.com/can1357/oh-my-pi/pull/19868</li>
+<li>correcció (sessió): s'esperava l'execució interrompuda abans de la injecció de reintentar ttsr per @roboomp a https://github.com/can1357/oh-my-pi/pull/19879</li>
+<li>fix(ai): @FnSGit va anomenar la causa de la trucada d'una sol·licitud antròpica buida a https://github.com/can1357/oh-my-pi/pull/19881</li>
+<li>correcció (catàleg): pressuposteu les imatges de Gemini 4 Neon a Devin als 1.089 fitxes que factura @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19883</li>
+<li>correcció (natius): llista els diàlegs de missatges GTK com a finestres a Wayland per @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19884</li>
+<li>correcció (tasca): noms d'eines de codi Claude traduïts als agents del complement Claude per @joseotaviorf a https://github.com/can1357/oh-my-pi/pull/19887</li>
+<li>correcció (agent de codificació): manté l'historial de /ús pintat mentre un altre procés escriu la base de dades d'estadístiques per @Xytronix a https://github.com/can1357/oh-my-pi/pull/19896</li>
+<li>correcció (agent de codificació): ruta de veu, transcripció i files de decisió per modalitats declarades per @Xytronix a https://github.com/can1357/oh-my-pi/pull/19900</li>
+<li>fix(ai,catalog): emmagatzema la identitat d'inici de sessió de Devin abasta per l'organització per @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19928</li>
+<li>fix(ai): classifica els inicis de sessió de Devin per quota abans del seu saldo a demanda per @will-bogusz a https://github.com/can1357/oh-my-pi/pull/19929</li>
+<li>docs (cerca web): concilieu les notes de recentitat de xAI i Hacker News de @eggpeat a https://github.com/can1357/oh-my-pi/pull/19932</li>
+<li>fix(coding-agent): l'etiqueta parent-agent mata a part de les interrupcions de l'usuari per @nick-maderight a https://github.com/can1357/oh-my-pi/pull/20012</li>
+<li>fix(xfs): va reprendre el pànic del flux d'entrada d'exec::ordered al consumidor per @sjawhar a https://github.com/can1357/oh-my-pi/pull/20013</li>
+<li>correcció (xfs): va mantenir viva la llavor d'una caminada quan es deixa caure la caminada abans que la llavor corre per @sjawhar a https://github.com/can1357/oh-my-pi/pull/20014</li>
+<li>documents (natius): exportacions d'escriptori correctes i contracte ABI per @eggpeat a https://github.com/can1357/oh-my-pi/pull/20023</li>
+<li>fix(bash): deixeu glob i objectius de cd especials a l'intèrpret de comandaments per @eggpeat a https://github.com/can1357/oh-my-pi/pull/20024</li>
+<li>correcció (cli): mantenir nu --plan de consumir la següent bandera per @eggpeat a https://github.com/can1357/oh-my-pi/pull/20028</li>
+<li>correcció (editar): canonical_key retorna un camí no normalitzat quan falta el directori principal per @FnSGit a https://github.com/can1357/oh-my-pi/pull/19926</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@gimso2x va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19382</li>
+<li>@m4ul3r va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19752</li>
+<li>@BUR4KBEY va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19837</li>
+<li>@fenilmodi00 va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19842</li>
+<li>@jerry153fish va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19855</li>
+<li>@pasquale95 va fer la seva primera aportació a https://github.com/can1357/oh-my-pi/pull/18646</li>
+<li>@shaunkh va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19999</li>
+<li>@ahsanatha va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/20030</li>
+<li>@FnSGit va fer la seva primera contribució a https://github.com/can1357/oh-my-pi/pull/19881
+** Changelog complet**: https://github.com/can1357/oh-my-pi/compare/v19.0.1...v19.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a> · <code>v19.1.0</code> · 2026-11-21 · <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.1.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/19.1.1"> <span class="k">← A continuació</span> <span class="t">v19.1.1</span> </a> <a href="/releases/oh-my-pi/19.0.1"> <span class="k">Anterior →</span> <span class="t">v19.0.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.1.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>@oh-my-pi/pi-agent-core</a><a href="#" class="lv3">Afegit</a><a href="#" class>@oh-my-pi/pi-ai</a><a href="#" class="lv3">Afegit</a><a href="#" class="lv3">Canviat</a><a href="#" class="lv3">Arreglat</a><a href="#" class>@oh-my-pi/browser-relay</a><a href="#" class="lv3">Canvis de ruptura</a><a href="#" class="lv3">Afegit</a><a href="#" class="lv3">Canviat</a><a href="#" class="lv3">Arreglat</a><a href="#" class>@oh-my-pi/pi-catalog</a><a href="#" class="lv3">Canvis de ruptura</a><a href="#" class="lv3">Afegit</a><a href="#" class="lv3">Arreglat</a><a href="#" class>@oh-my-pi/pi-coding-agent</a><a href="#" class="lv3">Canvis de ruptura</a><a href="#" class="lv3">Afegit</a><a href="#" class="lv3">Canviat</a><a href="#" class="lv3">Arreglat</a><a href="#" class>@oh-my-pi/collab-web</a><a href="#" class="lv3">Afegit</a><a href="#" class="lv3">Canviat</a><a href="#" class>@oh-my-pi/pi-mnemopi</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0" aria-current="true"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/ca/releases/oh-my-pi" class="mono rail-all"> Veure-ho tot 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

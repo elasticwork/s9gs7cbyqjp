@@ -1,0 +1,1358 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.15.0 — STAGS NextStack</title><meta name="description" content="Highlights · Backwards Incompatible Changes · Deprecations · New Features"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/pytorch/2.15.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.15.0 — STAGS NextStack"><meta property="og:description" content="Highlights · Backwards Incompatible Changes · Deprecations · New Features"><meta property="og:url" content="https://www.stags.cn/ca/releases/pytorch/2.15.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/pytorch/2.15.0/#article","headline":"pytorch v2.15.0 release notes","datePublished":"2026-10-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/pytorch/2.15.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.15.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pytorch/2.15.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pytorch/2.15.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pytorch/2.15.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pytorch/2.15.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pytorch/2.15.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pytorch/2.15.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pytorch/2.15.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pytorch/2.15.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pytorch/2.15.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pytorch/2.15.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pytorch/2.15.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pytorch/2.15.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pytorch/2.15.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pytorch/2.15.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pytorch/2.15.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pytorch/2.15.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pytorch/2.15.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pytorch/2.15.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pytorch/2.15.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pytorch/2.15.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pytorch/2.15.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pytorch/2.15.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pytorch/2.15.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pytorch/2.15.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pytorch/2.15.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pytorch/2.15.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pytorch/2.15.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pytorch/2.15.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pytorch/2.15.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pytorch/2.15.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pytorch/2.15.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pytorch/2.15.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pytorch/2.15.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/pytorch">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.15.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>16251 paraules · 74 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Oct 28, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span class="k">Font</span>pytorch/pytorch </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pytorch/2.15.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/pytorch/2.15.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>pytorch v2.15.0</h1>
+<h1>PyTorch 2.15.0 Release Notes</h1>
+<ul>
+<li><a href="#highlights">Destacats</a></li>
+<li><a href="#backwards-incompatible-changes">Canvis incompatibles cap enrere</a></li>
+<li><a href="#deprecations">Deprecacions</a></li>
+<li><a href="#new-features">Noves funcions</a></li>
+<li><a href="#millores">Millores</a></li>
+<li><a href="#bug-fixes">Correcció d'errors</a></li>
+<li><a href="#performance">Rendiment</a></li>
+<li><a href="#documentaci%C3%B3">Documentació</a></li>
+<li><a href="#security">Seguretat</a></li>
+<li><a href="#developers">Desenvolupadors</a></li>
+</ul>
+<h1>Destacats</h1>
+&lt;taula&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;El backend NCCL reescrit esdevé el predeterminat&lt;/strong&gt;, amb un enregistrador de vol que s'aboca quan es bloqueja i &lt;code&gt;TORCH_DIST_USE_NCCL2=0&lt;/code&gt; o &lt;code&gt;nccl-legacy&lt;/code&gt; com a camins de retrocés&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Transports unilaterals per a &lt;code&gt;torch.distributed&lt;/code&gt;&lt;/strong&gt;, amb un backend NIXL i transferències capturables amb gràfics CUDA&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;FSDP2 i la canalització aconsegueixen una memòria i un control de comunicació més precisos&lt;/strong&gt;, amb fp32 per als paràmetres sensibles a la precisió, l'acumulació de gradients capturats amb gràfics CUDA i la reducció del gradient solapada amb el càlcul&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Descodificació LLM de 4 bits (NVFP4) més ràpida a les GPU NVIDIA Blackwell&lt;/strong&gt; gràcies a menys llançaments de nucli més superposats a NVGEMM&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Apple Silicon guanya FP8 i una descodificació més ràpida&lt;/strong&gt;, amb &lt;code&gt;float8_e4m3fn&lt;/code&gt; i &lt;code&gt;_scaled_mm&lt;/code&gt;, un nou &lt;code&gt;grouped_mm&lt;/code&gt; amb un camí ràpid de descodificació (1.32–1.34x tokens/s), i &lt;code&gt;decodificació pública Momps. APIs&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Suport de plataforma més ampli&lt;/strong&gt; amb nuclis FlyDSL a AMD gfx950, suport de Tensor Data Mover per a rodes gfx1250 (MI450), ROCm 10.0, creació de nuclis SYCL més senzill i perfils multi-GPU a les GPU Intel, CUDA wheel CUDA wheel com a CUDA CUDA 131ZZ per defecte. 13.4 al seu costat i &lt;code&gt;torch.compile&lt;/code&gt; a Python 3.15&lt;/td&gt;&lt;/tr&gt;
+&lt;/taula&gt;
+Per obtenir més detalls sobre aquestes funcions destacades, podeu consultar la publicació del bloc de la versió. A continuació es mostren els release note complets d'aquesta versió.
+# Canvis incompatibles cap enrere
+## Python Frontend
+### `import torch` ja no es pot tornar a executar en el mateix procés, inclòs mitjançant `importlib.reload(torch)` (#194654)
+`importlib.reload(torch)` i `del sys.modules[&quot;torch&quot;]` + tornar a importar ara s'aixequen, igual que tornar a provar `import torch` després d'haver fallat. Tornar a executar el cos del mòdul ja no era segur exactament de la mateixa manera que el reintent, de manera que la nova comprovació no distingeix els dos. L'ús normal no es veu afectat: una importació reeixida deixa `torch` a `sys.modules` de manera que el cos no es torna mai a executar, i les importacions reentrants des d'una extensió de fons durant la càrrega automàtica encara es fan curtcircuits a `sys.modules` sense arribar al control.
+Versió 2.14:
+```python
+import importlib
+import torch
+<p>importlib.reload(torch)</p>
+<h1>RuntimeError: Only a single TORCH_LIBRARY can be used to register the namespace triton; ...</h1>
+<h1>(re-importing after a failed <code>import torch</code> failed with similarly misleading errors or could segfault)</h1>
+<pre><code>Versió 2.15:
+```python
+import importlib
+import torch
+
+importlib.reload(torch)
+# ImportError: `torch` can only be initialized once per process, so this module cannot
+# be imported again: neither via `importlib.reload(torch)`, nor by re-importing after
+# a failed `import torch`.
+</code></pre>
+<h3>Els tensors imbricats ja no estan a la llista permesa per a <code>torch.load(..., weights_only=True)</code> (#194380)</h3>
+<p>Els tensors imbricats dentats i a zancada ja no es troben a la llista d'autorització predeterminada de <code>weights_only</code>. La càrrega d'un punt de control que en conté un amb <code>weights_only=True</code> (el valor predeterminat) ara falla amb <code>Unsupported global: GLOBAL torch.nested._internal.nested_tensor._rebuild_njt was not an allowed global by default</code> (o <code>GLOBAL torch._utils._rebuild_nested_tensor</code> per als tensors imbricats). Per carregar punts de control que contenen tensors imbricats, permeteu-los explícitament amb <code>torch.serialization.safe_globals</code> (vegeu més avall) o utilitzeu <code>weights_only=False</code> per als fitxers trust.
+Versió 2.14:</p>
+<pre><code class="language-python">loaded = torch.load(&quot;njt.pt&quot;, weights_only=True)  # works
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">from torch.nested._internal.nested_tensor import _rebuild_njt, NestedTensor
+with torch.serialization.safe_globals([_rebuild_njt, NestedTensor]):
+    loaded = torch.load(&quot;njt.pt&quot;, weights_only=True)
+</code></pre>
+<h3>Els operadors trucats a través de <code>torch.ops.*</code> i <code>torch._C._dispatch_call_boxed</code> ara utilitzen la traducció d'avís i excepcions de PyTorch en lloc de la de pybind11 (#193451)</h3>
+<p>Fem que les trucades <code>torch.ops.*</code> passin per la mateixa traducció d'excepcions i advertències que la resta de la biblioteca. Això vol dir que alguna traducció d'excepcions que solia gestionar pybind ara es gestiona de manera nativa. Així, es perd la traducció d'excepcions pybind definida per l'usuari. La restauració es pot fer en una versió futura com a part d'una millora més àmplia del controlador d'excepcions.
+A més, els avisos <code>TORCH_WARN</code> d'aquests operadors arriben ara al mòdul <code>warnings</code> de Python, de manera que surten quan els avisos es converteixen en errors (<code>-W error</code>). <code>std::out_of_range</code> encara es converteix en <code>IndexError</code> (#195713).
+Versió 2.14:</p>
+<pre><code class="language-python"># C++ op: throw std::invalid_argument(&quot;bad size&quot;);
+try:
+    torch.ops.my_lib.my_op(x)
+except ValueError:  # pybind11 translation
+    ...
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python"># C++ op: TORCH_CHECK_VALUE(false, &quot;bad size&quot;);
+try:
+    torch.ops.my_lib.my_op(x)
+except ValueError:
+    ...
+
+# TORCH_WARN from the op is now a Python warning
+with warnings.catch_warnings():
+    warnings.simplefilter(&quot;ignore&quot;)
+    torch.ops.my_lib.my_op(x)
+</code></pre>
+<h2>Autograd</h2>
+<h3>El punt de control d'activació selectiva ara desa, en lloc de tornar a calcular, les sortides dels operadors amb un efecte ordenat tret que la política retorni <code>CheckpointPolicy.MUST_RECOMPUTE</code> (#196956)</h3>
+<p>En mode eager, si una política <code>create_selective_checkpoint_contexts</code> retorna <code>CheckpointPolicy.PREFER_RECOMPUTE</code> per a un operador sense alias amb un efecte ordenat (per exemple, mitjançant <code>register_effect(torch.library.EffectType.ORDERED)</code>), aquesta opció ara s'invalida i les seves sortides es desaran, de manera que l'efecte secundari ja no es reprodueix durant la marxa enrere. Això pot augmentar la memòria d'activació. Per mantenir el comportament 2.14, retorneu <code>CheckpointPolicy.MUST_RECOMPUTE</code> per a aquest operador. S'exclouen els operadors de l'espai de noms <code>c10d</code>. Sota <code>torch.compile</code>, <code>CheckpointPolicy.MUST_RECOMPUTE</code> en un operador eficaç ara augmenta en temps de compilació: <code>RuntimeError: AOTAutograd does not support MUST_RECOMPUTE for effectful operations because forward effects cannot join the backward effect-token chain.</code> Utilitzeu una política de desar.</p>
+<pre><code class="language-python">policy = lambda ctx, op, *args, **kwargs: CheckpointPolicy.PREFER_RECOMPUTE
+checkpoint(fn, x, use_reentrant=False, context_fn=lambda: create_selective_checkpoint_contexts(policy))
+# 2.14: an effectful op in fn runs twice; 2.15: once (use CheckpointPolicy.MUST_RECOMPUTE to replay)
+</code></pre>
+<h2>Distribuït (c10d)</h2>
+<h3>El backend <code>nccl</code> ara utilitza una implementació NCCL reescrita i netejada per defecte (#192281, #192895, #193237, #193241)</h3>
+<p><code>backend=&quot;nccl&quot;</code> (també el backend CUDA predeterminat de <code>init_process_group()</code>) ara crea la nova implementació. La implementació heretada només està disponible com a <code>backend=&quot;nccl-legacy&quot;</code> per a aquesta versió: <strong><code>nccl-legacy</code> i <code>TORCH_DIST_USE_NCCL2=0</code> s'eliminaran a la propera versió</strong>, així que migra a <code>nccl</code> o <code>nccl-lazy</code>.
+Utilitzeu <code>nccl</code> (inicialització ansiosa) per defecte. Utilitzeu <code>nccl-lazy</code> quan necessiteu comunicadors punt a punt independents: els col·lectius s'executen en un comunicador creat amb entusiasme, i cada parell d'iguals d'enviament/recv obté el seu propi comunicador i flux creat de manera mandrós, de manera que el P2P concurrent a diferents iguals es pot solapar (com en el backend heretat).
+Diferències amb el backend heretat:</p>
+<ul>
+<li>Els comunicadors es creen amb entusiasme a <code>init_process_group()</code>/<code>new_group()</code>, assignant memòria GPU fins i tot per a grups no utilitzats.</li>
+<li>Cada grup està vinculat a un dispositiu CUDA: <code>device_id</code>, sinó <code>LOCAL_RANK % torch.cuda.device_count()</code> (o el rang global mòdul el nombre de dispositius); <code>torch.cuda.set_device()</code> no s'utilitza. Els tensors d'una altra GPU fallen amb <code>Expected tensor on cuda:X but found tensor on cuda:Y</code> o <code>ProcessGroupNCCL is bound to device cuda:X but an operation was issued on cuda:Y</code>. Passeu <code>device_id</code> si cal; diverses GPU per procés requereixen <code>nccl-legacy</code>.</li>
+<li><code>dist.get_backend_impl(...)</code> retorna la nova classe de backend, de manera que <code>isinstance(..., ProcessGroupNCCL)</code> és <code>False</code> i falten mètodes heretats com ara <code>comm_split_count()</code>.</li>
+<li>El valor <code>work.get_future()</code> d'un <code>all_gather</code> asincrònic és la llista de sortides per rang, no una llista d'un element que conté un tensor apilat; llegiu la llista de sortida que s'ha passat a <code>all_gather</code> (funciona als dos backends).
+Per restaurar temporalment el comportament heretat a 2.15, configureu <code>TORCH_DIST_USE_NCCL2=0</code> a cada rang abans de crear el grup de processos o utilitzeu <code>nccl-legacy</code>:
+Versió 2.14:</li>
+</ul>
+<pre><code class="language-python">dist.init_process_group(&quot;nccl&quot;)  # ProcessGroupNCCL
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">dist.init_process_group(&quot;nccl&quot;, device_id=torch.device(&quot;cuda&quot;, local_rank))  # new implementation
+dist.init_process_group(&quot;nccl-lazy&quot;, device_id=torch.device(&quot;cuda&quot;, local_rank))  # independent P2P communicators
+dist.init_process_group(&quot;nccl-legacy&quot;)  # legacy implementation, removed in the next release
+</code></pre>
+<h2>Punts de control distribuïts</h2>
+<h3>Les metadades dels punts de control distribuïts ara registren els passos de tensor, de manera que els punts de control desats amb PyTorch 2.15 no es poden carregar per PyTorch 2.14 o anteriors (#194251)</h3>
+<p><code>TensorProperties</code> obté un camp <code>strides</code> opcional al fitxer <code>.metadata</code> en vinagre. En versions anteriors, <code>dcp.load</code> genera un <code>CheckpointException</code> que informa <code>too many values to unpack (expected 5)</code>. No hi ha cap bandera per escriure el format antic.
+Versió 2.14 (carregant un punt de control 2.15):</p>
+<pre><code class="language-python">dcp.load(state_dict, checkpoint_id=&quot;/ckpt/step_100&quot;)
+# CheckpointException: ... too many values to unpack (expected 5)
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">dcp.load(state_dict, checkpoint_id=&quot;/ckpt/step_100&quot;)  # loads 2.14 and 2.15 checkpoints
+</code></pre>
+<h2>FSDP2 distribuït</h2>
+<h3>Amb <code>MixedPrecisionPolicy(reduce_dtype=None)</code>, <code>fully_shard</code> ara acumula i redueix els gradients al <code>grad_dtype</code> del paràmetre (el seu tipus de d original per defecte) en comptes d'a <code>param_dtype</code> (#194434)</h3>
+<p><strong>Això és BC-breaking</strong>: <code>mp_policy.reduce_dtype=None</code> ja no és per defecte <code>mp_policy.param_dtype</code>.</p>
+<ul>
+<li>[cas popular] fp32 params, <code>MixedPrecisionPolicy(param_dtype=bf16)</code>
+<ul>
+<li>abans: l'acumulació de graus i la reducció succeeixen a bf16</li>
+<li>després: l'acumulació de graus i la reducció ocorren a fp32 (2x bytes de reducció de dispersió)</li>
+</ul>
+</li>
+<li>[cas rar] bf16 params, <code>MixedPrecisionPolicy(param_dtype=fp32)</code>
+<ul>
+<li>abans: l'acumulació de graus i la reducció succeeixen a fp32</li>
+<li>després: l'acumulació de graus i la reducció succeeixen a bf16
+Com tractar amb BC: establiu explícitament <code>mp_policy.reduce_dtype</code>.
+En l'acumulació de graus (sense reducció de dispersió), el <code>.grad</code> del paràmetre no fragmentat sempre manté el valor acumulat, visible mitjançant <code>model.parameters()</code> mentre no està fragmentat. Abans d'aquest canvi, <code>.grad</code> era <code>None</code> quan es va establir <code>reduce_dtype</code> i era diferent de <code>param_dtype</code> (FSDP mantenia la suma en un buffer <code>reduce_dtype</code> ocult).
+Versió 2.14:</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python"># fp32 parameters
+mp_policy = MixedPrecisionPolicy(param_dtype=torch.bfloat16)
+fully_shard(model, mp_policy=mp_policy)
+# gradients accumulate and reduce-scatter in bf16
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python"># fp32 parameters
+mp_policy = MixedPrecisionPolicy(param_dtype=torch.bfloat16)
+fully_shard(model, mp_policy=mp_policy)
+# gradients accumulate and reduce-scatter in fp32
+
+# to keep the 2.14 behavior, set reduce_dtype explicitly
+mp_policy = MixedPrecisionPolicy(param_dtype=torch.bfloat16, reduce_dtype=torch.bfloat16)
+fully_shard(model, mp_policy=mp_policy)
+</code></pre>
+<h2>Canalització distribuïda</h2>
+<h3><code>torch.distributed.config.pipeline_per_direction_p2p</code> es canvia de nom a <code>pipeline_per_edge_p2p</code> i ara fa servir un comunicador per límit de rang a rang dirigit (#196666)</h3>
+<p>Els noms antics es van eliminar sense àlies: establir l'atribut augmenta <code>AttributeError: torch.distributed.config.pipeline_per_direction_p2p does not exist</code> i <code>TORCH_DISTRIBUTED_PIPELINE_PER_DIRECTION_P2P</code> s'ignora en silenci.
+Versió 2.14:</p>
+<pre><code class="language-python">dist_config.pipeline_per_direction_p2p = True
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">dist_config.pipeline_per_edge_p2p = True  # or TORCH_DISTRIBUTED_PIPELINE_PER_EDGE_P2P=1
+</code></pre>
+<h2>Perfilador</h2>
+<h3>Les traces de pila C++ ara es simbolitzen amb <code>dladdr</code> en comptes de <code>addr2line</code> per defecte (#195462)</h3>
+<p><code>TORCH_DISABLE_ADDR2LINE</code> ara s'activa per defecte, ja que <code>addr2line</code> és lent i es pot penjar. Els fotogrames C++ als errors <code>TORCH_SHOW_CPP_STACKTRACES=1</code> i les instantànies de memòria CUDA ara mostren el camí i el desplaçament de la biblioteca, més el nom del símbol només si s'exporten (en cas contrari, <code>??</code>). Per restaurar <code>addr2line</code>, configureu <code>TORCH_DISABLE_ADDR2LINE=0</code> o <code>TORCH_SYMBOLIZE_MODE=addr2line</code>.</p>
+<pre><code class="language-bash">TORCH_SHOW_CPP_STACKTRACES=1 TORCH_DISABLE_ADDR2LINE=0 python train.py
+</code></pre>
+<h3>Les instantànies de memòria CUDA enregistren l'etiqueta <code>mallocWithAddress</code> de l'assignador en un camp <code>internal_metadata</code> nou en lloc d'afegir-la a <code>user_metadata</code> (#193432)</h3>
+<p><code>user_metadata</code> a les entrades de traça <code>torch.cuda.memory._snapshot()</code> és ara exactament el que es va establir amb <code>torch.cuda.memory._set_memory_metadata</code> (que ara també accepta un dictat). Les eines que han cercat <code>user_metadata</code> per <code>mallocWithAddress</code> han de llegir <code>internal_metadata</code>.</p>
+<pre><code class="language-python"># 2.14
+tagged = [e for e in trace if &quot;mallocWithAddress&quot; in e[&quot;user_metadata&quot;]]
+# 2.15
+tagged = [e for e in trace if e.get(&quot;internal_metadata&quot;) == &quot;mallocWithAddress&quot;]
+</code></pre>
+<h3>Elimina la propietat obsoleta <code>FunctionEvent.metadata_json</code> (#198265)</h3>
+<p>En accedir-hi ara es genera <code>AttributeError: 'FunctionEvent' object has no attribute 'metadata_json'</code> i s'elimina l'argument del constructor <code>metadata_json</code>. Utilitzeu <code>FunctionEvent.metadata</code>, un dictat que s'omple quan s'estableix <code>_ExperimentalConfig(expose_kineto_event_metadata=True)</code> (no el <code>event_metadata</code> obsolet).</p>
+<pre><code class="language-python">metadata = event.metadata_json  # 2.14: JSON string
+metadata = event.metadata  # 2.15: dict[str, Any] or None
+</code></pre>
+<h3>Canvieu el nom del backend del perfilador de monitors CUPTI experimental a Cuspy, sense àlies per als noms antics (#195881)</h3>
+<p>A <code>_ExperimentalConfig(custom_profiler_config=...)</code>, <code>&quot;cupti_monitor&quot;</code> ara és <code>&quot;cuspy&quot;</code> i <code>&quot;cupti_monitor_async_export&quot;</code> ara <code>&quot;cuspy_async_export&quot;</code>; els noms antics tornen silenciosament al backend Kineto predeterminat. <code>prof.take_pending_cupti_export()</code> és ara <code>take_pending_cuspy_export()</code> (el nom antic planteja <code>AttributeError</code>). Preferiu el nou <code>torch.profiler.CuspyConfig</code>.</p>
+<pre><code class="language-python"># 2.14
+cfg = _ExperimentalConfig(custom_profiler_config='{&quot;backend&quot;:&quot;cupti_monitor&quot;}')
+# 2.15
+cfg = _ExperimentalConfig(custom_profiler_config='{&quot;backend&quot;:&quot;cuspy&quot;}')
+</code></pre>
+<h2>Dinamo</h2>
+<h3>Els operaris d'ordre superior ara rebutgen la mutació d'entrada i l'àlies en els seus cossos tret que l'operatiu s'activi (#185738)</h3>
+<p>Abans, Dynamo permetia que qualsevol cos operatiu d'ordre superior mutés o alias les seves entrades per defecte. Les operacions que no implementen aquesta semàntica podrien produir en silenci gràfics no vàlids. La mutació i l'àlies ara estan desactivats per defecte. Els embolcalls integrats que els admeten (<code>wrap</code>, checkpoint, <code>autograd.Function</code>, embolcalls autocast/set-grad) s'hi activen. Un <code>flex_attention</code> <code>mask_mod</code> pot llegir vistes capturades, però no ha de mutar les entrades ni retornar àlies. Sota <code>fullgraph=True</code>, la mutació o l'àlies no compatibles generen <code>Encountered input mutation during higher order op tracing</code> o <code>Encountered aliasing during higher order op tracing</code>; en cas contrari, el gràfic Dynamo es trenca i torna a una execució impacient. Reescriu el cos d'operació d'ordre superior per evitar mutacions o àlies.
+Per exemple, torneu a escriure un modificador de puntuació <code>flex_attention</code> local com a operació fora de lloc:
+Versió 2.14:</p>
+<pre><code class="language-python">def score_mod(score, b, h, q, k):
+    score.add_(1)
+    return score.clone()
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">def score_mod(score, b, h, q, k):
+    return score + 1
+</code></pre>
+<h2>Inductor</h2>
+<h3><code>torch.compiler.nested_compile_region(options=...)</code> ara només accepta una llista de pedaços de configuració de l'inductor (#195864, #195865)</h3>
+<p>Els pedaços passats per <code>get_invoke_subgraph_compile_options(fw_inductor_config_patches=..., bw_inductor_config_patches=...)</code> solien acceptar qualsevol clau <code>torch._inductor.config</code>, encara que molts eren ignorats en silenci. Ara només s'accepten <code>fallback_by_default</code> i <code>max_autotune</code>; altres tecles eleven <code>ValueError: Inductor config key '&lt;key&gt;' is not supported in forward nested compile-region options</code> (o <code>backward</code>). Apliqueu altres opcions a tota la funció compilada. Els diccionaris de pedaços ara es fan una instantània quan es creen les opcions, de manera que la mutació posterior no té cap efecte i el valor predeterminat ja no estableix implícitament <code>triton.autotune_at_compile_time=True</code>.
+Versió 2.14:</p>
+<pre><code class="language-python">opts = get_invoke_subgraph_compile_options(fw_inductor_config_patches={&quot;triton.multi_kernel&quot;: 1})
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">opts = get_invoke_subgraph_compile_options(fw_inductor_config_patches={&quot;max_autotune&quot;: True})
+compiled = torch.compile(fn, options={&quot;triton.multi_kernel&quot;: 1})
+</code></pre>
+<h3><code>torch.compiler.precompile</code> és ara un mòdul en lloc d'un anomenable; captura amb <code>torch.compiler.precompile.capture(...)</code> i torna a carregar amb <code>torch.compiler.precompile.load(...)</code> (#197993, #198135, #198213)</h3>
+<p>Trucar a <code>torch.compiler.precompile(fn, *example_inputs)</code> ara augmenta <code>TypeError: 'module' object is not callable</code>. <code>capture(fn, *, artifact_path, cache_path)</code> retorna un gestor de context que truqueu una vegada dins del bloc <code>with</code>; escriu els dos fitxers quan el bloc surt net (o a <code>cap.save()</code>), i ara <code>load</code> pren aquests camins. <code>decompositions=</code> es trasllada a <code>tracer=MakeFxTracer(decompositions=...)</code>.
+Versió 2.14:</p>
+<pre><code class="language-python">python_code, cache = torch.compiler.precompile(lambda m, x: m(x), model, x)
+f = torch.compiler.precompile.load(python_code, cache)
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">with torch.compiler.precompile.capture(lambda m, x: m(x), artifact_path=&quot;m.py&quot;, cache_path=&quot;m.cache&quot;) as cap:
+    cap(model, x)
+f = torch.compiler.precompile.load(&quot;m.py&quot;, &quot;m.cache&quot;)
+</code></pre>
+<h2>Composabilitat</h2>
+<h3>Sota la funcionalització, una sortida regenerada de <code>split</code>, <code>split_with_sizes</code> o <code>unbind</code> ara es reconstrueix com un sol <code>slice</code> o <code>select</code> de la seva base, de manera que el seu <code>grad_fn</code> és <code>SliceBackward0</code>/<code>SelectBackward0</code> en comptes de <code>slice</code>/<code>SplitWithSizesBackward0</code>/<code>SplitWithSizesBackward0</code> (#194037)</h3>
+<p>Això redueix molt el temps de compilació del codi que muta moltes visualitzacions de <code>split()</code> (per exemple, de 32 a 15 amb 128 visualitzacions). Els degradats no canvien, però l'error local anomena ara el nou operatiu amb l'índex de sortida 0: el codi <code>RuntimeError: Output 0 of Select is a view and is being modified inplace.</code> que inspecciona els noms <code>grad_fn</code>, coincideix amb el text d'error antic o coincideix amb els patrons dels nodes <code>split</code>/<code>unbind</code> en gràfics funcionalitzats. No hi ha cap opció per restaurar el comportament anterior.
+Versió 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; out = torch.func.functionalize(f)(x)  # f returns base.unbind(0)[1] after base.add_(1)
+&gt;&gt;&gt; out.grad_fn
+&lt;UnbindBackward0 object at 0x...&gt;
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">&gt;&gt;&gt; out = torch.func.functionalize(f)(x)
+&gt;&gt;&gt; out.grad_fn
+&lt;SelectBackward0 object at 0x...&gt;
+</code></pre>
+<h2>Enginyeria de llançament</h2>
+<h3>Les rodes PyPI ara s'envien amb CUDA 13.2, i les rodes CUDA 12.6 i CUDA 13.0 ja no es publiquen (#196249, #198913)</h3>
+<p>La roda PyPI predeterminada es mou de CUDA 13.0 a CUDA 13.2. Les rodes 2.15 són <code>cu132</code> i <code>cu134</code>; <code>cu126</code> i <code>cu130</code> ja no es construeixen. Les rodes CUDA 13 necessiten un controlador NVIDIA 580 o més recent i una GPU de Turing (<code>sm_75</code>) o més recent, de manera que les GPU Maxwell, Pascal i Volta i els amfitrions amb un controlador CUDA 12.x haurien de romandre a 2.14.
+Versió 2.15:</p>
+<pre><code class="language-bash"># PyPI wheel now uses CUDA 13.2
+pip install torch
+
+# CUDA 13.4 wheels
+pip install torch --index-url https://download.pytorch.org/whl/cu134
+
+# To stay on CUDA 12.6 or CUDA 13.0, pin PyTorch 2.14:
+pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu126  # or cu130
+</code></pre>
+<h3>Les rodes Python 3.10 ja no es publiquen (#198233, #199398)</h3>
+<p>PyTorch 2.15 augmenta la versió mínima admesa de Python per a binaris a 3.11: no es construeixen rodes <code>cp310</code> per a <code>torch</code> o les rodes Triton, i CI ja no prova a Python 3.10. A Python 3.10, <code>pip</code> no pot trobar una roda 2.15. Actualitza a Python 3.11 o més recent, o mantén-te a PyTorch 2.14.
+Versió 2.14:</p>
+<pre><code class="language-bash">python3.10 -m pip install torch  # cp310 wheel available
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-bash">python3.11 -m pip install torch==2.15.0  # Python 3.11 through 3.15 (including 3.14t and 3.15t)
+</code></pre>
+<h3>Les rodes ROCm es mouen a ROCm 7.14 i 10.0; S'han eliminat les rodes ROCm 7.2 i els nuclis gfx900/gfx906 (#194919)</h3>
+<p>Els usuaris de gfx900 (MI25) i gfx906 (MI50/MI60, Radeon VII) poden romandre a 2.14 (<code>rocm7.2</code>) o crear des de la font amb aquests objectius a <code>PYTORCH_ROCM_ARCH</code>.</p>
+<pre><code class="language-bash">pip install torch --index-url https://download.pytorch.org/whl/rocm7.14  # or rocm10.0
+</code></pre>
+<h3>Les rodes CUDA de Linux ja no depenen de la biblioteca cuRAND (#194850)</h3>
+<p>PyTorch només utilitza el dispositiu cuRAND API, de manera que <code>torch</code> ja no enllaça <code>libcurand</code>, ja no el precarrega a <code>import torch</code> i els requisits CUDA de la roda ja no inclouen cuRAND. Les extensions o biblioteques que anomenen l'amfitrió cuRAND API (per exemple <code>curandCreateGenerator</code>) i que confien en que <code>pip install torch</code> introdueixi la biblioteca cuRAND poden fallar en carregar <code>libcurand.so</code> i ara l'han d'instal·lar ells mateixos.
+Versió 2.15:</p>
+<pre><code class="language-bash">pip install torch
+pip install &quot;cuda-toolkit[curand]==13.2.2&quot;  # match the toolkit version of your wheel
+</code></pre>
+<h2>CUDA</h2>
+<h3><code>torch.histc(..., out=...)</code> a CUDA ara genera un error quan <code>out</code> no té el mateix dtype que l'entrada (#196100)</h3>
+<p>CUDA solia llançar en silenci a qualsevol dtype <code>out</code>. Ara coincideix amb CPU i MPS i rebutja els desajustos, fins i tot els ampliant. Calculeu sense <code>out</code> i emeteu.
+Versió 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.histc(x, bins=4, min=-2.0, max=2.0, out=int64_out)  # silently truncated
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">RuntimeError: torch.histogram: input tensor and hist tensor should have the same dtype, but got input float and hist long int
+&gt;&gt;&gt; int64_out.copy_(torch.histc(x, bins=4, min=-2.0, max=2.0))  # workaround
+</code></pre>
+<h3>A CUDA, els espais de treball cuBLAS i cuBLASLt s'assignen ara per a cada operació en lloc d'emmagatzemar-se en memòria cau per identificador i flux (#194311)</h3>
+<p>Els gràfics capturats per separat en un flux poden compartir l'espai de treball a la memòria cau i fallar en la reproducció amb <code>CUDA error: an illegal memory access was encountered</code>. Els espais de treball ara s'alliberen després de cada operació, de manera que <code>torch.cuda.memory_allocated()</code> els exclou i el mànec de <code>torch.cuda.current_blas_handle()</code> no té cap espai de treball ATen connectat. Configureu <code>TORCH_CUBLAS_WORKSPACE_CACHE=1</code> per restaurar la memòria cau (no segur amb diversos gràfics en un sol flux). <code>TORCH_CUBLASLT_UNIFIED_WORKSPACE</code> ara només té efecte amb la memòria cau activada. ROCm té un canvi coincident (#196920).
+Versió 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.mm(a, a, out=out)
+&gt;&gt;&gt; torch.cuda.memory_allocated() - before &gt; 0  # workspace stays allocated
+True
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.cuda.memory_allocated() - before  # freed after the op
+0
+</code></pre>
+<h2>CPU (AArch64)</h2>
+<h3>Float32 <code>torch.sin</code> i <code>torch.cos</code> a les CPU d'Arm (NEON i SVE) ara utilitzen els nuclis 3.5-ULP de SLEEF en comptes dels nuclis 1.0-ULP, que coincideixen amb la precisió de la implementació x86 AVX2 i executant 1.7x-2.4x-2.4x1ster a Nevers (V2.4x1ster)</h3>
+<p>Els resultats de Float32 <code>sin</code> i <code>cos</code> a Arm ara poden diferir dels llançaments anteriors en els últims bits. Les comparacions bit per bit amb sortides daurades emmagatzemades, <code>torch.equal</code> o <code>torch.testing.assert_close</code> amb <code>rtol=0, atol=0</code> poden fallar; Les toleràncies predeterminades <code>assert_close</code> no es veuen afectades. No hi ha cap interruptor per restaurar els nuclis anteriors; si necessiteu una precisió més estricta, calculeu a float64 i emeteu enrere.
+Versió 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; x.cos()  # float32 on Arm: within 1 ULP
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">&gt;&gt;&gt; x.cos()  # float32 on Arm: within 2 ULP
+&gt;&gt;&gt; x.double().cos().float()  # workaround: correctly rounded
+</code></pre>
+<h2>MPS</h2>
+<h3>El backend MPS ara requereix macOS 15 (Sequoia) o més recent (#199261, #200290)</h3>
+<p>macOS 14 ha arribat al final de la seva vida útil, de manera que es van eliminar les seves solucions MPS. A macOS 14, <code>torch.backends.mps.is_available()</code> retorna <code>False</code> i l'assignació a <code>mps</code> genera l'error següent. Per seguir utilitzant MPS, manteniu-vos a PyTorch 2.14 o actualitzeu macOS; Les compilacions de CPU encara s'executen a macOS antics. Extensions C++: <code>at::mps::MacOSVersion::MACOS_14_4</code> s'ha eliminat.</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.ones(2, device=&quot;mps&quot;)  # 2.15 on macOS 14
+RuntimeError: The MPS backend is supported on macOS 15.0+. Current OS version can be queried using `sw_vers`
+</code></pre>
+<h2>XPU</h2>
+<h3>Elimina la propietat <code>allocator</code> de <code>torch.xpu.MemPool</code>, alineant-la amb altres acceleradors (#192041)</h3>
+<p><code>torch.xpu.MemPool</code> ja no exposa l'assignador amb el qual es va construir, de manera que <code>pool.allocator</code> ara augmenta <code>AttributeError</code>. Mantingueu la vostra pròpia referència a l'assignador; passar-ne un al constructor <code>MemPool</code> no canvia.
+Abans:</p>
+<pre><code class="language-python">pool = torch.xpu.MemPool(allocator.allocator())
+my_allocator = pool.allocator
+</code></pre>
+<p>Després de:</p>
+<pre><code class="language-python">my_allocator = allocator.allocator()
+pool = torch.xpu.MemPool(my_allocator)
+</code></pre>
+<h2>Frontend complex</h2>
+<h3>Les operacions que no estan definides per a entrades complexes ara augmenten <code>TypeError</code> en lloc de <code>RuntimeError</code> (#192350)</h3>
+<p>Això cobreix les operacions que depenen de la comanda (<code>sort</code>, <code>argsort</code>, <code>topk</code>, <code>argmax</code>/<code>argmin</code>, <code>max</code>/<code>min</code> amb <code>dim</code>, <code>maximum</code>/<code>minimum</code>, <code>fmax</code>/<code>fmin</code>/<code>fmin</code>), <code>isposinf</code>/<code>isneginf</code>, <code>view_as_real</code>/<code>imag</code> en tensors reals i <code>view_as_complex</code> en tensors complexos, coincidint amb Python (<code>1j &lt; 2j</code> és un <code>TypeError</code>). <code>except RuntimeError:</code> ja no els atrapa; agafar <code>(RuntimeError, TypeError)</code>. Les operacions encara no implementades per a un tipus d (p. ex., <code>rad2deg</code>, <code>nansum</code>, <code>heaviside</code> en complex, <code>topk</code>/<code>argmax</code> en bool) ara generen <code>NotImplementedError</code>, que <code>except RuntimeError:</code> encara captura. <code>max()</code>/<code>min()</code>/<code>amax</code>/<code>amin</code> complets no canvien.</p>
+<pre><code class="language-python">torch.sort(torch.randn(3, dtype=torch.cfloat))
+# 2.14: RuntimeError:  Sort does not support complex dtypes on CPU
+# 2.15: TypeError:  Sort does not support complex dtypes on CPU
+</code></pre>
+<h1>Obsoletes</h1>
+<h2>Optimitzador</h2>
+<h3>Passar un <code>set</code> nu de paràmetres a un optimitzador està obsolet i ara emet un <code>FutureWarning</code>; es convertirà en un error en una versió futura (#198710)</h3>
+<p>L'ordre d'iteració establert pot canviar entre execucions, de manera que l'estat de l'optimitzador podria no coincidir silenciosament amb els paràmetres en tornar a carregar. L'avís diu: <code>optimizer parameters need to be organized in ordered collections, but the ordering of tensors in sets will change between runs. Please use a list instead.</code></p>
+<pre><code class="language-python">opt = torch.optim.Adam(set(model.parameters()))  # 2.15: FutureWarning
+opt = torch.optim.Adam(list(model.parameters()))  # recommended
+</code></pre>
+<h2>Frontend d'àlgebra lineal</h2>
+<h3>MAGMA està obsolet per a la factorització LU amb pivotar a CUDA: <code>torch.linalg.lu_factor</code>, <code>torch.linalg.lu</code> i les operacions que l'utilitzen internament (<code>torch.linalg.solve</code>, <code>torch.linalg.inv</code>, <code>torch.linalg.det</code>, <code>torch.linalg.slogdet</code>) ara utilitzen sempre cuSOLVER (#190661).</h3>
+<p>Això només afecta el codi que configura <code>torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)</code>: la LU pivotada ara utilitza cuSOLVER de totes maneres; un nou nucli LU per lots integrat substitueix els MAGMA per a lots grans. Quan es prefereix MAGMA, la primera trucada avisa: <code>linalg.lu_factor: MAGMA, as a linear algebra backend, is deprecated and will be removed in future releases.</code> <code>pivot=False</code> encara utilitza MAGMA quan es prefereix. Per evitar l'avís, utilitzeu el backend predeterminat o cuSOLVER.</p>
+<pre><code class="language-python">torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)
+LU, pivots = torch.linalg.lu_factor(A)  # 2.14: MAGMA; 2.15: cuSOLVER + UserWarning
+torch.backends.cuda.preferred_linalg_library(&quot;default&quot;)  # recommended
+</code></pre>
+<h2>Perfilador</h2>
+<h3><code>torch.autograd.profiler.load_nvprof</code>, <code>parse_nvprof_trace</code> i <code>EnforceUnique</code> estan obsolets i s'eliminaran a PyTorch 2.17 (#198396)</h3>
+<p><code>nvprof</code> no admet GPU recents. Ara emeten un <code>FutureWarning</code> com ara <code>`torch.autograd.profiler.load_nvprof` is deprecated and will be removed in PyTorch 2.17.</code> Use <code>torch.profiler.profile</code> or Nsight Systems with <code>torch.autograd.profiler.emit_nvtx()</code>.</p>
+<pre><code class="language-python">events = torch.autograd.profiler.load_nvprof(&quot;trace.prof&quot;)  # 2.14
+with torch.profiler.profile() as prof:  # 2.15
+    run_workload()
+</code></pre>
+<h3><code>FunctionEvent.event_metadata</code> està obsolet a favor de <code>FunctionEvent.metadata</code> (#198405)</h3>
+<p><code>metadata</code> és un <code>dict[str, Any]</code> escrit amb tot el que tenia <code>event_metadata</code>. L'accés a <code>event_metadata</code> emet <code>FutureWarning: </code>event_metadata<code>is deprecated. Use</code>metadata<code> instead.</code></p>
+<pre><code class="language-python">grid = event.event_metadata.grid  # 2.14
+grid = event.metadata[&quot;grid&quot;]  # 2.15
+</code></pre>
+<h2>Inductor</h2>
+<h3>Obsoleu <code>torch._inductor.config.triton.use_block_ptr</code> perquè Triton va eliminar el seu punter de bloc API (#191007)</h3>
+<p>Amb un Triton que ja no proporciona punters de bloc, <code>use_block_ptr=True</code> ara és un no operatiu que torna a la ruta d'indexació predeterminada amb un <code>FutureWarning: config.triton.use_block_ptr=True but the installed Triton no longer provides the block-pointer frontend API</code> únic, en lloc de fallar amb <code>CompilationError: ... Block pointers have been removed in favor of the tensor descriptor API</code>. Utilitzeu descriptors de tensor en el seu lloc.
+Versió 2.14:</p>
+<pre><code class="language-python">torch._inductor.config.triton.use_block_ptr = True
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">torch._inductor.config.triton.use_tensor_descriptor = True
+</code></pre>
+<h3>Obsoleu la configuració no operativa de <code>torch._inductor.config.use_mixed_mm</code> i <code>torch._inductor.config.mixed_mm_choice</code> (#193721)</h3>
+<p>Aquests paràmetres s'han ignorat des que es va eliminar el camí <code>mixed_mm</code> sintonitzat. Llegir o configurar ara emet un <code>FutureWarning</code> únic com ara <code>torch._inductor.config.use_mixed_mm is deprecated and does not do anything</code>. <code>autoheuristic_collect.mixed_mm</code> i <code>autoheuristic_use.mixed_mm</code> s'han eliminat i <code>&quot;mixed_mm&quot;</code> ja no és el valor predeterminat de <code>TORCHINDUCTOR_AUTOHEURISTIC_USE</code>. Suprimeix aquesta configuració del teu codi.
+Versió 2.14:</p>
+<pre><code class="language-python">torch._inductor.config.use_mixed_mm = True  # silently ignored
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python"># FutureWarning; delete the line
+</code></pre>
+<h3>Canvieu el nom de <code>torch._inductor.config.benchmark_epilogue_fusion</code> a <code>benchmark_template_fusion</code> i <code>max_epilogue_benchmarked_choices</code> a <code>max_template_fusion_benchmarked_choices</code> (#198430)</h3>
+<p>La configuració també cobreix la fusió de pròlegs, de manera que els noms antics eren enganyosos. Els noms antics es mantenen com a àlies obsolets que emeten un <code>FutureWarning</code> únic. La variable d'entorn és ara <code>TORCHINDUCTOR_BENCHMARK_TEMPLATE_FUSION</code>; <code>TORCHINDUCTOR_BENCHMARK_EPILOGUE_FUSION</code> encara es llegeix com a alternativa.
+Versió 2.14:</p>
+<pre><code class="language-python">torch._inductor.config.benchmark_epilogue_fusion = False
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">torch._inductor.config.benchmark_template_fusion = False
+</code></pre>
+<h2>CUDA</h2>
+<h3><code>torch.cuda.graph_annotations.clear_kernel_annotations()</code> està obsolet i ara emet un <code>FutureWarning</code> (#195398)</h3>
+<p>El registre d'anotacions del nucli de gràfics CUDA ara es neteja: les anotacions es tornen a escriure al gràfic executable quan s'instancia i s'eliminen quan aquest gràfic es destrueix. Un clar global també descarta les anotacions dels gràfics que encara estan vius. Elimineu la trucada i reinicieu o suprimiu un gràfic per deixar anar les seves anotacions.
+Versió 2.14:</p>
+<pre><code class="language-python">annotations = get_kernel_annotations()
+clear_kernel_annotations()
+</code></pre>
+<p>Versió 2.15:</p>
+<pre><code class="language-python">annotations = get_kernel_annotations()
+# No clear needed; g's annotations are dropped when g is reset or destroyed.
+</code></pre>
+<h1>Noves funcions</h1>
+<h2>torxa.nn</h2>
+<ul>
+<li>Afegiu <code>torch.nn.functional.scaled_addmm</code> i <code>scaled_addmm_</code> al lloc, que calculen <code>beta * input + alpha * scaled_mm(mat1, mat2)</code> en un únic GEMM cuBLASLt a CUDA amb les mateixes receptes d'escala que <code>scaled_mm</code>; també és compatible amb <code>torch.compile</code> (#195409, #195410)</li>
+</ul>
+<h2>Optimitzador</h2>
+<ul>
+<li>Afegiu <code>torch.optim.functional</code>, un mòdul públic d'optimitzadors funcionals (<code>adam</code>, <code>adamw</code>, <code>sgd</code>, <code>muon</code> i d'altres) que executen les mateixes implementacions que les classes d'optimitzadors, mentre que la persona que truca gestiona paràmetres, gradients i estat (#194986)</li>
+</ul>
+<h2>Autograd</h2>
+<ul>
+<li>Afegiu <code>ctx.input_grad_buffers</code> al <code>torch.autograd.Function</code> personalitzat cap enrere, exposant els buffers d'acumulació de gradient del motor (o <code>None</code> quan no estigui disponible) perquè un nucli fusionat pugui acumular el gradient d'una entrada al seu lloc i retornar-hi <code>None</code>. La disponibilitat depèn de l'ordre endarrerit, així que mantingueu una alternativa fora de lloc; els buffers s'han d'actualitzar de manera sincrònica dins de la trucada <code>backward</code> actual, i la propietat no està disponible amb <code>create_graph=True</code>, detecció d'anomalies o post-ganxos al node productor (#196491)</li>
+<li>Afegiu <code>torch.autograd.graph.queue_callback(callback)</code>, un API públic per executar una devolució de trucada quan finalitzi la passada enrere actual (#193958)</li>
+</ul>
+<h2>Distribuït (c10d)</h2>
+<ul>
+<li>Afegiu un transport experimental unilateral API, <code>torch.distributed._transport</code>, amb un backend NIXL i transferències ordenades per flux capturables amb gràfics CUDA (#195643, #197032, #198889, #198918)</li>
+<li>Afegiu un gos de vigilància experimental pur-Python, <code>torch.distributed._watchdog</code>, que detecta les operacions de CPU i GPU penjades als backends distribuïts Python i aboca les piles de fils en el temps d'espera (#192075)</li>
+<li>Afegiu <code>get_peer_cft_handle(peer)</code> i <code>get_multimem_cft_handle()</code> a la memòria simètrica NCCL per a NCCL Compute Fabric Transport (#191685)</li>
+<li>Afegiu <code>ProcessGroupNCCL.Options.lazy_init</code> perquè els grups <code>nccl</code> i <code>nccl-lazy</code> creïn el seu comunicador el primer ús en lloc d'assignar ~200 MiB a <code>new_group</code> (#200020)</li>
+</ul>
+<h2>Punts de control distribuïts</h2>
+<ul>
+<li><code>FsspecReader</code> i <code>FsspecWriter</code> ara són públics a <code>torch.distributed.checkpoint</code>, i <code>FsspecWriter</code> admet <code>dcp.async_save</code> mitjançant un nou argument <code>cache_staged_state_dict</code> situat abans de <code>overwrite</code> (passar <code>overwrite</code> i arguments posteriors per paraula clau); importar l'antic mòdul privat <code>_fsspec_filesystem</code> emet un <code>DeprecationWarning</code> (#188698)</li>
+</ul>
+<h2>FSDP2 distribuït</h2>
+<ul>
+<li>Afegiu <code>FSDPModule.set_manual_backward_finalization(True)</code> i <code>FSDPModule.finalize_backward()</code> per executar la reducció del gradient i la redistribució en un punt escollit en lloc de la devolució de trucada final d'autograd (#196640)</li>
+<li>Afegiu <code>finalize_backward(async_op=True)</code>, que retorna un <code>GradientReductionHandle</code> perquè la reducció del gradient es pugui solapar amb altres càlculs (#196724)</li>
+<li>Afegiu <code>FSDPModule.set_keep_unsharded_storage()</code> per mantenir l'emmagatzematge de paràmetres sense fragments assignat a <code>reshard()</code> (#198417)</li>
+<li>Permet que els paràmetres de la subclasse del tensor alliberin els buffers de recollida total sense processar just després de <code>fsdp_post_all_gather</code> mitjançant la implementació de <code>fsdp_should_release_all_gather_outputs_after_post_all_gather()</code> (#194114)</li>
+</ul>
+<h2>Canalització distribuïda</h2>
+<ul>
+<li>Afegiu <code>PipelineStage.register_forward_context(factory)</code> per embolicar cada etapa cap endavant en un gestor de context que rep els índexs d'etapa i de microlots (#196462)</li>
+<li>Afegiu <code>torch.distributed.pipelining.analyze_pipeline_activation_liveness</code>, que calcula la vida útil d'activació i les ranures d'emmagatzematge reutilitzables a partir d'una programació (#196464)</li>
+</ul>
+<h2>DeviceMesh</h2>
+<ul>
+<li>Afegiu l'experimental <code>DeviceMesh.abort()</code> per avortar tots els grups de processos d'una malla arrel, evitant que es bloquegi quan un par surti abans (#189655)</li>
+</ul>
+<h2>Perfilador</h2>
+<ul>
+<li>Afegiu <code>torch.profiler.ProfilerActivityConfig</code> i <code>torch.profiler.PerformanceMetricsConfig</code> per configurar la col·lecció per grup d'activitats, com ara comptadors de rendiment del maquinari CUDA (#196065)</li>
+<li>Afegiu <code>torch.profiler.CuspyConfig</code> per habilitar el backend experimental de la col·lecció Cuspy CUDA sense <code>_ExperimentalConfig</code> (#196066)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Afegiu <code>torch.compiler.config.static_sources</code> (<code>TORCH_COMPILE_STATIC_SOURCES</code>), la inversa de <code>dynamic_sources</code>, enumerant fonts que es mantenen estàtiques fins i tot sota formes dinàmiques automàtiques, PGO o <code>dynamic=True</code>, però no explícita <code>mark_dynamic</code> (#193626)</li>
+<li>Permet que els backends personalitzats defineixin un anomenable <code>_dynamo_backend_init</code> que s'executa quan <code>torch.compile()</code> resol el backend, de manera que els backends fora de l'arbre puguin carregar biblioteques natives o configurar dispositius i fallar ràpidament (#192345)</li>
+</ul>
+<h2>Inductor</h2>
+<ul>
+<li>Afegiu treballadors de compilació d'inductors basats en fils per a Python de fil lliure, seleccionats amb <code>TORCH_COMPILE_WORKER_MODE=thread</code> o <code>auto</code> per evitar la generació del procés i el decapatge general (#179547, #179548)</li>
+<li>Afegiu un backend d'autoajustament FlyDSL GEMM experimental per a ROCm gfx950, que cobreixi FP16/BF16 <code>mm</code>, <code>grouped_mm</code> i MXFP4/MXFP8 <code>scaled_mm</code>, activat afegint <code>FLYDSL</code> a <code>torch._inductor.config.max_autotune_gemm_backends</code> (#, #190929037, #, #194303, #194981, #196719)</li>
+</ul>
+<h2>Inductor anticipat (AOTI)</h2>
+<ul>
+<li>Afegiu arguments <code>num_runners</code> i <code>use_stream_affinity</code> a <code>torch._inductor.aoti_load_package</code>, que mantenen cada flux CUDA o XPU no nul a la mateixa instància de model a través de les trucades (#194783)</li>
+<li>Afegiu un observador de cicle de vida opcional al C++ <code>AOTIModelContainerRunner</code>: connecteu un <code>torch::inductor::AOTIModelContainerObserver</code> amb <code>set_observer()</code> per obtenir devolucions de trucada d'inici/final al voltant de la inferència, els intercanvis constants i el plegat constant (#193999)</li>
+</ul>
+<h2>Foreach</h2>
+<ul>
+<li>Afegiu el mòdul públic <code>torch.foreach</code> (beta), que exposa les operacions multitensor <code>torch._foreach_*</code> sota noms estables i documentats (per exemple, <code>torch.foreach.mul_(params, 3)</code>) amb noms de paràmetres que segueixen les operacions habituals (#193607)</li>
+</ul>
+<h2>C++ Frontend</h2>
+<ul>
+<li>S'ha afegit <code>torch::stable::sort</code> a l'ABI estable (#198038)</li>
+<li>Va fer que més ajudants <code>c10/util</code> estiguin disponibles només per a la capçalera a <code>torch/headeronly/util</code> (#194673, #194781)</li>
+<li>Afegiu conversions ABI estables per a objectes <code>torch.dtype</code>/<code>torch.device</code> Python i una comprovació <code>torch::stable::is_tensor_pyobject</code> (#192774)</li>
+</ul>
+<h2>Enginyeria de llançament</h2>
+<ul>
+<li>Habiliteu el backend FlashAttention de <code>scaled_dot_product_attention</code> a les versions i rodes CUDA de Windows per a Ampere i GPU més noves. Anteriorment estava desactivat a Windows, de manera que SDPA va tornar al backend matemàtic; en un punt de referència GQA (bf16, longitud de seqüència 2048) en un RTX 5090, el pas cap endavant baixa de 11.5 ms a 0.49 ms (#186343)</li>
+<li><code>torch.compile</code> ara funciona a Python 3.15 (anteriorment va augmentar <code>RuntimeError: torch.compile is not supported on Python 3.15+</code>; el xec ara s'aplica a Python 3.16 i més recents), i el Python 3.15 i 3.15t es construeixen contra 3.16, ZZPH735 i 3,15t després de la congelació de l'ABI, en lloc de les versions beta (#178393, #199356)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Afegiu <code>GreenContext.split</code> i <code>torch.cuda.green_contexts.SMPartition</code> per crear contextos verds amb assignacions SM disjuntes, a més d'una propietat <code>GreenContext.sm_count</code> que informa dels SM realment assignats; requereix un controlador CUDA i <code>cuda.bindings</code> 13.1 o més recent (#198278)</li>
+<li>Afegiu <code>locality_domain_ids</code> a <code>GreenContext.split</code> i <code>SMPartition.split</code>, juntament amb <code>get_num_locality_domains()</code> i <code>is_localization_supported()</code>, per restringir les particions SM als dominis de localitat de maquinari; requereix un controlador CUDA i <code>cuda.bindings</code> 13.4 o més recent (#198279)</li>
+<li>Afegiu un mode <code>&quot;bfx9&quot;</code> per a <code>torch.backends.cuda.matmul.fp32_precision</code> que manté les entrades i sortides FP32, però permet que cuBLAS utilitzi el seu algorisme BF16x9 a les GPU 10.0 i 10.3 amb capacitat de càlcul; requereix un CUDA 12.9 o una versió més recent (#195301)</li>
+<li>Enregistreu la pila de llançament Python de cada node de gràfic CUDA durant la captura amb <code>annotation_config={&quot;record_py_stacks&quot;: True}</code>, llegiu-la a través de <code>torch.cuda.graph_annotations.get_kernel_py_stacks()</code> (requereix CUPTI &gt;= 13.3) (#198419)</li>
+</ul>
+<h2>cuDNN</h2>
+<ul>
+<li>Admet l'atenció de consultes agrupades causals amb una memòria cau KV paginada al backend cuDNN de <code>torch.nn.attention.varlen</code> (<code>varlen_attn</code> i <code>varlen_attn_out</code>), permetent la dimensió del capçal 256 amb una memòria cau KV paginada a les GPU Blackwell; requereix cuDNN 9.24 o més recent (#195650)</li>
+</ul>
+<h2>MPS</h2>
+<ul>
+<li>Afegiu un flux MPS públic API (<code>torch.mps.Stream</code>, <code>current_stream()</code>, <code>default_stream()</code>, <code>set_stream()</code>, el gestor de context <code>torch.mps.stream()</code>) i <code>Tensor.record_stream</code> a MPS (#191415, #193464)</li>
+<li>Afegiu suport <code>torch.float8_e4m3fn</code> a MPS (#194074, #196915, #196918, #196945, #196955, #197383, #197801)</li>
+<li>Admet entrades <code>float8_e4m3fn</code> a <code>torch.nn.functional.scaled_mm</code> a MPS (#196916)</li>
+</ul>
+<h2>XPU</h2>
+<ul>
+<li>Programació del nucli SYCL simplificada: afegiu el suport del nucli de funció lliure SYCL al backend XPU i migreu-hi la majoria dels nuclis SYCL existents, de manera que el codi del dispositiu es pot escriure com a funcions lliures explícites amb un estil més intuïtiu en lloc de funtors detallats (#196387, #196932, #198200, #8, #198702, #198702, #196387).</li>
+<li>Capacitats d'execució XPU millorades: permet compartir <code>torch.xpu.Event</code> entre processos, mitjançant <code>torch.multiprocessing</code> o <code>ipc_handle()</code> / <code>from_ipc_handle()</code> en un esdeveniment creat amb <code>interprocess=True</code> (#191182, #192495, #193399, #192514)</li>
+<li>Experiència de perfils XPU millorada: afegiu visibilitat a nivell de nucli a la reproducció de gràfics XPU, correlació entre rangs per a col·lectius XCCL i col·lecció de comptadors de maquinari per nucli a totes les GPU Intel en càrregues de treball de diverses GPU al perfilador XPU (núm. 195128, núm. 198200)</li>
+</ul>
+<h1>Millores</h1>
+<h2>Python Frontend</h2>
+<ul>
+<li>Satureu límits escalars enters fora de rang a <code>clamp</code> i <code>hardtanh</code> en lloc d'embolicar o augmentar (p. ex., <code>torch.clamp(uint8_tensor, min=-255)</code> no és operatiu) (#193169)</li>
+<li>Admet dimensions de lots buits en operacions FFT a CPU, CUDA i MPS (#190483)</li>
+<li>Afegiu <code>skip_unsupported</code> a <code>FlopCounterMode</code> per advertir en comptes de fallar en operadors d'ordre superior sense una fórmula FLOP i comptar els FLOP <code>flex_attention</code> (#167224)</li>
+<li>Admet anotacions <code>Optional[list[Tensor]]</code> a <code>torch.library.infer_schema</code> i <code>custom_op</code> (#187012)</li>
+<li>Feu que <code>torch.iinfo</code> i <code>torch.finfo</code> es puguin dividir en hash (#193290)</li>
+<li>Anomeneu el gestor de context en traces mitjançant decoradors d'estil <code>torch.no_grad</code> (#186502)</li>
+<li>Millora els talons de tipus per a les reexportacions <code>Tensor @ scalar</code> i <code>torch.utils</code> (#195220, #195289)</li>
+<li>Afegiu suport <code>uint16</code>, <code>uint32</code> i <code>uint64</code> a <code>torch.clamp</code>, <code>torch.maximum</code> i <code>torch.minimum</code> a CPU i CUDA (#189953)</li>
+</ul>
+<h2>torxa.nn</h2>
+<ul>
+<li>Admet objectius d'etiqueta suau amb <code>reduction=&quot;none&quot;</code> al camí <code>linear_cross_entropy</code> fragmentat (#188296)</li>
+<li>Permet FlashAttention-4 a <code>scaled_dot_product_attention</code> amb diferents dimensions del capçal de consulta/clau i valor (#193039)</li>
+<li>Admet el determinista <code>bicubic</code> <code>F.interpolate</code> cap enrere (#193707)</li>
+<li>Admet el mode <code>bicubic</code> per a l'entrada 5-D a <code>F.grid_sample</code> (#194787)</li>
+<li>Permet que <code>varlen_attn</code> enviï atenció causal a cuDNN (#193630)</li>
+<li>Afegiu <code>weight</code> al taló de tipus <code>F.mse_loss</code> (#196126)</li>
+</ul>
+<h2>Optimitzador</h2>
+<ul>
+<li>Valideu <code>lambd</code> i <code>alpha</code> a <code>torch.optim.ASGD</code> (#193303)</li>
+<li>Executeu la comprovació de salut de l'optimitzador de captura de gràfics a tots els acceleradors (#194362)</li>
+</ul>
+<h2>Autograd</h2>
+<ul>
+<li>Afegiu AD en mode endavant i enrere per a les funcions de Bessel <code>torch.special</code> (#189872)</li>
+<li>Afegiu AD en mode avançat per a <code>F.grid_sample</code> (#195280)</li>
+<li>Afegiu <code>torch._functorch.config.activation_memory_budget_require_full_coverage</code> perquè <code>region_activation_memory_budget</code> s'apliqui a tot un gràfic compilat (#195932)</li>
+<li>Permet llegir <code>Tensor.grad_dtype</code> en tensors que no són de fulla (#190852)</li>
+</ul>
+<h2>Distribuït</h2>
+<ul>
+<li>Feu que els guàrdies Dynamo siguin portàtils sota <code>compile_on_one_rank</code> (#196150, #196938, #196939, #196940)</li>
+</ul>
+<h2>Distribuït (c10d)</h2>
+<ul>
+<li>Amplieu el nou backend NCCL: estimació col·lectiva del temps d'execució, l'assignador NCCL per a tensors de backend, un camí de reducció/creixement de <code>reconfigure()</code> activat, errors de concordança heretat i finestres i reconfiguració a ROCm (#192854, #192855, #199240, #199240, #19493, #19493, #199393, #194774)</li>
+<li>Afegiu una propietat <code>comm_ptr</code> que retorni el <code>ncclComm_t</code> a tots els backends NCCL (#197558, #198865)</li>
+<li>Admet <code>ReduceOp.PREMUL_SUM</code> en <code>all_reduce</code> funcional i sota <code>LocalTensorMode</code>, i cap enrere per a <code>MIN</code>/<code>MAX</code> (#190942, #193868, #191947)</li>
+<li>Deixa d'emetre un <code>FutureWarning</code> de <code>all_gather_into_tensor</code> i <code>reduce_scatter_tensor</code> (#193874)</li>
+<li>Permet una CPU <code>device_id</code> a <code>init_process_group</code> (#198340)</li>
+<li>Afegiu <code>TORCH_NCCL_TEARDOWN_ON_TIMEOUT</code> per finalitzar en un temps d'espera NCCL heretat en lloc de penjar (#196187)</li>
+<li>Enregistreu la gravadora de vol per a backends sense suport integrat (el nou backend NCCL, MPI, UCC) i aboqueu-lo a les noves fallades de la comprovació de salut del backend de NCCL (#192233, #199092)</li>
+<li>Afegiu un disseny de recepció d'experts i un enviament/combinació sense còpies a l'enviament experimental de MoE API (#187784, #187785)</li>
+<li>Passeu el temps d'espera i <code>enable_reconfigure</code> als comunicadors TorchComms creats dinàmicament (#199099)</li>
+<li><code>is_symm_mem_enabled_for_group()</code> ja no requereix la trucada <code>enable_symm_mem_for_group()</code> obsoleta (#193115)</li>
+</ul>
+<h2>Dtensor</h2>
+<ul>
+<li>Suport <code>torch.compile</code> per a operacions aleatòries DTensor a XPU (#187969)</li>
+</ul>
+<h2>DistributedDataParallel (DDP)</h2>
+<ul>
+<li>Afegiu la finalització manual cap enrere a <code>DistributedDataParallel</code>: configureu <code>ddp.require_manual_backward_finalization = True</code> i truqueu a <code>ddp.finalize_backward()</code>, de manera que altres treballs es puguin solapar amb la reducció total del gradient en vol (#196651)</li>
+<li>Afegiu una opció <code>lazy_bucket_allocation</code> a <code>DistributedDataParallel</code> que assigna cubs de gradient durant el retrocés i els allibera després, reduint la memòria màxima (#199110)</li>
+</ul>
+<h2>FSDP2 distribuït</h2>
+<ul>
+<li>Afegiu <code>param_dtype_override_fn</code> a <code>MixedPrecisionPolicy</code> per obtenir una precisió mixta per paràmetre a <code>fully_shard</code>, mantenint una reunió per grup (#196626)</li>
+</ul>
+<h2>Canalització distribuïda</h2>
+<ul>
+<li>Afegiu accions de programació de <code>WAIT_SEND_F</code>/<code>WAIT_SEND_B</code> i un límit opcional de <code>max_outstanding_sends</code> en enviaments pendents (#196726, #196727)</li>
+<li>Afegiu un argument <code>max_active_stages</code> als programes de diverses etapes per controlar quantes etapes FSDP es mantenen sense fragments alhora (#193972)</li>
+<li>Etiqueteu les accions de programació de canalitzacions en traces de gràfics CUDA capturades amb <code>enable_annotations=True</code> (#195072)</li>
+<li>Afegiu <code>finalize_gradients</code> a la programació de canonades <code>step()</code> per a l'acumulació de gradients en diverses tirades programades amb etapes FSDP (#196641)</li>
+</ul>
+<h2>Torx Elastic</h2>
+<ul>
+<li>Afegiu una opció de trobada <code>cas_backoff_max_seconds</code> que afegeix un retrocés aleatori després d'escriure l'estat de trobada fallit (#185930)</li>
+<li>Permet que els <code>ErrorHandler</code> personalitzats vegin el nom del punt d'entrada <code>@record</code> i observen l'èxit mitjançant <code>record_success()</code> (#194269, #194746, #195034)</li>
+</ul>
+<h2>DeviceMesh</h2>
+<ul>
+<li>Afegiu una opció <code>preserve_rank_order</code> a <code>DeviceMesh</code> perquè els subgrups mantinguin l'ordre de classificació de la malla (#193224)</li>
+</ul>
+<h2>Frontend d'àlgebra lineal</h2>
+<ul>
+<li>Afegiu el suport CUDA TunableOp per a <code>torch._scaled_mm</code> (#186271)</li>
+<li>Unifica els missatges d'error de verificació de forma de matmul (#193583)</li>
+<li>Afegiu l'ajustament TunableOp GEMM de forma dinàmica amb <code>torch.cuda.tunable.dynamic_dims_mask</code> i una alternativa de comodí (<code>PYTORCH_TUNABLEOP_WILDCARD_FALLBACK=1</code>) (#191658)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Admet més Python a les regions compilades: <code>bytearray</code>, <code>types.SimpleNamespace</code>, <code>bytes()</code>, trucades a <code>classmethod</code>/<code>staticmethod</code>, llista de subclasses que anul·len <code>__new__</code>, <code>del</code> de variables capturades i més de <code>math</code>, <code>import torch</code>, <code>math</code>, <code>del</code> <code>heapq</code> (#192205, #199252, #193719, #196103, #197499, #197781, #191512, #189216, #196867, #197498, #1972262, #1972265, #1972265, #1972265, #197265, #1972265, #192942, #192834, #195765)</li>
+<li>Millorar el suport d'excepcions i models d'objectes: comprovacions d'identitat d'excepcions, <code>delattr</code> i <code>super().__init__(msg)</code> en excepcions, missatges <code>assert</code> sense cadena, atributs <code>property</code>, <code>types.DynamicClassAttribute</code> i comparació de cel·les de tancament (núm. #194642, #199260, #197189)</li>
+<li>Augmenteu l'excepció Python real (p. ex., <code>TypeError</code>) per als errors de l'usuari detectats durant el traçat en lloc del trencament del gràfic (#196432)</li>
+<li>Traça més sense salts de gràfic: Configuració de <code>requires_grad = True</code> en tensors de la regió, <code>Tensor.storage_offset()</code> a les entrades, <code>Tensor.is_pinned()</code>, funció integrada <code>__name__</code>, <code>hasattr</code>/<code>getattr</code> en objectes opacs com ara <code>ProcessGroup</code>, lectura d'atributs a la subclasse <code>importlib.reload(torch)</code> ZZ56ZZ, <code>importlib.reload(torch)</code>56 sortides i torchvision <code>roi_align</code> (#191129, #197224, #186494, #196049, #196050, #185316, #198514, #185528)</li>
+<li>Amb <code>allow_rnn</code> desactivat, salt de gràfic a la trucada <code>nn.RNN</code>/<code>nn.GRU</code>/<code>nn.LSTM</code> perquè la resta del marc es compile (#186614)</li>
+<li>Eviteu les recompilacions quan les operacions en entrades constants produeixen resultats no utilitzats (#191143, #191144, #191145)</li>
+<li>Milloreu el suport de l'accelerador fora de l'arbre: fluxos i esdeveniments <code>DeviceInterface</code>, classes de tensor rebatejades PrivateUse1, seguretat de desassignació de fluxos creuats i fluxos <code>torch.mtia</code> (#194343, #195432, #197187, #195649)</li>
+<li>Reenvieu <code>torch.compile(..., name=...)</code> a backends personalitzats com a <code>kwargs[&quot;name&quot;]</code> (#196229)</li>
+<li>Milloreu els diagnòstics: menys missatges brossa d'advertència a les alternatives de backend, accents a les piles de trencament de gràfics i raons de recompilació més clares i pistes d'error (#185155, #186249, #185466, #185419, #197464, #197450, #195691)</li>
+<li><code>aot_compile</code> serialitza més funcions (ajudants <code>functools.wraps</code>, <code>types.MethodType</code>, cel·les de tancament) i elimina els valors no seleccionables sense lectura de guàrdia (#196472, #196473, #196474, #196476, #196478, #196478, #196, #19647, #196473, #196474 #196685, #196686, #196687, #196691, #196692, #197750, #197752, #197754, #197755, #197833, #197762)</li>
+<li>Els mòduls <code>load_compiled_function(..., f_globals=...)</code> i <code>aot_compile</code> carregats resolen globals protegits contra l'abast en directe i els tornen a llegir a cada trucada; un global desaparegut vigilat de <code>f_globals</code> falla amb <code>KeyError on G['NAME']</code> (#196815, #196817, #196818, #196908, #196897, #197218, #196904)</li>
+<li>Feu que l'enviament del mòdul <code>aot_compile</code> sigui més robust i milloreu els seus missatges d'error per desajustos de guàrdia, globals que falten, valors no seleccionables i artefactes incompatibles (#197055, #196826, #197047, #196823, #197149, #1970428, #1970420, #197048, #0, #196826 #197257, #197319, #196816, #196693, #196819, #197391, #198061, #196470, #197756)</li>
+<li><code>maybe_mark_dynamic</code> accepta <code>min</code>/<code>max</code> per a un interval de valors inicial i passar només un d'ells a <code>mark_dynamic</code> ja no es bloqueja (#194625)</li>
+<li>Mantingueu l'índex del dispositiu de <code>torch.cuda.synchronize()</code> sense resoldre en el mode experimental <code>torch.distributed.config.compile_on_one_rank</code>, de manera que l'artefacte no sigui específic del rang (#196937)</li>
+</ul>
+<h2>Inductor</h2>
+<ul>
+<li>Amplieu la fusió d'epílegs NVGEMM (epílegs densos generats per CuTeDSL, epílegs de reducció agrupats, configuracions <code>swap_ab</code>) i suporteu <code>nvidia-cutlass-operators</code> 0.2.0 (#190820, #190821, #190822, #191514, #191514, #19152, #191514, #19152, #191514 #194792, #194793, #194873, #195231, #195538, #193940, #196984)</li>
+<li>Amplieu els descriptors TMA del costat de l'amfitrió a la plantilla TMA GEMM persistent de Blackwell i admet els nuclis Triton que necessiten memòria scratch global al llançador estàtic (#191133, #193857, #194126, #196410, #196998)</li>
+<li>Afegiu les opcions CUDA Graph Trees <code>triton.cudagraph_managed_input_rerecord_limit</code>, <code>triton.cudagraph_initial_mempool_allocation_gb</code> i <code>triton.cudagraph_dynamic_shape_rerecord_limit</code> per limitar la nova gravació i la fragmentació de l'agrupació de memòria (#191369, #196378, #197433)</li>
+<li>Afegiu <code>autotune_cudagraph_benchmarking_iters</code> i manteniu el bloqueig de referència en comparacions multinucli per reduir el soroll d'ajust automàtic (#196413, #192876)</li>
+<li>Afegiu GPU B200, GB300 i més ROCm a la taula de dispositius d'Inductor perquè les heurístiques de la línia de sostre com <code>pad_mm</code> utilitzin valors de full de dades (#194297, #196398, #196506, #196944, #198220)</li>
+<li>Milloreu els nuclis combinats amb l'ajustament de la mida del bloc per subnucli del temps d'execució i l'agrupació entre capes de dependència (#189003, #192622)</li>
+<li>Admet el ROCm 7.14+ CK-Tile GEMM API i eviteu les explosions en temps de compilació a les compilacions del nucli compostable de ROCm (#189646, #195023)</li>
+<li>Afegiu <code>fusion_memory_timeline_peak_memory_increase_gb</code> i <code>fusion_memory_timeline_peak_memory_pct_threshold</code> per rebutjar fusions que augmenten la memòria màxima (#190344)</li>
+<li>Afegiu una plantilla Triton <code>bmm</code> activada per a un operand esquerre de difusió per lots (<code>bmm_shared_a</code>) (#193049)</li>
+<li>Afegiu <code>alignment_asserts_inputs</code> per afirmar, en lloc de clonar en silenci, entrades de gràfics desalineades (#196379)</li>
+<li>Accepteu valors de configuració de backend fora de l'arbre com a <code>&quot;&lt;device&gt;.&lt;key&gt;&quot;</code> a <code>torch.compile(options=...)</code> (#194998)</li>
+<li>Honor <code>assume_32bit_indexing</code> per a arguments de mida dinàmica (#194127)</li>
+<li>Mantingueu la fusió Triton FP activada per a les plantilles per preservar els numèrics amb Triton 3.9 (#199500)</li>
+<li>Aplica optimitzacions dividides/cat a <code>torch.concatenate</code> (#195174)</li>
+<li>Reutilitza els generadors del nucli CUTLASS sm120 a les GPU sm121 (#197621)</li>
+<li>Afegiu un <code>bmm_skip_dynamic_shape_dim_check</code> activat per descompondre la CPU <code>bmm</code> la mida del lot de la qual no es pot provar (#197016)</li>
+<li>Afegiu els valors de <code>&quot;strict_pointwise&quot;</code> i <code>&quot;strict_reduction&quot;</code> a <code>torch._inductor.config.numerics</code> i feu que <code>&quot;strict&quot;</code> coincideixi més amb els numèrics desitjats (#192883, #195640)</li>
+</ul>
+<h2>Inductor anticipat (AOTI)</h2>
+<ul>
+<li>Suport <code>torch.compiler.nested_compile_region</code> a l'embolcall AOTInductor C++ (#194703, #194704)</li>
+<li>Admet arguments TMA <code>TensorDescriptor</code> del costat de l'amfitrió a <code>torch.library.triton_op</code> (#193608) i l'opció <code>launch_pdl</code> de Triton (#194079) als embolcalls AOTInductor C++</li>
+<li>Retorna <code>AOTI_RUNTIME_FAILURE</code> des dels punts d'entrada del temps d'execució d'AOTInductor en lloc de deixar que les excepcions de C++ es desenvolupin a l'ABI C (#194613)</li>
+<li>Afegiu <code>config.aot_inductor.check_upperbound</code> per controlar si <code>AOTI_RUNTIME_CHECK_INPUTS=1</code> rebutja les dimensions per sobre del límit superior en temps de compilació (#196131)</li>
+<li>Afegiu <code>TORCHINDUCTOR_LITE_MODE=1</code> per aplicar <code>torch.compile(mode=&quot;lite&quot;)</code> globalment, inclosa la compilació AOTInductor (#195880)</li>
+<li>Afegiu <code>torch._inductor.config.unsafe_skip_scalar_range_asserts</code> per saltar les afirmacions d'interval generades quan els límits en temps de compilació són massa estrictes (#192857)</li>
+<li>Redueix la memòria màxima del dispositiu durant la compilació AOTInductor (#197462, #197659)</li>
+<li>Amplieu el perfil del nucli d'embolcall C++ d'AOTInductor a nuclis alternatius, plantilles i combo (#179699, #198433, #179700, #191063)</li>
+<li><code>torch._inductor.aoti_load_package</code> ara carrega directament un directori de paquets extrets (#195115)</li>
+<li>Expliqueu com corregir un registre pytree que falta quan es carrega un paquet que retorna un tipus personalitzat (#186900)</li>
+<li>Afegiu <code>AOTI_TORCH_SAVE_DIR</code> per triar on desa els tensors la impressora de depuració AOTInductor (#195869)</li>
+</ul>
+<h2>Exporta</h2>
+<ul>
+<li>Incloeu identificadors de compilació i marc als registres d'exportació <code>TORCH_TRACE</code> no estrictes (#186495)</li>
+</ul>
+<h2>AOTDispatcher</h2>
+<ul>
+<li>Deixeu de passar per alt la memòria cau AOTAutograd per a les regions <code>inference_mode</code> (#191409)</li>
+</ul>
+<h2>Composabilitat</h2>
+<ul>
+<li>Afegiu meta implementacions per a les operacions d'ajuda <code>torch.histogramdd</code>, permetent el seguiment de tensors falsos (#198897)</li>
+<li>Mantingueu les dimensions de suport amb la pista 1 simbòlica a <code>expand</code> i emissió (#198258)</li>
+<li>Admet el rastreig de tensors falsos de constructors de tensors comprimits dispersos i <code>_to_dense</code> (#192091)</li>
+</ul>
+<h2>Quantització</h2>
+<ul>
+<li>Admet taules podades en <code>embedding_bag</code> quantificat a CUDA (#194934)</li>
+</ul>
+<h2>C++ Frontend</h2>
+<ul>
+<li>S'ha afegit suport per a extensions C++ en línia no compatibles amb GIL (#196802)</li>
+<li>S'ha afegit una comprovació per a les capçaleres <code>TORCH_TARGET_VERSION</code> i <code>libtorch</code> compatibles (#193962)</li>
+<li>S'ha aclarit l'error per a les signatures simbòliques del nucli C++ no admeses (#197736)</li>
+<li>Suport <code>torch.utils.cpp_extension</code> CUDA basat en Windows ARM64 (#191656)</li>
+</ul>
+<h2>Enginyeria de llançament</h2>
+<ul>
+<li>Afegiu CUDA 13.4 (liberació GA, <code>cu134</code>) i versions de libtorch per a Linux x86_64, Linux aarch64 i Windows, amb cuBLAS 13.8.1 i cuDNN 9.26; les rodes de Linux depenen de <code>cupti-python</code> 13.4.0 (no instal·lat a Python 3.15 i intèrprets de fil lliure) (#196560, #194996, #196014, #199269, #194942, #194912, #194912, #194996 #192769, #197764)</li>
+<li>Actualitzeu les rodes CUDA 13.2 a CUDA 13.2.2, a Linux i Windows (#196351, #198843)</li>
+<li>Actualitzeu el Triton inclòs a 3.9, inclòs l'Intel XPU Triton (#190440, #195006)</li>
+<li>Afegiu gfx1250 (MI450) a les arquitectures de rodes ROCm i creeu el CI ROCm contra ROCm 10.0 (#196610, #194794)</li>
+<li>Actualitzeu les rodes de l'XPU a Intel Deep Learning Essentials 2026.1.3 (<code>intel-sycl-rt</code>, <code>dpcpp-cpp-rt</code> i <code>intel-opencl-rt</code> 2026.1.2, <code>oneccl</code> 2022.1.2, <code>intel-pti</code> 1.1.0) i creeu les imatges Linux, XPU91 i CD#1 amb Intel CI951 i 1.1.0. #187900)</li>
+<li>Actualitza NVSHMEM a 3.7.2 (#194279)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Admet <code>scatter</code> escalar per a tipus d'float8 a CUDA (#197199)</li>
+<li>Amplieu les anotacions del nucli de gràfics CUDA: un argument <code>annotation_config</code> a <code>torch.cuda.graph</code> amb un backend CUPTI (#191999), modes <code>key_by=&quot;source&quot;</code> i <code>&quot;auto&quot;</code> que poden anotar nuclis dins dels cossos <code>torch.cond</code> / <code>torch.while_loop</code> imbricats (#191965) #197577), i un argument <code>cuda_graph_annotations</code> a <code>export_chrome_trace</code> que els escriu a la traça (#194854)</li>
+<li><code>CUDAGraph.get_graph_data()</code> ara informa de les dimensions de la graella i del bloc del nucli, la mida de la memòria compartida dinàmica i les vores de dependència programàtica (#196018, #196527)</li>
+<li>Afegiu les opcions <code>PYTORCH_CUDA_ALLOC_CONF</code> <code>expandable_segments_reserve</code> i <code>expandable_segments_reserve_by_class</code> per reduir la reserva d'adreces virtuals dels segments ampliables (#192269) i expliqueu aquestes opcions quan aquesta reserva falla (#193211)</li>
+<li>Els errors de CUDA sense memòria ara diuen quan un assignador personalitzat <code>MemPool</code> ha retornat un punter nul (#199363)</li>
+<li>Afegiu l'opció activada <code>TORCH_CUDA_CHECK_STRAY_CONTEXT=warn|error</code>, la qual cosa fa que <code>torch.cuda.set_device</code> avisi o augmenti quan un altre dispositiu ja conté un context principal CUDA (#191036)</li>
+</ul>
+<h2>CPU (AArch64)</h2>
+<ul>
+<li>Feu que float32 <code>sum</code> i <code>norm</code> a NEON utilitzin el mateix ordre d'acumulació que AVX2 i SVE256, de manera que els resultats són idèntics per bits en aquests tipus de CPU; Els resultats de NEON poden diferir dels llançaments anteriors en els últims bits (#197037, #197252)</li>
+</ul>
+<h2>MPS</h2>
+<ul>
+<li>Afegiu compatibilitat amb MPS per a <code>torch.logspace</code>, <code>torch.take</code>/<code>Tensor.put_</code>, <code>torch.frexp</code>, <code>torch.heaviside</code>, <code>torch.special.laguerre_polynomial_l</code> i comparacions d'entiers sense signe (#190495, #192980, #194110, #195265, #195265, #195228, #195980, #195265, #195228, #195980, #1952628, #195980)</li>
+<li>Afegiu suport complex64 a MPS per a <code>linalg.lu_factor</code>, <code>linalg.lu_solve</code>, solucions triangulars i <code>tanh</code> cap enrere (#188473, #195369, #195861, #195601)</li>
+<li>Admet <code>sinh</code>, <code>hypot</code>, <code>ldexp</code> i altres operacions matemàtiques a <code>torch.compile</code> a MPS (#197403)</li>
+<li>Afegiu <code>PYTORCH_MPS_METAL_VERSION</code> per triar la versió d'idioma Metall (#196881)</li>
+<li>Genera un error a <code>torch.use_deterministic_algorithms(True)</code> per a operacions MPS no deterministes (#195754)</li>
+<li>Calculeu la meitat i bfloat16 <code>torch.lerp</code> en float a MPS (#196923)</li>
+<li>Afegiu una implementació MPS nativa de <code>torch.nn.functional.grouped_mm</code> per a models de barreja d'experts (#194933, #198725)</li>
+<li>Afegiu una implementació MPS nativa de <code>torch._int_mm</code>, que també l'habilita a AOTInductor a MPS (#193153)</li>
+</ul>
+<h2>ROCm</h2>
+<ul>
+<li>Activa l'atenció flash SDPA del nucli compost (CK) a RDNA4 (gfx1200/gfx1201) (#188114)</li>
+<li>Actualitzeu AOTriton a 0.14.2b, afegint nuclis FlyDSL SDPA per a gfx950 i gfx1201 i diverses correccions de correcció d'atenció (#197747)</li>
+<li>Afegiu un disseny d'escala de blocs MX FP4/FP8 pre-swizzled gfx950 per a <code>scaled_mm</code> (<code>SwizzleType.SWIZZLE_32_8</code>) (#190290) i permeteu tots els dissenys d'operands a <code>torch._scaled_mm</code> amb escala tensorcial FP8 (#196884)</li>
+<li>Afegiu el suport de gfx1250 Tensor Data Mover a Inductor per a <code>mm</code>/<code>addmm</code>, codegen puntual i de reducció i FlexAttention (#191166, #196525, #197329)</li>
+<li>Tornar a la implementació nativa de RNN quan MIOpen RNN falla en temps d'execució (#189658)</li>
+<li>Informar d'errors de llançament d'atenció d'AOTriton des de l'operació d'atenció que els va causar (#194100)</li>
+</ul>
+<h2>XPU</h2>
+<ul>
+<li>Afegiu suport <code>no_split</code> i <code>use_on_oom</code> a <code>torch.xpu.MemPool</code> (#192048, #192033, #192038)</li>
+<li>Admet <code>torch.xpu.mem_get_info</code> i <code>torch.accelerator.get_memory_info</code> amb un assignador XPU connectable (#197412)</li>
+<li>Afegiu suport XPU per a <code>linalg.polar</code>, <code>linalg.qr</code> (variant de sortida), <code>geqrf</code>, <code>linalg.householder_product</code>, <code>sparse.spsolve</code> i <code>linalg.vector_norm</code> escassa; <code>linalg.qr</code>, <code>geqrf</code> i <code>linalg.householder_product</code> ara s'executen de manera nativa en lloc de tornar a la CPU (#188253, #187564, #189372, #194165, #189238, #193110)</li>
+<li>Utilitzeu el backend XPU SDPA per a l'atenció de múltiples consultes fins i tot quan no s'aprova <code>enable_gqa=True</code>, d'acord amb les comprovacions CUDA i CPU (#196731)</li>
+<li>Admet tipus d sencers sense signar a <code>where</code> i float8 a <code>scatter</code> emplenament a XPU (#198720)</li>
+<li>Afegiu suport de precisió mixta a les implementacions fusionades <code>Adam</code> i <code>AdamW</code> a XPU (#200289)</li>
+<li>Admet tensors grans als canals <code>upsample_bilinear2d</code>-últim mitjançant la indexació de 64 bits (#200289)</li>
+<li>Admet operacions sense estat de Filox RNG <code>_philox_normal</code> i <code>_philox_uniform</code> a XPU (#198200)</li>
+<li>Activeu la memòria simètrica a XPU registrant un assignador SymmetricMemory per a <code>torch.xpu.MemPool</code> (#197065, #198720)</li>
+<li>Suport <code>Float4_e2m1fn_x2</code> i <code>Float8_e8m0fnu</code> en col·lectius sense reducció XCCL (#198200)</li>
+</ul>
+<h2>Frontend escàs</h2>
+<ul>
+<li>Activa la dispersió FP8 2:4 al ROCm MI300 (#191682)</li>
+</ul>
+<h1>Correccions d'errors</h1>
+<h2>Python Frontend</h2>
+<ul>
+<li>Arregleu <code>torch.asarray</code> en objectes de protocol de memòria intermèdia per prendre el tipus d del format de memòria intermèdia (#188784)</li>
+<li>Arregla <code>torch.load</code> amb <code>map_location=&quot;meta&quot;</code> o <code>FakeTensorMode</code> que perdia l'emmagatzematge compartit (#193566)</li>
+<li>Arregleu <code>torch.aminmax</code> que retornava resultats incorrectes per superposar els tensors <code>out=</code> (#195342)</li>
+<li>Corregiu l'error de seg <code>torch.accelerator.empty_host_cache()</code> a MPS (#197593)</li>
+<li>Corregiu la precisió de <code>Multinomial.entropy()</code> per a <code>float64</code> i després de <code>expand()</code> (#198006)</li>
+<li>Arreglar que <code>torch.finfo(torch.float8_e5m2fnuz).eps</code> s'hagi desactivat dues vegades (#198855)</li>
+<li>Corregiu els tensors d'exportació de <code>Tensor.__dlpack__</code> en un dispositiu no actual que no sigui CUDA (#195721)</li>
+<li>Corregiu l'augment de <code>torch.isinf</code>/<code>isfinite</code> per als tipus d'fp8 sense infinit (#197444)</li>
+<li>Corregiu <code>torch.isfinite</code> que informava de NaN com a finit per a <code>float8_e8m0fnu</code> (#199878)</li>
+<li>Arregleu <code>torch.linspace</code> per a <code>float16</code> i <code>bfloat16</code> a la CPU, i <code>torch.linspace</code> i <code>torch.logspace</code> a CUDA, perdent precisió perquè el pas es va arrodonir al dtype de sortida; per exemple, l'element 3 de <code>torch.linspace(0, 10, 38, dtype=torch.half)</code> a la CPU era <code>0.8105</code> en lloc del <code>0.8110</code> arrodonit correctament (#198415)</li>
+</ul>
+<h2>torxa.nn</h2>
+<ul>
+<li>Corregiu els gradients incorrectes a cuDNN/MIOpen RNN cap enrere amb sortides desades no contigües, una màscara d'abandonament repetida en RNN MIOpen multicapa i errors de seg a les cel·les RNN i la alternativa RNN empaquetada (#198773, #189285, #191232, #197560)</li>
+<li>Arregleu els gradients CUDA <code>softmax</code>/<code>log_softmax</code>, <code>layer_norm</code> (CUDA enrere i ROCm endavant) i SDPA eficient de memòria en tensors molt grans (#188031, #193016, #199438, #199594)</li>
+<li>Arregleu <code>varlen_attn</code> ignorant la selecció del backend <code>sdpa_kernel</code>, els defectes al seu backend cuDNN i la selecció dividida de FlashAttention-4 (#193631, #194818, #198872)</li>
+<li>Corregiu l'SDPA eficient en memòria amb <code>causal_lower_right</code> quan la consulta és més llarga que la clau (#193632)</li>
+<li>Corregiu <code>grid_sample</code> que retornava zeros amb el nucli de la CPU AVX512 (#197635)</li>
+<li>Arreglar <code>weight_norm</code> produint gradients <code>nan</code> per a entrades buides a la CPU (#192179)</li>
+<li>Augmenteu els errors en lloc de fer errors de seg en el mode d'avaluació <code>native_batch_norm</code> sense estadístiques en execució i en <code>max_pool1d</code>/<code>F.unfold</code> amb mides desbordades (#194031, #194112)</li>
+<li>Arregleu <code>rms_norm</code> amb un pes C++ compromès però no definit (#195574)</li>
+<li>Corregiu els meta errors de <code>pixel_shuffle</code>/<code>pixel_unshuffle</code> per a factors no positius (#195224)</li>
+<li>Mantingueu la pista <code>Module.to_empty()</code> als errors <code>to()</code> del metamòdul amb <code>TORCH_SHOW_CPP_STACKTRACES=1</code> (#191151)</li>
+<li>Corregiu els NaN no deterministes en l'atenció eficient de la memòria cap endavant amb una dimensió del cap 256 o més a les GPU Ampere, Ada i Blackwell de consum (#198922)</li>
+<li>Unifiqueu les comprovacions de la forma del farciment i de l'agrupació entre CPU, CUDA i MPS (#196457, #196230)</li>
+</ul>
+<h2>Optimitzador</h2>
+<ul>
+<li>Corregiu l'impuls de sobreescriptura de <code>Muon</code> amb bf16 graduats (#194664)</li>
+</ul>
+<h2>Autograd</h2>
+<ul>
+<li>Corregiu els gradients de <code>torch.fmin</code>/<code>fmax</code> quan una entrada és NaN (#193035)</li>
+<li>Arregleu els ganxos d'una vista després d'una actualització local de la seva base mitjançant un <code>grad_fn</code> obsolet (#196514)</li>
+<li>Solucioneu el mode ràpid <code>gradcheck</code> comprovant la sortida incorrecta o augmentant <code>IndexError</code> (#194222, #194991)</li>
+<li>Arregleu <code>region_activation_memory_budget</code> entre salts de gràfic (#194808)</li>
+<li>Solucioneu un error de seg en accedir a un tensor desat després d'haver generat un ganxo de paquet (#189160)</li>
+</ul>
+<h2>Distribuït (c10d)</h2>
+<ul>
+<li>Corregiu nous errors de vida útil del backend NCCL: un bloqueig o un bloqueig quan <code>Work</code> sobreviu a <code>destroy_process_group()</code>, els tensors es mantenen vius després de <code>wait_tensor</code>, un context CUDA perdut a la GPU 0, les divisions sense bloqueig fallades considerades com a llestes i errors en destruir un grup utilitzat als gràfics CUDA (#1954825, #195482, #198339, #199263, #199226)</li>
+<li>Arregleu la gravadora de vol que no s'adjunta als grups <code>nccl</code> que utilitzen el nou backend NCCL (#192858)</li>
+<li>Corregiu l'herència NCCL <code>reduce_scatter</code> d'un sol rang eliminant el factor <code>PREMUL_SUM</code> (#198961)</li>
+<li>Corregiu els gradients zero dels col·lectius funcionals fusionats sota <code>torch.compile</code> (#196077)</li>
+<li>Corregiu <code>all_gather_single</code> funcional amb un <code>gather_dim</code> negatiu (#194865)</li>
+<li>Arregleu <code>split_group</code> rebutjant les divisions vàlides o penjant quan els backends difereixen del grup predeterminat (#195758, #197568)</li>
+<li>Solucioneu un error de seg en registrar un segon dispositiu per a un tipus de backend sense passar un backend (#195536)</li>
+<li>Arreglar les substitucions <code>reconfigure</code> de les subclasses Python <code>ProcessGroup</code> que s'evitaven des de C++ (#198251)</li>
+<li>Arregleu els col·lectius <code>LocalTensorMode</code> en grups amb rangs no ordenats (#192777)</li>
+<li>Corregiu els errors <code>NCCL host communicator for group ... not found</code> de les extensions enllaçades per separat (#193942)</li>
+<li>Corregiu la sincronització de memòria simètrica: sense operació NVSHMEM <code>barrier()</code>/<code>put_signal()</code>/<code>wait_signal()</code>, ordres de transmissió, bloquejos de cita i multidifusió, curses de senyalització i alliberament de la memòria encara en ús (#192579, #195947, #196350, #196350, #1901596, #190596, #190596, #198306, #196003)</li>
+<li>Arregleu <code>register_mem_pool(pool, symm=True)</code> al backend <code>nccl</code> que no registrava els segments posteriors del grup com a finestres simètriques (#200771)</li>
+<li>Corregiu <code>all_gather</code> al backend <code>nccl</code> que fallava amb <code>RuntimeError: shape '[...]' is invalid for input of size 0</code> quan les sortides contenen tensors d'element zero (núm. 200585) (no a l'RC final; només s'envia si es talla un altre RC)</li>
+</ul>
+<h2>Dtensor</h2>
+<ul>
+<li>Corregiu el context FlexAttention paral·lel amb l'equilibri de càrrega sota la captura de gràfics i amb mides de bloc <code>BlockMask</code> no predeterminades (#188766, #198250)</li>
+<li>Corregiu la captura de gràfics amb fragments desiguals i divisions <code>Shard</code> de mida simbòlica que deixen buits els rangs posteriors (#195641, #198168)</li>
+</ul>
+<h2>FSDP distribuït</h2>
+<ul>
+<li>Corregiu els gradients incorrectes en silenci amb <code>NO_SHARD</code> més <code>CPUOffload(offload_params=True)</code> (#194519)</li>
+<li>Corregiu les anul·lacions de l'embolcall de precisió mixta que s'havien filtrat entre mòduls (#194895)</li>
+</ul>
+<h2>FSDP2 distribuït</h2>
+<ul>
+<li>Arreglar FSDP2 unshard sota <code>torch.inference_mode()</code> (#197327)</li>
+<li>Corregiu els gradients incorrectes en silenci amb <code>set_all_reduce_hook</code> en un flux independent (#198804)</li>
+<li>Corregiu <code>AttributeError: 'FSDPParam' object has no attribute '_unsharded_param'</code> en l'acumulació de gradients amb paràmetres no utilitzats (#194058)</li>
+<li>Arregleu <code>fully_shard</code> mantenint actives les sortides de recopilació de dades prèviament recuperades, un ús després de la reducció de dispersió i <code>cudaErrorStreamCaptureUnjoined</code> sota la captura de gràfics CUDA (#196460, #193686, #199677)</li>
+<li>Corregiu els valors float8 incorrectes a la ruta d'aplec total d'un sol rang per a les visualitzacions de <code>uint8</code> (#199733)</li>
+</ul>
+<h2>Distribuït (diversos)</h2>
+<ul>
+<li>Corregiu <code>multiprocessing.spawn</code> tractant el <code>KeyboardInterrupt</code> d'un nen com a èxit (#194439)</li>
+</ul>
+<h2>Torx Elastic</h2>
+<ul>
+<li>Arregleu el <code>find_free_port()</code> del servidor etcd que genera <code>UnboundLocalError</code> i <code>EtcdServer</code> que filtra el seu subprocés (#191451, #197711, #197744)</li>
+<li>Arreglar els ports en ús que retornen <code>get_socket_with_port()</code> (TCPStore <code>EADDRINUSE</code>) i una fuita de descriptors de fitxers de trobada de la botiga de fitxers (#199015, #191425)</li>
+<li>Corregiu els registres de treballador amb cua truncada i els errors d'apagada de <code>launch_agent</code> que amaguen <code>ChildFailedError</code> (#195211, #195316)</li>
+</ul>
+<h2>RPC distribuït</h2>
+<ul>
+<li>Corregiu un ús després de la gestió d'errors de <code>RRef</code> (#192960)</li>
+</ul>
+<h2>Frontend d'àlgebra lineal</h2>
+<ul>
+<li>Corregiu silenciosament l'AD de segon ordre avançat incorrecte per a <code>linalg.det</code>, <code>slogdet</code> i <code>solve</code> (#192667)</li>
+<li>Corregiu els resultats incorrectes de <code>torch.linalg.matrix_exp</code> per a algunes entrades (#196658)</li>
+<li>Corregiu els resultats incorrectes de la CPU <code>torch._int_mm</code> per a les dimensions de la mida 1 (#194682)</li>
+</ul>
+<h2>Perfilador</h2>
+<ul>
+<li>Corregiu els temps inflats del dispositiu del perfilador dels esdeveniments que comparteixen un identificador de correlació (#196282)</li>
+<li>Corregiu la corrupció del munt de desmuntatge de Cuspy i els kwargs <code>record_function</code> enviats com a JSON en brut (#195471, #196352)</li>
+<li>Solucioneu diversos errors del visualitzador de memòria (MemoryViz), incloses l'atribució incorrecta del grup i els pics no informats (#199335, #199415, #193989)</li>
+</ul>
+<h2>FX</h2>
+<ul>
+<li>Mantingueu <code>torch._check(not expr)</code> en un boolean simbòlic com a afirmació en temps d'execució i arregleu un <code>TypeError</code> comparant dos booleans simbòlics (#186043, #186461)</li>
+<li>Corregiu els resultats obsolets d'un argument flotant al forn en un gràfic en memòria cau sota <code>specialize_float=False</code> (#195040)</li>
+<li>Solucioneu el decapatge de <code>GraphModule</code> de <code>aot_export_module</code> i l'exportació no estricta, i els gràfics amb tensors de visualització falsos a les metadades (#186418, #194771)</li>
+<li>Arreglar la impressió de gràfics FX amb tensors BSR o BSC a les metadades del node (#195253)</li>
+<li>Arreglar <code>replace_pattern</code> produint un gràfic no vàlid quan les coincidències adjacents comparteixen un node (#185365)</li>
+<li>Arregleu les fuites de memòria de <code>torch.fx.wrap</code> mantenint vius els fotogrames de la trucada i <code>torch.export</code> conservant tots els gràfics traçats (#198561, #198295)</li>
+<li>Feu que el descobriment de la fusió del divisor de l'accelerador FX sigui determinista (#198684)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Arregleu els guàrdies que tractaven <code>-0.0</code> i <code>0.0</code> com a iguals i rebutjaven les constants <code>NaN</code>, que reutilitzaven gràfics amb el flotador incorrecte (#192604, #192608)</li>
+<li>Arregleu els guàrdies relacionals que s'ometen per la drecera de la versió dict (#185911)</li>
+<li>Guardeu els objectes de transmissió automàtica per valor, arreglant recompilacions falses i gràfics obsolets (#194754)</li>
+<li>Corregiu silenciosament els resultats incorrectes de <code>isinstance</code> amb els protocols <code>@runtime_checkable</code>, el <code>super()</code> amb argument zero en els mètodes de classe, els descriptors d'usuari i les mutacions de la llista de tancament a les classes locals (#196124, #198435, #198410, #197830)</li>
+<li>Corregiu el mòdul <code>random</code> que dibuixa valors obsolets en les visites de memòria cau, ignorant <code>random.seed()</code> o utilitzant float32 (#196921, #197221, #199075)</li>
+<li>Arregla <code>torch.Tensor(torch.Size([...]))</code> seleccionant la sobrecàrrega incorrecta (#196717)</li>
+<li>Corregiu gradients incorrectes o que falten amb <code>autograd.Function</code> personalitzats sota <code>torch.func</code>, salts de gràfics a <code>torch.autograd.grad</code> i assignacions <code>Parameter.data</code> que canvien de forma (#193724, #185829, #186512)</li>
+<li>Corregiu el traçat de l'optimitzador compilat que estableix de manera permanent <code>capturable=True</code> al <code>param_groups</code> de l'optimitzador (visible després d'un salt de gràfic, per exemple, a <code>optimizer.state_dict()</code>) (#184704)</li>
+<li>Arregleu les variants de <code>out=</code> de <code>torch.max</code>, <code>torch.min</code> i <code>torch.topk</code> recompilant a cada forma nova (#187952)</li>
+<li>Corregiu les fuites de memòria mantenint els tensors CUDA, les piles Python i les entrades operatives d'ordre superior vius després de la compilació (#193015, #197567, #195954)</li>
+<li>Solucioneu bloquejos, errors interns i casos de protecció, inclòs <code>list.pop()</code> amb un índex derivat de la forma, operacions in situ a les subclasses <code>__torch_function__</code>, punts de control d'activació amb formes dinàmiques, <code>torch._C._infer_size</code>, trucades <code>torch.compile</code> imbricades i <code>torch.random.fork_rng</code> (#, #19693909, #19693909) #185471, #185742, #184793, #195413, #191977, #184977, #185373, #185462, #186168, #196865, #198330, #1971971, #1971971, #1971971, #1971971 #194749, #197049, #197585, #185300, #198060)</li>
+<li>Arregleu els descriptors estables de Triton TMA, els mètodes d'objectes opacs amb valors i els mètodes C++ amb nanobinds a <code>torch.compile</code> (#185469, #188799, #188632, #194556)</li>
+<li>Corregiu una cadena f de depuració que trencava gràfics (<code>f&quot;{x=}&quot;</code>) abandonant tot el marc (#186500)</li>
+<li>Solucioneu problemes de seguretat de fils a Python 3.14 i compilacions de fil lliure, i l'estat del marc d'avaluació, com ara <code>set_stance(skip_guard_eval_unsafe=True)</code>, que es filtra entre fils (#191281, #199210, #196637)</li>
+<li>Coincideix amb el comportament de CPython per a les subclasses de contenidors integrats, vistes <code>dict_keys</code>, <code>frozenset</code>, <code>deque</code> casos de vora, <code>range.index</code>, <code>operator.length_hint</code> i desenllaços numèrics (#193679, #193649, #1935805, #1935805, #1935804, #193679 #195029, #195030, #196711, #196901, #198482, #198604, #198726)</li>
+<li>Coincideix amb els tipus d'excepció i missatges CPython per a operacions plegades constantment, abast <code>except X as e</code>, comprovacions d'arguments <code>getattr()</code>, <code>.index()</code> i errors d'atribut (#198590, #198380, #196526, #197443, #197443, #1989251, #2, #198476 #196080, #195496)</li>
+<li>Corregiu les reproduccions del minificador per a la sortida que no sigui UTF-8, les formes simbòliques, el softmax FP64 i el <code>is_inference</code> i mantingueu la fallada del backend original (#186546, #196620, #194827, #194595, #193565)</li>
+<li>Arreglar els artefactes de precompil·lació i <code>aot_compile</code>: valors internats retallats com ara <code>torch.float32</code> que fallaven a la càrrega (<code>argument 'dtype' must be torch.dtype, not _Missing</code>), una compilació no serializable descartant-ne d'altres i col·lisions de noms globals (#197749, #196505, #196756, #196756, #1968962, #1968962)</li>
+<li>Corregiu les operacions de moviment de <code>canonicalize_output_graph_node_order</code> fora de <code>inference_mode</code>, fent que les sortides requereixin un grau (#195518)</li>
+<li>Corregiu les reproduccions del minificador que fallaven per a <code>repeat_interleave</code> amb repeticions <code>int32</code> (#197035)</li>
+</ul>
+<h2>Inductor</h2>
+<ul>
+<li>Desactiveu el camí Triton RNG vectoritzat 4x, que va produir màscares d'abandonament CUDA correlacionades des que 2.13 (<code>TORCHINDUCTOR_USE_RAND4X=1</code> el restaura) (#198680)</li>
+<li>Corregiu silenciosament els resultats incorrectes de mutacions in situ: dispersions reemplaçades i <code>index_put</code> les fonts del qual són àlies d'entrada, <code>remove_noop_ops</code> en còpies d'entrades mutades, fusions a través de mutacions repetides d'un buffer i mutacions de buffers ja referenciades per les vistes (núm. 198010, n.</li>
+<li>Corregiu els resultats incorrectes en silenci per a les vistes de remodelació no contigües i el <code>torch.while_loop</code> el <code>cond_fn</code> del qual muta un tensor capturat (#192575, #195393)</li>
+<li>Corregiu els gradients i els resultats incorrectes silenciosament de les reduccions de l'ordre de la barreja amb visualitzacions en un buffer compartit (una regressió des de 2.10) o els recomptes de files no divisibles per <code>XBLOCK</code> (#193103, #196565)</li>
+<li>Corregiu els degradats danyats d'un <code>nested_compile_region</code> reutilitzat que heretava índexs de buffer donats (#193960)</li>
+<li>Corregiu resultats incorrectes de la plantilla <code>scaled_mm</code> de blocs Triton FP8, incloses les escales d'estil DeepSeek (#195751, #197028, #197458)</li>
+<li>Solucioneu els resultats incorrectes de la fusió de patrons SDPA quan la clau es permuta que no sigui <code>key.transpose(-2, -1)</code> i els errors amb una escala de tensor 0-d (#195383, #191496)</li>
+<li>Corregiu els resultats equivocats en les passades de fusió pre/postgrau: <code>aten.sub</code> per lots que deixa caure <code>alpha</code>, tipus de mescla lineal per lots, reemplaçaments de tuples d'un element, <code>merge_select_cat_aten</code> i fusió matemàtica per lots de <code>torch.clamp</code> i abandonament local (#195463, #3, #1981706) #198285)</li>
+<li>Corregiu errors de compilació a la dispersió particionada, eliminació de gràfics conjunts sense operacions i passades de neteja de visualització i el patró constant <code>cumsum</code> (#194366, #193052, #193708, #193422, #193959)</li>
+<li>Arregleu els casos de vora compilats <code>torch.special.log_ndtr</code>, <code>torch.frexp</code> i <code>torch.nextafter</code> (zeros signats, subnormals, <code>float16</code>/<code>bfloat16</code>), <code>torch.randn</code> amb <code>align_random_eager=True</code> i <code>torch.nan_to_num</code> en entrades complexes (#191339, #19519471, #19519471 #190428)</li>
+<li>Acumuleu exploracions Triton <code>float16</code>/<code>bfloat16</code> com ara <code>cumsum</code> a <code>float32</code> (#199088)</li>
+<li>Corregiu <code>index_put(..., accumulate=True)</code> booleà a la GPU (#193584)</li>
+<li>Corregiu l'agrupació màxima compilada amb índexs que retornen índexs transposats per a entrades no contigües i gradients <code>adaptive_max_pool3d</code> a les darreres entrades dels canals (#197596, #199068)</li>
+<li>Corregiu els índexs <code>argmax</code>/<code>argmin</code> incorrectes després de canvis de disseny o de reordenació del bucle (#195178)</li>
+<li>Corregiu els resultats incorrectes a <code>dynamic=True</code> quan s'emet una dimensió guardada igual a 1 (#198774)</li>
+<li>Corregiu els errors de compilació de forma dinàmica (<code>cannot determine truth value of Relational</code>, <code>GuardOnDataDependentSymNode</code>, <code>ValueRangeError</code>) amb passos simbòlics, rajoles i remodelacions sense respatller i encoixinat negatiu <code>constant_pad_nd</code> (#185871, #196081, #199105, #195465)</li>
+<li>Corregiu resultats incorrectes a XPU de les plantilles Triton <code>mm_plus_mm</code> i <code>bmm</code>/<code>baddbmm</code> (#189516)</li>
+<li>Corregiu els errors i la sortida incorrecta de la plantilla Triton <code>grouped_mm</code> en entrades molt grans (#192649)</li>
+<li>Corregiu els arguments escalars <code>float16</code>/<code>bfloat16</code> del llançador estàtic que es passaven amb una amplada incorrecta (#184065)</li>
+<li>Arregleu els arbres de gràfics CUDA que capturen nuclis externs entre dispositius, errors <code>Detected N tensor(s) in the cudagraph pool not tracked as outputs</code> amb pendents cap enrere, nuclis estàtics dividits sota <code>cudagraph_skip_dynamic_graphs</code> i gràfics cap enrere que tracten les activacions com a entrades estàtiques (#190555, #194124, #19717393, #1971743,)</li>
+<li>Arregleu <code>NameError</code> per a assignacions indexades complexes amb <code>mode=&quot;reduce-overhead&quot;</code> i particions de gràfics (#199414)</li>
+<li>Arregleu <code>CUDA driver error: misaligned address</code> cap enrere per a les entrades desades desalineades (#192263)</li>
+<li>Emet declaracions de temps d'execució per a les entrades <code>SymInt</code> amb suport quan <code>prefer_deferred_runtime_asserts_over_guards=True</code> (#185588)</li>
+<li>Corregiu la reordenació d'operacions consecutives d'efectes secundaris que baixen a diferents tipus de nucli (#188301)</li>
+<li>Arreglar un buffer de la CPU que es passava a un nucli CUDA després d'una eliminació incorrecta de còpia del dispositiu (#199402)</li>
+<li>Corregiu resultats incorrectes a MPS quan es van desduplicar les càrregues emmascarades (#199673)</li>
+<li>Corregiu els nuclis Triton definits per l'usuari amb vistes de compensació mutades (lectures fora de límits), valors <code>tl.constexpr</code> no integrats, importacions <code>triton.language</code> amb àlies, literals <code>float</code> i vistes de memòria intermèdia al backend de l'embolcall FX (#192227, #189692,4 #191692,4 #193820)</li>
+<li>Corregiu els errors d'autoajustament amb les entrades <code>bmm</code> desduplicades, l'autotuning canalitzat, els futurs de referència obsolets, la descomposició-K o ROCm <code>multi_kernel_hints</code> (<code>NoValidChoicesError</code>), els biaixos 0-d <code>addmm</code>, les opcions de fusió de plantilles <code>CantSplit</code> i el combo determinista #141936 #196148, #196453, #196510, #197214, #199113, #189724)</li>
+<li>Honoreu <code>max_autotune_gemm_search_space=&quot;EXHAUSTIVE&quot;</code> amb descomposició-K i compara tots els candidats amb la mateixa política de gràfics CUDA (núm. 192285, núm. 194649)</li>
+<li>Arregleu els bloquejos, els desbordaments de pila i els cicles de gràfics en la programació de superposició, la baixada de <code>control_deps</code> i la classificació col·lectiva manual, i elimineu les esperes duplicades en un col·lectiu (#192268, #192628, #192903, #195517, #197323, #199228, #199227)</li>
+<li>Corregiu la descodificació FlexAttention llegint la consulta amb desplaçaments incorrectes després d'una operació puntual, errors de sintonització automàtica màxima amb buffers capturats en línia i <code>TORCHINDUCTOR_EMIT_POINTER_RANGE_32=0</code> ignorat (#198543, #194555, #194136)</li>
+<li>Corregiu els errors de NVGEMM als GEMM a escala de blocs, amb una instal·lació opcional de <code>cutlass.operators</code> trencada i en comparar les entrades amb àlies (#194727, #198292, #199072)</li>
+<li>Corregiu els errors de compilació del backend de la CPU per a les màscares de vectors booleans, un <code>ZeroDivisionError</code> espuri a partir d'un nombre enter <code>%</code>, canals de convolució transposada mkldnn incorrectes i un enter <code>bmm</code> que retorna <code>int64</code> (#184155, #199560, #199560, #19181495, #231495, #231495).</li>
+<li>Corregiu l'ajust automàtic de ROCm CK-Tile GEMM deixant caure tots els nuclis <code>float16</code> i els errors de distribució <code>float8_e4m3fnuz</code>/<code>float8_e5m2fnuz</code> (#193902, #197905)</li>
+<li>Solucioneu els errors després que la precisió matmul fp32 s'hagi establert mitjançant <code>torch.backends.cuda.matmul.fp32_precision</code> (#189955, #196860)</li>
+<li>Corregiu les compilacions del nucli només amb <code>libcuda.so.1</code>, la alternativa <code>CUDA_HOME</code> per a <code>nvcc</code>, ROCm a Windows i les operacions DSL amb <code>triton-rocm</code> (#186538, #197573, #194471, #195022)</li>
+<li>Falla en comptes de penjar quan mor un treballador de compilació i tractar una memòria cau local esborrada com a error (#192301, #196189)</li>
+<li>Arregleu <code>AttributeError</code> amb <code>torch._foreach_pow</code> en tensors enters (#198675)</li>
+<li>Solucioneu els errors de compilació per a la divisió del sòl <code>float16</code>/<code>bfloat16</code> dels valors de <code>arange</code>, els epílegs de reducció agrupada imbricats, els nuclis de reserva sense entrades de tensor i un <code>FakeTensorUpdater</code> primerenc (#197132, #195874, #197584, #196946)</li>
+<li>Corregiu els errors de concordança de mida <code>alloc_id</code> de memòria simètrica després de tornar a sembrar <code>random</code> entre compilacions (#192089)</li>
+<li>Corregiu les estimacions de TFLOPS basades en Triton desactivades en 1000x (#196372)</li>
+<li>Corregiu els nuclis de plantilles Triton que s'estan compilant dues vegades quan el grup de treballador està calent (#197471)</li>
+<li>Corregiu els resultats incorrectes de les fusions que van deixar caure kwargs no predeterminats com ara <code>add(..., alpha=a)</code>; <code>add</code> amb <code>alpha != 1</code> ja no es fusiona amb <code>addmm</code> (#199871, #200442)</li>
+<li>Arregleu <code>InductorError: AttributeError: 'NotImplementedType' object has no attribute 'expr'</code> quan fusioneu un pròleg amb un <code>float16</code>/<code>bfloat16</code> emès en un matmul Triton (#201029)</li>
+</ul>
+<h2>Inductor anticipat (AOTI)</h2>
+<ul>
+<li>Solucioneu els errors de l'AOTInductor quan els operadors tornen a ATen mitjançant l'executor de proxy o la compensació C, com a <code>torch.compile(mode=&quot;lite&quot;)</code> (#193767, #199204, #193768, #194261, #194262, #194324, #194700)</li>
+<li>Solucioneu els errors de compilació de l'embolcall C++ d'AOTInductor: <code>int_array_N</code> no declarat (#193621), variables de flux duplicades a <code>while_loop</code> (#196324), perfils del nucli (#179698), símbols sense respatller als predicats <code>torch.cond</code> (#186094) i llistes de retorn d'ops personalitzades imbricades (#186094), (#194644)</li>
+<li>Arregleu els paquets AOTInductor que perden mutacions de memòria intermèdia per plegat constant (#185077)</li>
+<li>Corregiu els models <code>cond</code>/<code>while_loop</code> amb constants de tensor de subgraf que fallaven amb <code>Can not find the original value for ..._constant0</code> (#199188)</li>
+<li>Corregiu el plegat constant del temps d'execució enviant el nucli incorrecte mitjançant l'executor de proxy (#199295)</li>
+<li>Solucioneu les fuites d'execució d'AOTInductor de les constants de control i de les constants amb suport mmap (#194480, #195090) i de les cues de maquinari a ROCm (#193249)</li>
+<li>Arreglar els artefactes MPS d'AOTInductor que fallaven a <code>dlopen</code> en altres màquines (núm. 198232) i errors de seg en els errors de compilació de metall (núm. 196634)</li>
+<li>Arreglar l'embalatge dels models que retornen sortides <code>torch.return_types</code>, p. de <code>torch.max</code> (#197128)</li>
+<li>Arreglar AOTInductor que deixa caure les afirmacions de temps d'execució en mides dependents de dades en mode senzill (#199294)</li>
+</ul>
+<h2>Exporta</h2>
+<ul>
+<li>Corregiu els errors de protecció depenent de les dades a l'exportació per a <code>torch._assert</code> amb valors de tensor (ara una afirmació en temps d'execució), <code>scaled_dot_product_attention</code> amb atenuacions de capçalera dependents de dades i la validació d'arguments <code>torch.distributions</code> (#186306, #184983, #186291)</li>
+<li>Corregiu <code>move_to_device_pass</code> deixant arguments del dispositiu obsolets al codi generat (#185105)</li>
+<li>Arreglar la deserialització de programes exportats amb constants de tensor falses de mida simbòlica (#185025)</li>
+<li>Corregiu els errors <code>... is not tracked with proxy</code> de la memòria cau d'enviament del tensor fals (núm. 185100)</li>
+<li>Corregiu <code>torch.export.export</code> que augmentava <code>GuardOnDataDependentSymNode</code> per a <code>x[mask] = scalar</code> quan <code>x</code> té una mida depenent de les dades (#200412)</li>
+</ul>
+<h2>AOTDispatcher</h2>
+<ul>
+<li>Arreglar la compilació de matmul o visualització d'ops a les subclasses <code>Tensor</code> sense <code>__torch_dispatch__</code> (#193968)</li>
+<li>Solucioneu una còpia incorrecta a les entrades mutades a <code>keep_inference_input_mutations</code> (#198622)</li>
+<li>Corregiu els errors i els errors de la clau de memòria cau d'AOTAutograd per a algunes metadades de subclasse i les claus alternatives de precompilació idèntiques entre els rangs (#193419, #190080, #191427)</li>
+<li>Solucioneu <code>PendingUnbackedSymbolNotFound</code> quan un ganxo de paquet <code>saved_tensors_hooks</code> compilat assigna SymInts sense còpia de seguretat (#193258)</li>
+<li>Corregiu constants opaques danyades en gràfics compilats amb sortides de subclasse tensor (#193190)</li>
+<li>Arreglar un error del particionador de tall mínim als gràfics amb nodes <code>torch.device</code> (#196146)</li>
+<li>Corregiu les entrades desalineades que arriben als nuclis de l'inductor després de l'eliminació del testimoni d'efecte (#198005)</li>
+<li>Corregiu els errors del comptador de versions a l'enrere per a les entrades mutades fora del gràfic compilat (#185876)</li>
+<li>Corregiu els resultats incorrectes en silenci per a <code>resize_()</code> en una vista sense operació d'un intermedi retornat (#191844)</li>
+<li>Solucioneu els errors de <code>assert_size_stride</code> a la segona trucada d'un gràfic d'entrenament compilat sota formes dinàmiques (#194420)</li>
+</ul>
+<h2>Composabilitat</h2>
+<ul>
+<li>Corregiu els valors incorrectes i els gradients de <code>nan</code> en compilar <code>weight_norm</code> en paràmetres 1-D (#198772)</li>
+<li>Corregiu el dtype de sortida <code>torch.normal(mean, std)</code> compilat amb tipus d'float mixtos (#194557)</li>
+<li>Corregiu els nuclis falsos/meta: comprovacions de tipus d'ajustament <code>out=</code> per a moltes operacions, desplaçaments simbòlics de bits <code>out=</code> i <code>linalg.cross</code> depenent de les dades (#192383, #193050, #193555, #194375, #19576)</li>
+<li>Afegiu meta-nuclis de cèl·lules GRU fusionades perquè es pugui compilar CUDA <code>nn.GRUCell</code> (#191156)</li>
+<li>Combina amb ganes de descomposicions i referents a XPU (<code>native_layer_norm</code>), MPS (FFT strides, <code>logspace</code>) i MTIA (<code>masked_fill</code>) (#198647, #199030, #195611)</li>
+<li>Solucioneu els desajustos de metadades de la branca <code>torch.cond</code> de <code>math.trunc(s / 1)</code> en un <code>SymInt</code> (#186194)</li>
+<li>Corregiu errors falsos <code>Tensor device mismatch</code> de la memòria cau d'enviament de FakeTensor (#197583)</li>
+<li>Augmenteu <code>NotImplementedError</code> en lloc de <code>RuntimeError</code> per a tipus d no compatibles en operacions linalg i norma, i per a operacions <code>mean</code>, <code>var</code>, <code>std</code> i relacionades en tensors enters (#192352, #192351)</li>
+<li>Valideu <code>attn_bias</code> i les formes clau/valor al nucli fals SDPA fusionat anul·lable (#194271, #198303)</li>
+<li>Coincideix amb els errors de forma ansiosos per a la convolució metatransposada i les entrades de sobredifusió <code>addmm</code>/<code>addmv</code> (#188328, #195594)</li>
+<li>Arregleu un error al mòdul d'ints simples en formes simbòliques i torneu a simplificar <code>C * (x // C)</code> a <code>x</code> (#198395, #198808)</li>
+<li>Corregiu els errors de protecció per a les entrades irregulars <code>NestedTensor</code> la mida del lot de les quals canvia o amb reduccions de <code>keepdim=True</code> (#193059, #184628)</li>
+</ul>
+<h2>Quantització</h2>
+<ul>
+<li>Arreglar el plegable de pes lineal FX FP16/BF16 <code>KeyError</code> per a pesos compartits (#194292)</li>
+</ul>
+<h2>ONNX</h2>
+<ul>
+<li>Corregiu la longitud de sortida LSTM/GRU de codificació en dur <code>torch.onnx.export(dynamo=True)</code> sota formes dinàmiques (#193192)</li>
+</ul>
+<h2>C++ Frontend</h2>
+<ul>
+<li>S'ha corregit el canvi de nom dels submòduls <code>torch::nn::Sequential::clone()</code> (#195107)</li>
+<li>S'ha corregit l'error de <code>multi_head_attention_forward</code> amb <code>num_heads=0</code> (#195381)</li>
+<li>S'ha corregit <code>std::numeric_limits&lt;c10::BFloat16&gt;::signaling_NaN()</code> que tornava infinit (#195415)</li>
+<li>Corregiu un error de compilació de clang <code>time_t</code> a <code>torch/csrc/stable/macros.h</code> (#197021)</li>
+</ul>
+<h2>Creació de front-end</h2>
+<ul>
+<li>Corregiu les compilacions de fonts MSVC de Windows que calculaven resultats incorrectes als nuclis <code>parallel_for</code>, inclosa la CPU <code>scaled_dot_product_attention</code> (#193792)</li>
+<li>Arregleu les compilacions entre compilacions que produeixen un <code>_C.so</code> que l'intèrpret de destinació no pot importar (#189388)</li>
+<li>Corregiu la detecció de BLAS/LAPACK per a ATLAS, vecLib, BLIS i FlexiBLAS (#196427, #196428, #196430)</li>
+<li>Corregiu el requisit de C++20 que no es propaga a través de l'objectiu CMake <code>torch</code> o que no es comprova a MSVC (#190784, #197417)</li>
+</ul>
+<h2>Enginyeria de llançament</h2>
+<ul>
+<li>Solucioneu els errors de compilació C++ de <code>argmax</code> i <code>argmin</code> sota <code>torch.compile</code> a s390x movent la implementació de ZVECTOR <code>Vectorized</code> a vectors de 16 bytes; La CPU s390x ara s'orienta a z15 (núm. 173072)</li>
+<li>Arregleu la distribució d'origen PEP 517 que s'ha quedat fora de la versió GitHub perquè superava el límit d'actius de 2 GiB (l'arxiu d'origen senzill s'hi va filtrar) i comproveu les mides dels recursos de la versió a cada etiqueta (#195783)</li>
+<li>Corregiu les compilacions de CUDA a partir de la distribució d'origen o el fitxer tarball de llançament amb &quot;No s'ha donat informació de descàrrega per a 'nccl_external'&quot;: els fitxers pin NCCL ara s'envien i un NCCL que falta ara falla amb un missatge que anomena les correccions (<code>USE_SYSTEM_NCCL=1</code> o <code>USE_NCCL=0</code>) (#197544)</li>
+<li>Arregleu les rodes ROCm 7.14 que imprimien <code>rocSHMEM Could not open libnuma</code> a <code>import torch</code> (#195672)</li>
+<li>Corregiu les rodes de Windows que no s'importaven amb <code>[WinError 1114]</code> quan ja es carrega un <code>msvcp140.dll</code> anterior (abans de 14.40) (#196987)</li>
+<li>Corregiu els fitxers de llicència de metadades de la llicència de rodes per al codi que no s'envia i els errors de Windows <code>MAX_PATH</code> mentre els empaquetaven (#185813)</li>
+<li>Arregleu <code>cmake --install</code> autònom que dispersa els fitxers del paquet Python al prefix d'instal·lació i escriviu a la comprovació d'origen (#191494)</li>
+<li>Feu que les rodes Linux Python 3.15 depenguin de <code>triton</code>, de manera que <code>torch.compile</code> funcioni a la GPU després de <code>pip install torch</code> (#200294)</li>
+<li>Torneu a enviar <code>top_level.txt</code> a les rodes, arreglant les trucades lentes de <code>importlib.metadata.packages_distributions()</code> que retardaven la importació de biblioteques com <code>transformers</code> (#201347)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Corregiu silenciosament els resultats incorrectes o els accessos il·legals a la memòria des del desbordament d'índex de 32 bits a CUDA a <code>arange</code>, <code>range</code>, <code>linspace</code> i <code>logspace</code> (#197713), <code>cdist</code> cap enrere (#198452), <code>bincount</code>1 (#198452), <code>nextafter</code>1 (#1089ZZ1), i <code>nextafter</code>1 (#196431)</li>
+<li>Corregiu la norma de lots CUDA sota desbordament d'AMP a <code>inf</code> (#196125)</li>
+<li>Solucioneu un bloqueig quan una devolució de trucada d'inici mandrosa, com ara <code>torch.cuda.manual_seed</code>, torna a entrar a la inicialització mandrosa de CUDA (#182948)</li>
+<li>Corregiu les afirmacions del costat del dispositiu a les compilacions CUDA 13 que fallaven amb <code>CUDA error: invalid argument</code> en lloc d'informar de l'afirmació (#195899)</li>
+<li>Corregiu errors d'anotació de gràfics CUDA: <code>mark_stream</code> mutant el dictat de la persona que truca (#194851), anotacions filtrades (#198418), anotacions enrere que falten amb el backend CUPTI (#194853) i <code>get_graph_data()</code> fallant als nodes d'operació de memòria per lots (#193091)</li>
+<li>Arreglar els gràfics <code>torch.cuda.make_graphed_callables</code> que es recollien escombraries durant una captura no relacionada (#195397)</li>
+<li>Arregleu <code>torch.cuda.empty_cache()</code> que desmapejava els segments ampliables en un altre dispositiu sense sincronitzar-lo (núm. 197159) i els segments ampliables importats per IPC reservant cadascun aproximadament 9/8 de la memòria del dispositiu (núm. 198129)</li>
+<li>Recuperació d'una entrada de memòria cau del nucli de JITerator danyada o truncada recompilant el nucli (#186346)</li>
+<li>Corregiu un accés il·legal a la memòria a CUDA <code>embedding_bag</code> cap enrere amb <code>per_sample_weights</code> afegint els límits de l'índex, comproveu que els nuclis avançats ja tenen (#193408)</li>
+<li>Tornar a la implementació ATen del producte extern <code>bmm</code> quan el controlador Triton no es pot configurar, en lloc de fallar (#197695)</li>
+</ul>
+<h2>cuDNN</h2>
+<ul>
+<li>Arregleu <code>scaled_dot_product_attention</code> amb el backend cuDNN que retorna gradients de consulta NaN a Hopper (H100/H200) per a una atenció no causal quan la longitud de la seqüència de clau/valor és de 64 mòdul 128 i la generació corrupta silenciosament a B200 per a models amb menys de 8 capçals de clau/valor; les rodes ara s'envien cuDNN 9.26, i amb versions anteriors de cuDNN, les formes de tremuja afectades tornen a un altre backend (#196861, #195492)</li>
+</ul>
+<h2>CPU (x86)</h2>
+<ul>
+<li>Corregiu la conversió vectoritzada de <code>double</code> a <code>int64</code> a les CPU AVX2, que només era exacta dins de +/-2^51 i arrodonida a l'enter més proper en lloc de truncar cap a zero; ara es trunca cap a zero a tot el rang <code>int64</code> com altres conjunts d'instruccions de la CPU. Corregiu també la conversió vectoritzada de <code>int64</code> a <code>double</code> que retorna <code>-0.0</code> per a <code>0</code> quan el mode d'arrodoniment és arrodonit cap a negatiu (#196614, #196607)</li>
+</ul>
+<h2>CPU (AArch64)</h2>
+<ul>
+<li>Arregleu les conversions contigües de float32, float16 i bfloat16 a <code>uint8</code> de valors fora de rang (per exemple <code>Tensor.byte()</code> a <code>-1</code>) a les CPU Arm que es saturen a <code>0</code> en comptes d'embolicar-se a <code>255</code> com a entrades onstrided i 1054ZZ com a x9666666 #198744)</li>
+<li>Corregiu <code>torch.compile</code> de matmul quantificat dinàmicament de 4 bits a les CPU Arm sense l'extensió de producte de punts (#197518)</li>
+</ul>
+<h2>MPS</h2>
+<ul>
+<li>Corregiu els errors i els resultats incorrectes a MPS <code>linalg.svd</code>, <code>linalg.lstsq</code> i <code>linalg.solve</code> (#195949, #196128, #195872, #196139, #199063, #199694, #199031)</li>
+<li>Corregiu <code>torch.compile</code> a MPS: índexs <code>argmax</code>/<code>argmin</code> incorrectes, errors de pas cap enrere conv <code>channels_last</code> i un avís enganyós &quot;No hi ha prou SM&quot; (#199134, #199132, #174241, #192375)</li>
+<li>Augmenteu els errors en lloc d'avortar el procés en MPS per a entrades de tipus d mixt (<code>batch_norm</code>, <code>mse_loss</code>, <code>addr</code>, ...), <code>linear</code> de pes 1-D cap enrere, <code>BCELoss</code> buit i errors dins dels blocs de despatx (#19898730, #, #19898730 #187989, #196204, #196893)</li>
+<li>Corregiu els resultats incorrectes silenciosos per a tensors MPS grans a <code>torch.cat</code>, <code>arange</code>/<code>linspace</code>, <code>nll_loss</code>, encoixinat i agrupació, i corregeix els avortaments de <code>histogram</code> i els recomptes fora de rang (#189965, #198593, #198596, #1987596, #1987596, #1987595). #196985, #194460, #195714, #198416)</li>
+<li>Propaga NaN/Inf a MPS <code>addmm</code>/<code>addbmm</code>/<code>baddbmm</code> amb <code>beta=0</code> i <code>add</code>/<code>sub</code> amb <code>alpha=0</code> (#193850, #194474, #196661)</li>
+<li>Arregleu MPS <code>pow</code> amb exponents enters i complexos <code>std</code>/<code>var</code>, <code>pow</code> i operacions lògiques (#195585, #195344, #195592)</li>
+<li>Corregiu els resultats incorrectes de MPS en grans reduccions de <code>var</code>/<code>std</code>, <code>softplus</code>, <code>lerp</code> permutats amb un pes escalar, <code>rand</code> colpejant el seu límit superior, bfloat16 <code>nextafter</code> i <code>expm1</code>90, #10904 #196662, #197081, #193897, #198771)</li>
+<li>Corregiu la forma de sortida MPS <code>scaled_dot_product_attention</code> amb atenuació de lots/capçal d'emissió i <code>scatter_add_</code>/<code>index_add_</code> a les visualitzacions desplaçades <code>bool</code> (#189631, #195081)</li>
+<li>Augmenteu errors per errors de memòria intermèdia d'ordres MPS (com ara sense memòria) i còpies MPS a CPU a <code>float64</code> en lloc de retornar sortides incorrectes (#198883, #197722)</li>
+<li>Arregleu els bloquejos i els bloquejos quan s'executen operacions MPS des de diversos fils i es bloqueja a l'esdeveniment MPS <code>elapsed_time()</code> (#167541, #197836, #196395)</li>
+<li>Corregiu l'exportació DLPack de tensors MPS en rodanxes, errors de validació de la capa de depuració de metall i <code>active_bytes</code> a les estadístiques de memòria MPS (#182924, #199452, #193838)</li>
+<li>Corregiu <code>torch.linalg.svd</code> que retornava <code>U</code>/<code>Vh</code> no ortonormal amb <code>full_matrices=True</code>, resultats inexactes per a entrades molt petites o grans i zero <code>pinv</code>/<code>lstsq</code> per a valors singulars petits (#200536, #2007764, #2007769)</li>
+<li>Corregiu la divisió complexa (i la complexa <code>linalg.solve</code>, <code>solve_triangular</code>, <code>det</code>) que retornava NaN o 0 per a magnituds extremes, i la complexa <code>pow</code> retornava 0 per cada base zero (#200765, #200564)</li>
+<li>Arregleu <code>var</code>/<code>std</code> que retornava 0 en lloc de NaN per a les entrades NaN/Inf, <code>float16</code> <code>addmm</code> desbordant a <code>inf</code> amb <code>beta=0</code> i <code>grouped_mm</code> acceptant silenciosament tipus dd no coincidents (#52, #5707076) #200659)</li>
+<li>Arreglar <code>torch.compile</code> truncant constants <code>int64</code> a 32 bits (#201060)</li>
+</ul>
+<h2>ROCm</h2>
+<ul>
+<li>Arregleu l'atenció de flaix i de memòria eficient a les entrades buides; ara tornen sortides buides com CUDA (#195812, #195813, #196723, #198022)</li>
+<li>Corregiu l'abandonament de l'atenció del flaix de CK que retornava una llavor/offset incorrecta a l'autograd quan la GPU està ocupada (#197563)</li>
+<li>Corregiu resultats SDPA incorrectes a gfx11 amb AOTriton 0.11 i posteriors (#194280)</li>
+<li>Solucioneu els errors de llançament en entrades grans a <code>pdist</code>/<code>cdist</code> (núm. 188006) i al nucli del producte extern BMM (núm. 194131)</li>
+<li>Corregiu els GEMM FP8 que fallaven amb <code>HIPBLAS_STATUS_INTERNAL_ERROR</code> a ROCm 7.14 (#197201)</li>
+<li>Arregleu els bloquejos i els bloquejos quan una passada cap enrere capturada crea un mànec hipBLASLt durant la captura de gràfics CUDA (#196399)</li>
+<li>Corregiu l'acumulació atòmica incorrecta de l'inductor BF16, p. <code>index_put_</code> amb índexs repetits, a gfx11/gfx12 (#198199)</li>
+<li>Corregiu l'ordre de sortida no determinista de <code>torch.topk</code> en llesques de més de 256 elements (#199425)</li>
+<li>Arregleu <code>F.batch_norm</code> a les entrades de DTensor fragmentades (#197160)</li>
+<li>Corregiu els arguments <code>std::max</code>/<code>std::min</code> de 64 bits i sense signar que reduïa hipify a <code>int</code> (#199444)</li>
+<li>Corregiu les extensions JIT C++ que fallaven amb <code>hipblas/hipblas.h: No such file or directory</code> amb ROCm de TheRock pip wheels (núm. 196503)</li>
+<li>Impedeix que RCCL 2.28+ imprimeixi un avís d'abandonament a tots els conjunts (#197534, #199124)</li>
+<li>Corregiu índexs incorrectes poc freqüents de <code>argmax</code>, <code>argmin</code>, <code>max</code> i <code>min</code> per a grans reduccions a ROCm (#193291)</li>
+</ul>
+<h2>XPU</h2>
+<ul>
+<li>Corregiu els resultats enrere de <code>conv1d</code> incorrectes a XPU per a alguns dissenys de mida única, causats per la detecció del format de memòria abans de la vista de 3D a 4D utilitzada per la ruta oneDNN (#194328)</li>
+<li>Corregiu la precisió de la norma del lot, <code>fft</code>/<code>ifft</code> en lots buits, <code>norm</code> reduccions globals i <code>sampled_addmm</code> de mitja precisió a XPU (#193929)</li>
+<li>Corregiu la pèrdua de precisió a <code>addmm</code> i <code>baddbmm</code> per a bf16/fp16 amb <code>alpha</code>/<code>beta</code> no trivial a XPU, que ara s'acumulen a fp32 com ho fan CPU i CUDA (#174864)</li>
+<li>Solucioneu la memòria lliure amb informes insuficients de <code>torch.xpu.mem_get_info</code> a les GPU Xe2 i posteriors (#195987)</li>
+<li>Corregiu els índexs de dispositius XPU que no coincideixen amb l'ordre de SYCL a les plataformes que enumeren una GPU integrada abans que les discretes (#198336)</li>
+<li>Corregiu oneDNN SDPA amb l'atenció de consultes agrupades i una emissió de màscara a la dimensió del cap (#194973)</li>
+<li>Arreglar <code>torch.xpu.Event.record()</code> posant en cua dues ordres en el primer ús, que podria deixar l'esdeveniment sense dades de perfil i fallar intermitentment l'ajust automàtic de l'inductor (#194609)</li>
+<li>Solucioneu els errors &quot;Un esdeveniment no es pot posar a la cua per senyalitzar o esperar darrere d'una ordre que no està en cua al backend&quot; amb oneCCL a Intel® Arc™ B-Series Graphics, limitant els esdeveniments reutilitzables al cas IPC (núm. 197396)</li>
+<li>Corregiu <code>_safe_softmax</code> posant a zero les files que contenen NaN a XPU (#195708)</li>
+<li>Corregiu els resultats incorrectes de <code>_weight_int4pack_mm</code> a XPU (#195708)</li>
+<li>Corregiu el comportament no definit amb entrades NaN a <code>topk</code>, una afirmació falsa de <code>group_reduce</code> i desajustos de tipus d'observador de mitjana mòbil/quantificació falsa a XPU (#194185)</li>
+<li>Arregleu un avortament a l'atenció del flaix XPU cap enrere amb un lot buit i retorneu els gradients d'entrada contigus de BSHD des de l'atenció eficient XPU cap enrere (#198200)</li>
+<li>Arregla el <code>weight_norm</code> que es quedava sense memòria per a les entrades 1-D a XPU i una cursa de metadades d'amfitrió a dispositiu a <code>_transform_bias_rescale_qkv</code> imbricat (#200289)</li>
+<li>Corregiu la reutilització del flux RNG per a tensors grans a XPU (núm. 200289)</li>
+<li>Corregiu l'inductor tractant tots els nuclis XPU que utilitzin la memòria scratch com a registres de vessament (#197061)</li>
+</ul>
+<h2>Frontend complex</h2>
+<ul>
+<li>Arreglar <code>F.dropout</code> augmentant <code>NotImplementedError</code> per a entrades complexes (#195373)</li>
+</ul>
+<h2>JIT</h2>
+<ul>
+<li>Arreglar les anotacions de classe <code>torch.jit.Attribute</code> i <code>nn.Module</code> que es perdien a Python 3.14; això requereix <code>typing-extensions&gt;=4.13</code> (#195201, #199074)</li>
+<li>Corregiu l'agrupació constant que fusiona <code>0.0</code> amb <code>-0.0</code> (#192605)</li>
+<li>Corregiu les operacions que falten <code>torch.jit.export_opnames</code> dins dels subgrafs <code>torch.jit.fork</code> (#197333)</li>
+</ul>
+<h2>Mòbil</h2>
+<ul>
+<li>Arreglar una cursa al desmuntatge de <code>CPUCachingAllocator</code> (#196759)</li>
+</ul>
+<h2>Frontend escàs</h2>
+<ul>
+<li>Corregiu les trucades simultànies de <code>torch.load</code> que interfereixen en la validació del tensor escàs (#194751)</li>
+<li>Corregiu valors incorrectes de <code>add</code> comprimit escàs amb <code>out=</code> i ROCm COO <code>coalesce</code> (#197564, #199484)</li>
+<li>Corregiu la conversió de màscara de bits semiestructurada en dispositius que no són CUDA (#193943)</li>
+</ul>
+<h2>torch.func</h2>
+<ul>
+<li>Arregleu <code>torch.vmap</code> que tornava al bucle lent durant diverses operacions de pèrdua i <code>addr</code> sota <code>python -O</code> (#192859)</li>
+</ul>
+<h1>Rendiment</h1>
+<h2>Python Frontend</h2>
+<ul>
+<li>Reduïu la sobrecàrrega de <code>TensorIterator</code> i la contenció de refcount dtype sota fil lliure (#194422, #194371)</li>
+</ul>
+<h2>torxa.nn</h2>
+<ul>
+<li>Accelera <code>nn.Module.__call__</code> un 15% aproximadament (#196236)</li>
+<li>Afegiu un darrer nucli de canals CUDA <code>GroupNorm</code> (#191945)</li>
+<li>Acelereu RMSNorm cap enrere fins a 2 vegades en sm12x i <code>linear_cross_entropy</code> en trossos un 6-10% (#192400, #196134)</li>
+</ul>
+<h2>Distribuït (c10d)</h2>
+<ul>
+<li>Accelera <code>all_gather_object</code> (#196185)</li>
+<li>Comparteix la connexió <code>Store</code> dels pares entre els grups secundaris <code>split_group</code> (#196665)</li>
+<li>Utilitzeu la barrera de multidifusió NVLS (multimem) per a la memòria simètrica CUDA quan hi ha disponible una assignació de multidifusió (#192861)</li>
+</ul>
+<h2>DistributedDataParallel (DDP)</h2>
+<ul>
+<li>Còpia de lots de DDP a <code>.grad</code> amb <code>batched_grad_copy=True</code> (#190524)</li>
+</ul>
+<h2>FSDP2 distribuït</h2>
+<ul>
+<li>Redueix la memòria de gradient de reducció de dispersió per a grups de fragments de mida 1 i gradients de baixa precisió (#196348, #198668)</li>
+</ul>
+<h2>Canalització distribuïda</h2>
+<ul>
+<li>Redueix la memòria màxima i millora la superposició mitjançant buffers de recepció mandrosos i noves opcions <code>defer_reduce_grad_wait</code>/<code>unshard_lookahead</code> (#196463, #196963, #196725, #196706)</li>
+</ul>
+<h2>Frontend d'àlgebra lineal</h2>
+<ul>
+<li>Afegiu un nucli de LU per lots CUDA integrat que coincideixi amb MAGMA i milloreu la selecció de fons de LU sense pivotar (#190329, #193004)</li>
+</ul>
+<h2>FX</h2>
+<ul>
+<li>Reduïu el temps de compilació al seguiment de procedència FX <code>from_node</code> (#193051)</li>
+<li>Accelera el divisor de l'accelerador FX en gràfics grans (#198519, #198654)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Reduïu la sobrecàrrega per trucada del codi compilat i d'ajudants com <code>assert_size_stride</code> (#190623, #195951, #198019, #196771, #197451, #197733)</li>
+<li>Reduïu el temps de compilació: ajorneu el GC gen-2 durant la compilació (4,2 segons en un model; vegeu <code>gc_gen2_threshold_during_compile</code>), ometeu els gràfics buits (ja no es demanen backends personalitzats per a aquests gràfics) i accelereu les funcions grans (#193289, #193157, #195622)</li>
+</ul>
+<h2>Inductor</h2>
+<ul>
+<li>Reduïu el temps de compilació mitjançant l'emmagatzematge en memòria cau a la cerca de fusió i el codegen, hashing fonts en segon pla i compilant punts de referència del nucli combinat en paral·lel (#186319, #192817, #192820, #194010, #194011, #198747, #198881, #198)</li>
+<li>Permet la fusió de reducció d'ordre de barreja per a més formes, accelerant RMSNorm cap enrere (#186370, #188660)</li>
+<li>Redueix la sobrecàrrega de trucades del nucli <code>cpp_wrapper</code> en un 40-50% (#192287)</li>
+<li>Millora el rendiment de la CPU FlexAttention BF16 en un 6-29% (#191780)</li>
+<li>Utilitzeu fitxes de reducció més grans a GB300, duplicant aproximadament l'ús de l'ample de banda HBM (#193774)</li>
+<li>Afegiu configuracions cap enrere gfx950 FlexAttention (1.8-2.3x més ràpid) (#194151)</li>
+<li>Millora el rendiment de descodificació de NVGEMM NVFP4 a Blackwell i amplia els seus candidats a l'autotuning (#194651, #194652, #197485, #195539, #198293)</li>
+<li>Calcula només un triangle per a BF16 <code>X @ X.T</code> gran a SM100 (#194177, #194178)</li>
+<li>Accelereu la cubeta col·lectiva, inclòs un encoixinat desigual de reducció de dispersió fins a 9 vegades més ràpid (#196647, #196621, #195616)</li>
+<li>Simplifica les cadenes <code>slice_scatter</code> per reduir el càlcul i la memòria màxima (#192136, #195608, #195631)</li>
+<li>Arregleu la paral·lelització de la CPU OpenMP passant als bucles de reducció interior sota congelació i recupereu una regressió de reducció interna de XPU (#190928, #190986)</li>
+<li>Fusiona les còpies <code>torch.cat</code>/<code>torch.stack</code> a cada nucli per a formes dinàmiques (#198294)</li>
+<li>Habilita la fusió de reducció imbricada de manera predeterminada (<code>TORCHINDUCTOR_NESTED_REDUCTION=0</code> la desactiva), fusionant patrons com RMSNorm seguit de la quantificació MXFP8/NVFP4 en un sol nucli (#190594, #190595, #191974, #193598, #196332, #19633, #196333, #190595)</li>
+</ul>
+<h2>Inductor anticipat (AOTI)</h2>
+<ul>
+<li>Paral·lelitzeu les còpies de posada en escena de l'amfitrió fixades quan es carreguen constants CUDA (#195257)</li>
+</ul>
+<h2>AOTDispatcher</h2>
+<ul>
+<li>Accelera el particionador de tall mínim, reduint el temps de compilació en fred en un 5% aproximadament (#197724)</li>
+</ul>
+<h2>Composabilitat</h2>
+<ul>
+<li>Accelera les visites de la memòria cau de visualització de FakeTensor (#192821)</li>
+<li>Redueix el temps de compilació a <code>ShapeEnv</code> (#193219, #193161, #195623)</li>
+</ul>
+<h2>Quantització</h2>
+<ul>
+<li>Accelera AArch64 QNNPACK lineal de lots petits 2-4x (núm. 193595)</li>
+</ul>
+<h2>Foreach</h2>
+<ul>
+<li>Redueix la memòria scratch <code>_foreach_norm</code>/<code>max</code> CUDA (#190549)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Eviteu la sincronització CPU-GPU quan assigneu escalars mitjançant la indexació a CUDA, p. <code>x[mask] = 1.0</code> (#189303, #188330, #198811)</li>
+<li>Acelereu CUDA <code>upsample_linear1d</code> de 5 a 25 vegades per a sortides petites (#180885), agrupació cap enrere (#191086, #195119, #196156), còpies de conversió dtype (#195542, #198723), còpies de transposició 2D (#101 i 94ZZ) (#195303, #198565)</li>
+<li><code>torch.topk</code> a les rodes Linux CUDA 13 utilitza nuclis de selecció de radix compilats amb antelació a Hopper i Blackwell (mediana 2,16x a H100) (#190899)</li>
+<li>Corregiu una desacceleració de 10 a 30 vegades de <code>gather</code>, <code>index_select</code>, <code>x[idx]</code> i <code>scatter_add</code> en files de 16 o 32 bytes (#200995)</li>
+</ul>
+<h2>cuDNN</h2>
+<ul>
+<li>Preferiu el backend cuDNN per a SDPA a sm86/sm89 per obtenir un rendiment superior (#192799)</li>
+</ul>
+<h2>CPU (x86)</h2>
+<ul>
+<li>Arregleu la memòria cau d'enviament del nucli de la CPU que mai s'omple, la qual cosa feia que cada enviament a un nucli de la CPU repetia la selecció de capacitat de la CPU (#195328)</li>
+</ul>
+<h2>CPU (AArch64)</h2>
+<ul>
+<li>Optimitzeu la disposició del codi <code>libtorch</code> amb LLVM BOLT, utilitzant els perfils enviats al repositori. La nova opció de compilació <code>USE_LLVM_BOLT</code> està activada de manera predeterminada per a les compilacions Linux aarch64 CUDA quan es troba <code>llvm-bolt</code> 21 o més recent i <code>USE_PRIORITIZED_TEXT_FOR_LD</code> està habilitat, donant càrregues de treball fins a un 30% més ràpides en alguns casos i fins a un 3% més lentes en altres; configureu <code>USE_LLVM_BOLT=0</code> per desactivar-se a les compilacions d'origen (#186245)</li>
+<li>Utilitzeu la ruta nativa GEMV per a GEMM d'una sola columna (<code>n == 1</code>) BF16 a les CPU Arm Neoverse construïdes amb oneDNN ACL, per a una descodificació GPT-2 BF16 d'un sol fil aproximadament 5 vegades més ràpida a Graviton 4 i 5 (1,4x-2,7x amb 8-64 fils Graviton 541) (#19)</li>
+<li>Envia matmuls FP16 no contigus als nuclis oneDNN ACL GEMM en lloc de la implementació de referència a AArch64 (#198498)</li>
+</ul>
+<h2>MPS</h2>
+<ul>
+<li>Moveu més operacions MPS (<code>softmax</code>, <code>nll_loss</code>, encoixinat, <code>where</code>, ...) a nuclis metàl·lics natius, reduint la sobrecàrrega de llançament i el creixement de la memòria del controlador amb formes variables (#196071, #195441, #195153, #195368, #195368, #1938, #195368, #19368, #195441 #198688, #198497, #196924, #189548, #199687, #198878)</li>
+<li>Accelera les reduccions de MPS, àlgebra lineal, GEMV, convolucions, <code>histc</code>, emplenament emmascarat, abandonament i ordenació (#198494, #198611, #198635, #197397, #198646, #199278, #1987286, #198721, #198611, #198635, #197397, #198646, #199278, #1987286, #198721, #196900, #195944, #198732, #195950, #193623, #193167, #192164, #196016, #195020, #195011, #198960, #196922)</li>
+<li>Accelereu <code>softmax</code> en un dim no interior i <code>relu</code>, <code>clamp_min</code>, <code>leaky_relu</code> i altres operacions unàries d'argument escalar en vistes a passos de fila (#199758, #199933)</li>
+</ul>
+<h2>XPU</h2>
+<ul>
+<li>Accelera l'entrenament SDPA a XPU alineant el patró SDPA del gràfic oneDNN amb oneDNN v3.13 i integrant el seu suport GQA i abandonament (#195419)</li>
+<li>Fusioneu el <code>GroupNorm</code> cap endavant en un sol nucli i accelereu el <code>cat</code> contigu amb botigues vectoritzades a XPU (#194842)</li>
+<li>Eviteu el vessament de registres en nuclis d'elements mixtos fp32/bf16/fp16 a XPU afegint càrregues de càsting de tipus vectoritzades (#194185)</li>
+<li>Accelereu <code>col2im</code> a XPU substituint la mida del grup de treball codificat en dur (#198720)</li>
+<li>Reduïu la sobrecàrrega de oneMKL LAPACK a XPU retallant la inicialització del bloc de notes, les sincronitzacions de l'amfitrió i la reassignació (#193110)</li>
+</ul>
+<h2>JIT</h2>
+<ul>
+<li>Accelera <code>torch.jit.load</code> i preoptimització de gràfics (#194035, #193107, #193250, #194009)</li>
+</ul>
+<h1>Documentació</h1>
+<h2>Python Frontend</h2>
+<ul>
+<li>Documenteu el comportament no definit dels tensors bool que contenen bytes diferents de 0/1 i aclareu l'argument <code>index</code> de <code>Tensor.index_add_</code> (#199012, #193403)</li>
+</ul>
+<h2>torxa.nn</h2>
+<ul>
+<li>Corregiu el fragment de document <code>linear_cross_entropy</code> i l'exemple <code>nn.RNN</code> i documenteu el biaix amb objectius de probabilitat (#198941, #188433, #173888)</li>
+</ul>
+<h2>Autograd</h2>
+<ul>
+<li>Documenteu que els gradients enrere personalitzats de <code>Function</code>/op poden tenir passos arbitraris i que l'ordre de <code>unpack_hook</code> no està especificat (#195210, #198016)</li>
+<li>Apunteu els documents de <code>torch.utils.checkpoint</code> a <code>torch_remat</code> i deixeu anar l'avís d'error obsolet &quot;versió 2.9&quot; de <code>use_reentrant</code> (#193998, #193720)</li>
+<li>Corregiu la representació matemàtica a la pàgina de mecànica d'autograd (#192562)</li>
+</ul>
+<h2>Distribuït</h2>
+<ul>
+<li>Documenteu els enllaços NVSHMEM restants (#193449)</li>
+</ul>
+<h2>Distribuït (c10d)</h2>
+<ul>
+<li>Afegiu un tutorial per al servidor de depuració distribuït (#178800)</li>
+<li>Documenteu <code>Backend.Options</code> i solucioneu els documents <code>irecv</code> i NCCL env var (#196123, #189623, #194701)</li>
+</ul>
+<h2>FSDP2 distribuït</h2>
+<ul>
+<li>Documentar els límits de mutació dels paràmetres de <code>fully_shard</code> (#198826)</li>
+</ul>
+<h2>Torx Elastic</h2>
+<ul>
+<li>Corregiu l'exemple <code>EtcdServer</code> i la cadena de documents <code>Worker</code> (#198238, #199255)</li>
+</ul>
+<h2>Perfilador</h2>
+<ul>
+<li>Corregiu l'exemple <code>toggle_collection_dynamic</code> (#190369)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Elimina les referències a la configuració obsoleta <code>dynamic_shapes</code> (#198707)</li>
+<li>Corregiu l'exemple de configuració de PGO als documents de formes dinàmiques (#191027)</li>
+<li>Documenteu més opcions de <code>torch._logging.set_logs</code> (#188138)</li>
+</ul>
+<h2>Inductor</h2>
+<ul>
+<li>Documenteu el requisit FlexAttention <code>ROWS_GUARANTEED_SAFE</code> (#194154)</li>
+</ul>
+<h2>Foreach</h2>
+<ul>
+<li>Corregiu els talons de tipus foreach in situ per tornar la llista d'entrada (#193466)</li>
+</ul>
+<h2>Enginyeria de llançament</h2>
+<ul>
+<li>Arregleu les pàgines del mòdul de classificació de la cerca de documents a sobre dels símbols API que documenten i mostren resultats duplicats (#195042)</li>
+<li>Enllaceu la referència de la variable d'entorn de compilació de <code>README.md</code> i <code>CONTRIBUTING.md</code> i arregleu les instruccions de compilació obsoletes allà (#193617)</li>
+<li>Documenteu el problema i el flux de treball de la sol·licitud d'extracció a <code>CONTRIBUTING.md</code> i afegiu una guia de manteniment als documents de la comunitat (#198527)</li>
+</ul>
+<h2>MPS</h2>
+<ul>
+<li>Nota MPS no té suport <code>float64</code> (#193545)</li>
+</ul>
+<h2>ROCm</h2>
+<ul>
+<li>Documenteu els dissenys SDPA gfx1151, l'emmagatzematge hipFile GPUDirect i els problemes de precisió matmul MI300 (#190771, #195478, #190736)</li>
+</ul>
+<h1>Seguretat</h1>
+<h2>Python Frontend</h2>
+<ul>
+<li>Arreglar <code>torch.load(weights_only=True)</code> exposant objectes amb suport pybind11 no inicialitzats (com ara ubicacions de DTensor) quan un punt de control utilitza el codi operatiu <code>NEWOBJ</code> sense un <code>BUILD</code> coincident; ara aquests punts de control es rebutgen com a corruptes o maliciosos (#194647)</li>
+<li>Arreglar un desbordament del buffer de pila a <code>torch_shm_manager</code> (libshm) quan el camí del sòcol Unix és massa llarg (per exemple, un <code>TMPDIR</code> llarg); ara genera un error (#195183)</li>
+<li>Després de <code>import torch.distributed</code>, <code>torch.load(weights_only=True)</code> i <code>get_unsafe_globals_in_checkpoint</code> ja no tracten les excepcions integrades com a globals segurs (una llista de permetre a tot el procés s'ha afegit a 2.14) i ja no es carreguen les trucades anul·lades <code>append</code>/<code>extend</code> a les subclasses <code>list</code> de la llista permesa. Els punts de control amb excepcions en vinagre ara necessiten <code>torch.serialization.add_safe_globals</code>; els col·lectius d'objectes no canvien (#200956)</li>
+</ul>
+<h1>Desenvolupadors</h1>
+<h2>Distribuït (c10d)</h2>
+<ul>
+<li>Feu que <code>FakeProcessGroup</code> sigui compatible amb <code>all_to_all_single</code> amb qualsevol mida i afegiu una opció <code>simulate_uniform_ranks</code> (#193985, #194545)</li>
+<li>Corregiu un error de compilació de clang i afegiu <code>amd_smi</code> com a dependència de compilació ROCm 7.14+ (#194104, #192520)</li>
+<li>Afegiu el privat <code>torch.distributed._functional_collectives.wait_tensors</code>, que espera a totes les sortides d'un col·lectiu funcional de múltiples sortides alhora; <code>torch.compile</code> l'utilitza per a col·lectius fusionats i <code>batch_isend_irecv</code> (#193892)</li>
+</ul>
+<h2>Perfilador</h2>
+<ul>
+<li>La font Kineto ara viu a <code>third_party/kineto</code> en lloc d'un submòdul git (#198648)</li>
+<li>Traieu els arguments ignorats <code>profiler_metrics</code> i <code>profiler_measure_per_kernel</code> <code>_ExperimentalConfig</code> (ara un <code>TypeError</code>) i obsoleu l'opció <code>adjust_profiler_step</code> no operativa (#198262, #193042)</li>
+</ul>
+<h2>FX</h2>
+<ul>
+<li>Corregiu les anotacions de tipus a <code>Tracer(autowrap_modules=...)</code> i <code>CodeGen.process_inputs</code> (#195467, #188287)</li>
+</ul>
+<h2>Inductor</h2>
+<ul>
+<li>Afegiu punts d'extensió <code>DeviceInterface</code> i <code>DeviceOpOverrides</code> per a backends de l'accelerador fora de l'arbre (#190326, #190614, #192896, #193908, #190615)</li>
+<li>Afegiu suport declaratiu <code>implies</code> a l'inductor/Dynamo <code>Config</code> (#196663)</li>
+</ul>
+<h2>Inductor anticipat (AOTI)</h2>
+<ul>
+<li>Afegiu <code>DeviceOpOverrides.aten_device_type()</code> perquè els backend proporcionin el seu tipus de dispositiu ATen al codegen AOTInductor C++ (#193904)</li>
+</ul>
+<h2>C++ Frontend</h2>
+<ul>
+<li>Els iteradors <code>c10::List</code> satisfan <code>std::random_access_iterator</code> i <code>List&lt;T&gt;::emplace</code> ara construeix un <code>T</code> (#196002)</li>
+</ul>
+<h2>Experiència de desenvolupador</h2>
+<ul>
+<li>Afegiu <code>spin test</code> per executar <code>pytest</code> o <code>test/run_test.py</code> com CI (#198649)</li>
+</ul>
+<h2>Creació de front-end</h2>
+<ul>
+<li>Afegiu una opció de compilació <code>USE_CMAKE_INSTRUMENTATION=1</code> activada per recopilar mètriques de compilació (CMake &gt;= 4.3) (#189455)</li>
+<li>Desactiveu <code>USE_FLASH_ATTENTION</code> automàticament quan cap arquitectura CUDA objectiu sigui sm80 o més recent (#194502)</li>
+<li>Corregiu el mal escrit <code>CUDA_LIMIT_GPU_ARCHITECTURE</code> a la detecció automàtica d'arquitectura CUDA (#195695)</li>
+<li>Honor <code>USE_MIMALLOC=OFF</code> a Windows i AArch64 (#199064)</li>
+<li>Arregleu la compilació de FlashAttention CUDA a Windows amb MSVC en mode C++20 (#197382)</li>
+</ul>
+<h2>Enginyeria de llançament</h2>
+<ul>
+<li>Moveu els scripts de compilació de la roda de CD a <code>.ci/wheel/</code> (<code>.ci/manywheel/</code> a <code>.ci/wheel/linux/</code>, <code>.ci/macwheel/</code> a <code>.ci/wheel/mac/</code> i la canalització de Windows a <code>.ci/wheel/windows/</code>) i compartiu un pin de compilació <code>numpy</code> (#189275)</li>
+<li>Afegiu una etapa d'AOT nativa a les compilacions de CUDA que exporta els nuclis CuTeDSL i Triton amb antelació i els incrusta a <code>libtorch_cuda</code>. L'etapa es salta a si mateixa quan no s'aplica (per exemple, CUDA més antiga de 13 o cap arquitectura GPU compatible), però una vegada que decideix exportar, falta un <code>nvidia-cutlass-dsl</code> (o Triton, instal·lable amb <code>scripts/install_triton_wheel.sh</code>) és un error dur; configura <code>TORCH_NATIVE_AOT=0</code> perquè salti l'escenari (#194243, #196747, #196507)</li>
+<li>Corregiu les comprovacions de senyalització del compilador CMake C i C++ que comparteixen una variable de memòria cau, de manera que un resultat per a un llenguatge es podria reutilitzar per a l'altre; les variables <code>HAS_&lt;FLAG&gt;</code> generades ara tenen el prefix <code>HAS_C</code> i <code>HAS_CXX</code> (#197614)</li>
+<li>Afegiu un prefix de títol de PR persistent <code>[no-ci]</code> que omet els treballs de compilació, prova i pelussa, i feu que <code>@pytorchbot merge -i</code> ignori els errors actuals a cada PR d'una pila ghstack (#196534, #197143)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Actualitzeu el paquet CUTLASS a v4.8.0 i els operadors CUTLASS a v0.3.0 (#198179)</li>
+</ul>
+<h2>CPU (AArch64)</h2>
+<ul>
+<li>Afegiu la definició de compilació <code>AT_VEC_CUSTOM_MATH</code>, que amaga les funcions matemàtiques vectoritzades integrades a les compilacions AVX2, AVX512, NEON i SVE256 perquè es pugui connectar una biblioteca de matemàtiques vectoritzada que no sigui SLEEF (#197419)</li>
+</ul>
+<h2>MPS</h2>
+<ul>
+<li>Arregla l'edifici amb clang 16 i Apple clang 15 (#199115)</li>
+<li>Arregleu l'edifici amb una cadena d'eines Metal 4 contra els macOS SDK més antics i els avisos d'abandonament amb el macOS 27 SDK (#196104, #197200)</li>
+<li>Els mètodes <code>at::mps::MPSProfiler</code> <code>begin*</code>/<code>end*</code> prenen el <code>MPSStream*</code>; Les sobrecàrregues de <code>begin*</code> sense flux estan obsoletes (#192525, #193611)</li>
+<li>Corregiu les compilacions de macOS que fallaven als SDK que no tenen els API de tensor cooperatiu Metal 4 (núm. 195302)</li>
+<li>Arregleu els ombrejats metàl·lics incrustats obsolets a les compilacions incrementals de macOS (#196202)</li>
+<li>Corregiu l'ombrador MPS inclòs a les instal·lacions editables (#195295)</li>
+</ul>
+<h2>ROCm</h2>
+<ul>
+<li><code>torch.utils.cpp_extension.ROCM_VERSION</code> ara utilitza la versió ROCm SDK en lloc de la versió d'execució HIP, i <code>collect_env</code> informa de totes dues (#194985, #193602)</li>
+</ul>
+<h2>XPU</h2>
+<ul>
+<li>Creeu XPU amb compilació SYCL pura i admet Clang com a compilador amfitrió; exposar <code>USE_SYCLTLA</code> i habilitar oneMKL escàs al sistema de compilació (#194185, #198720, #196387, #198200)</li>
+<li>Actualitza oneDNN a v3.13 (#196712)</li>
+</ul>
+<h2>Cafè2</h2>
+<ul>
+<li>Corregiu les compilacions d'origen amb CUDA 13.3 (#194659)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/pytorch/pytorch">pytorch/pytorch</a> · <code>v2.15.0</code> · 2026-10-28 · <a href="https://github.com/pytorch/pytorch/releases/tag/v2.15.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/pytorch/2.14.1"> <span class="k">Anterior →</span> <span class="t">v2.14.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.15.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Python Frontend</a><a href="#" class="lv3">import torch ja no es pot tornar a executar en el mateix procés, inclòs mitjançant importlib.reload(torch) (#194654)</a><a href="#" class="lv3">Els tensors imbricats ja no estan a la llista permesa per a torch.load(..., weightsonly=True) (#194380)</a><a href="#" class="lv3">Els operadors trucats a través de torch.ops. i torch.C.dispatchcallboxed ara utilitzen la traducció d&#39;avís i excepcions de PyTorch en lloc de la de pybind11 (#193451)</a><a href="#" class>Autograd</a><a href="#" class="lv3">El punt de control d&#39;activació selectiva ara desa, en lloc de tornar a calcular, les sortides dels operadors amb un efecte ordenat tret que la política retorni CheckpointPolicy.MUSTRECOMPUTE (#196956)</a><a href="#" class>Distribuït (c10d)</a><a href="#" class="lv3">El backend nccl ara utilitza una implementació NCCL reescrita i netejada per defecte (#192281, #192895, #193237, #193241)</a><a href="#" class>Punts de control distribuïts</a><a href="#" class="lv3">Les metadades dels punts de control distribuïts ara registren els passos de tensor, de manera que els punts de control desats amb PyTorch 2.15 no es poden carregar per PyTorch 2.14 o anteriors (#194251)</a><a href="#" class>FSDP2 distribuït</a><a href="#" class="lv3">Amb MixedPrecisionPolicy(reducedtype=None), fullyshard ara acumula i redueix els gradients al graddtype del paràmetre (el seu tipus de d original per defecte) en comptes d&#39;a paramdtype (#194434)</a><a href="#" class>Canalització distribuïda</a><a href="#" class="lv3">torch.distributed.config.pipelineperdirectionp2p es canvia de nom a pipelineperedgep2p i ara fa servir un comunicador per límit de rang a rang dirigit (#196666)</a><a href="#" class>Perfilador</a><a href="#" class="lv3">Les traces de pila C++ ara es simbolitzen amb dladdr en comptes de addr2line per defecte (#195462)</a><a href="#" class="lv3">Les instantànies de memòria CUDA enregistren l&#39;etiqueta mallocWithAddress de l&#39;assignador en un camp internalmetadata nou en lloc d&#39;afegir-la a usermetadata (#193432)</a><a href="#" class="lv3">Elimina la propietat obsoleta FunctionEvent.metadatajson (#198265)</a><a href="#" class="lv3">Canvieu el nom del backend del perfilador de monitors CUPTI experimental a Cuspy, sense àlies per als noms antics (#195881)</a><a href="#" class>Dinamo</a><a href="#" class="lv3">Els operaris d&#39;ordre superior ara rebutgen la mutació d&#39;entrada i l&#39;àlies en els seus cossos tret que l&#39;operatiu s&#39;activi (#185738)</a><a href="#" class>Inductor</a><a href="#" class="lv3">torch.compiler.nestedcompileregion(options=...) ara només accepta una llista de pedaços de configuració de l&#39;inductor (#195864, #195865)</a><a href="#" class="lv3">torch.compiler.precompile és ara un mòdul en lloc d&#39;un anomenable; captura amb torch.compiler.precompile.capture(...) i torna a carregar amb torch.compiler.precompile.load(...) (#197993, #198135, #198213)</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0" aria-current="true"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/ca/releases/pytorch" class="mono rail-all"> Veure-ho tot 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

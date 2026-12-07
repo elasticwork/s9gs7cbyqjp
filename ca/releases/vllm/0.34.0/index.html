@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vllm v0.34.0 — STAGS NextStack</title><meta name="description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/vllm/0.34.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vllm v0.34.0 — STAGS NextStack"><meta property="og:description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta property="og:url" content="https://www.stags.cn/ca/releases/vllm/0.34.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/vllm/0.34.0/#article","headline":"vllm v0.34.0 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vllm-project/vllm"},"opinion":"高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/vllm/0.34.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vllm/vllm_v0.34.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vllm/0.34.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vllm/0.34.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vllm/0.34.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vllm/0.34.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vllm/0.34.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vllm/0.34.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vllm/0.34.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vllm/0.34.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vllm/0.34.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vllm/0.34.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vllm/0.34.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vllm/0.34.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vllm/0.34.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vllm/0.34.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vllm/0.34.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vllm/0.34.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vllm/0.34.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vllm/0.34.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vllm/0.34.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vllm/0.34.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vllm/0.34.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vllm/0.34.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vllm/0.34.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vllm/0.34.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vllm/0.34.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vllm/0.34.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vllm/0.34.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vllm/0.34.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vllm/0.34.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vllm/0.34.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vllm/0.34.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vllm/0.34.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vllm/0.34.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/vllm">vllm</a> </nav> <h1 class="detail-title"> <span class="p">vllm</span> v0.34.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>6507 paraules · 30 lectura mínima</span>  <span class="by-mode mode-analysis">Anàlisi STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Nov 16, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span class="k">Font</span>vllm-project/vllm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vllm/0.34.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/vllm/0.34.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANÀLISI DE ETAPAS</p> <div class="verdict-hd"> <h2 id="verdict-h">Veredicte d&#39;actualització</h2> <span class="verdict-level level-upgrade">Actualització recomanada</span> </div> <p class="verdict-text">高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等</p> <div class="verdict-row"> <span class="verdict-k">A qui li hauria de preocupar</span> <span class="verdict-tags"> <span class="tag">可扩展KV缓存</span><span class="tag">Model Runner V1移除</span><span class="tag">高并发</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Nota de risc</span> <span>移除 Model Runner V1 且默认启用可扩展 KV 缓存，注意 TPOT 代价</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>vllm v0.34.0</h1>
+<h1>v0.34.0</h1>
+<p><strong>1.061 compromisos de 412 col·laboradors (120 nous).</strong> Gràcies!</p>
+<h2>TL;DR</h2>
+<ul>
+<li><strong>10 models nous</strong> (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe i més!)</li>
+<li><strong>La memòria cau KV extensible està activada de manera predeterminada:</strong> vLLM dimensiona la memòria cau KV de la memòria realment lliure després de l'escalfament, de manera que la majoria dels models aconsegueixen una memòria cau més gran i més rendiment.</li>
+<li><strong>El model Runner V1 ha desaparegut.</strong> El model Runner V2 és ara l'únic corredor de GPU.</li>
+<li><strong>Grans acceleracions</strong> a Blackwell i MI355X: descodificació fins a 1.95× (Pas 5 a GB200), 1.6× rendiment (GLM-5.3-Flash), 1.24–1.40× TTFT de llarga indicació més ràpid (GLM-5.3).</li>
+<li><strong>Comprovació d'actualització:</strong> la mida del bloc per defecte és ara 64, les imatges ROCm 7.2 han desaparegut i cal <code>huggingface_hub &gt;= 2.0.0</code>. Consulteu <a href="#before-you-upgrade">Abans d'actualitzar</a>.</li>
+</ul>
+<h2>Abans d'actualitzar</h2>
+<blockquote>
+<p>[!IMPORTANT]
+Aquests canvis poden trencar les configuracions existents.
+| Canvi | Què fer | PR |
+|---|---|---|
+| S'ha eliminat el model Runner V1 | Elimina <code>VLLM_USE_V2_MODEL_RUNNER=0</code>; ara falla a l'inici. El port V1 connecta els processadors a <code>vllm.v1.worker.gpu.sample.logits_processor</code>. | #63373 |
+| <code>--block-size</code> per defecte és 64 (era 16) | Passeu <code>--block-size 16</code> per mantenir el comportament antic. ROCm paged attention encara utilitza 16. | #63231 |
+| Memòria cau KV extensible activada per defecte; El valor predeterminat de <code>gpu_memory_utilization</code> és 1.0 | Per mantenir la mida antiga, passa <code>--gpu-memory-utilization 0.9</code> o <code>--no-enable-extensible-kv-cache</code>. | #56492 |
+| ROCm 7.2 artefactes caigut | Utilitzeu les rodes i les imatges ROCm 10.0. <code>-rocm72</code> ja no es publica. | #61939 |
+| Cal <code>huggingface_hub &gt;= 2.0.0</code> | També requereix <code>tokenizers &gt;= 0.23.3</code> i <code>timm &gt;= 1.0.30</code>. | #64779 |
+| QuTLASS / <code>fp_quant</code> eliminat | Els punts de control <code>fp_quant</code> ja no es carreguen. | #65230 |
+| Marlin W4A8 eliminat | Utilitzeu <code>--quantization humming</code> amb <code>VLLM_HUMMING_INPUT_QUANT_CONFIG</code> en comptes de <code>VLLM_MARLIN_INPUT_DTYPE</code>. | #65542 |
+| Keye-VL i Keye-VL-1.5 eliminats | — | #64287 |
+Tots els canvis, obsoletes i nous valors predeterminats es mostren a <a href="#full-changelog">el changelog complet</a>.</p>
+</blockquote>
+<h2>Nous models</h2>
+<p>| Model | Notes | PR |
+|---|---|---|
+| <strong>Mistral Large 4</strong> | 1T total / 52B actius, FP8 i NVFP4. Funciona amb NVIDIA Blackwell/Hopper i AMD MI350. | #64534 |
+| MiniMax-M3.1-Flash | Nuclis Blackwell NVFP4 i ROCm, esborrany de DSpark | #64111 |
+| NVIDIA Nemotron-3.5-Transcribe | Model de veu 30B-A4B: xat d'àudio i <code>/v1/audio/transcriptions</code> | #64282 |
+| Previsualització Ricursive Ripple-65B | BF16 i NVFP4, <code>ripple</code> raonament i analitzadors d'eines | #65745 |
+| Zyphra ZAYA1 | ZAYA1-8B, ZAYA1-74B-visualització prèvia | #65302 |
+| Baidu Unlimited-OCR-2 | DASH poca atenció | #64016 |
+| Liquid AI LFM3, LFM3-VL, LFM3-Audio | | #65826, #65827, #65828 |
+| NVIDIA Canary-1B-v2 | ASR i X↔En traducció | #64215 |
+| Ming3-ASR | | #63585 |
+| NVIDIA Parakeet TDT | A través del vllm-parakeet-plugin | #65005 |</p>
+<h2>Destacats</h2>
+<h3>Memòria cau KV extensible, activada per defecte</h3>
+<ul>
+<li>A CUDA i ROCm, la memòria cau KV té una mida de memòria realment lliure <strong>després</strong> de la captura i l'escalfament del gràfic CUDA, no a partir d'una estimació (#56492).</li>
+<li><strong>Resultat:</strong> una memòria cau més gran (p. ex., MiniMax-M3 a l'H200: 433k → 672k fitxes), de manera que el rendiment és més alt i TTFT més baix a concurrència alta.</li>
+<li><strong>Compartiment:</strong> la latència de descodificació per testimoni pot augmentar en alguns models (TPOT +6-18% en alguns models H200 a la concurrència 128). Desactiveu-lo amb <code>--gpu-memory-utilization 0.9</code> o <code>--no-enable-extensible-kv-cache</code>.</li>
+<li>Endurit amb correccions per a la fragmentació de l'assignador, els OOM d'inici i els connectors KV (#67296, #67485, #66731, #66523, #66197, #65137, #66605, #66674).</li>
+</ul>
+<h3>Només el model Runner V2</h3>
+<ul>
+<li>S'ha eliminat el model Runner V1 (#63373).</li>
+<li>La superposició de dos lots ara s'executa a MRV2, inclòs amb descodificació especulativa i DCP (#61464).</li>
+</ul>
+<h3>Descodificació especulativa</h3>
+<ul>
+<li><strong>La descodificació de sufixos</strong> s'executa a MRV2 amb un especulador de GPU; Ja no cal que la inferència àrtica (#60339).</li>
+<li><strong>Especuladors personalitzats:</strong> configuracions declaratives més un connector <code>register_speculative_method</code> API (#63205).</li>
+<li><strong>Gràfics CUDA</strong> per als especuladors del model d'esborrany MRV2 (#60989).</li>
+<li><strong>La verificació adaptativa</strong> funciona amb XPress (#65175).</li>
+<li><strong>La memòria cau d'esborrany KV coincideix amb el tipus d de l'objectiu</strong>, de manera que un objectiu FP8 obté una memòria cau d'esborrany FP8 (#65198).</li>
+</ul>
+<h3>Rendiment</h3>
+<p>| Millora | Maquinari | Guany | PR |
+|---|---|---|---|
+| Pas 5 NVFP4 MoE a TRTLLM-Gen | 4×GB200 | fins a <strong>1.95×</strong> descodificar | #65152 |
+| GLM-5.3-Flash DeepGEMM FP8 MegaMoE | NVIDIA | <strong>1.6×</strong> rendiment de sortida vs DEP4 | #60895 |
+| Muse Spark Open descodificació especialitzada (opt-in) | GB300 | <strong>1.5×</strong> descodificació d'un sol flux | #64077 |
+| Preemplenament de MLA dispers amb fragments de testimoni sota TP (per defecte) | GB200 | GLM-5.3 TTFT <strong>1.24–1.40×</strong> més ràpid a 32K–128K | #63956 |
+| Descodificació MLA equilibrada amb KV per a Kimi-K3 (opt-in) | GB300 | <strong>1.34–1.59×</strong> descodifica l'atenció | #63638 |
+| Qwen3.5 en gràfics CUDA trencables (sense torch.compile) | NVIDIA | <strong>3.0–8.8%</strong> decodificació inferior ITL | #51012 |
+| FlyDSL descodifica monokernel, Muse Spark Open DSpark | 8×MI355X | <strong>+35–57%</strong> interactivitat a conc. 1–8 | #63440 |</p>
+<h3>AMD ROCm</h3>
+<ul>
+<li>Les imatges i les rodes de llançament són <strong>només ROCm 10.0</strong> (#61939).</li>
+<li>MoRI EPv2 mitjançant <code>--all2all-backend mori</code> (#61361).</li>
+<li>Descodificació especialitzada Kimi-K3 al MI355X, activació (núm. 61435).</li>
+<li>TRITON_ATTN és el backend d'atenció predeterminat a RDNA3 i RDNA4 (#60418).</li>
+</ul>
+<h3>Servei i operacions</h3>
+<ul>
+<li><strong>Punt de control/restauració</strong> (CRIU + <code>cuda-checkpoint</code>) a través de <code>/checkpoint/prepare</code>, <code>/checkpoint/status</code> i <code>/checkpoint/restore</code>, tant a les interfícies Python com a Rust (núm. 62570).</li>
+<li><strong>Reducció d'escala DP+EP tolerant a errors:</strong> s'eliminen els rangs morts i els seus experts redis s'atribueixen sense reiniciar (#46370).</li>
+<li>Millor esforç <strong>enllaç NUMA</strong> activat per defecte (#61258).</li>
+<li>Activa la comanda d'<strong>admissió conscient de la memòria cau</strong> (núm. 54625).</li>
+<li>Interfaz Rust: sense estat <strong>Respostes API</strong> (#63902) i <strong><code>n &gt; 1</code></strong> (#65625).</li>
+</ul>
+<h2>Instal·lar</h2>
+<p><strong>Rodes Python</strong>
+| Plataforma | Instal·lar |
+|---|---|
+| CUDA 13.0 (PyPI) | <code>pip install vllm</code> |
+| CUDA 13.0 (uv) | <code>uv pip install vllm --torch-backend=auto</code> |
+| ROCm 10.0 | <code>pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.34.0/rocm100</code> |
+| XPU | <code>uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.34.0/xpu --extra-index-url https://download.pytorch.org/whl/xpu --index-strategy unsafe-best-match</code> |</p>
+&lt;!-- TODO(revisor): confirmeu que la línia d'instal·lació de XPU encara es resol ara que vllm_xpu_kernels==0.1.17 prové de https://vllm-project.github.io/vllm-xpu-kernels/whl (#64633, #60609); l'índex de llançament també pot necessitar aquest índex addicional. --&gt;
+<p><strong>Imatges Docker</strong>
+| Plataforma | Imatge | Àlies curts |
+|---|---|---|
+| CUDA 13.0 (per defecte) | <code>vllm/vllm-openai:v0.34.0</code> | <code>vllm/vllm:v0.34.0</code> |
+| CUDA 13.0 + DeepEP sobre AWS EFA | <code>vllm/vllm-openai:v0.34.0-efa</code> | <code>vllm/vllm:v0.34.0-efa</code> |
+| ROCm 10.0 | <code>vllm/vllm-openai-rocm:v0.34.0</code> | <code>vllm/vllm:v0.34.0-rocm</code> |
+| CPU | <code>vllm/vllm-openai-cpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-cpu</code> |
+| XPU | <code>vllm/vllm-openai-xpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-xpu</code> |
+Les etiquetes <code>latest</code> funcionen de la mateixa manera (p. ex., <code>vllm/vllm:latest-rocm</code>). La imatge CUDA predeterminada ara inclou l'espai d'usuari AWS EFA (libfabric, aws-ofi-nccl). La imatge <code>-efa</code> afegeix DeepEP creat per a EFA i encamina NCCL sobre EFA de manera predeterminada (#65576).
+La secció <strong>Recursos</strong> que hi ha a continuació té el fitxer arxiu d'origen i les rodes CUDA 13.0 (x86_64, arm64), CPU (x86_64, arm64, macOS) i XPU (x86_64).</p>
+<h2>changelog complet</h2>
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Compatibilitat amb models&lt;/b&gt;&lt;/summary&gt;
+- **Mistral Large 4** (#64534) funciona amb MRV2 amb:
+  - MLA escàs més l'indexador DSA i compartició de KV entre capes;
+  - DSpark, DCP/PCP, NIXL P/D i HiSparse.
+- **Altres models nous:**
+  - MiniMax-M3.1-Flash (núm. 64111), més P/D en diferents TP de preemplenament i descodificació (núm. 64475).
+- Nemotron-3.5-Transcribe amb MTP i DFlash2 (#64282, #64944).
+- **DeepSeek-V4/V4.1**
+  - L'emplenament prèvia recopila KV comprimit una vegada per grup de fonts KV: 38 → 4 recopilacions per pas (#59131).
+  - Els gràfics de reproducció del descodificador comparteixen el conjunt de gràfics del model: preemplena la memòria del gràfic 15.52 → 9.88 GiB per rang a GB200 (#63155).
+  - `fused_inv_rope_fp8_quant` 3.5× més ràpid, preemplena un 6% més ràpid (#63540).
+  - Estalvi de memòria DSpark/MTP d'uns 512 MiB per GPU (núm. 63996).
+  - Taules d'amfitrió d'Engram compartides entre els rangs de DP (#62359).
+  - Logits MQA dispersos de DeepGEMM a la memòria cau de l'indexador FP8 (#62011).
+  - Codificació de visió multi-imatge empaquetada, 1.6–2.6× (#65030).
+  - LoRA en el model d'idioma, el compressor i les capes `wo_a` (#57245, #64880).
+  - DSpark amb PCP (#61994); PCP amb PP o DP (#63098).
+  - Correccions: preemplenament escàs en gràfics CUDA COMPLETS (núm. 59986), pressupostos de memòria de preemplenament (núm. 63047), incrustació de MTP sota PP (núm. 65816), DeepSeek-V3.2 PP (núm. 59961).
+- **GLM**
+  - GLM-5.3-Flash: DeepGEMM FP8 MegaMoE (núm. 60895), verificació adaptativa (núm. 60229), QKV en fila a FlashKDA (núm. 61614).
+  - GLM-5.3 FP8 MoE ordenat-A TMA en H200, rendiment 6.0–7.6% E2E (#64760).
+  - Memòria cau FP8 KV per a esborranys de DSpark i DFlash (#63841, #64612, #65553).
+  - S'han restaurat els logits MQA de l'indexador FP32 per a GLM-5/GLM-5.3/HY-V4, amb el nou `--attention-config.indexer_logits_dtype` (#64580).
+  - Les converses KDA fusionades arreglen els pesos obsolets després de la instal·lació de RL (#60991).
+- **Muse Spark**
+  - Activa la descodificació especialitzada de Muse Spark Open a GB300 (#64077).
+  - Una memòria cau RoPE compartida entre capes: 11.5 GiB per GPU desada, 14.5% més memòria cau KV en 8 × B200 (#65206).
+  - Fusions GEMM i comunicació+norma (#65438, #64638); híbrid DeepGEMM MegaMoE / TRT-LLM per a NVFP4 (#64525).
+  - Nucli d'encaminament CUDA (#64553), escalfament MegaMoE JIT (#63920), correcció de càrrega de l'esborrany de DSpark (#65125).
+- **MiniMax-M3/M3.1**
+  - Paral·lelisme de seqüències i GEMM-RS per a TP + MegaMoE, 14–20% menor P50 TTFT (#64659), també amb PP (#65537).
+  - Norma fusionada + MXFP8 quant, 1.39–1.60× (#64852).
+  - Preemplenament escàs amb consulta de Triton a Hopper (núm. 57420); Indexador SM90 split-K (#64037).
+  - No hi ha sincronització de l'amfitrió a les metadades de preemplenament (#65883); Escalfament NVFP4 MegaMoE (#66227); Actualitzacions de l'indexador fmha_sm100 (#66228).
+  - Correccions: espai de treball de preemplenament M3.1 (#64856), paral·lelisme de seqüències (#65496), gràfics CUDA de codificació (#65226).
+- **Kimi**
+  - Activeu `--attention-backend KIMI_K3_KV_BALANCED_MLA` per a càrregues de treball agències a Blackwell (#63638).
+  - Buffer simètric Kimi-K3 MegaMoE 10.73 → 2.50 GiB per GPU a TP8 EP (#63541).
+  - Paquet K/V de context fragmentat FP8 fusionat FlashInfer (núm. 61527).
+  - Correccions: OOM d'emplenament prèvia de KDA (#63989), NaNs mitjançant pins FlashKDA/FlashMLA (#64759), mode de repòs (#64583, #66273).
+  - Les bases de Kimi K3.1 van aterrar (#66030, #66028), però **K3.1 no es pot publicar en aquesta versió**.
+- **Qwen**
+  - Qwen3.5: gràfics CUDA trencables en lloc de torch.compile (#51012); fusionat norma/porta + quant (#64509) i AR + norma + quant (#64723); Superposició de GDN `in_proj` (#64425, #64999).
+  - Recollida/dispersió de l'estat de preemplenament de GDN per a Qwen3-Next/Qwen3.5 i Kimi KDA, 1.16–1.50× (núm. 66064).
+  - Qwen3.8-Flash-Next: descàrrega de disc PLE mitjançant `--engram-config '{&quot;disk_offload&quot;: true}'` (27 GiB menys a DGX Spark, #59958), PP (#60234), memòria intermèdia QSA superior-k compartida (#65619), correccions de càrrega (#62318, #65812, #648490).
+  - Correccions: desbordament int32 de context llarg (#63761), MTP multicapa (#62111).
+- **Altres models**
+  - Step5 MegaMoE amb PP (#65504) i mida de blocs KV (#65153).
+- Gemma 4: codificador multimodal DP (#60314), PP (#65989), FA4 FP8 MMA a SM90 (#60372).
+  - S'ha mogut al backend de modelització de Transformers: OLMoE (núm. 63384), Gemma v1 i StableLM (núm. 66393), Aria (núm. 59767; temporalment un 11% menys de memòria cau KV i un 25% de rendiment d'imatge inferior).
+  - Dimensions Matryoshka per a EmbeddingGemma 2 (#64885, #60978); RADIO C-RADIO v2/v3/v4 (#58468).
+  - Qwen3-ASR a la configuració de Transformers aigües amunt; no cal `--hf-overrides` per al ForceAligner (#66097, #63274).
+  - Correccions: GPT-OSS MXFP4 LoRA (#65825), PLAMo3 GPTQ (#62836), Ling3 (#65088), DomynEdge (#66819).
+- **Multimodal**
+  - Gràfics CUDA de codificació per a Pixtral/Mistral3 (#56277), buffers de captura compartits (#65084), una reproducció per lot fins a `encoder_cudagraph_max_token_budget` (#65227).
+  - Normalització d'entrada al dispositiu per a Nemotron VL (#57924), Gemma 3 (#64487), Gemma 4 (#65577).
+  - `--mm-encoder-tp-mode data` per a MiMo-V2.6 (#64179).
+  - Correccions: l'atenció de FlashInfer ViT a GLM-4.1V/GLM-OCR/GLM-5.3-Flash (#65778), pressupostos de vídeo Qwen3-Omni i Qwen2.5-Omni (#66017, #66190), dots_ocr amb TP (#64543), incrustació de mitjans (#64543), incrustació de mitjans (#656656) (#65363).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Nucli del motor&lt;/b&gt;&lt;/summary&gt;
+- **Memòria cau KV extensible**
+  - Activat per defecte a CUDA i ROCm (#56492).
+  - Espai lliure per a la fragmentació mesurada de l'assignador, validat a Qwen3.5-397B-A17B-FP8 a TP8+EP a 8×H200 (#67296).
+  - Correccions: mida i OOM d'inici (#67485, #66523, #66731, #66197, #65554), connectors que no s'han pogut iniciar (#65225), fins a un 84% de memòria cau subdimensionada a DGX Spark (#65413), ZZPH546ZZ (#65463).
+  - Avís d'inici quan un `gpu_memory_utilization` explícit li reté memòria (#66704); documents sobre quan configurar-lo (#67071).
+- **Model Runner V2**
+  - L'únic corredor després de l'eliminació de MRV1 (#63373); DBO amb descodificació d'especificacions i DCP (#61464).
+  - Separeu les mides de captura de gràfics CUDA de preemplenament (token) i descodificació (sol·licitud) (#63406).
+  - Escriptures escenificades copiades directament a UVA (#63633); S'han saltat les escriptures de mostreig inactiu, descodificació de lots petits un 10-11% més ràpida (#62748).
+  - El mostreig s'ha escalfat després de la captura del gràfic per aturar el creixement de la memòria sota càrrega (#62560).
+  - Menor memòria màxima per a proves de registre d'indicadors fragmentats (#64841, #64914); Triton ReplaySSM (#65033).
+  - Correccions de descodificació de NVIDIA Confidential Computing (#59981).
+- **Descodificació especulativa**
+  - Decodificació de sufixos (#60339) i especuladors personalitzats (#63205) a MRV2; gràfics CUDA del model d'esborrany (#60989).
+  - XPress amb verificació adaptativa (#65175); Esborrany de pressupostos de verificació adaptativa en un nucli Triton (#63421).
+  - Esborranys de logits dividits per lots (#63554); Blocs seqüencials de DSpark (#63886).
+  - Capes d'esborrany MLA de finestra corredissa DSpark (núm. 63795) sota DCP (núm. 63796); mostreig de Markov fusionat, un 42-50% menys de temps de mostreig (#64476); `draft_lm_head_quantization` (#64368).
+  - Tipus de memòria cau KV d'esborrany alineat amb l'objectiu (#65198).
+  - Reproducció de traça amb ngram/EAGLE3/MTP, 1.47–2.03× (#63275); Nucli 3 vegades més ràpid de mostreig (#65100).
+  - Correccions: acceptació de DFlash de 0 amb gràfics CUDA COMPLETS (núm. 64059), una cursa de nova mostra (núm. 66048), cancel·lació de l'estimador d'acceptació (n.
+- **Programador i sobrecàrrega del motor**
+  - Els identificadors de testimoni de sol·licitud es mantenen com a buffers int32: 40 vegades menys de CPU per sol·licitud en un indicador de 128 K (#62702).
+  - Les llistes d'identificadors per sol·licitud es mantenen fora del GC cyclic (#65300); Un 45-50% menys de CPU d'assignació de blocs KV (#65831).
+- Noves sol·licituds i avortaments gestionats mentre s'espera la sortida del model (#65466), amb un bucle d'espera més barat (#65773).
+  - Accepteu l'admissió de memòria cau mitjançant `--cache-aware-admission-window` (#54625).
+  - `--max-num-inflight-kv-loads` inicia les càrregues KV asíncrones mentre el lot està ple (#65319), amb reserves en memòria cau: 47.2 → 5.4 ms per programació (#65285).
+  - Un element multimodal ja no es divideix per una petició de prefix (#65271).
+- **Inici i compilació**
+  - No hi ha importacions openai/fastapi a EngineCore i treballadors (#65423, #65589).
+  - El perfil de memòria de gràfics CUDA s'ha omès quan la seva estimació està desactivada (#64622).
+  - Memòria cau de compilació neutral per al dispositiu mitjançant `VLLM_COMPILE_ON_ONE_RANK`, activada per defecte (#63247); tots els camps de configuració que afecten els gràfics han fet un resum a les claus de la memòria cau de compilació (#65652).
+  - `--shuffle-safetensors-files` per a grans startups d'EP (#42837).
+  - El Python `__torch_function__` de `BasevLLMParameter` ha caigut: GLM-5.2-FP8 TTFT −6.1% al GB300 (#63785).
+- **Cicle de vida**
+  - Processa el punt de control/restauració mitjançant HTTP (#62570); activa la repòs del punt de control CUDA multitreballador (núm. 64186).
+  - Enquadernació NUMA del millor esforç per defecte; `--no-numa-bind` per desactivar (#61258).
+  - Mode de repòs amb còpies de seguretat fixades de mida exacta, fins a uns 578 GiB menys de memòria d'amfitrió per node a Mistral Large 4 TP8 (#64630); el nivell 2 només descarta paràmetres (#66010, #66165, #59994).
+  - Reinici de la memòria cau de pes d'inici ràpid per a FP8/MXFP8 en línia, ModelOpt CUTLASS FP8/NVFP4/block-FP8 i AWQ/GPTQ Marlin (#63672, #63754, #64119, #64182), amb botigues de memòria cau d'escalfament compartides connectables (#65168).
+  - `WatermarkConfig.enforce` (#62966).
+- **RL i càrrega de pes**
+  - `VLLM_RELOAD_MODE=direct` escriu tensors de punt de control directament al model en directe (#64336, #64352, #65281).
+  - Cada càrrega i actualització acaba amb `finalize_model_weights` (#65914, #64357, #64692, #57678).
+  - Plans de càrrega per a motors de transferència de pes (#65235); classificacions de font NCCL per actualització per a entrenadors PP (núm. 62557).
+  - Pegats de pes escàs validats en una sola passada, pausa 40-48% més curta (#66021).
+  - El nivell KV descarregat sobreviu a la pausa/somni (#57810); S'han rebutjat pesos apilats parcials (#63752).
+- **LoRA**
+  - MoE-LoRA redueix/expandeix els nuclis fins a 64 fitxes (#64653); incrustant LoRA escalat per `embed_scale` (#62470).
+  - Rebutjat: adaptadors en mòduls sense embolcall (#63489), col·locació experta no lineal amb EP (#62797).
+  - Correccions: recàrregues amb sol·licituds en vol (núm. 64616), preemplenament ràpid de compartició de KV (núm. 61162), capçals SEQ_CLS (núm. 63286), arrodoniment d'expansió de MoE fusionat (núm. 63894), Mamba-1 (núm. 64681).
+- **Invariància del lot:** LFM2 ShortConv (#62367), FlashInfer FP8 bmm i W4A16 NVFP4 (#62192), GPTQ (#60479), finestra lliscant FA (#65627), `aten::mm` out_dtype sobrecàrregues (#60047).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Revisió a gran escala&lt;/b&gt;&lt;/summary&gt;
+- **Paral·lelisme expert i tolerància a errors**
+  - Reducció d'escala DP+EP mitjançant `POST /v1/fault_tolerance/apply` (#46370); MoRI EPv2 (#61361).
+  - Activa el backend de migració de pes `symm_mem` EPLB (núm. 62009).
+  - `--enable-ep-weight-filter` amb EPLB: DeepSeek-R1 NVFP4 DEP8 llegeix 105 GiB per rang en lloc de 385 GiB (#64187).
+  - El valor predeterminat de `num_redundant_experts` és el mínim vàlid (#30614).
+  - S'ha omès la còpia de posada en escena de la combinació a `flashinfer_nvlink_one_sided` (#65498); Files encoixinades DeepEP V2 (#54109).
+- **Paral·lelisme de context i atenció escassa**
+  - Emplenament previ de MLA dispers amb fragments de testimoni sota TP (#63956); DCP al camí FlashMLA escàs bf16 KV (núm. 61609).
+  - Descodificació MLA projectada abans de la fusió A2A amb `--dcp-comm-backend a2a` (#64994); més ràpid DCP sparse-indexer top-k (#65178, #64129).
+  - Compartició de memòria cau KV entre capes per a capes MLA (#64095).
+  - Correccions: derivació de rang PP sota PCP (núm. 65539), descodificació FlashInfer MLA DCP (núm. 59392).
+- **Connectors KV**
+  - NIXL: mode push via `transfer_mode` (#64230); `ucx_backend_params` (rocm_ipc al MI355X: 3.4 → 483.7 Gbps, #62905); un 38% menys de bytes de transferència SSM híbrids (#62317); emparellament de blocs en diferents mides de blocs P/D (núm. 59746), amb encaixades de mans push no coincidents rebutjades (núm. 59747); NVLink del mateix host amb la memòria cau extensible KV (#65137).
+  - Mooncake: arrendaments selectius (núm. 63420), `cache_prefix` automàtic (núm. 65160), dispositius RDMA per GPU (núm. 65076), compartició híbrida heterogeni-TP (núm. 54307), mode de repòs (núm. 59934), renovació del contracte d'arrendament (núm. 64193).
+  - Hashes de bloc Lookahead a NIXL, Mooncake i connectors de descàrrega (#64096); Mode autònom UMBP (#61795, #61793).
+  - Connectors fora de l'arbre i LMCache MP amb la memòria cau KV extensible (#66605, #66674).
+- **Descàrrega KV**
+  - SimpleCPUOffload amb una memòria intermèdia d'amfitrió per classificació i pàgines HugeTLB activades (núm. 60130); no hi ha cap grup ple de zero (#64345).
+  - KVCR v0.2.0 (#64224, #63889); cerques asíncrones publicades per grup de sol·licituds (#57474); nivells secundaris rebutjats en motors multinode (#62930).
+  - Nivell P2P endurit (# 63781, # 64250, # 64256, # 64251, # 64501, # 63618, # 64300, # 63988) i correccions de correcció (# 64229, # 63566, # 65279, # 65279, # 66430, # 66430, # 66430 #65640).
+- **HiSparse**
+  - Utilitza la memòria cau extensible KV de manera predeterminada: un 16% més de capacitat KV de GPU + host (#65214).
+  - Invalidació de la ranura fusionada, fins a un 1.8% més baix de TPOT a GLM-5.3-NVFP4 (#60103); menys sondes hash (#61263); recuperació prèvia del grup especulatiu (#63801).
+  - Backend de plataforma per a connectors de maquinari (#62592); correcció de bloqueig del programador (#62979).
+- **EPD i distribuït**
+  - Entrades d'imatge i vídeo només de metadades per a GLM-5.3-Flash i DeepSeek-V4.1 (#64071, #62802).
+  - Reducció personalitzada d'1 etapa i 2 etapes idèntiques a bits (#57042); FlashInfer de reducció completa en files de 16 bytes (núm. 63123).
+  - Els grups MNNVL entre nodes es van mantenir fora de la reducció total de CUDA IPC (#55835).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Maquinari&lt;/b&gt;&lt;/summary&gt;
+- **NVIDIA**
+  - Pas 5 NVFP4 TRTLLM-Gen MoE (#65152).
+  - DeepSeek-V4.1: latència_especialitzada descodificació ampliada, 5.9– pas de descodificació 17% ​​més ràpid al GB300 (#63921); swap-AB CuTe DSL descodifica l'atenció per a TP2/TP4, 1.4–2.15× (#62633); mostreig de DSpark Markov fusionat opt-in, 1.6–3.9× (#64442).
+  - L'indexador escàs top-k llegeix els logits BF16 directament (#62172, #64138); preemplenament fusionat d'un sol llançament top-k (núm. 60618).
+  - Projeccions GLM-5.3 TMA MoE a H200 i SM100 (#63820, #65746); FlashMLA escàs natiu de cap petit SM90, +10% a GLM-5.3-Flash TP4 (núm. 64510).
+  - Encaminador CuTe DSL BF16x3 GEMM per a encaminadors fp32 a Hopper (#61903); descodificació MTP GDN fusionada per a DSpark K=8, +18% a B300 (#65874).
+  - GLM-5.3-Flash amb 2 × DGX Spark, TPOT un 15% més baix (#62956); càrrega de pes més ràpida a les GPU integrades (#58868).
+  - Localitat-domini de Rubin NVFP4 MoE (#61685); Correccions de Jetson Thor (SM110) (#62133, #65050, #62275).
+- **AMD ROCm**
+  - Només ROCm 10.0 (#61939); AITER v0.1.28.post1 (#63774, #65937); MoRI EPv2 (#61361).
+  - Descodificació MonoKernel per a la verificació de Muse Spark Open DSpark (núm. 63440), DeepSeek-V4.1-Flash a TP8 (núm. 64101) i el redactor MiniMax-M3.1 DSpark, +10% d'interactivitat P90 (núm. 65386).
+  - Descodificació especialitzada Kimi-K3 (núm. 61435), GEMM de preemplenament ajustat a AITER: significa TTFT 5.35 → 4.05 s (núm. 63730), preemplenament FlyDSL FP8 MLA (núm. 59124).
+  - DeepSeek-V4-Pro P/D sobre MoRIIO (#48989); Pas 5-Previsualització (#61837) i Feix de reflexió 1.0 (#62057) a ROCm.
+- RDNA: TRITON_ATTN per defecte (núm. 60418), nuclis AITER Triton a RDNA3 (núm. 52970), backend de preemplenament de GDN HIP per a gfx1151 (núm. 56307), memòria cau d'emplenament densa W4A16 activada: TTFT −22 a −26% a Strix 7 (# 607).
+  - Correccions: regressió de preemplenament de Kimi-K2.6 int4 a Triton 3.8 (#62565), OOM de memòria cau KV extensible MI355 (#65418).
+- **Intel XPU**
+  - PyTorch 2.15 (#63977) i vllm_xpu_kernels 0.1.17 amb noves interfícies MoE/MLA (#60609).
+  - Activacions FP8 dinàmiques per testimoni (#61362); Triton MoE més ràpid (núm. 51605); nucli MRoPE (#59938); reutilització de metadades de GDN (#64479); Verificació adaptativa DeepSeek-V4 (#62309).
+- **CPU**
+  - MRV2 en backends de CPU sense Triton: Arm, IBM Z, PowerPC, RISC-V (#61995).
+  - zentorch 2.14.0.2 (#65669) i Laguna MoE a Zen (#63711).
+  - Actualitzacions de descodificació d'especificacions de GDN més ràpides (#64829); Gemma 4 MoE gelu_tanh (#61593); atenció només al codificador bidireccional (#63738).
+- **Altres:** substitucions de la capa fora de l'arbre mitjançant `vllm.model_executor.hw_agnostic.resolve` (#60218); restauradors de files d'experts encaminats compartits (#64689); Ascend Triton fix (#64013).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Quantització&lt;/b&gt;&lt;/summary&gt;
+- Nou `--quantization lut_b_moe`: sobre experts 3.14-bit MoE amb activacions MXFP8, nadius a Rubin (#62759).
+- Punts de control `w4afp8` a la ruta W4A8 FP8 MoE (#64410).
+- Bloqueja la rotació d'entrada Hadamard amb els punts de control de rotació en línia `mxfp4_hadamard32` i Quark (núm. 62750).
+- Escales de blocs NVFP4 comprimits amb CSF a ModelOpt (#64312); substitucions de quant d'activació per a MXFP4 en línia (#51808).
+- DeepSeek-V4.1 MXFP8 lineals a cuBLASLt (#64815); Quant d'activació MXFP4 3 vegades més ràpida (#63101); quant FP8 més ràpid a SM100+ (#61641).
+- QuIP NVFP4 a Humming (#65230).
+- Correccions: NVFP4 NaN logits (#63382, #61755), Humming FP8 (#60163, #56606), hadacore (#63514).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;API i interfície&lt;/b&gt;&lt;/summary&gt;
+- **Nous punts finals i opcions**
+  - `/checkpoint/prepare`, `/checkpoint/status`, `/checkpoint/restore` (#62570).
+  - `thinking_token_budget` a `/v1/responses` (#63896); `/v1/completions` a `vllm run-batch` (#64097).
+  - Transmissió de renderització a `/inference/v1/generate` (#63103).
+  - Missatges antròpics API: `min_tokens` (#65459) i `thinking.type=between_tools` (#65954).
+  - Histograma `vllm:request_render_duration_seconds` (#60213).
+- **Eina de trucada i raonament**
+  - Nou `granite_toolcall_parser` per a granit 4.2 (#65216); llama3_json s'ha mogut al ParserEngine (#63569).
+  - Transmissió incremental per a Kimi K3 (#62203), `tool_choice=&quot;required&quot;` (#60882), DeepSeek V4/V3.2 (#58780), GLM-4.7 (#64535), Qwen3 (#64675).
+  - Correccions: DeepSeek V4.1 (#62517, #64971, #62729, #62647), GLM-4.7 (#64615), Step3 (#65274), FunctionGemma (#63992), paràmetres de cadena d'unió/enum (#64518).
+- **Comportament**
+  - Les imatges corruptes o de gran mida i els mitjans locals desactivats retornen 400 en lloc de 500 (#63433, #60308, #64032).
+  - Les respostes accepten l'historial incomplet de l'assistent/raonament, p. del Codex (#35508).
+  - Els processadors multiplantilla utilitzen la plantilla predeterminada (#63606); s'accepta una matriu `tools` buida com OpenAI (#65547).
+  - Els primers informes d'ús transmesos a la memòria cau testimonis de sol·licitud (#65036); Els fotogrames de flux de finalització senzilla es mostren aproximadament 9 vegades més ràpid (#52875).
+- **Interface Rust**
+  - Respostes sense estat API (#63902) amb eines d'espai de noms (#65853); `n &gt; 1` (#65625); `--skip-tokenizer-init` (#64697).
+  - Equilibri de càrrega híbrid i extern DP (#64451, #64450); renderització nativa del xat GLM-5.3 (#62424).
+  - Bloqueja ràpida del GIL del motor (#63842); `--reasoning-effort-map` (#62312).
+  - `--enable-log-outputs`, `--max-log-len`, `--root-path`, `--log-error-stack` (#63769, #64223, #64222, #65001).
+- Més sol·licitud, resposta i paritat mètrica amb Python (#65293, #65294, #65623, #65624, #64218, #64526, #63964, #65636).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Seguretat, dependències i compilació&lt;/b&gt;&lt;/summary&gt;
+- **Seguretat**
+  - S'ha solucionat ReDoS al desinfectador d'errors de validació (#52120).
+  - Àudio de FunAudioChat limitat a la durada del perfil (#57411).
+  - `/v1/systemone` honora `--trust-request-chat-template` (#64503).
+  - Terres elevats per a filelock, OpenTelemetry, graphql-core i altres (#63574).
+- **Dependències**
+  - PyTorch s'allotja a 2.14.0. FlashInfer 0.7.3 (#65930).
+  - `huggingface_hub &gt;= 2.0.0`, `tokenizers &gt;= 0.23.3`, `timm &gt;= 1.0.30` (#64779); `transformers &gt;= 5.16.1, &lt; 5.23.0` (#64049, #64529); `mistral-common &gt;= 1.13.0` (#64169).
+  - DeepEP 2.1 (#59844); Actualitzacions de pins DeepGEMM (#64411, #64580, #65494); Pins FlashMLA i FlashKDA (#61971, #64759).
+  - NIXL 1.5.2 (#64579, #64585); motor de transferència de pastís de lluna 0.3.14 (#65576); Run:ai Model Streamer 0.17.1 (#63174); `fastokens &gt;= 0.3.5` per a `VLLM_USE_FASTOKENS` (#65679).
+  - ROCm: AITER v0.1.27 → v0.1.28.post1 (#63774, #65937). XPU: PyTorch 2.15 (#63977), triton-xpu 3.9.0 (#65047), vllm_xpu_kernels 0.1.17 (#60609). CPU: zentorch 2.14.0.2 (#65669).
+- **Construir**
+  - La roda CUDA x86_64 uns 82 MB (aproximadament un 25%) més petita, els nuclis sense canvis (#65518).
+  - La imatge CUDA predeterminada instal·la l'espai d'usuari AWS EFA; la imatge `-efa` ara només afegeix DeepEP per a EFA (#65576); imatges EFA nocturnes com a `vllm/vllm-openai:efa-nightly` (#64028).
+  - Un pipeline de compilació i llançament de ROCm, només ROCm 10.0 (núm. 61939).
+  - Les compilacions d'origen obtenen `triton_kernels` des d'un fitxer tarball (núm. 65162) i envien configuracions del nucli ajustades a la roda (núm. 64063).
+  - Els arcs CUDA `x.yf` ja no cauen a un menor menor (#66016).
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Tots els canvis, obsoletes i nous valors predeterminats&lt;/b&gt;&lt;/summary&gt;
+- **El model Runner V1 s'ha eliminat** (#63373).
+  - `VLLM_USE_V2_MODEL_RUNNER` i `VllmConfig.use_v2_model_runner` han desaparegut; establint l'env var a qualsevol cosa menys `1` falla a l'inici.
+  - Amb ell: el processador logits V1 API (`vllm.v1.worker.gpu.sample.logits_processor` és l'única interfície), el mètode especulatiu `custom_class`, `use_heterogeneous_vocab`, `disable_padded_drafter_batch`, `parallel_drafting` fora de DFlash/DSpark, PP amb `external_launcher`, `NGramPerReqLogitsProcessor` sense CPU i xton.
+  - Obsolet: `parallel_drafting`, `capture_torch_profiler`, `enable_layerwise_nvtx_tracing`.
+- **El `--block-size` per defecte és 64** en lloc de 16 (#63231). Els backends amb una mida de bloc preferida encara l'anul·len (l'atenció de pàgina ROCm manté 16) i un `--block-size` explícit encara guanya.
+- **`gpu_memory_utilization` per defecte és 1.0** quan no s'estableix amb la memòria cau extensible KV activada (#56492). Un valor explícit a (0.8, 1.0) que reté 1 GiB o més registra un avís (#66704).
+- Les rodes **ROCm 7.2** i les imatges `-rocm72` ja no es publiquen (#61939).
+- **Eliminat:**
+  - QuTLASS i el mètode `fp_quant` (#65230).
+  - Camins d'activació Marlin INT8/FP8 (W4A8) i `VLLM_MARLIN_INPUT_DTYPE`; utilitzeu `--quantization humming` amb `VLLM_HUMMING_INPUT_QUANT_CONFIG` (#65542).
+  - Keye-VL i Keye-VL-1.5 (#64287); `disable_mtp_completeness_check` (#49459); el ganxo `refresh_derived_weights` (#65914).
+- **Dependències:** `huggingface_hub &gt;= 2.0.0` (#64779); `mistral-common &gt;= 1.13.0` (#64169); XPU requereix vllm_xpu_kernels 0.1.17 (#60609).
+- **Codi de model i connector:** tots els ganxos `process_weights_after_loading` comparteixen una signatura i el carregador executa el ganxo de cada mòdul (#57678); config `compute_hash()` substituït per `compile_factors()` / `hash_config()` (#65652).
+- **Comportament API:**
+  - llama3_json ja no transmet els arguments de l'eina de manera incremental (#63569).
+  - La transcripció canària sense `language` retorna 400 (#65445).
+  - S'accepta una matriu `tools` buida a les dues interfícies (#65547, #65854).
+- `/v1/systemone` rebutja les plantilles de xat subministrades per sol·licitud sense `--trust-request-chat-template` (#64503).
+  - Es rebutgen els adaptadors LoRA als mòduls que vLLM no embolcalla (#63489); augments de transferència de pes NCCL mal configurats (#57022).
+  - `vllm-rs serve` ja no llegeix `--data-parallel-rank` de `VLLM_DP_RANK` (#65369).
+  - AITER va fusionar experts compartits amb MiniMax M3 i DeepSeek V4 que necessiten `VLLM_ROCM_USE_AITER=1` (#61457).
+- **Encara està obsolet:** `--mamba-cache-mode` no té cap efecte; la seva eliminació es va ajornar (#64838).
+- **Nous valors predeterminats:**
+  - Memòria cau KV extensible (#56492); mida del bloc 64 (#63231); enquadernació NUMA del millor esforç (#61258).
+  - Preemplenament de MLA dispers fragmentat amb testimonis amb 1024 o més fitxes d'emplenament prèvia (núm. 63956); MLA descodifica la projecció amunt abans de la fusió A2A (#64994).
+  - `VLLM_COMPILE_ON_ONE_RANK` (#63247); mínim vàlid EPLB `num_redundant_experts` (#30614).
+  - HiSparse a la memòria cau extensible KV (#65214); gràfics del codificador CUDA fins a `encoder_cudagraph_max_token_budget=5120`, ansiosos a dalt (#65227).
+  - TRITON_ATTN a RDNA3/RDNA4 (#60418); MRV2 en CPU que no siguin Triton (#61995); memòria cau `float32` Mamba SSM per a Nemotron Omni (#63218); Enrutament Zipf a `vllm bench forward` (#64167).
+&lt;!-- TODO(revisor): `--mamba-cache-mode` i `--ir-op-priority` encara existeixen a v0.34.0 amb advertències que diuen &quot;s'eliminarà a v0.34.0&quot; i el backend de LM Format Enforcer encara està obsolet en lloc d'activar-lo com va anunciar v0.33.0 (#6483371, #633473, #648372, #63347). Aquestes notes haurien de nomenar una nova versió d'eliminació o deixar fora la línia de temps? --&gt;
+&lt;/detalls&gt;
+## Col·laboradors
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;120 nous col·laboradors&lt;/b&gt;: benvingut!&lt;/summary&gt;
+* @0xDexe va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65274
+* @akote123 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/61593
+* @akshay-babbar va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/57990
+* @aleksandr-inherent va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64583
+* @amenomori va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63973
+* @Anchen798 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60252
+* @Anieca va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65271
+* @AnvitDevadiga va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/59198
+* @asm582 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/66165
+* @bandham-manikanta va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63614
+* @bantianyue va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64170
+* @bavinainuganti9 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60314
+* @bogdan-petkovic va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64734
+* @chao-xu-spec va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65087
+* @ChengYM5685 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/61361
+* @chennyiiis va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63076
+* @chf003 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63348
+* @CJJ1008 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62478
+* @coderfeli va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64008
+* @CodersAcademy006 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/38741
+* @DemisEom va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65423
+* @DongjiGao va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64282
+* @drago1234 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64013
+* @dudilester va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62881
+* @ekintel va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64829
+* @emmericp va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64622
+* @engint-cerebras va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60487
+* @erezzarum va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64579
+* @ericschreiber va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64279
+* @eugr va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64782
+* @G-haoyu va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/57662
+* @GCSimba va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64935
+* @giannis2two va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62557
+* @Gin-Sin va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64898
+* @glenmessenger va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60899
+* @guanzheh va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63540
+* @GuSangmo va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63738
+* @hechengkai va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64188
+* @hellozmz va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64037
+* @hemuku90 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64032
+* @heyemlee va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64616
+* @Hiro208 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/56508
+* @hojuna va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64986
+* @Hritik003 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64020
+* @Hrushikesh-ramilla va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/66012
+* @hyunnnchoi va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/59999
+* @ilyas-mallah va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60438
+* @isztldav va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/61609
+* @Jackmeson1 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64757
+* @jackyYang6 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65817
+* @Jaeyeong-CHOI va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60177
+* @jbelofamd va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62905
+* @jbottleson-nvidia va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63218
+* @jh-nv va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63817
+* @JimmyToluene va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65692
+* @jiuyueQ va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64300
+* @JohnZhao01 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62729
+* @jonahsamost va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60229
+* @KaloyanNaumov va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63566
+* @karverma-amd va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64094
+* @kazutoiris va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65174
+* @kbenkhaled va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/56102
+* @lance5890 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65557
+* @lHrHenry233 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65812
+* @Liamup777 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65834
+* @ltllt1 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62647
+* @luckyq va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62613
+* @lvvgang va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/42837
+* @majq92 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64543
+* @Manfredss va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60163
+* @MayaJShetty va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64551
+* @Medhavin38 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65001
+* @mirza-halilcevic va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65428
+* @MrGeva va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65883
+* @my-git9 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64471
+* @nbommi19 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63018
+* @Neuro1729 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60978
+* @neverhook va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63064
+* @NikitaLogvinenko va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/57167
+* @nkuhn-vmw va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60490
+* @nrenvo va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62497
+* @nsusanto va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/53166
+* @Nuriel32 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62529
+* @nv-nikitaj va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63382
+* @obendidi va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/59383
+* @paolo-perrone va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64097
+* @Prakash-sa va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63853
+* @qqaatw va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65494
+* @rexlee8776 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62500
+* @roborluo va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62632
+* @Rockyeast va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63864
+* @rudrakshkarpe va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63189
+* @RuibinCheung va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63637
+* @saichowdary007 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/53011
+* @saifltr va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63992
+* @sarankumar1325 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64666
+* @seanbell va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64820
+* @shoutoutuoadi325 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/55669
+* @Shr3yash va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/59341
+* @shustovTE va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/66048
+* @srkim-business va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62318
+* @subin9 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63286
+* @suvigyav-cohere va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62966
+* @tevinshi2015 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/57519
+* @Than0316 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64937
+* @UsamaKenway va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62275
+* @vcdlk va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65866
+* @VidyasagarDudekula va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62265
+* @wguo7 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64984
+* @world-executed va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63137
+* @xinyuangui2 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63548
+* @xu797 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65127
+* @xutingl va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65725
+* @xzwgit va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/60762
+* @yeh-sudo va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65050
+* @yiminghub2024 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/64180
+* @zhenwenqi2024 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/62592
+* @ziywang50 va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/65620
+* @zw-g va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63606
+* @zylen-det va fer la seva primera contribució a https://github.com/vllm-project/vllm/pull/63292
+&lt;/detalls&gt;
+&lt;detalls&gt;
+&lt;summary&gt;&lt;b&gt;Tots els 412 col·laboradors&lt;/b&gt;&lt;/summary&gt;
+@BugenZhao, @Thangnguyenvn98, @AndreasKaratzas, @njhill, @hmellor, @khluu, @aoshen02, @Juntian777, @mgoin, @NickLucche, @gau-nernst, @okorzh-amd, @yewentao256, @vaygye1utiy, @vaygyedik11 @Pb314314, @jejeelee, @WoosukKwon, @fxmarty-amd, @waizuichougou, @stefankoncarevic, @xsxszab, @djramic, @ZJY0516, @vMaroon, @MatthewBonanni, @Fangzhou-Ai, @Thenz-Ai, @liranzhang @gcanlin, @whx-sjtu, @Alex-Wengg, @roberteg16, @subhashpolisetti, @hshrivastava-droid, @hao-aaron, @mkhazraee, @divakar-amd, @Isotr0py, @seungrokj, @jperezdealgaba, @aarushmells29, @arushmells29 @liusy58, @zhenwei-intel, @Etelis, @rasmith, @Ankursingh, @reidliu41, @jzakrzew, @ZhenchengLin, @charxwu, @xinli-sw, @subin9, @namgyu-yun, @frida-andersson, @joshnerschen-am, @joshner-d, @dilbersimoll-am @akii96, @cjackal, @chaunceyjiang, @wzhao18, @chunfangamd, @robertgshaw2-redhat, @cpersson-amd, @CJJ1008, @yzong-rh, @zhenwenqi2024, @johncalesp, @SherifWaly, @VecWaly, @Vec-fr @sohom-cs, @albertoperdomo2, @Dao007forever, @Alex-ai-future, @taneem-ibrahim, @gty111, @bogdan-petkovic, @jiuyueQ, @noooop, @lucamotz, @RyanMa29, @paulpak58, @pazaendyggkov, @paidyggkov, @pazaendygg,, @jh-nv, @xqoasis, @Prakash-sa, @juliendenize, @galletas1712, @mjkvaak-amd, @louie-tsai, @wtdcode, @nrenvo, @hyukjlee, @srkim-business, @hemuku90, @ameusnomori-d, @hameusnomori-d @grYe99, @LopezCastroRoberto, @janbernloehr, @RuibinCheung, @yaoyaoding, @DongjiGao, @luyxiao95, @ayush1399, @qli88, @qianlihuang, @roikoren755, @simondanielsson, @faaany, @bofahn-jeong, @bofahn-jeong, @in @spandantiwari, @BaoYunkai, @erezzarum, @mrn3088, @indivats, LucasWilkinson, @Change72, @esmeetu, @franciscojavierarceo, @hickeyma, @zydo, @roborluo, @fuscof-ibm, @sfeng33, @h538w, @h5381 @lesj0610, @HollowMan6, @tomasruizt, @nien-hui, @DemisEom, @aijanai, @wxsIcey, @chao-xu-spec, @Woolgathererer, @VidyasagarDudekula, @sragrawal, @GCSimba, @ganeshr10, @Liamupjmistral, @Liamup777 @YaashuDave, @vgokhale, @shen-shanshan, @soodoshll, @Blaze-DSP, git-jxj, @oonyshch, @zhou-yuhan, @shoutoutuoadi325, @brandonfzhang, @arpera, @zhewenl, @cleonard530, @cleonard530-j8e, @Rodharite-j8e @he-yufeng, @xinyuangui2, @ischencheng, @NVShreyas, @GuSangmo, @neverhook, @JaredforReal, @nkuhn-vmw, @YukioZzz, @cagrikymk, @alec-flowers, @zylen-det, @xinnywinne, @wangxicasvier-am, @s-d-dluxayuan-am @hclsys, @stu-cao, @lijipeng787, @Sunt-ing, @Shr3yash, @giannis2two, @Hritik003, @yiminghub2024, @AlanFokCo, @lucifer1004, @bvolpato, @Yejing-Lai, @nbommi-anyperuone, @nbommi-anyperue, @AnvitDevadiga, @tarukumar, @Ronald1995, @suiyoubi, @mayuyuace, @drago1234, @mrodden, @nv-nikitaj, @jbelofamd, @hellozmz, @HwwwwwwwwH, @SumanthRH, @alexm-redhat, @freyxm-redhat, @freyxwquare7, @freyxmzw @coderfeli, @SIDDARTHAREDDY8, @shengliangxu, @jbottleson-nvidia, @yuanheng-zhao, @g-haoyu, @ericschreiber, @milesial, @jonahsamost, @jayzuccarelli, @sungsooha, @KaloyanNaumov, @javieratomic, @ak07,-javieratomic, @ak07,-haoyu @tzielinski-habana, @CodersAcademy006, @glenmessenger, @abmfy, @orozery, @hongxiayang, @MIR-AMD, @zRzRzRzRzRzRzR, @peakcrosser7, @guan404ming, @afierka-intel, @kouroshHakha, @gy-jikunqchen, @gy-jikunqchen, @xaguilar-amd, @stecasta, @brandonpelfrey, @avininjamay8, @sarankumar1325, @hechengkai, @lizzzcai, @fangyuchu, @majiayu000, @seanbell, @karverma-amd, @wangyicong52, @
+ChengYM5685, @HangruiCao2000, @AMD-yanfeiwang, @TimRen01, @0z5a, @ActiveSky, @noa-neria, @Jackmeson1, @aniskumar-nv, @mindungil, @meenchen, @jthomson04, @heencoregg4, @heencoregg5 @saifltr, @nvyutwu, @world-executed, @JulienDarve, @davidteather, @wguo7, @GodRishUniverse, @nilig, @benenzhu, @joa-stdn, @maithilijoshi20, @hyunnnchoi, @mickaelseznec, @mickaelseznec, @coherue1,90uvigyav @nishantrevur, @isztldav, @yeh-sudo, @chennyiiis, @ZhengGong-amd, @tevinshi2015, @Jaeyeong-CHOI, @andakai, @xu797, @zxd1997066, @Willian-Zhang, @kbenkhaled, @kliuabbe, @shalulae, @kliuabbe, @shalulae @UsamaKenway, @Anieca, @TQCB, @bandham-manikanta, @effi-ofer, @mirza-halilcevic, @umarkovi-amd, @nemanjaudovic, @yousafshah, @hlin99, @nliu365, @fanxingran, @afriedri, @Nikita-Halilcevic, @NikitaxDexek, @0Logjvinroen @zixi-qi, @ltllt1, @djmmoss, @MayaJShetty, @chf003, @tlrmchlsmth, @JohnZhao01, @rudrakshkarpe, @Josephasafg, @obendidi, @Medhavin38, @Anchen798, @my-git9, @ha031 @aleksandr-inherent, @tpopp, @SiluPanda, @okdshin, @fululi12, @eugr, @jamesETsmith, @askliar, @tahsintunan, @dudilester, @xzwgit, @jcotant-inferact, @Chinmay-Kulkarni-AMD, @JimmyGin-Smith, @JimmyGin-Smith, @JimmyGin-Smith @zexplorerhj, @jackyYang6, @qqaatw, @lHrHenry233, @zw-g, @gbyu-amd, @tryryry, @linitra24, @engint-cerebras, @katec846, @bnellnm, @MrGeva, @waynehacking8, @jiacaojunaam, @xuting-Chanser, @xutinglamd @bavinainuganti9, @zupengwang, @hungnnvidia, @akote123, @lance5890, @Neuro1729, @eicherseiji, @ziywang50, @lvvgang, @Hrushikesh-ramilla, @ilyas-mallah, @Mazukiri, @chenjukiri, @chenjryushovye, @micahryushovye, @emmericp, @Nuriel32, @sricursion, @Id545, @PerryZhang01, @ekintel, @GirasoleY, @guanzheh, @ShuoleiWang, @asm582, @pst2154, @mawong-amd, @majq92, @sheralskumar, @Hirouc20l8, @Hirouc20l8, @v2520l8 @snadampal, @csahithi, @hnt2601, @ybgao-nvidia, @jiaqiang-dot-liu, @ketor, @ApostaC
+&lt;/detalls&gt;
+---
+&gt; **Font** [vllm-project/vllm](https://github.com/vllm-project/vllm) · `v0.34.0` · 2026-11-16 · [versión amunt](https://github.com/vllm-project/vllm/releases/tag/v0.34.0)
+*Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/vllm/0.33.0rc3"> <span class="k">Anterior →</span> <span class="t">v0.33.0rc3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span>vllm-project/vllm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>TL;DR</a><a href="#" class>Abans d&#39;actualitzar</a><a href="#" class>Nous models</a><a href="#" class>Destacats</a><a href="#" class="lv3">Memòria cau KV extensible, activada per defecte</a><a href="#" class="lv3">Només el model Runner V2</a><a href="#" class="lv3">Descodificació especulativa</a><a href="#" class="lv3">Rendiment</a><a href="#" class="lv3">AMD ROCm</a><a href="#" class="lv3">Servei i operacions</a><a href="#" class>Instal·lar</a><a href="#" class>changelog complet</a><a href="#" class>Col·laboradors</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/vllm/0.34.0" aria-current="true"> <span class="v">v0.34.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/vllm/0.33.0rc3"> <span class="v">v0.33.0rc3</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/vllm/0.32.0"> <span class="v">v0.32.0</span> <span class="d">26-10-18</span> </a> </li><li> <a href="/releases/vllm/0.31.0"> <span class="v">v0.31.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/vllm/0.30.0"> <span class="v">v0.30.0</span> <span class="d">26-09-22</span> </a> </li><li> <a href="/releases/vllm/0.29.0"> <span class="v">v0.29.0</span> <span class="d">26-09-09</span> </a> </li><li> <a href="/releases/vllm/0.28.0"> <span class="v">v0.28.0</span> <span class="d">26-08-26</span> </a> </li><li> <a href="/releases/vllm/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-11</span> </a> </li> </ul> <a href="/ca/releases/vllm" class="mono rail-all"> Veure-ho tot 21 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

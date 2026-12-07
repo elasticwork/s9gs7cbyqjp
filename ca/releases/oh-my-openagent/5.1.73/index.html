@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta property="og:url" content="https://www.stags.cn/ca/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.73/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.73/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.73/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.73/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.73/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.73/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.73/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.73/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.73/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.73/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.73/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.73/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.73/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.73/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.73/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.73/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.73/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.73/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.73/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.73/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.73/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.73/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.73/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.73/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.73/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.73/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.73/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.73/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.73/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.73/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.73/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.73/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.73/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>14641 paraules · 67 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--patch">pe</span> <span><span class="k">Publicat</span>Nov 16, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Font</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.73/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/oh-my-openagent/5.1.73/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-openagent v5.1.73</h1>
+<p><strong>Les visualitzacions de la sessió remota deixen de rebre cada delta transmesa dues vegades.</strong> <code>open_session</code> per a una creació, obertura o bifurcació remota ara passa al marcador de punt final (una connexió nova per trucada, tancada un cop s'estableix), en comptes de compartir la connexió de llarga durada amb la que <code>session.attach</code> passa més endavant; L'obertura a la connexió compartida també havia connectat la connexió del motor delegat de l'amfitrió a la sessió, de manera que el motor va escriure cada delta dues vegades. Una connexió que presta una persona que truca ara s'anomena prestada, de manera que l'única connexió compartida del CLI sobreviu a l'obertura. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>, adoptant <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a> per @surlymochan)
+<strong>La primera sessió en un dispositiu recentment habilitat ara comença la sincronització de memòria.</strong> La sincronització s'iniciava abans que el dipòsit de memòria existís, no s'ha pogut escriure l'enllaç d'espai, registra &quot;La sincronització de la memòria no s'ha pogut iniciar&quot; i no ho torna a intentar mai; ara espera el repositori i s'inicia pel seu compte un cop el crea la primera escriptura de memòria. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>, correccions #13486) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>La sincronització de memòria deixa caure un compte d'escriptori substituït de manera neta.</strong> Quan l'escriptori es va traslladar a un altre compte sense anunciar la retirada, el motor va obrir el compte nou però va deixar l'antic mig viu: va seguir escoltant al canal d'escriptori i les seves sessions de sincronització obertes no van acabar. El compte antic ara acaba tan bon punt el motor veu que ja no és actual, cosa que també acaba les seves sessions. En una sessió Worker, una operació iniciada just abans que l'escriptori retirés el seu compte ja no pot tornar un identificador del compte antic. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>, seguiment de #13327 i #13329) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO està preparat per carregar-se al costat de l'eina d'una sessió dividida: la seva porta d'inici de la primera pintura es declara per al costat del bucle d'agent, de manera que el costat de l'eina mai registra aquests controladors i, al costat de l'eina, el treball d'inici ajornat s'executa immediatament en comptes d'esperar una pintura que mai arriba; les sessions locals es registren exactament com abans. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+L'ús de l'ordinador està preparat per al costat de l'eina d'una sessió dividida: el control en primer pla es revoca i la sessió del motor finalitza, quan finalitza l'execució de la sessió que la manté o es tanca, a través del cicle de vida d'aquesta sessió en lloc dels esdeveniments de bucle; les sessions locals es comporten exactament com abans. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Afegeix la prova executable que l'ús de l'ordinador retorna una captura de pantalla per trucada d'eina, sota els límits de captura d'avui i sense canvis al costat de l'eina d'una sessió dividida; cap canvi de comportament. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+L'ús de l'ordinador està preparat per al costat de l'eina d'una sessió dividida: allà, el control en primer pla segueix la configuració d'execució pròpia del dispositiu (es rebutja fins que s'habilita l'execució en aquest dispositiu, i després s'atorga a qualsevol sessió sense una confirmació per sessió); les sessions locals mantenen exactament la confirmació d'avui. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+L'ús de l'ordinador està preparat per a l'eina d'una sessió dividida: les sessions que comparteixen un dispositiu prenen el primer pla d'un en un i només el titular pot deixar-lo anar; les sessions locals es comporten exactament com abans. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+L'ús de l'ordinador està preparat per a l'eina d'una sessió dividida: un permís del sistema operatiu que falta (enregistrament de pantalla, accessibilitat) s'informa a la sessió propietaria de la trucada, un cop per permís, sense un marcador de sessió en aquest costat; les sessions locals es comporten exactament com abans. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Ús d'ordinador v3: el contracte de resultat rebutja un rebut amb un lliurament no verificat i escriu motius de denegació.</strong> Un <code>ActionReport</code> que porta un rebut de consum sota <code>not_delivered</code>, <code>delivered_unverified</code> o <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a>) ara es rebutja, tant quan es construeix com quan es construeix el cable. El motiu d'una negativa de backend és el tipus <code>Reason</code> tancat, de manera que un motiu mal escrit és un error de compilació. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: un treball de regressió de banc d'ús d'ordinador compara el banc d'escriptori amb una base i falla en una regressió p50 per sobre del 30%; s'executa cada nit amb l'etiqueta de llançament més recent i amb enviament manual, no amb sol·licituds d'extracció. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+<strong>Una pregunta o aprovació que demana una sessió remota arriba ara a tots els <code>omo remote attach</code>, no només al que ha enviat la sol·licitud.</strong> La interfície d'usuari del terminal mostra la sol·licitud i envia la teva resposta amb el seu identificador de sol·licitud, com ja ho va fer per a les sol·licituds que has enviat tu mateix, i la descarta quan un altre dispositiu la respon primer. Una entrada secreta o una aprovació d'una subvenció encara es mostra només al terminal del qual l'indicador l'ha generat. També es mostra una sol·licitud que ja està esperant quan connecteu, o que s'ha generat mentre l'enllaç de relé estava inactivat, i una que s'ha resolt durant un buit de relé es descarta després de la reconnexió (#13474). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>Canviat</h3>
+<ul>
+<li>La plantilla i la referència del pla ulw-plan, el pas de descomposició d'ulw-execute i la referència i l'agent del pla ulw-loop de l'edició del Codex ja no diuen &quot;objectiu 5-8 per ona; menys de 3 significa subdivisió&quot;. Una ona està dimensionada per a les tasques que són independents entre si. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>La descripció de la llista de l'habilitat mass-ulw ara diu que un gràfic té la mida de la sol·licitud amb una execució per fase, que coincideix amb el cos de l'habilitat reescrit; ja no diu que les etapes de cada fase es defineixen per endavant en una tirada. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>ulw-loop ja no indica als objectius HEAVY que s'orientin a 5-8 tasques per onada o tracta menys de 3 com a subdivisió; una ona està dimensionada per a les tasques que són independents les unes de les altres. La investigació massiva ofereix als nodes principals el mateix fitxer de transferència i l'etiquetatge d'origen que els nodes de collita, i ambdues edicions d'ulw-research fan condicionants els reductors de talls com ho fa la referència de planificació mass-ulw. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>Mas-ulw ara dimensiona el gràfic de flux de treball a la sol·licitud: un gràfic petit per defecte, un node de verificació només quan la comprovació final és massa llarga per executar-se en línia, cadenes per element en lloc d'un node de revisió entre ones i una investigació massiva que comença des dels angles que té el tema en lloc d'un sòl de 60 angles. L'habilitat i la seva referència de planificació es van reescriure i són aproximadament un quart més curts. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>Intern: el motor fals i l'arnès de prova del servei d'escriptori són ara l'exportació del paquet <code>./testing</code> de <code>senpi-desktop-service</code>, i les proves d'ús de l'ordinador a <code>omo-senpi</code> i <code>senpi-desktop-tool</code> les importen des d'allà en lloc d'un camí relatiu al seu arbre de proves. Res canvia per als usuaris. (correccions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>Sincronització de memòria: ara una prova cobreix un capçal remot que arriba al flux mentre s'està executant un cicle de sincronització i no l'aplica, de manera que el motor ha de funcionar exactament un cicle més per recollir-lo; un despertar perdut allà ara falla la prova. Cap canvi de comportament. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>Ara les sessions remotes estan activades per defecte. En el moment en què <code>omo login</code> completa, els encén per a aquest dispositiu i ho diu en una línia (&quot;El comandament remot està activat per a aquest dispositiu: hi poden accedir altres dispositius iniciats. Apagueu: desactiva el comandament a distància omo&quot;), i cada inici d'omo manté el dispositiu configurat. <code>omo remote disable</code> els apaga i ho recorda, de manera que ni un <code>omo login</code> posterior ni un inici d'omo els tornen a encendre; <code>omo remote enable</code> els torna a activar (#13594). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Les proves local-API de device-service-core fallen quan l'omo comença a enviar un tipus de sol·licitud que no té cap fila de resposta a la prova de descodificació LA21 o que el propietari de la prova de conformitat encara indica com a no atesa (#13491). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code>, les eines de fil i la sincronització de memòria utilitzen el propi servei del dispositiu local-API client, ofert byte per byte d'omo-relay-daemon (principal després de #1115, més la tolerància de lectura d'omo-relay-daemon#1130), en lloc d'una còpia editada a mà; una prova de guàrdia manté aquest client i les fàbriques de connexió darrere de la capa de servei del dispositiu (#13475). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>Arreglat</h3>
+<ul>
+<li>Un fanout que falla en el seu conjunt (un objectiu desconegut o ambigu, opcions no vàlides, un objectiu duplicat sota <code>dedup: &quot;reject&quot;</code>) i un objectiu que passa més enllà de <code>timeoutMs</code> obtenen el mateix error d'escriptura, i un <code>resultOf</code> fallit anomena la sol·licitud en lloc de tractar el seu id d'operació com un dispositiu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>El compte del dispositiu enviat, el servei del dispositiu, la sincronització de memòria, l'activació, el fil client i els paquets bunshin i el mòdul d'inici de sessió del llançador omo-ai (<code>omo login</code> / <code>logout</code> / <code>whoami</code>) es reconstrueixen a partir de les seves fonts actuals, de manera que el connector i el llançador publicats ja no es fusionen amb el codi de dev. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>Els paquets de fil client i SDK enviats ara porten el canvi de model només per a la sessió de #13494, de manera que canviar el model d'una sessió remota ja no es reescriu el model predeterminat del dispositiu objectiu a la compilació llançada. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>Memòria: un concursant que recupera un bloqueig d'un propietari mort ja no falla quan aquest fitxer de bloqueig ja ha desaparegut quan l'elimina (es veu a Windows, on els supervisors de reflexió de memòria van fallar l'admissió). Qualsevol altre error d'eliminació encara apareix. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>Les operacions del dispositiu s'executen a través de la flota agrupada SDK (<code>bunshin</code> a les cel·les d'avaluació) ara falla amb un error d'escriptura, <code>{ code, message, next_action }</code> com les eines de fil, en lloc d'una frase de transport interna. El missatge anomena l'operació i el dispositiu, i el codi indica un argument incorrecte (<code>invalid_arguments</code>) a part d'un dispositiu fora de línia (<code>device_offline</code>), una negativa a la política (<code>scope_denied</code>) i una connexió perduda (<code>transport_closed</code>). Els codis de resultats operatius propis del relé passen sense canvis i porten <code>uncertain</code> quan el dispositiu pot haver executat l'operació. L'error &quot;sense transport&quot; i una connexió fallida ara diuen què cal fer a continuació. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>L'ús de l'ordinador a l'X11 ja no informa d'un fons click, desplaçament, arrossegament, escriptura o acord de tecla tal com es lliura quan l'aplicació de destinació deixa l'entrada sintètica (aplicacions GTK 3/4, Qt, LibreOffice, Chromium, Electron i Firefox la classe de finestra de les quals no indica cap conjunt d'eines, i xterm, la configuració de la qual <code>allowSendEvents</code> no pot llegir cap altra aplicació). L'entrada de fons ara només va a les aplicacions el conjunt d'eines de les quals se sap que l'accepta (aplicacions Xt i Motif que no siguin xterm, Tk); qualsevol altra aplicació es rebutja abans que s'enviï res, amb l'acció de l'element i el lliurament en primer pla com a pas següent. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>, adreces <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>A Windows, l'entrada del teclat en segon pla que manté Ctrl, Alt, Maj o Win mentre una altra tecla baixa ara es rebutja amb <code>BackgroundUnavailable</code> i no s'envia res, en comptes d'informar-se que s'entrega mentre l'aplicació només rebia la tecla nua. Això cobreix els acords de tecles com <code>ctrl+k</code>, la tecla acotada i el ratolí amb aquestes tecles, i un sol caràcter els tipus de disseny del teclat amb Maj o AltGr (per exemple <code>K</code> o <code>@</code> en un disseny alemany). Envieu-lo amb <code>delivery: &quot;foreground&quot;</code> o utilitzeu accions d'accessibilitat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>A Linux, el <code>desktop.elementAt(x, y)</code> de l'eina informàtica ara retorna l'element sota el punt, com ara el botó Premeu d'una finestra GTK, en lloc de l'arrel sense títol <code>filler</code> de la finestra en cada punt. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>Amb respostes reals de prova d'èxit, la comprovació que un element no està cobert abans d'una acció d'accessibilitat ara també funciona a Linux: un altre element de la mateixa finestra al centre de l'objectiu rebutja l'acció amb <code>occluded</code>, com a macOS. Els propis descendents de l'objectiu, com ara una fila de llista més ampla que la finestra gràfica de la llista, mai es compten com a cobrir-lo, en cap plataforma on el backend pugui comparar elements. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)</li>
+<li>La memòria que dos dispositius ja tenen com a mateix text, com ara els fitxers predeterminats amb què comença cada memòria, ja no apareix dues vegades després que els dispositius comencin a sincronitzar un espai. Un dispositiu que s'uneix a un espai ara fusiona la seva pròpia còpia d'un fitxer en el compartit línia per línia, conservant totes les línies de tots dos i les línies que comparteixen una vegada. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>Una especificació de llançament que no inclou cap extensió ara ofereix al seu amfitrió el mateix identificador de compilació en temps d'execució que prediu <code>omo host ensure</code>. El binari compilat encara va afegir la seva pròpia carpeta de connectors a la línia d'ordres d'aquest amfitrió, de manera que els dos identificadors no estaven d'acord amb aquesta especificació. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>Memòria en una carpeta sense comandament git i memòria d'una sessió fora de qualsevol projecte, ara se sincronitza entre els dispositius en què heu iniciat la sessió mitjançant un espai predeterminat del compte en lloc de romandre al dispositiu que l'ha escrit. Un dipòsit que tenia el seu propi espai per dispositiu es mou a l'espai del compte una vegada i hi envia la seva memòria. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)</li>
+<li>Un amfitrió que s'inicia el binari compilat <code>omo</code> ara informa del mateix ID de compilació en temps d'execució que el <code>omo host ensure</code> que l'ha iniciat. El binari va afegir la seva pròpia carpeta de connectors a la línia d'ordres de l'amfitrió a la part superior de l'especificació de llançament, de manera que sense especificació, o amb una còpia de l'especificació, l'amfitrió i el CLI no estaven d'acord: l'aplicació d'escriptori va jutjar el seu propi motor com un desajust de compilació i l'amfitrió de substitució de cada lliurament es va sortir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>Els conjunts de proves trust omo-nadius ja no fallen quan el <code>TMPDIR</code> del corredor de proves es pot escriure en grup: ara cada suite s'executa amb un directori temporal privat que accepta l'etapa trust (#13697). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li>Ara <code>omo remote open --model</code> estableix el model a la sessió que acaba de crear fins i tot quan el seu identificador durador difereix de la seva clau de llista de relés. Envia, modela, interromp, tanca i adjunta accepta tant l'identificador durador retornat per <code>open --json</code> com <code>&lt;device&gt;/&lt;session&gt;</code>; la identificació duradora és la identitat canònica documentada. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li>Ara <code>omo remote</code> imprimeix el propi missatge del magatzem de credencials quan no pot llegir el vostre inici de sessió, com ara la pista del <code>omo account forget</code> per a un inici de sessió emmagatzemat no vàlid o la nota que el magatzem de credencials del sistema operatiu està bloquejat o no es pot accedir, en lloc de només l'avís genèric. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li><code>omo remote wake --help</code> ara ofereix el valor predeterminat real de l'interruptor: el despertar està activat tret que el desactiveu. Deia &quot;desactivat tret que estigui encès&quot;, cosa que mai va coincidir amb el servei del dispositiu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>L'inici d'una sessió d'amfitrió ja no s'espera quan el seu supervisor o fill amfitrió ha de tornar a executar el pas del motor trust: la reexecució manté la canonada d'inici que llegeix el llançador, en lloc de perdre-la i informar dels temps d'espera <code>supervisor_bootstrap</code> / <code>host_bootstrap</code> per a un amfitrió saludable (#13622). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>Passarel·la de fils: el dimoni omo registra el directori de l'agent d'aquest dispositiu a l'inici, fins i tot quan senpi informa del seu registre de punt final com a camí relatiu o no normalitzat. Torna al directori de l'agent del llançador amb un avís en lloc de registrar res (#13604). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>La memòria continua funcionant després d'una recàrrega en calent d'extensió, per exemple, quan canvia un <code>SKILL.md</code> vist (#13098). L'extensió recarregada ja no falla en registrar la memòria amb <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Omob dev torna a crear un paquet d'un motor senpi: la compilació va enllaçar el motor construït a l'origen només a l'arrel, mentre que omo-native, omo-senpi, senpi-task i omo-opencode conservaven la còpia del registre, de manera que es va perdre el traspàs de trust i es va esgotar el temps d'espera de cada inici de sessió coordinada a ZZPH362ZZ (#rust). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li><code>thread_set_model</code>, <code>omo remote model</code> i <code>omo remote open --model</code> van canviar el model predeterminat del dispositiu objectiu juntament amb el de la sessió. El registre del motor ara porta <code>scope: &quot;session&quot;</code>, de manera que només la sessió adreçada canvia els models. De la mateixa manera, <code>thread_set_reasoning</code> ja no reescriu el nivell que el dispositiu recorda per al model; només canvia el nivell d'aquesta sessió. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li>Un <code>omo remote send</code> en espera ja no informa del seu torn com a interromput perquè s'ha interromput una execució anterior a la mateixa sessió. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Un <code>omo remote send</code> en espera ja no imprimeix la resposta del torn dues vegades quan la resposta s'ha reproduït i ja s'emmagatzema a la transcripció: la transcripció llegida no s'imprimeix un cop el flux ha imprès el text d'aquest torn. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Un <code>omo remote send</code> en espera ja no imprimeix la resposta d'un missatge idèntic anterior a la seva quan l'execució anterior s'ha acabat just abans de respondre l'enviament: només un final que segueix l'indicador d'aquest enviament acaba la seva espera. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Un <code>omo remote send</code> en espera ja no imprimeix la resposta d'un missatge idèntic anterior quan aquest missatge anterior no portava cap identificador de missatge client (un enviament sense <code>--wait</code>, text escrit a la TUI), i un enviament el gir interromput del qual va ser seguit d'un missatge posterior encara imprimeix la seva resposta parcial després del text del torn posterior. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Un <code>omo remote send</code> en espera a un motor que no emmagatzema cap identificador de missatge client imprimeix un torn que va acabar abans que es respongués l'enviament i surt, en lloc d'esperar fins que es tanqui la sessió; un gir interromput la resposta parcial del qual només es transmet parcialment en streaming imprimeix la resta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Un primer <code>omo remote send</code> que s'espera en una sessió el missatge idèntic anterior es va escriure a la TUI o s'ha enviat sense <code>--wait</code> ja no imprimeix la resposta d'aquest missatge anterior quan el motor no emmagatzema cap identificador de missatge client: un missatge que ja està a la sessió abans de l'enviament no es pren mai com a propi de l'enviament (un missatge idèntic emmagatzemat entre l'enviament indicable encara s'emmagatzema entre l'enviament de la sol·licitud, oh-my-openagent#13580). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Mentre els comptes OmO estan tancats, <code>omo logout --help</code> i <code>omo whoami --help</code> imprimeixen la seva pròpia ajuda i surten de 0, com fa <code>omo login --help</code>, en lloc de la denegació d'inici de sessió; qualsevol altre argument encara és rebutjat. (#13466, correccions #13461) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>Al binari d'omo autònom, la comprovació del guàrdia de matança (<code>omo __kill-guard check ...</code>, executada pel guàrdia abans d'un <code>kill</code>, <code>pkill</code> o <code>killall</code>) arriba ara al jutge del motor en lloc de llegir-se com un missatge de xat, de manera que el guàrdia permet o rebutja el senyal tal com fa a la instal·lació de npm. (#13460, correccions #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li>Ara <code>thread_list</code> i <code>omo thread list</code> llisten fils a tots els dispositius del compte en cada trucada, no només amb <code>all_scope</code>. Un fil finalitzat en un altre dispositiu es mostra com a reiniciable en lloc d'estar en directe. El resultat inclou els dispositius del compte: nom, plataforma, tipus, estat en línia, darrera visita, recompte de fils i si aquesta llista els ha arribat, de manera que s'anomena un dispositiu que no ha contestat en lloc de desaparèixer en silenci. Ara <code>omo thread list --json</code> imprimeix tot el resultat com un objecte (<code>threads</code>, <code>devices</code>, <code>remote_unavailable</code>) en lloc d'una sèrie de fils nus, i la llista senzilla anomena el dispositiu del fil de l'altre dispositiu i imprimeix una línia per dispositiu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>, solucions <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>Ús d'ordinador v3 (backend fals): <code>inject()</code> ara rebutja una fallada amb script el codi i la raó del qual no tenen cap fila a la taula d'errors, la mateixa comprovació que s'aplica el carregador d'escenaris, en lloc de fallar més tard. Una captura l'extensió de la qual és inferior a un píxel sencer (una mida o regió buides, o qualsevol longitud que s'escala a menys d'1 px), o l'escala de la qual sigui zero o negativa, o la mida o regió de la qual sigui negativa, ara rebutja <code>CaptureFailed</code> abans d'assignar en comptes de retornar un fotograma de 0x0 o, per a una mida negativa multiplicada per una escala negativa, un de positiu. El guàrdia font de la falsificació ara també prohibeix les lectures de l'entorn, inclosa una importació agrupada <code>use std::{...}</code> del mòdul (en una línia o dividit en línies) i qualsevol camí cap a ell. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>Les execucions en directe de cu-eval ara restauren i desmunten totes les tasques de cada camí de sortida, tanqueu les aplicacions abans d'esborrar els fitxers scratch i enumereu qualsevol pas de restauració que hagi fallat al <code>restoreErrors</code> de la fila. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>Afegit</h3>
+<ul>
+<li>El transport de relleus que es va tornar a vendre a #13744 també va introduir una nova superfície pública: <code>createRelayTransport</code> porta <code>retryUnreachableMs</code> (quant de temps un dispositiu la descripció del qual ha fallat no s'admet abans que se'l torni a demanar, per defecte 30 s), i el transport que retorna té <code>uploadArtifact(bytes)</code> i <code>fetchArtifact</code>, que porten <code>pushTree</code> / arxiu de relés ZZPH991ZZ. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Es pot iniciar un fil nou amb el seu model, nivell de pensament, mode d'aprovació i primer missatge en un sol pas, en aquest dispositiu o en un altre dels vostres dispositius: <code>thread_create</code> agafa <code>model</code>, <code>reasoning</code>, <code>permission_preset</code>, <code>prompt</code> i <code>delivery</code>, i <code>omo remote open</code> agafa <code>--model</code>, <code>--thinking</code> (amb <code>--model</code>, <code>--thinking</code> i <code>--base</code>) i <code>--prompt</code>. Un model que el dispositiu no pot executar ara rebutja la creació i no deixa cap sessió enrere, en lloc d'obrir-ne un al model predeterminat; un agent pot mantenir o reduir el seu propi mode d'aprovació per al fil que crea, mai ampliar-lo. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>L'identificador de sessió <code>omo remote open</code> imprimeix ara funciona amb tots els altres verbs <code>omo remote</code> immediatament. <code>send</code>, <code>model</code>, <code>interrupt</code>, <code>close</code> i <code>attach</code> accepten el durador <code>thread_id</code> per si sol (el seu dispositiu es troba a la llista del compte) o com a <code>&lt;device&gt;/&lt;session&gt;</code>, i una sessió oberta fa un moment ja no es respon &quot;cap sessió&quot;. Un fil creat amb un primer missatge rep aquest missatge fins i tot abans que el seu dispositiu enumere la sessió nova. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>Un agent pot ser despertat per una sessió en un altre dispositiu del vostre compte: <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code> informa dels canvis d'estat i de la finalització del torn a mesura que succeeixen, i després d'una caiguda de relé, un reinici del servei del dispositiu o un reinici del motor informa del que ha canviat mentrestant, una vegada. <code>&lt;session&gt;</code> pot ser l'identificador del fil que mostra <code>thread_list</code>, un àlies o la clau de la sessió; <code>&lt;device&gt;/*</code> segueix cada sessió en aquest dispositiu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li><code>thread_read</code> agafa <code>wait_ms</code>: per a un fil d'un altre dispositiu, primer espera, fins a aquest lligat, fins que veu el final del gir del fil (no un moment inactiu), després retorna la transcripció amb com ha acabat l'espera (<code>settled</code> amb el <code>turn_id</code> que va veure acabar, <code>timeout</code>, ZZ4<code>cancelled</code>, ZZ4<code>cancelled</code>). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li><code>/remote</code> dins de la TUI: llista els dispositius i sessions d'aquest compte, obriu una sessió en un altre dispositiu, envieu-li un missatge i vegeu la resposta, interrompeu-lo o tanqueu-lo, canvieu-ne el model i engegueu o apagueu el comandament, sense sortir d'OmO. Un <code>/remote</code> nu us porta d'un dispositiu a una sessió per saber què fer-hi. <code>/remote attach</code> anomena l'ordre per executar-se en un terminal nou. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>La sincronització de memòria ara pot analitzar, derivar i redactar claus de frase de recuperació: una codificació anglesa BIP39 de 24 paraules de 32 bytes aleatoris, claus derivades amb HKDF-SHA-256 vinculades al compte i vectors de prova fixats. Res no crea una clau de frase encara; activar la sincronització amb una frase de recuperació arriba a un canvi posterior. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>La sincronització de memòria pot crear un primer dispositiu de frase de recuperació: activar la sincronització requereix un mètode (clau de contrasenya o frase de recuperació), mostra un avís nul que sobreviu als bloquejos quan no s'ha desat una frase mostrada i envia una capçalera de capacitat de sincronització. La creació d'una frase es manté desactivada darrere d'una bandera client i d'una comprovació de la planta de servei fins que el costat de servei estigui llest. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>La sincronització de memòria es pot recuperar amb una frase de recuperació i registrar, girar o eliminar les claus de frase d'un dispositiu membre; la creació d'una frase es queda darrere de la bandera client i la comprovació de la planta de servei. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>QA en directe de macOS: un escenari d'escriptura de dues finestres de Chrome comprova que l'escriptura en segon pla arriba a la segona finestra i deixa la primera sense tocar i clau. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>QA en directe de macOS: un escenari d'observació de finestra densa comprova que una pàgina amb més de 5.000 nodes d'accessibilitat retorna una instantània parcial a la data límit, explora un tall i manté l'esquelet predeterminat dins del seu pressupost de testimoni. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>La bandera <code>--list</code> del controlador de QA de macOS en directe imprimeix tots els noms de l'escenari a qualsevol host. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>La marca <code>--dense-rows &lt;n&gt;</code> del controlador de QA de macOS en directe estableix quantes files representa la pàgina de finestra densa (per defecte 2.000). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Motor d'escriptori: un límit de mida de sol·licitud, un límit de fotograma i un flux inactiu mantenen limitades les sessions llargues (P12b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Ús d'ordinador v3: Spike SP-B envia un registre de sondeig que classifica els deu buits d'allotjament bunshin com a tancats, oberts amb una fila de pla o que necessiten un canvi d'instal·lador, i registra quin amfitrió deu cada condició que no pot mesurar. No hi ha canvis en el codi del motor ni cap canvi visible per l'usuari. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>Ús de l'ordinador v3: la sonda de punta SP-T per a macOS aterra sota <code>crates/omo-computer-backend-macos/probes/</code>. Es tracta d'una sonda Bun amb ajudants d'intèrpret i un llibre major, i pregunta quin procés cobra el TCC per al llançador d'ús de l'ordinador, quin <code>client_type</code> registra la subvenció, si una subvenció sobreviu a un intercanvi de generació i una reconstrucció, i a quina sessió de llançament aterra el llançador. Cada fila del llibre major encara no es mesura, esperant una sessió de macOS amb un compte QA26. Sense codi de motor ni canvis visibles per l'usuari. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>Ús d'ordinador v3: el backend fals amb script arriba a <code>omo-computer-backend-fake</code>. Proporciona un format d'escenari amb rebutjos de punter JSON escrits per a una clau desconeguda, una arrel no objecte, una finestra penjant i un parell de codis d'error que la taula no té; una pica de gravació que escriu tots els efectes secundaris del nivell del sistema operatiu com una línia; un rellotge fals impulsat només per <code>OMO_COMPUTER_FAKE_CLOCK</code>; terminis per carregar indicadors, esdeveniments d'observadors i aportacions de l'usuari; una falla FIFO les denegacions de la qual es resolen mitjançant la taula <code>COMPUTER_*</code>; i les persones <code>macos</code>, <code>x11</code>, <code>wayland</code> i <code>win32</code>. Cada camp d'escenari té una fixació i un control nul. Encara no hi ha cap canvi visible per l'usuari; el motor d'escriptori existent no s'ha tocat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>Un banc de latència i l'avaluació de 7 tasques per a l'ús de l'ordinador v2 (P13b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(publicar): gate-reuse accepta un rebut basat en CI del mantenedor per al capçal de llançament preparat (#13886)</li>
+<li>402ffaaa31 Sol·licitud d'extracció de combinació #13800 de code-yeongyu/fix/12643-secret-service-none-bus</li>
+<li>aca6ed8280 Sol·licitud d'extracció de combinació #13848 de code-yeongyu/docs/13842-mass-ulw-listing-description</li>
+<li>10a7e3692e Sol·licitud d'extracció de combinació #13832 de code-yeongyu/rt-u4/s3-on-dev</li>
+<li>8b7fc88cd8 Sol·licitud d'extracció de combinació #13813 de code-yeongyu/fix/13406-review-lows</li>
+<li>7b81414589 Sol·licitud d'extracció de combinació #13826 de code-yeongyu/fix/13484-parity-pair-test-code-only</li>
+<li>7bc6f43333 Sol·licitud d'extracció de combinació #13730 de code-yeongyu/fix/memory-sync-adopt-history-less-13725</li>
+<li>96ecdd62ae Sol·licitud d'extracció de combinació #13791 de code-yeongyu/rt-u4/13771-lows</li>
+<li>9ed7fbc7a8 prova (remot): S3 enumera les dues superfícies de fil noves del desenvolupador (attach-pool.ts, remote-watch.ts) per a U5</li>
+<li>ab6d027725 Combina la branca de seguiment remot &quot;origin/dev&quot; a rt-u4/s3-on-dev</li>
+<li>7e0c6da7a0 Sol·licitud d'extracció de combinació #13743 de code-yeongyu/feat/remote-session-wait</li>
+<li>prova b24d16770b (remot): S3 conté el /remote de la TUI (components/remote/tui) com a superfície; les importacions entre fitxers de superfície no són la capa; la regla indica el seu abast (núm. 13832 revisió M1, L1, L2)</li>
+<li>7e14985d44 Combina la branca &quot;dev&quot; a fix/13484-parity-pair-test-code-only</li>
+<li>085b855736 Sol·licitud d'extracció de combinació #13852 de code-yeongyu/ci/pr-bots-review-lows</li>
+<li>db18c69ac3 Sol·licitud d'extracció de combinació #13843 de code-yeongyu/fix/13801-review-lows</li>
+<li>b0825e9929 prova(eq): porta la frase de llista de massa-ulw al darwin-arm64 EQ.omo goldens</li>
+<li>prova fa6c467e67 (eq): torna a gravar el darwin-arm64 EQ.omo goldens a dev 9af8d30ba8 amb un directori temporal físic</li>
+<li>871a80863d Sol·licitud d'extracció de combinació #13120 de code-yeongyu/feat/cu-v3-row14-fake-backend</li>
+<li>5a7c887ab3 Sol·licitud d'extracció de combinació #13833 de code-yeongyu/ci/platform-red-writer-no-drop</li>
+<li>97c5194a96 test(eq): portar el darwin-arm64 EQ.omo goldens al resum d'habilitats computer.md combinat</li>
+<li>d6a7e0deb7 test(eq): enregistreu els goldens de linux-x64 EQ.omo per a la descripció de la llista mass-ulw</li>
+<li>b69f5a2bd3 Combina la branca de seguiment remot &quot;origin/dev&quot; a docs/13842-mass-ulw-listing-description</li>
+<li>18e650b3f8 Combina la branca de seguiment remot &quot;origin/dev&quot; a ci/platform-red-writer-no-drop</li>
+<li>90a79b7694 chore(fmt): manté quatre sortides generate-assets.ts fora de bun fmt (fmt:marca vermell al dev b9be6e581e)</li>
+<li>9af8d30ba8 Sol·licitud d'extracció de combinació #13851 de code-yeongyu/docs/13846-wave-size-floors</li>
+<li>d1f028ea87 ci(pr-bots): doblega la revisió LOW de #13841 i #13845 (#13840)</li>
+<li>1cf026a09a prova (device-service-core): mantingueu els patrons d'enviament d'aquest PR a través de la fusió del desenvolupador (la fusió va prendre el sent-request-types.ts més antic del dev)</li>
+<li>0160ca651a test(eq): enregistreu el darwin-arm64 EQ.omo goldens per a la descripció de la llista mass-ulw</li>
+<li>b747ebbc32 Combina la branca de seguiment remot &quot;origin/dev&quot; a local/13791-dev</li>
+<li>e96f0c2465 Sol·licitud d'extracció de combinació #13845 de code-yeongyu/ci/fold-pr-bots</li>
+<li>577f3a478c Sol·licitud d'extracció de combinació #13841 de code-yeongyu/ci/bot-runs-per-pr-concurrency</li>
+<li>0533b3786a Sol·licitud d'extracció de combinació #13771 de code-yeongyu/rt-u4/13491-lows</li>
+<li>prova b775c1e985 (eq): torneu a gravar el darwin-arm64 EQ.omo goldens a dev 0543add10f</li>
+<li>8b7d29c926 docs(mass-ulw): nombre de fitxers de recollida per l'índex del node a l'execució</li>
+<li>214e0d3764 Combina la branca de seguiment remot &quot;origin/dev&quot; a docs/13846-wave-size-floors</li>
+<li>5622d72c30 Sol·licitud d'extracció de combinació #13847 de code-yeongyu/docs/13834-review-lows</li>
+<li>46bcd4eeba docs(canvis): anomena el fragment changelog després de #13851</li>
+<li>b8208c1e26 docs(canvis): afegiu el fragment changelog per a #13850</li>
+<li>5901f88a71 Combina origin/dev a fix/13801-review-lows</li>
+<li>88f0eac9f0 Combina origin/dev (b9be6e581e, 5.1.73 #13627) a feat/remote-session-wait</li>
+<li>b82f67d480 docs (habilitats): el pla de mida mostra les ones del treball en ulw-plan, ulw-execute i el Codex ulw-loop</li>
+<li>a9b332f3ba chore(memory-sync): regenera el paquet omo-memory-sync per al propi delta d'aquest PR</li>
+<li>6430114195 test(device-service-core): l'exploració de la sol·licitud enviada ordena la seva llista no escanejada, de manera que el resultat no depèn de l'ordre de lectura.</li>
+<li>22fa153e18 Combina origin/dev a fix/memory-sync-adopt-history-less-13725</li>
+<li>885c2769a2 Combina la branca de seguiment remot &quot;origin/dev&quot; a fix/13406-review-lows</li>
+<li>b9be6e581e Sol·licitud d'extracció de combinació #13627 de code-yeongyu/chore/omo-5173-train</li>
+<li>24cb52cd2d docs (canvis): afegiu el fragment changelog per a #13848</li>
+<li>9decf4ffaa docs(mass-ulw): feu que la descripció de la llista d'habilitats coincideixi amb els gràfics de la mida de la sol·licitud</li>
+<li>30283b84ec docs(canvis): afegiu el fragment changelog per a #13847</li>
+<li>160f150826 docs(habilitats): doblega les conclusions de la revisió #13834 a mass-ulw, ulw-loop, ulw-research i interfície</li>
+<li>bf84999324 Combina el dev 0543add10f (inclou 5775869b93, #13801 G1 correcció d'importació remota-guarda) a la fila 14 (només combinació)</li>
+<li>0543add10f Sol·licitud d'extracció de combinació #13834 de code-yeongyu/docs/mass-ulw-request-sized-graphs</li>
+<li>afb4c34121 revert(remote): deixa anar l'edició de comentaris de remote-session-verbs.ts d'aquest seguiment (núm. 13843 revisió M1)</li>
+<li>ea718d2acc Reverteix la correcció del format runtime-dependency-resolution.test.ts; #13843 és el propietari</li>
+<li>def196b1ed chore (sincronització de memòria): revisa els LOWs a 7b073ca6</li>
+<li>23b700c65f Combina la branca de seguiment remot &quot;origin/dev&quot; a w135/omo-5173-train</li>
+<li>d579ab1835 tasca (alliberament): regenera els paquets al dev d9ccd6420d per a 5.1.73</li>
+<li>bddac67a2f Combina la branca de seguiment remot &quot;origin/dev&quot; a local/13771-dev</li>
+<li>fd4b11be6a Fusiona dev d9ccd6420d (onada 2: #13810 fa que el desenvolupament es generi net) a la fila 14 (només fusiona)</li>
+<li>e6249a4990 Combina la branca &quot;dev&quot; a fix/13484-parity-pair-test-code-only</li>
+<li>ad6d439ef7 Combina la branca de seguiment remot &quot;origin/dev&quot; a local/13832-dev</li>
+<li>8d31716821 Combina la branca de seguiment remot &quot;origin/dev&quot; a feat/remote-session-wait</li>
+<li>b321aa9e5c Combina origen/desenvolupament (d9ccd6420d, ona 2 #13810) a feat/remote-session-wait</li>
+<li>2bd6f4bddc tasca (remot): reviseu els BAIXES de #13801 i #13761 (prova d'adjuntar duplicada, comentari, const. mort)</li>
+<li>b8a3e630b3 Sol·licitud d'extracció de combinació #13801 de code-yeongyu/fix/13761-remote-cli-dial</li>
+<li>63c6babbf8 Combina la branca de seguiment remot &quot;origin/dev&quot; a fix/13406-review-lows</li>
+<li>1a7c81ecaf Combina origen/desenvolupament a chore/omo-5173-train</li>
+<li>d9ccd6420d Sol·licitud d'extracció de combinació #13810 de code-yeongyu/chore/regen-bundles-wave2</li>
+<li>2ecce78060 docs(mass-ulw): descriu els avisos d'inici sense anomenar quins existeixen</li>
+<li>cf0deedbf1 docs (canvis): apunta el fragment #13834 a la seva pròpia sol·licitud d'extracció</li>
+<li>92d48de825 Combina la branca de seguiment remot &quot;origin/dev&quot; a docs/mass-ulw-request-sized-graphs</li>
+<li>e0fe89ec61 docs(canvis): anomena el fragment changelog després de #13834</li>
+<li>7d4d078c43 tasca (paquet): estableix el pressupost d'omo.js a partir de la recuperació de la part superior del tren (1.497.747 B + 4 KiB)</li>
+<li>ea791d561f ci(platform-red-tracker): cap grup de concurrència no pot deixar anar els detalls d'una execució vermella (#13802)</li>
+<li>70bb6cbbe4 tasca (alliberament): regenera els paquets al desenvolupament 050c1879cb per a 5.1.73</li>
+<li>d84da7a654 docs(canvis): afegiu el fragment changelog per a #13833</li>
+<li>7b073ca6ce fix(memory-sync): deixa anar un primer lot mai enviat quan s'uneix la seva clau</li>
+<li>2a3b6ca797 docs (habilitats): alineeu ulw-execute, ulw-loop i ulw-research amb gràfics mass-ulw de la mida de la sol·licitud</li>
+<li>6cbf0c6066 docs(mass-ulw): dimensiona el gràfic del flux de treball a la sol·licitud i fa que la verificació sigui una comprovació, no un node</li>
+<li>d5cb453479 Sol·licitud d'extracció de combinació #13811 de code-yeongyu/ci/pr-linux-only-13802</li>
+<li>038c469558 Combina origen/desenvolupament a chore/omo-5173-train</li>
+<li>prova c731edd619 (remot): files S3 i S2 com al desenvolupament: el disseny del fil encara no s'ha mogut, de manera que S2 manté les seves files i S3 enumera les 15 superfícies del desenvolupador (U5/U6 les elimina)</li>
+<li>7862411a3a Sol·licitud d'extracció de combinació #13809 de code-yeongyu/fix/localpath-test-isolation</li>
+<li>89df41d1bf fix(rpc): coincideix amb les proves de paritat de paritat al TypeScript AST analitzat, no al text escanejat (núm. 13826 revisió L1-L3)</li>
+<li>36667ee2d3 prova (remot): regla G1 S3, el límit d'importació de #13414: les superfícies només arriben a la capa remota mitjançant components/remote/index.ts</li>
+<li>f8a6b6cef8 Combina la confirmació &quot;4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2&quot; a rt-u4/13771-reformulat</li>
+<li>050c1879cb Sol·licitud d'extracció de combinació #13491 de code-yeongyu/test/device-service-core-13475-lows</li>
+<li>5775869b93 prova (remot): la prova del pin d'adjuntar espera que s'elimini el seu punt final i anomena el que prova (núm. 13801 revisió M1, L1)</li>
+<li>c747b846e2 Sol·licitud d'extracció de combinació #12876 de code-yeongyu/cu-v2/task-38-on-e</li>
+<li>e202a3fcd5 Sol·licitud d'extracció de combinació #13732 de code-yeongyu/fix/is6-x11-hit-test</li>
+<li>Correcció c208512c15 (alliberament): deixeu caure el filtre d'estat només per a l'aixecament mort i el duplicat #13482 release notes (revisió L1, L2)</li>
+<li>e47b5d59c2 Combina origin/dev (2bc17a2830) a feat/remote-session-wait</li>
+<li>0978963546 Combina la branca de seguiment remot &quot;origin/dev&quot; a chore/regen-bundles-wave2</li>
+<li>94f3dcf04e fix(rpc): una prova de parella compta només on el tipus de registre apareix al codi, mai dins d'un comentari, una cadena o a $type (#13484 revisió L1)</li>
+<li>216a9bf331 test(remote-import-guard): congela la importació () de l'aparell de col·locació del navegador manual com el seu aparell germà</li>
+<li>prova e60b3a798d(device-service-core): knip export-checks sent-request-types.ts com una entrada explícita en lloc d'enumerar-la sense marcar (núm. 13491 revisió M1)</li>
+<li>2a028f70e8 Combina origen/desenvolupament a fix/13761-remote-cli-dial</li>
+<li>6e1a29f13a Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a fix/13406-review-lows</li>
+<li>70e4e490c1 Sol·licitud d'extracció de combinació #13484 de code-yeongyu/docs/13478-rpc-relay-parity</li>
+<li>1c122fcf99 Sol·licitud d'extracció de combinació #13734 de code-yeongyu/fix/is6-win-bg-chord-truth</li>
+<li>2bc17a2830 Sol·licitud d'extracció de combinació #13807 de code-yeongyu/fix/omob-provision-race</li>
+<li>c3b41dff60 Sol·licitud d'extracció de combinació #13748 de code-yeongyu/rt/create-options-model-prompt</li>
+<li>ec3f9beec8 docs(canvis): anomena el mòdul d'inici de sessió del llançador i el paquet bunshin al fragment de #13810 (revisió BAIX)</li>
+<li>6577e6e84b Sol·licitud d'extracció de combinació #13745 de code-yeongyu/fix/11644-stale-owner-enoent</li>
+<li>b1a9f01449 tasca (paquets): regenera bunshin-ts sdk després de fusionar dev 17c48ba996</li>
+<li>8d4fba2892 Combina la branca de seguiment remot &quot;origin/dev&quot; a chore/regen-bundles-wave2</li>
+<li>17c48ba996 Sol·licitud d'extracció de combinació #13736 de code-yeongyu/fix/is6-x11-bg-input-truth</li>
+<li>bbbc6edb9c Sol·licitud d'extracció de combinació #13806 de code-yeongyu/fix/thread-list-qa-message-on-dev</li>
+<li>7972966fed fix(memory-sync): l'adopció d'un fitxer d'unió surt en el mateix cicle</li>
+<li>7c87052797 tasca (alliberament): regenera els paquets al desenvolupament e478744796 per a 5.1.73</li>
+<li>535173a7ae Combina la branca de seguiment remot &quot;origin/dev&quot; a fix/13406-review-lows</li>
+<li>08419497ee fix(guard): G1 enumera les sessions createDeviceServiceSessions de remote-cli.ts; cu-eval importa l'escriptori SDK per un camí literal</li>
+<li>46706254d7 Sol·licitud d'extracció de combinació #13744 de code-yeongyu/fix/13406-typed-device-errors</li>
+<li>prova c4d13054bf(device-service-core): la comprovació d'entrada-exportació s'importa a través d'un camí no literal, de manera que knip continua comprovant l'exportació de l'entrada del paquet</li>
+<li>6f6e94f847 tasca (knip): REMOTE_COMMAND_USAGE és local de fitxers (el desenvolupador #13412 l'ha deixat exportat i no s'ha utilitzat; knip: comproveu el vermell també al dev 2e5a0215)</li>
+<li>11d84d87d5 docs(canvis): fragment per a l'ona de regeneració del desenvolupament 2 (núm. 13810)</li>
+<li>8888fcf3c6 tasca (paquets): regenera tots els fitxers generats al desenvolupament 2e5a0215a7 (ona de regeneració 2)</li>
+<li>9a637cba7f Combina origin/dev a rt/create-options-model-prompt (segon)</li>
+<li>1b7b429c0f tasca (alliberament): manteniu els fragments changelog de dev al tren 5.1.73</li>
+<li>2e02d2c4dc Combina origen/desenvolupament (e478744796) a chore/omo-5173-train</li>
+<li>291e0c3e26 Fusiona l'origen/desenvolupament a la proesa/sesió-remota-espera</li>
+<li>2e5a0215a7 Sol·licitud d'extracció de combinació #13741 de code-yeongyu/feat/13412-remote-tui</li>
+<li>bd2f7250bb Combina la branca &quot;dev&quot; a docs/13478-rpc-relay-parity</li>
+<li>ea7631e0ce test(device-service-core): el pin d'exportació spec-proto també llegeix una exportació després d'un ; a la mateixa línia</li>
+<li>504d4fbb9c test(device-service-core): l'escaneig d'enviament informa de cada primer argument no literal (M1) i arguments de tipus imbricat (L2); el pin spec-proto veu els formularis de declaració i exportació de llista (L1)</li>
+<li>f9b1a7f324 fix(qa): el missatge d'error de Hold-then-exit compta els fils de la llista (#13789 / #13394 revisió BAIX)</li>
+<li>e478744796 Sol·licitud d'extracció de combinació #13786 de code-yeongyu/chore/regen-bundles-after-13494</li>
+<li>75f073a162 Sol·licitud d'extracció de combinació #13789 de code-yeongyu/fix/thread-list-merged-devices-on-dev</li>
+<li>b8739edd73 Sol·licitud d'extracció de combinació #13143 de code-yeongyu/spike/cu-v3-row9-tcc</li>
+<li>150cf33979 fix(omo-native): aïlla l'aprovisionament executable simultàniament (#13795)</li>
+<li>193837882e Sol·licitud d'extracció de combinació #12750 de code-yeongyu/feat/remote-approvals</li>
+<li>Correcció c09a616319: manteniu els registres de la prova de la sonda del desenvolupador i escriviu el nivell de pensament com a literals després de la fusió del desenvolupador</li>
+<li>a2f2868890 correcció (omo-native): la connexió remota CLI utilitza la nova forma DeviceServiceDial (comprovació de tipus de dispositiu vermell després de #13761)</li>
+<li>Prova 0bf8752ef8 (remot): connectar-se mitjançant una identificació duradora agafa en préstec la connexió del CLI i la deixa oberta (#13761)</li>
+<li>4cb21d9036 fix (ordinador): reconeix xterm pel seu enllaç /proc exe també, de manera que es rebutja un xterm canviat de nom en segon pla (revisió BAIX a c57bfd61a4)</li>
+<li>Prova 16b6d03d6b (ordinador): un xterm conegut només pel seu enllaç exe s'ha de rebutjar en segon pla (revisió BAIX a c57bfd61a4)</li>
+<li>138d77a76b Sol·licitud d'extracció de combinació #13475 de code-yeongyu/feat/device-service-core-vendor-local-api</li>
+<li>034c5890be Combina la confirmació '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' a rt-u4/13491</li>
+<li>9e7b4e15ab Sol·licitud d'extracció de combinació #13726 de code-yeongyu/fix/memory-sync-account-default-space-13720</li>
+<li>Prova 80d5decdba (device-service-core): el pin d'exportació spec-proto cobreix tots els formularis d'exportació; l'escaneig d'enviament llegeix les trucades de sol·licitud escrites&lt;...&gt;() (#13771 LOWs)</li>
+<li>8505581a17 Combina la branca de seguiment remot &quot;origin/dev&quot; a chore/regen-bundles-after-13494</li>
+<li>5b1e88fed8 Combina l'origen/desenvolupament en dispositius de correcció/lista de fils combinats</li>
+<li>e58ce21728 Sol·licitud d'extracció de combinació #13761 de code-yeongyu/adopt/12777-remote-view-double-delta</li>
+<li>0b1843ad3b Combina origin/dev a rt/create-options-model-prompt</li>
+<li>c799c37b0f Combina la branca de seguiment remot &quot;origin/dev&quot; a chore/regen-bundles-after-13494</li>
+<li>43233d01a3 tasca (device-service-core): torneu a fixar el local-API client del proveïdor a l'omo-relay-daemon main edd2ee49 (relay-daemon#1354 fusionat com a esquash; bytes idèntics a 04288f85)</li>
+<li>a7de4fcc8e Sol·licitud d'extracció de combinació #13135 de code-yeongyu/fix/13099-guards-lstat-parent</li>
+<li>7471c3da76 Torneu a aplicar &quot;chore(bundles): porta service-auth.generated.js aquí (s'ha resolt amb #13766)&quot;</li>
+<li>90a9f781a3 Sol·licitud d'extracció de combinació #13156 de code-yeongyu/spike/cu-v3-row11-bunshin</li>
+<li>c8b075451f Reverteix &quot;tasca (paquets): porta service-auth.generated.js aquí (s'ha resolt amb #13766)&quot;</li>
+<li>2c9de05152 tasca (paquets): porta service-auth.generated.js aquí (s'ha resolt amb #13766)</li>
+<li>3cc0c3a9eb correcció (sincronització de memòria): rebobina només una primera captura real i recupera un rebobinat bloquejat</li>
+<li>996064c945 tasca (paquets): deixeu service-auth.generated.js a #13766</li>
+<li>c50ceb268a docs(canvis): fragment per a la regeneració del paquet post-#13494 (#13786)</li>
+<li>41cdefb5d3 Combina la confirmació '8327954099b6c4969f5afe2b4420eeb8cfd342d8' a rt-u4/13491-lows</li>
+<li>43f443be65 Combina la confirmació '8327954099b6c4969f5afe2b4420eeb8cfd342d8' a rt-u4/13491-lows</li>
+<li>6bf353f78b Combina la branca de seguiment remot &quot;origin/fix/13406-typed-device-errors&quot; a fix/13406-review-lows</li>
+<li>8327954099 fix(device-service-core): revendedor local-api a omo-relay-daemon 04288f85 (relay-daemon#1354): no hi ha Bun global, de manera que el client s'executa sota Node</li>
+<li>be1ef0beb8 Sol·licitud d'extracció de combinació #13494 de code-yeongyu/fix/thread-set-model-session-scope</li>
+<li>f261b92c2d Sol·licitud d'extracció de combinació #13729 de code-yeongyu/fix/13700-lows</li>
+<li>67c3f2ee1c Sol·licitud d'extracció de combinació #13385 de code-yeongyu/t1x/test-audit-omo-2</li>
+<li>prova c57bfd61a4 (ordinador): l'escenari de captura de xterm-click clicks en primer pla (el fons es rebutja per a xterm)</li>
+<li>c6de204c6e correcció (remot): només els registres de contingut d'execució mostren una execució; gestionar els rebuigs de rellotges als dos camins (núm. 13743 revisió M1, L1)</li>
+<li>945ec25fd4 prova (remot): VERMELL - els registres de sessió inactiva no són una execució; es gestiona un rebuig tardà del rellotge (revisió núm. 13743 a 89c5463)</li>
+<li>0602e9ce93 Combina la branca de seguiment remot &quot;origin/dev&quot; a cf-13135</li>
+<li>a32254ef2b chore(bundle): establiu el pressupost d'omo.js a partir de la mesura del resultat de la fusió (+7.946 B per a /remote)</li>
+<li>3dc66046e7 Sol·licitud d'extracció de combinació #13466 de code-yeongyu/fix/closed-auth-logout-whoami-help</li>
+<li>cbe1afb5c9 Sol·licitud d'extracció de combinació #13460 de code-yeongyu/fix/13449-compiled-kill-guard-dispatch</li>
+<li>4c03fcc568 Sol·licitud d'extracció de combinació #13637 de code-yeongyu/fix/remote-wake-default-wording</li>
+<li>3af4577c78 Sol·licitud d'extracció de combinació #13632 de code-yeongyu/fix/trust-exec-keeps-startup-pipe</li>
+<li>8d6a1ac2b0 Sol·licitud d'extracció de combinació #13666 de code-yeongyu/fix/remote-open-model-session-id</li>
+<li>2c4c023090 correcció (ordinador): el backend fals crea les seves denegacions a partir de la raó escrita que va introduir el desenvolupador #13137 (Refusal::new pren una raó; no .wire() al lloc de trucada; les proves es comparen amb Some(Reason::...)); cap canvi de comportament</li>
+<li>568ef3cc5e Sol·licitud d'extracció de combinació #13656 de code-yeongyu/test/11778-mid-cycle-rerun</li>
+<li>b8c0ad6eb0 Sol·licitud d'extracció de combinació #13698 de code-yeongyu/fix/trust-tests-private-tmpdir</li>
+<li>ce7e624ee7 Sol·licitud d'extracció de combinació #13481 de code-yeongyu/fix/13272-stale-stop-reason</li>
+<li>c1a446a9ba Sol·licitud d'extracció de combinació #13712 de code-yeongyu/fix/13614-desktop-service-testing-export</li>
+<li>ef9ec6cdb7 fix (ordinador): rebutja l'entrada de fons X11 a xterm, el allowSendEvents del qual no pot llegir client (revisió LOW a 1878d94bbd)</li>
+<li>df093732d8 Combina dev (a6901c2ebc, amb #13137 escrit Raó i #13259) a la fila 14 (W2 D1: una presa més de dev a la fila 14, només fusiona)</li>
+<li>prova fc17de8cc4 (ordinador): es rebutja l'entrada de fons d'xterm independentment del que diguin els seus recursos visibles (revisió BAIX, 1878d94bbd)</li>
+<li>4a226a80f1 fix(device-service-core): torneu a fixar el local-API cli del proveïdor al dimoni de retransmissió principal 42078b7c; exportacions de pin spec-proto.ts (#13475 LOW)</li>
+<li>228cb11305 fix(device-service-core): torneu a fixar el local-API client del proveïdor a l'omo-relay-daemon main 42078b7c; exportacions de pin spec-proto.ts (#13475 LOW)</li>
+<li>a6901c2ebc Sol·licitud d'extracció de combinació #13259 de code-yeongyu/ci/computer-live-macos-tier</li>
+<li>f1a6ccc888 correcció (escriptori): un pare il·legible mai fa que una visita descendent compti com a cobertura (#13296)</li>
+<li>6446bbe8ee correcció (remot): un registre adreçat per un identificador durador anomena la clau a la qual s'adjunta la seva sessió</li>
+<li>62235fe033 test(device-service-core): l'escaneig de la sol·licitud enviada també informa de les trucades de sol·licitud (); la comprovació d'entrada diu què comprova (#13491 LOWs)</li>
+<li>3a91f3cbef correcció (remot): qualsevol registre a mitja tirada mostra una execució; només els esdeveniments d'estat anul·len la línia de base (núm. 13743 revisió M1, L1)</li>
+<li>24403f4933 prova (remot): VERMELL: una execució que va començar abans de l'espera adjunta no es resol amb la finestra silenciosa (núm. 13743 revisió M1)</li>
+<li>55d1b6eda0 docs(canvis): conserva el nom i els caràcters canviats de disseny al fragment #13734</li>
+<li>b4398314b0 correcció (ordinador): rebutja l'acord modificador d'un ratolí de fons abans de mapar-ne el punt</li>
+<li>Prova 7ec816b4d3 (ordinador): es rebutja una retenció del ratolí de fons amb ctrl+k com a acord modificador i només passen els acords de modificador</li>
+<li>e7457dde98 fix(remote): un identificador durador la localització del qual falla manté aquest error, mai unknown_session (revisió M1/L1 de 6ce7397)</li>
+<li>3b8aa0497c correcció (remot): inicieu el termini d'espera i avorteu abans de l'adjunt; aturar un rellotge que s'obre tard (núm. 13743 ressenya M1, L1)</li>
+<li>71fe91a37b prova (remot): VERMELL: una data límit d'espera i un avortament cobreix l'adjunt del rellotge (núm. 13743 revisió M1, L1)</li>
+<li>3fbbc17e1a Sol·licitud d'extracció de combinació #13137 de code-yeongyu/fix/cu-v3-13118-contract-hardening</li>
+<li>b9ecc90511 fix(service-auth): les proves de la sonda del bus privat utilitzen un bus que no pot activar serveis (#12643)</li>
+<li>6e56cb78ad test(service-auth): executeu les sondes de l'autobús privat al costat d'un servei secret activable que mai respon (#12643)</li>
+<li>ff68e56aea tasca (paquet): augmenta el pressupost d'omo.js per a /remote a la TUI (+6.8 KB, #13412)</li>
+<li>11ba0c9519 correcció (remot): retalla les cadenes wait_ms perquè omo.js es quedi dins del seu pressupost de bytes (#13743)</li>
+<li>6ce7397be3 chore(bundle): augmenta el pressupost d'omo.js per a les opcions de llançament de thread_create (+4.0 KB)</li>
+<li>b383ba6f11 correcció (remot): mai no envieu un identificador durador a session.attach; localitzeu-lo primer (relay-daemon#1350)</li>
+<li>25e22cb6e3 docs(changelog): els noms del fragment #12777 #13761, que adopta #13075</li>
+<li>920c16f177 tasca (omo-nativa): regenera el paquet d'autenticació de servei per a la correcció d'espera (#13743)</li>
+<li>0b14d45bb7 Combina la confirmació '83d42fed42d148abc46550ce8ed71c547860fffa' a rt-u4/13491</li>
+<li>Prova 83d42fed42 (script): el sòl de cobertura de knip deixa de comptar el local-API client del venedor (disminució revisada)</li>
+<li>786bbd9f1b build(remote): regenera service-auth.generated.js per a la connexió CLI prestada i el marcador de sessions obertes (#12777)</li>
+<li>estil d4fae1b810 (fil): formateu les falsificacions de la prova de cerca-respostes combinades</li>
+<li>ddd7614f6a fix(thread): només open_session utilitza la seva pròpia connexió de curta durada; tots els altres registres de punt final reutilitzen el compartit (#12777)</li>
+<li>Prova 6bd4dc05ac (script): la protecció del nucli compartit permet l'escriptor exacte-DACL de Windows mogut per la ruta exacta d'omo</li>
+<li>8ed7ba3306 Reverteix el regen service-auth.generated.js; la correcció base arriba al seu propi PR de desenvolupament (#13484)</li>
+<li>1a7cb5a7e7 correcció (remot): thread_read wait_ms s'estableix en un final de gir observat; una instantània inactiva no és una (#13417)</li>
+<li>69cd9c77b3 prova (remot): VERMELL: una espera s'instal·la al final d'un gir observat, mai a l'inactivitat d'una instantània (#13417)</li>
+<li>dbc45b415e tasca (service-auth): regenera service-auth.generated.js; dev 3975913beb l'ha compromès obsolet contra script/build-service-auth.ts</li>
+<li>80a5e9b888 Combina dev a cu-v2/task-38-on-e</li>
+<li>587f207165 Sol·licitud d'extracció de combinació #12849 de code-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>0571de8b25 correcció (remot): cada verb remot accepta l'identificador de sessió obert imprès (durable o llistat, nu o qualificat per al dispositiu)</li>
+<li>f4c3a5313f correcció (remot): marca els registres reenviats amb l'etiqueta de destinació del monitor (núm. 13743 prova en directe)</li>
+<li>73336b4587 prova (remot): VERMELL: un registre remot supervisat porta l'etiqueta de destinació, no l'identificador d'enrutament del motor (núm. 13743 prova en directe)</li>
+<li>ec675da6ed fix(fil): la primera sol·licitud de creació s'adreça a la nova sessió remota mitjançant la clau de retransmissió anomenada</li>
+<li>aa9d674a40 Fusionar #13475 cap 3c38fd70 (desenvolupador + revendedor a relay-daemon eda08c78) a #13491</li>
+<li>3c38fd709c Combina origin/dev a feat/device-service-core-vendor-local-api: re-vendor local-api a omo-relay-daemon eda08c78 (relay-daemon#1345)</li>
+<li>68d6294781 tasca (canvis): anomena el fragment pel seu PR (#13748)</li>
+<li>a6da1d8079 fix(omo-native): llista de fils omo --json imprimeix fils, dispositius i remote_unavailable; la llista senzilla nomena cada dispositiu (#13392)</li>
+<li>8ab4ed76c8 test(omo-native): la llista de fils d'omo imprimeix tota la llista amb els dispositius del compte (#13392; VERMELL)</li>
+<li>30ff3e818e tasca (omo-nativa): regenera el paquet d'autenticació del servei (#13743)</li>
+<li>b152d6e2df correcció (ordinador): la tecla de fons mantinguda té la mateixa negativa modificadora que l'acord</li>
+<li>prova 36b2e4d880 (remot): obert --les proves del propietari del model segueixen el contracte obert (núm. 13409)</li>
+<li>e9c9d28735 docs(changes): anomena el fragment després del número real del PR (#13745)</li>
+<li>926b4eecc0 docs(canvis): fragment per a #13744</li>
+<li>7c52f52267 feat(thread): crea un fil amb el seu model, raonament, mode d'aprovació, arbre de treball i primer indicador en una trucada</li>
+<li>57cc5c8ad1 docs(canvis): activació i espera remota (#13743)</li>
+<li>d168af91cd test(thread): una ordre de punt final no obert fa servir la connexió compartida; només open_session marca el seu propi (#12777)</li>
+<li>3659b4eee4 Combina origin/dev a fix/12777-remote-view-double-delta</li>
+<li>4dca6c02e9 docs(canvis): /remote a la TUI (#13741)</li>
+<li>1878d94bbd correcció (ordinador): trust un pid de X-Resource només quan el servidor veu aquest motor amb el seu propi pid (revisió L2)</li>
+<li>16429edf7e feat(remote): activa i espera una sessió en un altre dispositiu - mira v2, monitor rpc &lt;dispositiu&gt;/&lt;sessió&gt;, thread_read wait_ms (#12719, #13417)</li>
+<li>34985e9931 prova (remot): RED - watch v2, monitor rpc remote targets, thread_read wait_ms (#12719, #13417)</li>
+<li>prova e317d298ba (ordinador): un pid de recursos X d'un altre espai de noms pid no ha de ser trust (revisió L2)</li>
+<li>7e1ed14e3c correcció (ordinador): comproveu el client de la finestra on arriba un esdeveniment de punter de fons, no només el nivell superior (revisió L3)</li>
+<li>678d313e10 correcció (remot): un diàleg pendent abans de la connexió o a través d'un buit de relé es pot respondre des de la connexió (correccions #13474)</li>
+<li>8700cf0892 correcció (remot): la superfície mandrosa passa el filtre del dispositiu de sessions</li>
+<li>Prova 0de89fdddb (remot): una llista d'un dispositiu a través de la superfície mandrosa es manté en un dispositiu (VERMELL)</li>
+<li>8754256eeb fix(thread): thread_list es degrada a fils locals quan la lectura de l'identificador d'aquest dispositiu falla o està buida (#13610)</li>
+<li>d4b7e785de fix(memory-sync): rebobina una primera captura no enviada que compleix la còpia de l'espai</li>
+<li>61ef113018 fix(ordinador): resol xterm allowSendEvents per Xrm per a l'objectiu client, acceptant només quan totes les entrades coincidents són certes (revisió L1)</li>
+<li>f571da390c docs(rpc): --check falla en una fila de prova de parella trencada; una prova de parella ha d'utilitzar el seu mètode com a tipus de registre (núm. 13484 revisió L1, L2)</li>
+<li>1c9fa67c72 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; amb aprovacions de proeses/remotes</li>
+<li>32ef1612ea prova (fil): llista_fils quan l'identificador propi d'aquest dispositiu falla o està buit (núm. 13394 revisió L1, L2; VERMELL)</li>
+<li>b572386986 Combina origen/desenvolupament en dispositius de correcció/lista de fils combinats</li>
+<li>prova cd8c1caef4 (ordinador): xterm allowSendEvents ha de seguir Xrm per a l'objectiu client (revisió L1)</li>
+<li>2ea5aa7e6f correcció (escriptori): el propi descendent d'un objectiu mai el cobreix a la comprovació d'oclusió (#13296)</li>
+<li>cd01ad202b Combina la branca &quot;dev&quot; a docs/13478-rpc-relay-parity</li>
+<li>69361aa445 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a fix/thread-set-model-session-scope</li>
+<li>307bafaa0a test(service-auth): els inicis de sessió concedits en dispositius tancats salten la configuració remota posterior a l'inici de sessió (es va instal·lar un servei de dispositiu real a la prova HOME i el va recrear després de la seva eliminació a macOS CI)</li>
+<li>prova fc47a5f681 (escriptori): compareu l'èxit en directe amb el rol informat de l'objectiu.</li>
+<li>edbc6406f5 correcció (memory-core): tractar ENOENT a la desenllaç tancada del pany d'un propietari mort com es va recuperar (#11644)</li>
+<li>448a66cbeb test(memory-core): un bloqueig del propietari mort que s'esvaeix abans que el desenllaç tancat encara es recuperi (#11644)</li>
+<li>32fe58b8c1 Combina dev 3975913beb a feat/cu-v3-row14-fake-backend (agafa el dev una vegada)</li>
+<li>18d623db45 prova (ordinador): anomena cada família de kit d'eines per la seva biblioteca; Fragment changelog per a #13736</li>
+<li>Correcció 83acd27aec (ordinador): llegiu l'últim paràmetre allowSendEvents des del darrere (clippy)</li>
+<li>c2aa14a7bd docs(canvis): fragment per a #13734</li>
+<li>e4d6fbf046 correcció (ordinador): l'entrada de fons X11 només s'envia a clients coneguts per acceptar esdeveniments sintètics (#9109)</li>
+<li>cf6b72e455 refactor (ordinador): retorna el rebuig de l'acord modificador abans de resoldre la finestra de focus</li>
+<li>5c7ec7b830 docs(canvis): fragment per a #13732</li>
+<li>ca7df9c9b3 fix(ordinador): rebutja un acord de fons de Windows que conté un modificador</li>
+<li>fe9f1f982a fix(escriptori): X11 elementAt baixa a l'element més profund sota el punt (#13296)</li>
+<li>2d2871c553 prova (escriptori): X11 elementAt ha d'anomenar l'element més profund sota el punt (#13296)</li>
+<li>prova d7d15c1aed (ordinador): s'ha de rebutjar un acord modificador de fons a Windows abans de publicar res</li>
+<li>Prova 8f709e2cd0 (ordinador): l'entrada de fons X11 amb un rebut desconegut no s'ha d'informar de lliurament (#9109)</li>
+<li>ae9a9a7e8b Combina dev 3975913beb a ci/computer-live-macos-tier</li>
+<li>c047f62138 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a cf-13137</li>
+<li>46bda809d6 Combina la branca de seguiment remot &quot;origin/dev&quot; a cf-13135</li>
+<li>0846fd8bbd docs(canvis): fragment per a #13730</li>
+<li>a7472f496c fix(memory-sync): un dispositiu que s'uneix a un espai adopta els seus fitxers sense historial només d'inserció</li>
+<li>31d47d5650 tasca (canvis): fragment anomenat pel PR #13729</li>
+<li>421b8f440e estil (omo-native): formateu les proves d'identificador de temps d'execució de l'amfitrió noves</li>
+<li>5336d94402 tasca (canvis): fragment per a #13728</li>
+<li>08fdc0f56e Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a fix/13700-lows</li>
+<li>3975913beb Sol·licitud d'extracció de combinació #13700 de code-yeongyu/fix/7604-compiled-host-launch-profile</li>
+<li>13bd127575 fix(omo-native): una especificació que no enumera cap extensió manté l'identificador del seu amfitrió; cobrir totes les ordres de l'amfitrió que l'embolcall dóna una especificació (# 13700 revisió BAIXA)</li>
+<li>ccb92f9b4e docs(canvis): fragment per a #13726</li>
+<li>6f909940f2 correcció (sincronització de memòria): cada memòria sense nom sense remot se sincronitza mitjançant un espai predeterminat del compte</li>
+<li>07cca166cc fix(service-auth): un inici de sessió omo de prova mai no instal·la ni enllaça un servei de dispositiu a l'amfitrió de la suite (cli-roundtrip va filtrar un servei de llançament real a macOS CI); regenera service-auth.generated.js</li>
+<li>52fdce2a9e Combina dev a cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Correcció 6047c76d36 (remot): saltar la configuració del dispositiu després de l'inici de sessió a Windows per a 5.1.73</li>
+<li>5a921fed57 tasca (knip): exportar i comprovar l'ajudant privat de TMPDIR de les suites trust (#13698 CI)</li>
+<li>bf2c5c0e57 tasca (canvis): anomena el fragment després de PR #13712</li>
+<li>5ce3752b91 test(desktop-service): exposa el motor i l'aprofitament fals mitjançant una exportació ./testing (correccions #13614)</li>
+<li>818f408d55 prova (omo-native): guarda l'argument de l'especificació de llançament en lloc d'afirmar-lo</li>
+<li>5359da06c8 test(omo-native): l'ajudant privat-TMPDIR jutja els avantpassats amb la vista de l'espai de noms del producte (núm. 13698 revisió L1)</li>
+<li>095bf459e3 prova (remot): la comprovació del mode 0600 del registre d'exclusió s'aplica només a POSIX (Windows no té bits de mode; #13602 a Windows)</li>
+<li>951c683622 tasca (canvis): anomena el fragment després de la seva sol·licitud d'extracció (#13700)</li>
+<li>f2cde592c1 fix(omo-native): un amfitrió que inicia el binari compilat informa de l'identificador de temps d'execució del CLI</li>
+<li>a44c5bd506 docs(canvis): les suites trust s'executen amb un TMPDIR privat (#13698)</li>
+<li>Prova 6eb4bfadb1 (omo-nativa): les suites trust s'executen amb un TMPDIR privat (#13697)</li>
+<li>e61752b04e Sol·licitud d'extracció de combinació #13644 de code-yeongyu/fix/13638-remote-account-error-lines</li>
+<li>22a629e45d tasca (alliberament): regenera els paquets a la part superior del tren omo-5173 (dev d84b9c2411 + pressupost + instal·lació silenciosa suprimida)</li>
+<li>9d2a7c8043 correcció (remot): una instal·lació del servei del dispositiu suprimida deixa l'inici de sessió d'omo silenciós (seguiment #13602)</li>
+<li>f79a7c382b Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a chore/omo-5173-train</li>
+<li>Prova 0af4ef3c9c (sincronització de memòria): feu la reexecució abans de qualsevol altra espera al cas #11778 (revisió BAIX)</li>
+<li>d84b9c2411 Sol·licitud d'extracció de combinació #13630 de code-yeongyu/release/v5.1.72-source-state</li>
+<li>tren c342c71842 (omo-5173): pressupost omo.js -&gt; 1.489.433 (la regeneració de la part superior del tren mesura 1.485.337 B; mesura + 4 KiB, regla principal)</li>
+<li>9a492adb77 docs(changelog): enregistreu la correcció del contracte de l'identificador de sessió remota (#13666)</li>
+<li>33783d3fab correcció (remot): accepta identificadors de sessió duradors en els verbs CLI (núm. 13010)</li>
+<li>45a05f5dff tren (omo-5173): ordena les files de tall A3, deixa anar la fila FIXTURES que s'utilitza ara, corregeix l'entrada obsoleta ignoreFiles i els comentaris de la fila (revisió L1-L3), de t3fn</li>
+<li>574112135b docs(canvis): fragment per a #13656</li>
+<li>tren d898650308 (omo-5173): fileres de tall per a la pila de frases A3 (accessori com a entrada; barril nou/exportacions a la llista), de t3fn (propietari #13336)</li>
+<li>c9798e9495 docs(canvis): fragment per a #13644</li>
+<li>5e77f8c81b tasca (alliberament): regenera els paquets a la part superior del tren omo-5173 (22 membres)</li>
+<li>prova c65eb8ea85 (sincronització de memòria): fixa la repetició d'un capçal anunciat mentre s'executa un cicle (#11778)</li>
+<li>3b81111f60 correcció (omo-native): omo remote informa de les línies d'error de la botiga del compte a stderr (#13638)</li>
+<li>a630ef21c4 test(omo-native): la lectura del compte remot informa de les línies d'error de la botiga (#13638)</li>
+<li>e6c13ffddd fix(omo-native): el llançador d'espera transmet SIGUSR1; prova els fds privats amb la canonada d'inici (núm. 13632 revisió L1, L2)</li>
+<li>8e29220e4a docs(canvis): el fragment de #13637</li>
+<li>849e2fdd0d fix(omo-native): l'ús d'omo remote wake proporciona el servei predeterminat real del dispositiu (activat)</li>
+<li>d722ec2f33 ci (escriptori): imprimeix l'error de base que falta quan no es resol cap etiqueta de llançament</li>
+<li>8a7f8027be train(omo-5173): mou el bloc de registre de canvis de #13334 després del text CHANGELOG i deixa anar la seva frase de regeneració obsoleta (revisió H1, L1)</li>
+<li>tren a1e1fda54f (omo-5173): deixa anar les línies del número 12779 des del plec (retirada per Q, sense ordinador QuickJS)</li>
+<li>5b3d2898e9 docs(canvis): trust re-exec manté la canonada d'inici (#13632)</li>
+<li>d5da11a25c fix(omo-native): una reexecució trust d'un arrencada coordinada del motor manté la seva canonada d'arrencada (#13622)</li>
+<li>def19acebb Revert &quot;Combina la branca de seguiment remot 'origin/m-12779' a chore/omo-5173-train&quot;</li>
+<li>edfb0851ba ci (escriptori): executeu el banc cada nit i a l'enviament, no a totes les sol·licituds d'extracció</li>
+<li>9b4c309100 train(omo-5173): doblega els fragments de membres en 13627.md; elimina la frase de regeneració obsoleta de la línia de #13609 (revisió L2, #13618)</li>
+<li>b2cc84d1a2 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a chore/omo-5173-train</li>
+<li>84464fc8c4 Combina la branca de seguiment remot &quot;origin/m-12807&quot; a chore/omo-5173-train</li>
+<li>6abb0835b1 Combina la branca de seguiment remot &quot;origin/m-12823&quot; a chore/omo-5173-train</li>
+<li>4cbe4fe63b Combina la branca de seguiment remot &quot;origin/m-12849&quot; a chore/omo-5173-train</li>
+<li>8490d35c0f Combina la branca de seguiment remot &quot;origin/m-12779&quot; a chore/omo-5173-train</li>
+<li>42022b1664 Combina la branca de seguiment remot &quot;origin/m-10519&quot; a chore/omo-5173-train</li>
+<li>ad1f2816b6 Combina la branca de seguiment remot &quot;origin/m-12450&quot; a chore/omo-5173-train</li>
+<li>5a07569fbd Combina la branca de seguiment remot &quot;origin/m-12339&quot; a chore/omo-5173-train</li>
+<li>90e3194a66 Combina la branca de seguiment remot &quot;origin/m-12332&quot; a chore/omo-5173-train</li>
+<li>60a6fc3e2e Combina la branca de seguiment remot &quot;origin/m-12337&quot; a chore/omo-5173-train</li>
+<li>641a1dbcf3 Combina la branca de seguiment remot &quot;origin/m-12328&quot; a chore/omo-5173-train</li>
+<li>e10e54fbb2 Combina la branca de seguiment remot &quot;origin/m-12329&quot; a chore/omo-5173-train</li>
+<li>e336118404 Combina la branca de seguiment remot &quot;origin/m-13101&quot; a chore/omo-5173-train</li>
+<li>8e2ab5f7f9 Combina la branca de seguiment remot &quot;origin/m-13334&quot; a chore/omo-5173-train</li>
+<li>3e987f4ac7 Combina la branca de seguiment remot &quot;origin/m-13493&quot; a chore/omo-5173-train</li>
+<li>e23d79e696 Combina la branca de seguiment remot &quot;origin/m-13336&quot; a chore/omo-5173-train</li>
+<li>3e49d16bcb Combina la branca de seguiment remot &quot;origin/m-13335&quot; a chore/omo-5173-train</li>
+<li>a517f21b04 Combina la branca de seguiment remot &quot;origin/m-13330&quot; a chore/omo-5173-train</li>
+<li>ea9647659e Combina la branca de seguiment remot &quot;origin/m-13481&quot; a chore/omo-5173-train</li>
+<li>3be8e7d1cc Combina la branca de seguiment remot &quot;origin/m-13482&quot; a chore/omo-5173-train</li>
+<li>3382e5a226 Combina la branca de seguiment remot &quot;origin/m-12750&quot; a chore/omo-5173-train</li>
+<li>945abeac4e Combina la branca de seguiment remot &quot;origin/m-13609&quot; a chore/omo-5173-train</li>
+<li>38f318cf6f Combina la branca de seguiment remot &quot;origin/m-13602&quot; a chore/omo-5173-train</li>
+<li>1ecf6125f3 Combina la branca de seguiment remot &quot;origin/m-13621&quot; a chore/omo-5173-train</li>
+<li>c52e5ee3ec fix(memory-sync): espereu la primera confirmació del repositori de memòria i deixeu de tornar a llegir el compte mentre espereu (#13486)</li>
+<li>cac5ce192b Combina dev facd9fa7ea a cu-v2/task-33-p12b-resource-caps-and-idle-flush</li>
+<li>c57d2495a0 Combina dev facd9fa7ea a cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>468351fc71 Combina dev facd9fa7ea a fix/docs-chromium-background-input</li>
+<li>e1c1a29b31 Combina dev facd9fa7ea a cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid</li>
+<li>12989c371f Combina dev facd9fa7ea a cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Estil d41e5bc054: bun fmt els fitxers O14</li>
+<li>c7b9685f5d Combina dev facd9fa7ea a feat/o1d-computer-use-per-call-screenshot</li>
+<li>Correcció 169919eaa2 (servei-dispositiu): la revisió #13609 BAIX</li>
+<li>3fb668f0c8 Combina la branca de seguiment remot &quot;origin/dev&quot; a fix/13098-memory-sync-provider-reload</li>
+<li>4cf8cbafa3 prova (memòria): carregueu generacions de comptes de temps d'execució-carregador mitjançant un ajudant escrit</li>
+<li>f19272fdef Combina dev facd9fa7ea a feat/o14-loopless-composition</li>
+<li>742ee97e03 Combina feat/a3-phrase-enable (reapilat al dev facd9fa7ea) a feat/a3-phrase-recovery</li>
+<li>28d748fc0c Combina feat/a3-phrase-parse-derive (7e801b9de0, dev facd9fa7ea) a feat/a3-phrase-enable</li>
+<li>Estil eb79fd0b8a: bun fmt els fitxers O1a després de combinar dev</li>
+<li>3560a10202 Combina dev facd9fa7ea a feat/o1a-computer-use-scope-revoke</li>
+<li>d921f312d7 estil: bun fmt els fitxers O12 després de combinar dev</li>
+<li>a53fae5519 estil: bun fmt els fitxers O1c després de combinar dev</li>
+<li>Estil 7af60652c9: bun fmt els fitxers O1b després de combinar dev</li>
+<li>033e19eb60 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a fix/13325-rollover-lows</li>
+<li>estil ed7c5a624c (sincronització de memòria): formateu la resolució de sessió del dispositiu (#13486)</li>
+<li>7e801b9de0 Combina origin/dev (facd9fa7ea) a feat/a3-phrase-parse-derive</li>
+<li>1ab85efcff Combina origen/desenvolupament a fix/memory-sync-first-session-repo</li>
+<li>7f36912aa4 Combina dev facd9fa7ea a feat/o12-computer-use-hand-permission-report</li>
+<li>8802e8dc65 Combina dev facd9fa7ea a feat/o1c-computer-use-foreground-lease</li>
+<li>a3705528fe Combina dev facd9fa7ea a feat/o1b-computer-use-device-exec-policy</li>
+<li>e1751c30df Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; amb aprovacions de proeses/remotes</li>
+<li>2fa57f61b8 docs(canvis): el fragment de #13609</li>
+<li>2509616fbd Combina la branca de seguiment remot &quot;origin/dev&quot; a fix/13604-review-lows</li>
+<li>6d337d46a2 correcció (remot): l'avís d'elecció no desada de desactivar diu que el comandament només està desactivat quan ho està (#13594)</li>
+<li>ea342c7ad6 fix(remote): la inhabilitació sobreviu a una desactivació que no pot desar; s'honra un ~/.omo enllaçat amb l'usuari (#13594)</li>
+<li>8cefe72f32 correcció (remot): escriviu el registre de desactivació sense seguir els enllaços simbòlics (#13594)</li>
+<li>9698c0cf02 correcció (remot): l'inici de sessió d'omo imposa una desactivació registrada en lloc de només imprimir-la (#13594)</li>
+<li>7fb3e20637 correcció (remot): desactiva els registres de la desactivació fins i tot quan no es pot accedir al servei del dispositiu (#13594)</li>
+<li>005949332a feat(remote): sessions remotes activades per defecte; L'inici de sessió d'omo els activa i ho diu (#13594)</li>
+<li>Correcció c1eb98c3d4 (servei-dispositiu, canvis): la revisió #13599 BAIX (#13604)</li>
+<li>336d2ba60c docs (remot): indiqueu l'abast real de la garantia sense identificació (núm. 13481 revisió BAIX)</li>
+<li>9ce5c6100a correcció (remot): un enviament d'espera mai no pren cap sol·licitud emmagatzemada abans que s'enviés com a pròpia (#13481 delta)</li>
+<li>Correcció 81e33dc9ad (remot): un enviament amb identificació encara imprimeix un gir un motor sense identificadors acabat abans de l'objectiu (revisió núm. 13481)</li>
+<li>b0b9a912e2 correcció (remot): un enviament amb un identificador només posseeix el seu propi missatge, i un enviament substituït interromput conserva la seva resposta (revisió #13481)</li>
+<li>26bf15f94e Combina dev en feat/remote-approvals, i digues què fa realment la nota de diàleg</li>
+<li>3105102079 prova (adjuntar): cover grantSelect i pendingQuestions mitjançant get_state (núm. 13482 revisió BAIX)</li>
+<li>93ac3e6832 correcció (adjuntar): mantingueu els fotogrames només de generador fora de l'estat que llegeix la TUI (revisió núm. 13482)</li>
+<li>e948afe2bf correcció (remot): la resolució d'una execució anterior no acaba mai amb l'espera d'aquest enviament (revisió núm. 13481)</li>
+<li>eb3ae5a9ae fix(adjuntar): presenta els diàlegs i preguntes pendents de la instantània com a registres mirall (revisió núm. 13482)</li>
+<li>98cfbc9f58 fix(adjuntar): mostra un diàleg que ja està pendent quan s'inicia una connexió (#13482)</li>
+<li>af079a7413 correcció (remot): un enviament d'espera ja no imprimeix la resposta del torn dues vegades (#13481)</li>
+<li>ec841f3f4b docs(changes): fragment per a les comprovacions del tipus de sol·licitud enviada del nucli de servei del dispositiu (#13491)</li>
+<li>01bbe97ee4 test(omo-native): prova que l'agent encara és viu; abast el comentari d'enviament a aquesta ruta (#13449)</li>
+<li>3cdfb839df docs(canvis): nomeneu el fragment després de PR #13494</li>
+<li>prova dad35e24fe(device-service-core): compara l'escaneig de tipus enviat amb la llista amb el tipus més ampli rebut (#13487)</li>
+<li>b52aaca9e2 fix(memory-sync): ajornar la sincronització de la primera sessió fins que existeixi el dipòsit de memòria (#13486)</li>
+<li>709748e6d4 docs(canvis): fragment per al fil amb àmbit set_model (#9999999)</li>
+<li>c86ee46963 fix(fil): àmbit set_model a la sessió i raonament a la sessió només</li>
+<li>prova ce1c21848a (device-service-core): mapa de respostes LA21 exhaustiu sobre els tipus de sol·licitud que envia l'omo; comprovació d'abandonament de la llista no servida</li>
+<li>76671b24ac docs(rpc): comproveu les proves de parelles seleccionades i la forma del fitxer de files; marca local com a no mesurat (revisió núm. 13484)</li>
+<li>2fd3986fc5 correcció (fil): una lectura de dispositiu.info per llista_fils; els títols de la prova anomenen un camp absent (núm. 13394 revisió BAIX)</li>
+<li>6c9bb0fe14 docs(rpc): genera una taula de paritat local versus relé a partir de la taula de mètodes del motor (#13478)</li>
+<li>142bee6dd9 prova (remot): es mostra un diàleg abans de la connexió o durant un espai de relé (VERMELL, #13474)</li>
+<li>d8f211d8da correcció (remot): el motiu d'aturada d'una execució anterior no marca l'execució d'aquest enviament (revisió núm. 13272)</li>
+<li>8f9a36241a device-service-core: torneu a fixar local-api a omo-relay-daemon main 4ed58920</li>
+<li>7d3686adce fix(service-auth): un mapa d'ajuda tancada; redacció de fragments orientats a l'usuari (#13466)</li>
+<li>952e4b66b1 Combina origin/dev en feat/a3-phrase-parse-derive</li>
+<li>234b584dfe test(device-service-core): LA21 coincideix amb els camps de resposta definits del proveïdor client</li>
+<li>52e5525ce4 docs(canvis): fragment per al local-api client i guard G1 distribuït (#13475)</li>
+<li>0e9c09f476 device-service-core: torneu a fixar local-api al relay-daemon main + #1130; afegiu el protector d'importació remot G1</li>
+<li>0d065ee012 prova (omo-native): executeu el cas de rebuig a Linux i macOS (#13449)</li>
+<li>c67256c82f docs(canvis): fragment per al tancament de tancament/whoami --help fix (#13466)</li>
+<li>aeca522926 fix(service-auth): tanca la sessió i resposta whoami --help mentre els comptes estan tancats (#13461)</li>
+<li>2ffe162d93 Combina dev 83373dcbb5 a feat/cu-v3-row14-fake-backend</li>
+<li>58d2f5c2f0 docs(canvis): fragment per a la correcció d'enviament de kill-guard compilada (#13460)</li>
+<li>3179eaba3c fix(omo-native): respon a la comprovació __kill-guard del guarda mata abans de l'arrencada compilada (#13449)</li>
+<li>3ba81e706b refactor (device-service-core): venedor del relé-dimoni local-api client byte per byte</li>
+<li>e38406bbe6 correcció (fil): plega #13394 revisió BAIX; llista aquest dispositiu a dispositius[]</li>
+<li>Canvis f60e254acc: fragment per a #13394</li>
+<li>0cabdf12ab fix(thread): fusiona altres dispositius a cada thread_list, informa de les files finalitzades que es poden reprendre, anomena els dispositius i els sense resposta</li>
+<li>726cab58d1 tasca (knip): deixa anar la fila preexistent-no utilitzada obsoleta per a derive.ts#x25519PublicKey</li>
+<li>901fc947d1 fix(script): --residue anomena cada camí d'eliminació que no pot comprovar, a més de les seves altres troballes, i no es tanca (revisió L1 de #13135)</li>
+<li>453941aa2a test(script): VERMELL - --residue informa de tots els camins d'eliminació il·legibles al costat de les seves altres troballes, per la seva pròpia classificació (revisió L1 i L2 de #13135)</li>
+<li>5691c83b24 prova (omo-opencode): deixa anar ganxos/reproduccions compartides de prompt-async-gate de les proves d'utils</li>
+<li>711960b17c Combina la confirmació '83373dcbb545ae2336e58abb46af028e9ad29a9e' en feat/remote-approvals</li>
+<li>13b1bd01ad Combina la branca &quot;a3-pr2a&quot; a a3-pr2b</li>
+<li>638868aeba correcció (memory-core): doblega el verificador #13330 (format d'entrades de sal, rebuig de nonce aixínc, zero claus en una derivació fallida)</li>
+<li>eef7bbde28 Combina la branca 'a3-pr2a' a a3-pr2b</li>
+<li>30a426adb7 Combina la branca 'a3-pr1' a a3-pr2a</li>
+<li>7f3471cd7f Combina la branca &quot;a3-pr2a&quot; a a3-pr2b</li>
+<li>a0a21f1dd6 chore(memory-core): torneu a fixar els vectors de frase distribuïts al servei principal d'omo després de la fusió #1068</li>
+<li>a3cb9cda78 Combina la branca 'a3-pr2a' en a3-pr2b</li>
+<li>prova e52d8e7a96 (nucli de memòria): pin que un avís de nul no lliurat atura la inscripció abans que es llegeixi la bandera client</li>
+<li>a5e0abab0f fix(memory-core): plega les troballes del verificador a #13336 (reconeixement no verificable, fmt, lint)</li>
+<li>96d8660c4a estil (script): bun fmt the computer-v3 guards test (fmt:comproveu #13135)</li>
+<li>080df28a6d Combina dev a fix/cu-v3-13118-contract-hardening (agafa dev, només combina)</li>
+<li>8ed322ccfd Combina dev a fix/13099-guards-lstat-parent (agafa dev, només combina)</li>
+<li>4fccde4fdd Combina dev 4a26ea1181 a ci/computer-live-macos-tier</li>
+<li>dbf96deb44 fix(ordinador): el guarda font del fals llegeix les importacions std agrupades a través de línies; el comentari de captura indica quines meitats de rebuig suporten càrrega</li>
+<li>856b7329aa prova (ordinador): el guarda font del fals ha de capturar una importació d'env agrupada dividida en línies</li>
+<li>781dd7df0a Combina la branca de seguiment remot &quot;origin/dev&quot; a omo-13120-take-dev</li>
+<li>4b4b6eb4a7 correcció (nucli de memòria): doblega els LOW a la ruta de l'interruptor de rebuig al servei (núm. 13335 @ 9b1f3c9f, #13337 @ 6e726034)</li>
+<li>cb93057a80 Combina la branca &quot;a3-pr2a&quot; a a3-pr2b</li>
+<li>b9c13ac2d7 Combina la branca &quot;a3-pr2a&quot; a a3-pr2b</li>
+<li>9b1f3c9fba test(memory-core): condueix la fila d'admissió-rebuig a través del pont de frases</li>
+<li>4c886355f0 correcció (nucli de memòria): plec #13335 revisió BAIX (canvi de compte només en una cadena buida, denegació d'admissió, prova en espera)</li>
+<li>91cabffeff Combina la branca 'a3-pr2a' en a3-pr2b</li>
+<li>9f9734a872 correcció (nucli de memòria): revisió del plec #13336 (inscripció/rotació anul·lada reconeixible, comprovació d'identificador de rotació, pont avortable)</li>
+<li>0125449afd Combina la branca &quot;a3-pr2a&quot; a a3-pr2b</li>
+<li>75f47e1145 Combina la confirmació &quot;b4f98dadf7863e6ac62cbff028c7365ec3845baa&quot; a a3-13336</li>
+<li>b4f98dadf7 fix(memory-core): llegiu el pis de servei des accepts_phrase_keys (canviar el nom del servei omo #1070)</li>
+<li>7aff56268e Combina la confirmació &quot;364bbf7cced5d1b6494647b138158acf761a7a9d&quot; a a3-pr2a</li>
+<li>364bbf7cce refactor (nucli de memòria): plec #13330 revisió BAIX (rp_id únic, prefix reservat compartit)</li>
+<li>9950492e93 docs(canvis): fragment per a #13336</li>
+<li>8027ad8f3b Combina la branca de seguiment remot &quot;origin/fix/13325-refusal-reads-signed-out&quot; a fix/13325-rollover-lows</li>
+<li>663531d97f Combina la branca de seguiment remot &quot;origin/fix/13325-account-rollover-live-channel&quot; a fix/13325-rollover-lows</li>
+<li>9e9325b2b9 feat(memory-core): recuperació de frases, inscripció, rotació i eliminació (A3 part 2b)</li>
+<li>3441e5de99 docs(canvis): mou l'entrada #13334 package-log al bloc de canvis del seu fragment</li>
+<li>c4f043e42c docs(canvis): fragment per a #13335</li>
+<li>e76fee4e13 docs(canvis): fragment per a #13334</li>
+<li>Estil 1ae227f121 (sincronització de memòria): bun fmt the rollover test (#13327 review LOWs)</li>
+<li>71c0338cb5 Combina la branca de seguiment remot &quot;origin/feat/a3-phrase-parse-derive&quot; a feat/memsync-phrase-genesis-core</li>
+<li>6702c4c673 prova (memory-core): els canaris de filtració coincideixen amb paraules senceres; rebuig del membre antic llegit a la cadena de sincronització (A3 part 2a)</li>
+<li>Correcció b3b06aac5c (sincronització de memòria): finalitza un compte d'escriptori substituït; un treballador comença que creua una jubilació no té res (núm. 13327 revisió BAIX)</li>
+<li>75fa8dc994 prova (sincronització de memòria): VERMELL: la descripció rebutjada és nul·la en ambdós fils, un compte substituït finalitza, una jubilació que comença a creuar no té res (núm. 13327 revisió BAIX)</li>
+<li>ad2ee67d08 Combina la branca de seguiment remot &quot;origin/fix/13325-refusal-reads-signed-out&quot; a fix/13325-rollover-lows</li>
+<li>08ec33aa91 test(memory-core): utilitzeu el PHRASE_RECOVERY_RP_ID canònic al suport de prova de frase (knip)</li>
+<li>e4149fca23 feat(memory-core): gènesi de la frase de recuperació a activar, amb un marcador de buit durador (A3 part 2a)</li>
+<li>2cd0221b9f docs(canvis): fragment per a #13330</li>
+<li>5e648627d2 feat(memory-core): analitzar, derivar i redactar claus de frase de recuperació (A3 part 1)</li>
+<li>2cf7e2d465 prova (remot): una resposta a un diàleg que no s'ha mostrat o resolt no porta cap uiRequestId (revisió de seguretat de #12750)</li>
+<li>bbafd8274e Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a t5-13101</li>
+<li>51a4e1b268 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; amb aprovacions de proeses/remotes</li>
+<li>7edae09f57 Combina dev a ci/computer-live-macos-tier (take-dev, 97 darrere; knip.jsonc manté les dues línies d'entrada germanes)</li>
+<li>20c8781945 docs (ordinador): enregistreu els treballs de l'etiqueta convidada del nivell en directe de macOS com a gota de moment</li>
+<li>88db1cbdb3 ci (ordinador): grup de convidats de macOS de propietat per al nivell en directe (part 1)</li>
+<li>58a7df355c Combineu la branca de seguiment remot &quot;origen/desenvolupament&quot; en aprovacions de gesta/remote</li>
+<li>4f85a441e3 prova (eq): torneu a gravar la línia de base linux-x64 E21-E24 després de combinar el desenvolupament 8b2916e152 (fila 33, #12807)</li>
+<li>ad767f4485 Reverteix &quot;test(eq): torna a gravar linux-x64 E21-E24 després de combinar el desenvolupament 8b2916e152 (resum d'habilitats)&quot;</li>
+<li>Estil de4952a356: apliqueu bun fmt als fitxers que dev combinen sense format</li>
+<li>Estil 71590d02e2: apliqueu bun fmt als fitxers que dev combinen sense format</li>
+<li>3f88fc35f5 fila 38: combina la base #12849 (fmt fold) perquè la pila porti el seu cap</li>
+<li>Estil 31eb4a8607: apliqueu bun fmt als fitxers que dev combinen sense format</li>
+<li>Estil 99fd1963c2: apliqueu bun fmt als fitxers que dev combinen sense format</li>
+<li>6843059b5b fix(ordinador): SP-T cada valor de sortida prové de EXIT, comprovat estructuralment; Documents README --measure/--codis de sortida de fila</li>
+<li>Prova 8c790ee0f3 (ordinador): mutants de codi de sortida SP-T per a cada formulari i README --measure/--codis de sortida de fila (VERMELL)</li>
+<li>e44cf6dd44 correcció (ordinador): les línies d'aixeta SP-T han de ser objectes JSON; README documenta els codis de sortida --cleanup, comparats amb el codi</li>
+<li>Prova 4378bf09b5 (ordinador): autoprova a nivell de classe SP-T per a línies d'aixeta sense objecte i codis de sortida README (VERMELL)</li>
+<li>a3647cf375 prova (ordinador): SP-B complet --write es regenera; BunshinSrc i el temps d'espera de l'ajudant s'han endurit</li>
+<li>bdb3103cab fix (ordinador): SP-T llegeix un fitxer de toc només quan s'ha completat, i --cleanup surt 1 en un rebut fallit</li>
+<li>Prova 1759ea2ae8 (ordinador): autoprova a nivell de classe SP-T per a fitxers de toc incomplets i el codi de sortida --cleanup (VERMELL)</li>
+<li>prova b19c743af0 (ordinador): la sonda SP-B demostra les troballes només a partir dels valors retornats</li>
+<li>Correcció 6cc55f9eba (ordinador): els fitxers de toc no llegits SP-T, les comprovacions de subvencions sense informes i les lectures de neteja fallides mai són negatius</li>
+<li>Prova b5735ecd9a (ordinador): casos d'autoprova SP-T per a fitxers de toc no llegits, comprovacions de subvencions sense informes i neteja que s'atura abans (VERMELL)</li>
+<li>bee80230f9 fix (ordinador): els lectors SP-T mai converteixen una ordre fallida en negativa (tccLog, tccDb, pgrep, helpers)</li>
+<li>Prova f9152d792e (ordinador): casos d'autoprova SP-T per a errors tccLog, tccDb i pgrep empasats (VERMELL)</li>
+<li>prova c7ef5296da (ordinador): la sonda SP-B mai converteix un error en un veredicte</li>
+<li>Correcció 4b38bd5d52 (ordinador): correccions de revisió delta de SP-T: condicions de la sonda ràpida, proves de verificació per separat, restabliments de tccutil comprovats, ruta abans de la persona, directori de resultats de propietat de QA, sense eval a la part de la GUI, enquesta ràpida limitada i --autoprova</li>
+<li>Prova 340ce84b8a (ordinador): la sonda SP-B mesura cada rellotge de mort de l'amfitrió sol i manté els veredicts al repositori</li>
+<li>prova a7cbf72c3d (ordinador): escombra els rebuts desconeguts/desconeguts; el fragment indica la regla completa (#13147)</li>
+<li>dbef14e26e docs(canvis): fragment per a #13156</li>
+<li>a16f1f8982 fila 38: fusiona la base #12849 (cotxe 35) - mantén la seva correcció de restauració/desmuntatge i run.mjs es divideix amb les addicions de la fila 38</li>
+<li>18fdac8295 tasca (changelog): alineeu el fragment #12849 amb la seva branca base (porta de pila)</li>
+<li>4b6ddb98b0 fila 33: combina dev cabdb895e6</li>
+<li>0a22fbd539 fila 32: combina dev cabdb895e6</li>
+<li>9a3c81a54f fila 38: combina dev cabdb895e6</li>
+<li>prova be5ade71cf (ordinador): executeu la sonda SP-B com una entrada de knip</li>
+<li>7726943a00 fila 35: combina dev cabdb895e6</li>
+<li>2d1295a494 correcció (ordinador): rebutjar un rebut sota desconegut/desconegut (sentència LEAD R13, #13147)</li>
+<li>Prova 6187dd9d7b (ordinador): es denega un rebut sota desconegut/desconegut (VERMELL, sentència LEAD R13, #13147)</li>
+<li>prova 93d305a6f9 (ordinador): plega les llémenes de revisió delta #13137; marca els rebuts desconeguts/desconeguts pendents #13147</li>
+<li>Correcció ff923f8205 (ordinador): correccions de revisió SP-T: llançament de la porta de la persona i del camí secundari de l'aixeta, mantingueu el clauer T3 fora de la llista de cerca, restableixi finalment les files d'indicacions</li>
+<li>7ddad082f8 docs (model d'amenaça): el motiu de l'error d'execució de l'error del treballador s'ha bloquejat, coincidint amb el codi (descoberta de CI abans del vol)</li>
+<li>2fb19d192e fix(ordinador): la captura rebutja una escala no positiva o una mida negativa abans de multiplicar-se; el guarda font captura les importacions d'env agrupades</li>
+<li>Prova 21ab5ba9f1 (ordinador): VERMELL - extensions de captura de subpíxels i a escala negativa, importacions d'env agrupades a la protecció de fonts</li>
+<li>78398b67fc docs(canvis): plega #13133 al fragment #13120</li>
+<li>a049b460ee tasca (canvis): fragment per a #13143</li>
+<li>prova cc95f96eeb (ordinador): les files del registre SP-T esperen un amfitrió macOS 26 amb un compte de control de qualitat</li>
+<li>a3df36a9e0 Sol·licitud d'extracció de combinació #13133 de code-yeongyu/fix/cu-v3-13121-fake-followups</li>
+<li>ce12ee0026 correcció (memòria): anomeneu l'actualització in situ i reinicieu el remei quan una compilació d'omo antiga manté el proveïdor (núm. 13101 revisió BAIX)</li>
+<li>301b33f503 fila 34: combina el desenvolupament 29847d45c6</li>
+<li>bf434f1435 Combina origin/dev a fix/12777-remote-view-double-delta</li>
+<li>prova a48ab6873d (ordinador): files SP-T que necessiten que una persona llegeixi PERSONA-ESPERANT</li>
+<li>Prova bb846f3550 (ordinador): registre de sonda per a SP-T</li>
+<li>474a2feb00 prova (script): s'informa d'un camí d'eliminació il·legible (ELOOP) com a troballa que l'anomena (núm. 13135 revisió BAIX)</li>
+<li>07fe926e4d Combina la branca de seguiment remot &quot;origin/dev&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>Prova c2b8990e8f (ordinador): registre de sonda per a SP-B</li>
+<li>4d99fae9dc fila 33: combina el dev 29847d45c6</li>
+<li>Prova 9ff759e398 (ordinador): els rebuts de les unitats aterrades es mantenen sota un informe parcial incert (sentència LEAD 2026-11-11, #13118)</li>
+<li>49ce61b7a3 docs(canvis): fragment per a #13137</li>
+<li>cfa102703c docs(canvis): el fragment #13133 cobreix el rebuig d'extensió buida</li>
+<li>prova e09b1c0612 (ordinador): treu les dues proves falses noves del mòdul de prova portada</li>
+<li>5bbc9b3628 correcció (ordinador): la captura falsa rebutja una extensió zero o negativa, com una no finita</li>
+<li>Prova 894fccc8fb (ordinador): la captura falsa ha de rebutjar una mesura zero o negativa</li>
+<li>17532e73ad fix(script): --residue tracta un camí d'eliminació d'un fitxer principal com a absent (núm. 13099 de seguiment)</li>
+<li>4923a763ec docs(canvis): fragment per a #13133</li>
+<li>a9d7bceeda fix(ordinador): escriviu Refusal.reason amb el vocabulari de Raó tancat (#13118)</li>
+<li>a141eb5b37 Combina la branca de seguiment remot &quot;origin/feat/cu-v3-row14-fake-backend&quot; a fix/cu-v3-13121-fake-followups</li>
+<li>prova ceea65b550(ordinador): no es compila un motiu de rebuig fora del vocabulari tancat (VERMELL, #13118)</li>
+<li>f6cfcd0b94 fix(ordinador): rebutjar un rebut sota not_delivered o delivered_unverified (#13118)</li>
+<li>0848acd960 correcció (ordinador): la protecció de fonts falses prohibeix les lectures de l'entorn</li>
+<li>prova f0e0c4a757 (ordinador): el guarda font de la falsificació ha d'agafar les lectures de l'entorn</li>
+<li>8cef02f516 correcció (ordinador): fake inject () rebutja un parell d'errors sense fila de taula d'errors, com fa el carregador</li>
+<li>13a3b37e0e prova (ordinador): es rebutja un rebut sota not_delivered o delivered_unverified (VERMELL, #13118)</li>
+<li>f0fb135141 prova (ordinador): inject ha de rebutjar un parell d'errors sense fila de taula d'errors</li>
+<li>eda4c5fb73 fila 38: combina el desenvolupament 04e22c0b6b (post bun-fmt)</li>
+<li>be48ad7d1c fila 35: combina el desenvolupament 04e22c0b6b (post bun-fmt)</li>
+<li>832f58d7b7 fila 34: fusiona dev 04e22c0b6b (post bun-fmt; fonts de cotxes reformatejades)</li>
+<li>10e2c94dea fila 33: fusiona dev 04e22c0b6b (post bun-fmt; fonts del cotxe reformatejades)</li>
+<li>prova a8bc42ef03 (servei d'escriptori): el cas de la tapa de trucada en pont s'acaba amb la tapa, no el rellotge d'execució de 5 s</li>
+<li>55b9054e37 fila 32: fusiona dev 04e22c0b6b (post bun-fmt; fonts de cotxes reformatejades)</li>
+<li>f6a7f12069 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; amb aprovacions de proeses/remotes</li>
+<li>fb4689a3db fix (ordinador): rebutjar una captura falsa no finita i mantenir els identificadors de registre de focus</li>
+<li>e183279e43 fix(ci): mantenir el privateDir de l'equip de prova d'adjuntar sense exportar</li>
+<li>86460083c5 Combineu la branca de seguiment remot &quot;origen/desenvolupament&quot; a feat/remote-approvals</li>
+<li>81daf8160e fix(ci): exporteu-comproveu l'equip de prova del diàleg adjunt i escriviu el resum del treball del contracte natiu</li>
+<li>614b640865 prova (ordinador): els valors v2 cobreixen la identitat 101 i la llista completa d'efectes; l'enregistrament de lectura de focus substituït per l'AC-70</li>
+<li>prova a577202f84 (ordinador): la prova de captura de grans dimensions només informa de la mida del fotograma</li>
+<li>3bc219ca91 correcció (ordinador): la captura falsa rebutja un compost de sobre-cap abans d'assignar</li>
+<li>prova 6a2dfbbf9e (ordinador): les línies de paritat portades citen proves que fallen pel comportament antic</li>
+<li>6f66e5dbd3 docs(canvis): afegiu el fragment de la fila 14</li>
+<li>868372c47f Combina la branca de seguiment remot &quot;origin/dev&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>5c21dcf160 fila 38: combina el desenvolupament 8b2916e152</li>
+<li>51dc257efb test(eq): torneu a gravar linux-x64 E21-E24 després de combinar el dev 8b2916e152 (resum d'habilitats)</li>
+<li>7407de76b7 fila 33: combina el desenvolupament 8b2916e152</li>
+<li>ef0eb90784 fila 34: combina dev 8b2916e152</li>
+<li>b4e72190b4 fila 34: combina dev ade9aa69f3</li>
+<li>9e073b79fd fila 33: combina el dev ade9aa69f3</li>
+<li>308944e388 Combina la branca de seguiment remot &quot;origin/dev&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>d12cb4ed2f fila 35: combina el desenvolupament ade9aa69f3</li>
+<li>626e994a73 fila 35: combina el desenvolupament c70f66f84a</li>
+<li>fb767bb14f refactor (ordinador): fake utilitza el nucli Refusal::bare i row(); deixeu anar la solució alternativa</li>
+<li>b7ae338a17 Combina la branca &quot;feat/cu-v3-row13-core-contract&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>832b596c97 feat(ordinador): falses denegacions a través de la taula EngineCode tancada; Les escriptures d'AX sense resposta són AxUnconfirmed</li>
+<li>0aa2360599 Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a fix/10519-actius</li>
+<li>607b336676 Combina la branca &quot;feat/cu-v3-row13-core-contract&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>65ef2b374f Combina la branca &quot;feat/cu-v3-row12-core-protocol&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>6fdbd8cd92 chore (omo-native): regenera el paquet d'autenticació de servei per al mirall de diàleg d'adjuntar</li>
+<li>3ee57c1e38 prova (ordinador): porta les antigues proves de backend falses al manifest de paritat; denegacions de referència de pins</li>
+<li>628d018a9b Combina la branca &quot;feat/cu-v3-row12-core-protocol&quot; a feat/cu-v3-row14-fake-backend</li>
+<li>prova c02049357c (eq): torneu a gravar linux-x64 E21-E24 després de combinar dev 89deb5358e (resum d'habilitats)</li>
+<li>39f016942b docs (canvis): nota els diàlegs remots per a cada adjunt (#12750)</li>
+<li>c4f1cb9d0c feat(remote): l'omo remote attach mostra un diàleg que ha creat un altre client i el respon mitjançant uiRequestId (#12749)</li>
+<li>prova c58907b5fd (remot): un visor que no ha generat cap diàleg el veu i respon a l'enllaç remot d'omo (VERMELL)</li>
+<li>f05f27c358 fila 32: combina el dev 89deb5358e</li>
+<li>af80df8e68 docs(changelog): descriu només la correcció delta duplicada al fragment #13075</li>
+<li>6d59090611 fila 32: combina el desenvolupament ff3097f21d</li>
+<li>a1658f2d9c fix(ordinador): l'arrel d'escenari fals ha de ser un objecte; Devem conformance_replay a la fila 28</li>
+<li>71366a0dac tasca (changelog): deixa anar el fragment #12737 ja enviat a v5.1.69 (tren F)</li>
+<li>ebb6bc95dd docs (canvis): tingueu en compte la correcció de registre de recàrrega en calent de memòria (#13101)</li>
+<li>c41cad1b96 fila 34: combina dev 6dca74badd</li>
+<li>a393fd921d fix(memòria): mantingueu la protecció del proveïdor de sincronització de memòria a tot el procés durant les recàrregues en calent (#13098)</li>
+<li>464782021f tasca (ordinador): deixa anar la línia de cama C1 rediferida (la fila 12 la té)</li>
+<li>8456d3bcce fila 33: combina dev 6dca74badd</li>
+<li>558ee0479f feat (ordinador): backend fals amb scripts v3</li>
+<li>e0d44dd56f fila 35: combina dev 6dca74badd</li>
+<li>prova a49f693894 (ordinador): VERMELL - proves de backend falses v3 (només talons de signatura)</li>
+<li>aca0e27b63 fix(cu-eval): restaura i elimina les tasques en directe a cada camí de sortida (revisió núm. 12849)</li>
+<li>1f25d28042 fila 32: combina dev 6dca74badd</li>
+<li>90703680b0 correcció (servei d'escriptori): deixa anar els arguments no definits al final al límit del sandbox, de manera que quickjs coincideixi amb vm (revisió núm. 12779)</li>
+<li>60262c8e07 correcció (remot): mantingueu oberta la connexió del servei de dispositiu compartit del CLI en open_session</li>
+<li>23085ff0cc fila 35: combina dev c40c98690d</li>
+<li>dae30bf94c fila 32: combina el desenvolupament 17f633cb43</li>
+<li>fede5bea23 fila 32: fusiona dev a68fc1b0dd</li>
+<li>b65429ca71 fila 33: combina el desenvolupament a68fc1b0dd</li>
+<li>b530e2b446 docs(changelog): fragment per a #13075</li>
+<li>c5503548ea fix(thread): envia una sessió_oberta remota en una connexió de curta durada (#12777)</li>
+<li>992c5e739d fila 35: combina el desenvolupament f177a773b1</li>
+<li>28629ed003 fila 33: combina el desenvolupament e0fc0ff4f3</li>
+<li>c3490e68a8 fila 38: combina el desenvolupament e0fc0ff4f3</li>
+<li>6edcd23bae fila 38: combina dev def0749b63</li>
+<li>b28779965e fila 34: combina dev def0749b63</li>
+<li>f318539887 fila 32: combina dev def0749b63</li>
+<li>7c37d1476c fila 33: combina el desenvolupament def0749b63</li>
+<li>0b4887cbcc fila 35: combina dev def0749b63</li>
+<li>Tasca 10afe96d1e (canvis): deixeu caure 4 fragments de la versió v5.1.66 ja consumida al desenvolupament</li>
+<li>51ca5a1574 fila 35: alineeu 4 camins amb el capçal revisat 1e4cf94e56 (generat + goldens + fragment)</li>
+<li>686a4e2684 fila 35: regenera els paquets a la base de desenvolupament genuïna</li>
+<li>prova e8efe1005f (eq): torneu a gravar linux-x64 E21-E24 després de combinar dev a96a51d8fc (resum d'habilitats)</li>
+<li>97a4fafa65 fix(cu-eval): prova realStateUntouched amb un resum sha256, no una longitud (fila 35)</li>
+<li>f9b30a000b fix(cu-eval): observeu l'estat de l'oracle abans que el desmuntatge restauri la superfície (fila 35)</li>
+<li>8d7db3c534 docs(canvis): anomena el fragment per a #12849</li>
+<li>b8eb5160d0 fix(qa): encamina el llançador de cu-eval i el motor genera amb TelemetryOptOut</li>
+<li>3ff545d3d7 docs(canvis): fragment de la fila 35 del pla (número de marcador de posició; canviat de nom al número PR un cop existeix)</li>
+<li>00e5057d8e fila 38: combina el desenvolupament 5a582a49e1</li>
+<li>01f4c8facc fila 34: combina el desenvolupament 5a582a49e1</li>
+<li>9833415b9e test(eq): torneu a gravar linux-x64 E21-E24 després de combinar dev a96a51d8fc (resum d'habilitats)</li>
+<li>0e5a6e85ee fila 32: combina el desenvolupament a96a51d8fc</li>
+<li>cd7b7715ac fila 33: combina el desenvolupament a96a51d8fc</li>
+<li>1dbaf6c56e Combina la branca de seguiment remot &quot;origen/desenvolupament&quot; a HEAD</li>
+<li>e131e1fb96 docs(canvis): anomena el fragment per a #12876</li>
+<li>72c60057f4 fila 38: combina la fila 35 80668d320c (plega + tren E)</li>
+<li>4da93248f8 fila 38: fusiona el tren E 7461ea5f23 (moviment d'extensió GNOME, correcció d'ubicació, marcadors de posició d'accessoris)</li>
+<li>d8226b55af fila 33: paquets generats per regeneració després de la fusió del tren E</li>
+<li>95cb26521c fila 33: fusiona el tren E 7461ea5f23 (moviment d'extensió de GNOME, correcció d'ubicació, marcadors de posició d'accessoris)</li>
+<li>4716a95884 fila 32: fusiona el tren E 7461ea5f23 (moviment d'extensió GNOME, correcció d'ubicació, marcadors de posició d'accessoris)</li>
+<li>62a570efd9 fila 34: fusiona el tren E 7461ea5f23 (moviment d'extensió GNOME, correcció d'ubicació, marcadors de posició d'accessoris)</li>
+<li>6de9a53a15 fila 35: fusiona el tren E 7461ea5f23 (moviment d'extensió de GNOME, correcció d'ubicació, marcadors de posició d'accessoris)</li>
+<li>0b406607d9 chore(regen): reconstrueix els paquets generats per al plec de revisió de la fila 32</li>
+<li>prova e337d08388 (servei d'escriptori): cobreix la resta de caixes pont de la fila 32 (fila 32)</li>
+<li>Correcció 87e2400bc2 (servei d'escriptori): els errors en pont porten el codi, el motor reiniciat i el mètode al cos de quickjs (fila 32)</li>
+<li>c48e801abc docs(sandbox): els noms del model d'amenaça resultSize i la taula de control per execució (fila 32)</li>
+<li>bcfdf3eafa fix(desktop-service): una trucada en pont que retorna sense definir arriba al cos de quickjs com a sense definir (fila 32)</li>
+<li>a7b3c2669d fix(desktop-session): eximeix les sessions v1 del límit del marc, com ho fa el flux inactiu (fila 33)</li>
+<li>66e50ebe43 fix(desktop-engine): respon a request_too_large amb l'identificador de la sol·licitud perquè clients la vegi (fila 33)</li>
+<li>818e86dd15 fix(cu-eval): prova realStateUntouched amb un resum sha256, no una longitud (fila 35)</li>
+<li>f27a4e67be fix(cu-eval): observeu l'estat de l'oracle abans que el desmuntatge restauri la superfície (fila 35)</li>
+<li>224a8f217e docs(canvis): anomena el fragment per a #12807</li>
+<li>c1f39a495d docs(canvis): anomena el fragment per a #12779</li>
+<li>f353203501 docs(canvis): afegiu el fragment de la fila 38 (new-PR placeholder)</li>
+<li>efc076c054 ci (escriptori): flux de treball de regressió de banc d'ús de l'ordinador (delimitat per camí, base vs cap)</li>
+<li>4886b06250 docs(canvis): anomena el fragment per a #12849</li>
+<li>30e38b3738 docs (canvis): fragment per a límits de recursos P12b i buidat inactiu</li>
+<li>64ea701c7d feat (desktop-engine): sol·licitud, marc i tapes de referència amb ralentí</li>
+<li>7d180ea9fc chore(regen): reconstrueix els paquets generats al tren E per a P5b-ii</li>
+<li>3749333b92 docs(canvis): fragment per a l'ordinador P5b-ii/assert host bridge</li>
+<li>aae2e9c5f2 correcció (servei d'escriptori): SANDBOX_MAX_HANDLES es manté el mòdul privat</li>
+<li>02b378c5bd feat (servei d'escriptori): connectar l'ordinador i afirmar a la cel·la d'execució QuickJS</li>
+<li>7e43522b3e docs(canvis): anomeneu el fragment de la fila 35 amb el marcador de posició de PR nou</li>
+<li>477675a756 fila 35: agafa el tren E canvia el nom de cbd44b9736</li>
+<li>40fb3e8be9 fix(qa): declara l'escriptori sdk al costat dels paquets d'escriptori germans (fila 34)</li>
+<li>1d5bc73694 Combina la branca de seguiment remot &quot;origin/dev&quot; 8af3fae188 a la pila de la fila 35</li>
+<li>8c8c28293b fila 35: pila al tren E 7314d7fc6f</li>
+<li>a50a256a67 Combina la branca de seguiment remot &quot;origin/dev&quot; 8af3fae188 a la pila de la fila 34</li>
+<li>b99fe53692 Combina la branca de seguiment remot &quot;origin/dev&quot; 1954eabe87 a la pila de la fila 34</li>
+<li>a0b97833c0 correcció (qa): doblega les nits de revisió als escenaris en directe de macOS (fila 34)</li>
+<li>a63241e782 fila 34: apilar a #12737 c453e40928</li>
+<li>c54219ee05 fila 34: pila al tren E 7314d7fc6f</li>
+<li>29157a555f Combina la branca de seguiment remot &quot;origin/dev&quot; a cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>f865f21be1 docs(canvis): anomena el fragment per a #12823</li>
+<li>9801654657 tasca (knip): deixa anar les files de control de l'ordinador-en directe-macos-escenaris que ara fa servir aquest cotxe</li>
+<li>712d113540 Combina la branca de seguiment remot &quot;origin/dev&quot; a cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bea1bb798c Combina la branca de seguiment remot &quot;origin/dev&quot; a cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bd69caea43 docs (ús de l'ordinador): signatura de denegació correcta de X11 i dret de macOS: coacció click</li>
+<li>49f6b88709 prova (eq): torna a gravar darwin-arm64 E21-E24 goldens per al resum d'habilitats mogudes</li>
+<li>95371e8682 correcció (desktop-macos): lliga i classifica les lectures de focus de priming, capa de registre 1</li>
+<li>974ba0e51b test(eq): torneu a gravar els goldens de Linux EQ.omo per al hash d'habilitats d'ús de l'ordinador</li>
+<li>005d9018d9 docs(canvis): anomena el fragment per a #12737</li>
+<li>318f73ebd6 Combina la branca de seguiment remot &quot;origin/dev&quot; a cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8</li>
+<li>797769c533 fix(qa): encamina el llançador de cu-eval i el motor genera amb TelemetryOptOut</li>
+<li>0abc2cf237 fix(qa): encamineu la sonda de consentiment de captura i l'entorn de l'escenari fora de l'espai a través amb TelemetryOptOut</li>
+<li>40af05deae fix(qa): encamineu la sonda de consentiment de captura i l'entorn de l'escenari fora de l'espai a través de withTelemetryOptOut</li>
+<li>83cc52e2a4 fix(qa): encamineu la sonda de consentiment de captura i l'entorn de l'escenari fora de l'espai amb TelemetryOptOut</li>
+<li>0485d70601 docs(canvis): fragment de la fila 35 del pla (número de marcador de posició; canviat de nom al número PR un cop existeix)</li>
+<li>fb142084d8 docs(canvis): fragment de la fila 34 del pla (número de marcador de posició; canviat de nom al número PR un cop existeix)</li>
+<li>7d0dcfa434 docs(canvis): fragment de la fila 16 del pla (número de marcador de posició; canviat de nom al número PR un cop existeix)</li>
+<li>5945057d9a docs (ús de l'ordinador): afegiu l'àmbit de la plataforma Windows/X11, tingueu en compte la negativa de macOS right-click i regenera els actius</li>
+<li>prova 0aee1df3a7 (ús de l'ordinador): actualitzeu l'equip sha256 COMPUTER_DOCUMENTATION per a #10410</li>
+<li>be3d2a91be build (ús de l'ordinador): sincronitzeu els actius de connectors escenificats i elimineu les habilitats compartides duplicades</li>
+<li>c846a314ab docs (ús de l'ordinador): document Rebuig d'entrada de fons de Chromium (núm. 10410)</li>
+<li>c732f00319 tasca (paquet): regenera l'extensió O12 després de la sincronització del desenvolupament</li>
+<li>eff2db93d6 dev sync: combina dev f2a520fff5 amb feat/o12-computer-use-hand-permission-report</li>
+<li>0d0a023ebf tasca (paquet): regenera l'extensió O12 després de la sincronització de desenvolupament #12598</li>
+<li>5e2fcd4bfa dev sync: fusiona dev efd4734e48 a feat/o12-computer-use-hand-permission-report</li>
+<li>65ee58164d tasca (paquet): regenera l'extensió O12 després de la sincronització del desenvolupament</li>
+<li>061ea8dac6 dev sync: fusiona dev b4e373cd0a amb feat/o12-computer-use-hand-permission-report</li>
+<li>29576a3980 Combina origin/dev en feat/o14-loopless-composition</li>
+<li>8e85cfe874 Combina l'origen/desenvolupament a feat/o14-loopless-composition</li>
+<li>9f9294692d prova (auditoria): llista permetent l'accessori del procés secundari d'ubicació del navegador manual (núm. 12329)</li>
+<li>16c00f3d44 Fusiona l'origen/desenvolupament en feat/o14-loopless-composition</li>
+<li>366b1e9256 tasca (paquet): regenera l'extensió O12 després de la sincronització del desenvolupament</li>
+<li>e8cbee7ad2 Combina la branca de seguiment remot &quot;origin/dev&quot; a feat/o12-computer-use-hand-permission-report</li>
+<li>1b169b9402 tasca (canvis): fragment per a #12450</li>
+<li>1fd4562fd0 feat(computer-use): informa de les denegacions de permís del sistema operatiu des de l'àmbit d'execució d'una mà (O12)</li>
+<li>Prova 2dd0429c8c (ús de l'ordinador): denegacions de permís del sistema operatiu des de l'àmbit d'execució d'una mà (O12, VERMELL)</li>
+<li>83d12fdfd5 tasca (canvis): fragment per a #12339</li>
+<li>4b2b8ce568 tasca (canvis): fragment per a #12337</li>
+<li>Prova 91c3e2f9d9 (servei d'escriptori): marcador de pantalla de motor fals que canvia entre captures (O1d, W3)</li>
+<li>Prova 0253d5adfa (ús de l'ordinador): una captura de pantalla per trucada sobreviu al cable de la mà, sota els límits actuals (O1d, VERMELL)</li>
+<li>85e620ba97 tasca (canvis): fragment per a #12332</li>
+<li>944d66c047 tasca (canvis): fragment per a #12329</li>
+<li>8007c7968a tasca (canvis): fragment per a #12328</li>
+<li>7bf1f3ab2b feat(computer-use): contracte d'arrendament en primer pla marcat per (emissor, abast) per a sessions col·locades a mà (O1c)</li>
+<li>93b6d5f58a prova (ús de l'ordinador): un contracte d'arrendament en primer pla entre sessions en un dispositiu (O1c, RED)</li>
+<li>816b21eeab feat (ús de l'ordinador): la política d'execució del dispositiu decideix el control en primer pla d'una mà (O1b, C3(b))</li>
+<li>9267973a37 prova (ús de l'ordinador): el control en primer pla d'una mà segueix la configuració d'execució del dispositiu (O1b, VERMELL)</li>
+<li>5601b71001 feat(computer-use): revoca i tanca la font del cicle de vida de la sessió de retenció (O1a)</li>
+<li>Prova 323ffbde1b (ús de l'ordinador): la revocació de la subvenció segueix el cicle de vida de la sessió de celebració, àmbits manuals inclosos (O1a, VERMELL)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.73</code> · 2026-11-16 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74"> <span class="k">← A continuació</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72"> <span class="k">Anterior →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class="lv3">Canviat</a><a href="#" class="lv3">Arreglat</a><a href="#" class="lv3">Afegit</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/ca/releases/oh-my-openagent" class="mono rail-all"> Veure-ho tot 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

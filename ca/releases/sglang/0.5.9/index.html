@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sglang v0.5.9 — STAGS NextStack</title><meta name="description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/sglang/0.5.9/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="sglang v0.5.9 — STAGS NextStack"><meta property="og:description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta property="og:url" content="https://www.stags.cn/ca/releases/sglang/0.5.9/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/sglang/0.5.9/#article","headline":"sglang v0.5.9 release notes","datePublished":"2026-02-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/sgl-project/sglang"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/sglang/0.5.9/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/sglang/sglang_v0.5.9" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/sglang/0.5.9/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/sglang/0.5.9/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/sglang/0.5.9/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/sglang/0.5.9/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/sglang/0.5.9/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/sglang/0.5.9/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/sglang/0.5.9/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/sglang/0.5.9/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/sglang/0.5.9/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/sglang/0.5.9/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/sglang/0.5.9/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/sglang/0.5.9/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/sglang/0.5.9/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/sglang/0.5.9/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/sglang/0.5.9/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/sglang/0.5.9/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/sglang/0.5.9/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/sglang/0.5.9/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/sglang/0.5.9/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/sglang/0.5.9/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/sglang/0.5.9/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/sglang/0.5.9/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/sglang/0.5.9/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/sglang/0.5.9/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/sglang/0.5.9/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/sglang/0.5.9/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/sglang/0.5.9/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/sglang/0.5.9/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/sglang/0.5.9/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/sglang/0.5.9/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/sglang/0.5.9/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/sglang/0.5.9/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/sglang/0.5.9/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/sglang">sglang</a> </nav> <h1 class="detail-title"> <span class="p">sglang</span> v0.5.9 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>11790 paraules · 54 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--patch">pe</span> <span><span class="k">Publicat</span>Feb 24, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span class="k">Font</span>sgl-project/sglang </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/sglang/0.5.9/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/sglang/0.5.9/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>sglang v0.5.9</h1>
+<h1>Destacats</h1>
+<ul>
+<li><strong>Superposició de càrrega de pes de LoRA amb càlcul</strong>: superposició de càrrega de pes de LoRA amb càlcul durant la inferència, reduint el TTFT en un ~78% i el TPOT en el ~34.88% en adaptadors grans: #15512</li>
+<li><strong>TRT-LLM NSA Kernel Integration for DeepSeek V3.2</strong>: integreu els nuclis TRT-LLM DSA per a Native Sparse Attention, augmentant el rendiment de DeepSeek V3.2 en 3x-5x a les plataformes Blackwell amb trtllm tant per a --nsa-prefill-backend com --nsa-decode-
+(amb una caiguda de precisió menor): #16758, #17662, #18389</li>
+<li><strong>Flashinfer All-to-All MoE Dispatcher</strong>: afegiu el Flashinfer All-to-All MoE Dispatcher per a una comunicació eficient de paral·lelisme expert, permetent l'encaminament optimitzat als models MoE: #14668</li>
+<li><strong>Compatibilitat FA4 (FP4 Atenció) per a codificador multimodal</strong>: introduïu el backend d'atenció FP4 i la funció d'atenció de longitud variable per als codificadors multimodals, permetent una inferència de menor precisió per als models de llenguatge de visió: #13539</li>
+<li><strong>Punt final API compatible amb Anthropic</strong>: afegeix compatibilitat nativa Anthropic API a SGLang, permetent la integració directa amb eines i clients creats per al format Anthropic API: #18630</li>
+<li><strong>SGLang-Diffusion Advanced Optimizations</strong>: millores preparades per a la producció, com ara fragmentació de seqüències a nivell de testimoni, descodificació VAE paral·lela, nuclis fusionats, suport Nunchaku i FP8 i diversos models nous al connector ComfyUI: <a href="https://lmsys.org/blog/">blog</a></li>
+<li><strong>Spec V2 Correcció d'errors crítics</strong>: correcció d'errors fora de l'índex causat per la recollida d'escombraries de la torxa a la descodificació especulativa v2, millorant la fiabilitat de la verificació especulativa: #18958</li>
+<li><strong>Implementació de DeepSeek a GB300 NVL72</strong>: treball d'optimització per a inferències de context llarg mitjançant la desagregació de descodificació prèvia a l'emplenament i altres funcions SGLang a la darrera plataforma GB300 de NVIDIA: <a href="https://lmsys.org/blog/">blog</a></li>
+<li><strong>Bump AITER version a 0.1.10.post3</strong>: Admet FP8 Prefill/Decode/KV Cache</li>
+<li><strong>Commit-to-Version Lookup a docs.sglang.io</strong>: Trobeu fàcilment la versió oficial més antiga que inclogui un PR o commit determinat, racionalitzant el seguiment de llançaments per als usuaris i desenvolupadors: #18450, <a href="https://docs.sglang.io/references/release_lookup.html">enllaç</a></li>
+</ul>
+<h2>Suport de nous models</h2>
+<ul>
+<li>Kimi-K2.5: #17789, <a href="https://cookbook.sglang.io/autoregressive/Moonshotai/Kimi-K2.5">llibre de cuina</a></li>
+<li>GLM-5: [llibre de cuina] (https://cookbook.sglang.io/autoregressive/GLM/GLM-5) (encara requereix un docker personalitzat per a l'actualització dels transformadors, seguirà amb un llançament de RC ja que l'actualització dels transformadors és arriscada)</li>
+<li>Qwen 3.5: #18489, #18926, #18937, <a href="https://cookbook.sglang.io/autoregressive/Qwen/Qwen3.5">llibre de cuina</a></li>
+<li>MiniMax 2.5: <a href="https://cookbook.sglang.io/autoregressive/MiniMax/MiniMax-M2.5">llibre de cuina</a></li>
+<li>Ernie4.5-VL: #15679</li>
+<li>Pas 3-VL: #17513</li>
+<li>Step-3.5-Flash: #18084, <a href="https://cookbook.sglang.io/autoregressive/StepFun/Step3.5">llibre de cuina</a></li>
+<li>LLaDA 2.1: <a href="https://cookbook.sglang.io/autoregressive/LLaDA/LLaDA-2.1">llibre de cuina</a></li>
+<li>Anell 2.5 1T / Ling 2.5 1T: #18598, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ring-2.5-1T">llibre de cuina</a>, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ling-2.5-1T">llibre de cuina</a></li>
+<li>MOVA (difusió): #17704</li>
+<li>GLM-OCR: #17582, <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-OCR">llibre de cuina</a></li>
+<li>DeepSeek-OCR-2: #17897</li>
+</ul>
+<h2>SGLang-difusió</h2>
+<ul>
+<li>Admet diversos models nous al connector ComfyUI</li>
+<li>Plegat paral·lel i descodificació VAE paral·lel per a una generació d'imatges i vídeos més ràpida</li>
+<li>Suport Nunchaku i FP8 per a models de difusió</li>
+<li>Sequence Sharding (nivell de testimoni) que substitueix Frame Sharding per millorar l'eficiència</li>
+<li>Suport LTX-2: #17495, #17496</li>
+<li>Suport del model MOVA: #17704</li>
+<li>Optimitzacions de Cache-DiT i millores del nucli fusionat</li>
+<li>Nombroses correccions d'errors i refactors a través de la canonada de difusió</li>
+</ul>
+<h2>Rendiment</h2>
+<ul>
+<li>Integra els nuclis TRT-LLM NSA amb una velocitat de fins a 3-5 vegades a Blackwell: #16758, #17662, #18389</li>
+<li>La superposició de càrrega de pes de LoRA redueix TTFT un ~78%: #15512</li>
+<li>Flashinfer despatxador MoE global: #14668</li>
+<li>FA4 per a codificador multimodal: #13539</li>
+<li>Optimitza la descodificació de GDN per a Qwen3 Següent: #17094</li>
+<li>Sintonitza els nuclis MoE fusionats per a Llama-4-Scout, MiniMax M2: #17891, #18851, #18833</li>
+<li>Preassignació de memòria simètrica per evitar la fragmentació: #17089</li>
+<li>Optimitza el nucli de tritó fused_moe TMA: #18782</li>
+<li>Nucli de tritó fusionat per a incrustació rotativa Ernie4.5-VL: #18856</li>
+<li>Suport MxINT4 Flashinfer TRT-LLM MoE GEMM: #16892</li>
+<li>Suport MoE de biaix AITER per a GPT-OSS MxFP4: #17735</li>
+</ul>
+<h2>Desagregació de preemplenament i descodificació</h2>
+<ul>
+<li>Admet la transferència KV amb MORI-IO: #14626</li>
+<li>Mooncake intra-node NVLink KV transfer: #17866</li>
+<li>Millora el càlcul de compensació de KV per al model MHA amb diferents mides de TP: #18163</li>
+<li>Document SGLANG_MOONCAKE_CUSTOM_MEM_POOL: #18259</li>
+</ul>
+<h2>LLM de difusió (dLLM)</h2>
+<ul>
+<li>Elimineu la limitació de la mida del lot del gràfic cuda: #17458</li>
+<li>Algorisme JointThreshold per a la descodificació conjunta de M2T i T2T: #18171</li>
+<li>Estratègia bàsica de programació dLLM i implementació: #17484</li>
+</ul>
+<h2>Descodificació especulativa</h2>
+<ul>
+<li>Corregiu l'error fora de l'índex causat per la recollida d'escombraries de la torxa a l'especificació V2: #18958</li>
+<li>Avança el temps d'espera abans de verificar per corregir el desajust del filtre Eagle v1: #18760</li>
+</ul>
+<h2>Dependències</h2>
+<ul>
+<li>Flashinfer actualitzat a 0.6.3: #17700</li>
+<li>AITER actualitzat a 0.1.10.post3: #18741</li>
+<li>Motor de transferència Mooncake actualitzat a 0.3.9: #18316</li>
+</ul>
+<h2>Maquinari AMD</h2>
+<ul>
+<li>AITER actualitzat a v0.1.10.post3 amb FP8 Prefill, FP8 Decode, FP8 KV Cache support</li>
+<li>Estandardització ROCm 7 i obsoletació de ROCm 6.3: #17785</li>
+<li>Suport de Kimi K2.5 Day 0 ROCm: #17863</li>
+<li>Integració del nucli d'atenció de preemplenament FP8: #18528</li>
+<li>Superposició de dos lots per a MORI EP: #17953</li>
+<li>Proves CI nocturnes DeepSeek V3.2 i Kimi-K2: #17523</li>
+</ul>
+<h2>NPU/Ascend</h2>
+<ul>
+<li>Suport per a MiniCPM3-4B: #16866</li>
+<li>Suport de Qwen 3.5 a Ascend: #18544</li>
+<li>Millores de precisió per a StableLM-2: #17470</li>
+<li>Correccions d'errors per a DeepSeek V3.2 i DeepSeek-VL2: #17007</li>
+</ul>
+<h2>Backend de la CPU</h2>
+<ul>
+<li>Optimitza el model Qwen3-Next a la CPU: #12525</li>
+<li>Optimitza flash_attn_varlen_func: #15708</li>
+<li>Afegiu nuclis INT4 per a la CPU: #8226</li>
+</ul>
+<h2>Aprimament del nucli</h2>
+<ul>
+<li>Migreu el nucli de reempaquetat GPTQ-Marlin a JIT: #18543</li>
+<li>Migreu el nucli de reempaquetat d'AWQ Marlin a JIT: #18949</li>
+</ul>
+<h2>Documentació</h2>
+<ul>
+<li>Afegiu documentació RL: #17663</li>
+<li>Actualitza la descripció de la compilació de la torxa: #17819</li>
+<li>Refina els documents de descodificació d'especificacions per a SpecV2/STANDALONE/NGRAM: #18321</li>
+<li>Documentació consolidada de difusió: #18095</li>
+</ul>
+<h1>Què ha canviat</h1>
+<ul>
+<li>Actualitzeu la prova README amb la documentació del registre CI i la guia 5090/H100 de @alisonshao a https://github.com/sgl-project/sglang/pull/17368</li>
+<li>actualitzar els documents de dependència de npu per @amote-i a https://github.com/sgl-project/sglang/pull/17573</li>
+<li>[AMD] CI: migra la prova de rendiment i corregeix stage-b-test-1-gpu-amd per @yctseng0211 a https://github.com/sgl-project/sglang/pull/17340</li>
+<li>Omet l'inici del grup de funcions mm per evitar EPD OOM de @liusy58 a https://github.com/sgl-project/sglang/pull/16388</li>
+<li>Actualitza la configuració de mamba env per @ispobock a https://github.com/sgl-project/sglang/pull/17566</li>
+<li>Correcció d'error [NPU]: correcció per a dsv3.2 i dsvl2 per @JiaruiChang5268 a https://github.com/sgl-project/sglang/pull/17007</li>
+<li>[AMD CI] Afegiu proves de sgl-kernel de 2 GPU per @bingxche a https://github.com/sgl-project/sglang/pull/17555</li>
+<li>Lazy import torchao de @merrymercy a https://github.com/sgl-project/sglang/pull/17626</li>
+<li>Torneu a habilitar unit-test-deepep-8-gpu i unit-test-backend-4-gpu-gb200 per @alisonshao a https://github.com/sgl-project/sglang/pull/17438</li>
+<li>Corregiu l'error de llançament de gpt-oss amb el gràfic cuda a trossos de @zminglei a https://github.com/sgl-project/sglang/pull/17532</li>
+<li>[NPU] [CI] desactiva temporalment la prova mtp per @iforgetmyname a https://github.com/sgl-project/sglang/pull/17614</li>
+<li>Document d'actualització [NPU] per a Ascend NPU per @Hexq0210 a https://github.com/sgl-project/sglang/pull/17621</li>
+<li>desactiva dit_layerwise_offload per a wan a rocm per @zyzshishui a https://github.com/sgl-project/sglang/pull/17569</li>
+<li>establiu cooldown_interval_minutes a 0 per a liusy58 per @liusy58 a https://github.com/sgl-project/sglang/pull/17637</li>
+<li>Admet la preassignació de memòria simètrica per evitar la fragmentació de @nvcastet a https://github.com/sgl-project/sglang/pull/17089</li>
+<li>[DeepSeek V3.2] Habilita trtllm NSA amb bf16 kvcache per @akhilg-nv a https://github.com/sgl-project/sglang/pull/16758</li>
+<li>afegiu el backend fa4 mm i la funció varlen de @vincentzed a https://github.com/sgl-project/sglang/pull/13539</li>
+<li>[Refactor] Tipus de dades algebraiques per a nextn config + alguns refactors bàsics de @xyjixyjixyji a https://github.com/sgl-project/sglang/pull/17347</li>
+<li>[DLLM] Elimina la limitació de la mida del lot de gràfics de cuda per @btw616 a https://github.com/sgl-project/sglang/pull/17458</li>
+<li>Afegiu experts encaminats de retorn als punts finals de finalitzacions i xat/completacions per @mansoor-s a https://github.com/sgl-project/sglang/pull/17434</li>
+<li>[MUSA][1/N] sglang.check_env de @yeahdongcn a https://github.com/sgl-project/sglang/pull/16959</li>
+<li>[MUSA][2/N] sgl-kernel construït per @yeahdongcn a https://github.com/sgl-project/sglang/pull/17053</li>
+<li>arregla post_residual_addition de manera més general per @nanjiangwill a https://github.com/sgl-project/sglang/pull/17286</li>
+<li>característica: afegir una sol·licitud API compatible amb openai a bench_serving per @dougyster a https://github.com/sgl-project/sglang/pull/17219</li>
+<li>[NPU]suporta el model MiniCPM3-4B per a npu de @McZyWu a https://github.com/sgl-project/sglang/pull/16866</li>
+<li>[NPU] resol el problema de precisió per a stablelm-2-1-6b per a npu per @McZyWu a https://github.com/sgl-project/sglang/pull/17470</li>
+<li>[Docker] Instal·leu cudnn==9.16 per a la imatge cuda 13 per evitar errors de comprovació de @Fridge003 a https://github.com/sgl-project/sglang/pull/17668</li>
+<li>Refactor: extreu les utilitats comunes de DeepSeek al mòdul compartit per @DotSlash-A a https://github.com/sgl-project/sglang/pull/16969</li>
+<li>[Difusió] LTX-2 Suport PR1 de @gmixiaojin a https://github.com/sgl-project/sglang/pull/17495</li>
+<li>[Difusió] LTX-2 Suport PR2 de @gmixiaojin a https://github.com/sgl-project/sglang/pull/17496</li>
+<li>Correcció: nomenclatura nocturna de les rodes per a les versions sense publicació de @dougyster a https://github.com/sgl-project/sglang/pull/17538</li>
+<li>[JIT Kernel]Afegiu un embolcall CUDA Runtime API per a la capçalera JIT Kernel de @HydraQYH a https://github.com/sgl-project/sglang/pull/17588</li>
+<li>Correcció: error sigmoid a kda per @strgrb a https://github.com/sgl-project/sglang/pull/17508</li>
+<li>Utilitzeu el grup attn tp a la inserció per a més models de @ispobock a https://github.com/sgl-project/sglang/pull/17570</li>
+<li>[Difusió] Afegiu incrustació de temps de difusió al nucli de jit per @BBuf a https://github.com/sgl-project/sglang/pull/17658</li>
+<li>Mou fa4 de sgl-kernel a jit kernel per @BBuf a https://github.com/sgl-project/sglang/pull/17353</li>
+<li>afegiu un exemple de documentació per a la càrrega i neteja de superposició de LoRA per a la funció no utilitzada per @glenliu21 a https://github.com/sgl-project/sglang/pull/17464</li>
+<li>[Bugfix] corregeix TypeError quan el nivell de sol·licituds de registre &gt;=2 a l'escalfament del node d'emplenament previ per @yunkchen a https://github.com/sgl-project/sglang/pull/17129</li>
+<li>[Kimi-Linear] Refactor Kimi-Linear per donar suport a RadixLinearAttention de @yuan-luo a https://github.com/sgl-project/sglang/pull/17506</li>
+<li>[NPU] torch_npu profiler tensorboard path type fix per @mengchengTang a https://github.com/sgl-project/sglang/pull/17545</li>
+<li>[NVIDIA] Afegeix un despatxador MOE global de flashinfer per @trevor-m a https://github.com/sgl-project/sglang/pull/14668</li>
+<li>Solucioneu el problema del temps d'espera de la prova a pr-test de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17681</li>
+<li>Arregleu la prova de l'indexador de la NSA i moveu-la a la prova prèvia a la confirmació de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17682</li>
+<li>Desactiveu temporalment la prova de càrrega de superposició de lora a causa de la descamació de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17683</li>
+<li>Correcció: refactoritzar register_image_processor per utilitzar kwarg en lloc d'arg posicional per @JustinTong0323 a https://github.com/sgl-project/sglang/pull/17685</li>
+<li>[difusió]: corregeix el fragment de ZImage SP per a subtítols i latents per @dutsc a https://github.com/sgl-project/sglang/pull/17301</li>
+<li>Arregleu la condició d'activació del controlador d'ordres barra retallant els comentaris de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17691</li>
+<li>Afegiu la validació del fitxer .bin PyTorch a la validació de pes CI per @alisonshao a https://github.com/sgl-project/sglang/pull/17533</li>
+<li>[DeepSeek-V3.2] Arregla TRT-LLM NSA a target_verify/draft_extend per @mmangkad a https://github.com/sgl-project/sglang/pull/17662</li>
+<li>Corregiu la mida de l'agrupació de memòria swa amb les especificacions de @ispobock a https://github.com/sgl-project/sglang/pull/17630</li>
+<li>[Refactura] [CI] Elimineu el pas 2 de les proves de CI redundants de @Makcum888e a https://github.com/sgl-project/sglang/pull/17584</li>
+<li>revertir la fila de https://github.com/sgl-project/sglang/pull/17584/ per @Makcum888e a https://github.com/sgl-project/sglang/pull/17701</li>
+<li>[Refactor] Utilitzeu la utilitat is_in_ci() als punts de referència del nucli JIT per @luke396 a https://github.com/sgl-project/sglang/pull/17118</li>
+<li>utilitzeu la caixa analitzadora de raonament publicada per @slin1237 a https://github.com/sgl-project/sglang/pull/17709</li>
+<li>actualització per utilitzar la caixa oficial del protocol openai de @slin1237 a https://github.com/sgl-project/sglang/pull/17710</li>
+<li>elimina els protocols autogestionats ja que ha estat substituït per l'especificació oficial d'oai per @slin1237 a https://github.com/sgl-project/sglang/pull/17711</li>
+<li>Refactor [difusió]: elimineu els codis inútils de la memòria cau d'importació mandrosa de @mickqian a https://github.com/sgl-project/sglang/pull/17659</li>
+<li>Suport mxint4 flashinfer_trtllm moe gemm per @HandH1998 a https://github.com/sgl-project/sglang/pull/16892</li>
+<li>Algunes actualitzacions de les proves nocturnes de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17694</li>
+<li>Afegiu un tot tipus a pyproject.tml per incloure el suport de difusió de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17697</li>
+<li>Amplieu el temps d'espera de les proves del nucli b200 per a les diferències de CPU per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17718</li>
+<li>[Mic] elimina l'analitzador d'eines i la referència d'arbres, ja que no són un caixer automàtic significatiu per @slin1237 a https://github.com/sgl-project/sglang/pull/17719</li>
+<li>[Mic] substitueix el codi de trucada de l'eina existent amb un paquet de caixes nou per @slin1237 a https://github.com/sgl-project/sglang/pull/17720</li>
+<li>Pengeu mètriques de prova nocturnes als artefactes de GH de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17696</li>
+<li>Solucioneu la prova de logprobs de transmissió escamosa mitjançant la gestió de la memòria intermèdia de text del detokenitzador de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17687</li>
+<li>[Bugfix]Afegiu repetit modelslim quant_config i bugfix amb &quot;enable-piecewise-cuda-graph&quot; a NPU per @chenxu214 a https://github.com/sgl-project/sglang/pull/17511</li>
+<li>Arreglar la instal·lació de sgl-kernel: falla en lloc de la alternativa de PyPI quan falten artefactes per @alisonshao a https://github.com/sgl-project/sglang/pull/17728</li>
+<li>Afegiu EP=2 a les proves nocturnes qwen235b de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17738</li>
+<li>Actualitzeu nightly-test-nvidia.yml per eliminar l'activador d'impuls de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17625</li>
+<li>elimina mcp autogestionat ja que ha estat substituït per la caixa rmcp oficial per @slin1237 a https://github.com/sgl-project/sglang/pull/17740</li>
+<li>[Kimi-Linear] Elimina el codi duplicat a kimi-linear per @yuan-luo a https://github.com/sgl-project/sglang/pull/17731</li>
+<li>[NIXL] Afegeix una selecció de backend NIXL personalitzada per a KVManager per @zackyoray a https://github.com/sgl-project/sglang/pull/17146</li>
+<li>Combina les suites de proves de rendiment/precisió en suites normals de stage-b de @alisonshao a https://github.com/sgl-project/sglang/pull/17609</li>
+<li>elimina el wasm autogestionat ja que s'ha substituït per smg wa... per @slin1237 a https://github.com/sgl-project/sglang/pull/17746</li>
+<li>Exclou algun paquet de difusió per a ARM al llançament de docker de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17745</li>
+<li>actualitza el punt final de wasm per @slin1237 a https://github.com/sgl-project/sglang/pull/17748</li>
+<li>[Correcció] Passeu l'argument del backend que falta a la inicialització pipelines_core per @Prozac614 a https://github.com/sgl-project/sglang/pull/17343</li>
+<li>elimina el multimodal ja que aquest és un codi completament mort de @slin1237 a https://github.com/sgl-project/sglang/pull/17750</li>
+<li>Millora de la precisió per a baichuan2-13B per a npu per @McZyWu a https://github.com/sgl-project/sglang/pull/16868</li>
+<li>Versió Bump FI de @shaharmor98 a https://github.com/sgl-project/sglang/pull/17700</li>
+<li>refactoritzar la lògica de la memòria cau de radix de mamba a server_args per @yizhang2077 a https://github.com/sgl-project/sglang/pull/17645</li>
+<li>[AMD CI] Afegeix casos de prova moonshotai/Kimi-K2-Instruct-0905 de @sogalin a https://github.com/sgl-project/sglang/pull/17656</li>
+<li>[NPU] DeepSeek-V3.2 suporta npu mlaprolog de @lawtherWu a https://github.com/sgl-project/sglang/pull/15381</li>
+<li>Afegiu test_gpt_oss_4gpu.py a la suite de proves B200 de @alisonshao a https://github.com/sgl-project/sglang/pull/17743</li>
+<li>Correcció: moveu el whl nocturn a la carpeta de la versió cuda per @dougyster a https://github.com/sgl-project/sglang/pull/17762</li>
+<li>[NPU] Dividiu pyproject npu de pyproject other per @Makcum888e a https://github.com/sgl-project/sglang/pull/17641</li>
+<li>Lògica especial per al control de salut de @whybeyoung a https://github.com/sgl-project/sglang/pull/17734</li>
+<li>[Docs] Afegiu documentació RL de @zijiexia a https://github.com/sgl-project/sglang/pull/17663</li>
+<li>correcció (processador): suport InternS1 text_config al processador InternVL per @Mahdi-CV a https://github.com/sgl-project/sglang/pull/17040</li>
+<li>[correcció d'errors] Processament intern de l'error hf3fs # 16614 per @leihuang-sketch a https://github.com/sgl-project/sglang/pull/16938</li>
+<li>[difusió] Admet Qwen-Image, Multi-GPU Z-Image i integració ComfyUI millorada per @niehen6174 a https://github.com/sgl-project/sglang/pull/17678</li>
+<li>Admet el model Kimi-K2.5 de @yhyang201 a https://github.com/sgl-project/sglang/pull/17789</li>
+<li>[HiCache][HA 1/N] Admet el temps d'execució d'emmagatzematge HiCache adjuntar/desconnectar per @alphabetc1 a https://github.com/sgl-project/sglang/pull/15892</li>
+<li>Correcció: conserva els esdeveniments de desconnexió al programari intermedi de claus api per @alphabetc1 a https://github.com/sgl-project/sglang/pull/17253</li>
+<li>[AMD] Actualitzeu la documentació dsv3.2 AMD GPU i unifiqueu ROCm TileLang construït per @hubertlu-tw a https://github.com/sgl-project/sglang/pull/17783</li>
+<li>[Correcció d'errors] Corregiu l'analitzador de raonament quan continue_final_message=true per @laixinn a https://github.com/sgl-project/sglang/pull/17065</li>
+<li>[GLM-OCR] Admet el model GLM-OCR de @zRzRzRzRzRzRzR a https://github.com/sgl-project/sglang/pull/17582</li>
+<li>correcció (quantització): afegiu sgl_kernel fallback per a quantificar FP4 a les GPU Blackwell per @MikkoParkkola a https://github.com/sgl-project/sglang/pull/17816</li>
+<li>[Doc] Actualitza la descripció de la compilació de la torxa per @Fridge003 a https://github.com/sgl-project/sglang/pull/17819</li>
+<li>[NPU] Adapta cann 8.5: utilitzeu sfa i lightning indexer op des de l'actualització de cann i CI de @monkeyLoveding a https://github.com/sgl-project/sglang/pull/17615</li>
+<li>[DeepSeek] Actualitza les proves i el document per al punt de control DeepSeek V3.2 NVFP4 per @Fridge003 a https://github.com/sgl-project/sglang/pull/17657</li>
+<li>[Difusió] refactor dit-precision per @fsygd a https://github.com/sgl-project/sglang/pull/17751</li>
+<li>Feu que flashMLA funcioni a: Cu13, B300 de @vincentzed a https://github.com/sgl-project/sglang/pull/17600</li>
+<li>[model híbrid] neteja i consolida els camps redundants a RadixLinearAttention de @zminglei a https://github.com/sgl-project/sglang/pull/17660</li>
+<li>Passeu els identificadors de GPU per matar dispositius especificats a l'script. de @hnyls2002 a https://github.com/sgl-project/sglang/pull/17840</li>
+<li>[AMD] Obsoleu els artefactes de ROCm 6.3 i estandarditzeu gfx942 a ROCm 7 per @hubertlu-tw a https://github.com/sgl-project/sglang/pull/17785</li>
+<li>[Difusió] glm-image aplica la corda flashinfer de @BBuf a https://github.com/sgl-project/sglang/pull/17689</li>
+<li>Correcció [difusió]: correcció de la supressió del registre d'errors en rangs no principals per @mickqian a https://github.com/sgl-project/sglang/pull/17712</li>
+<li>[difusió] proesa: afegiu un argument per controlar el nombre de capes prefixades a Layerwise-offload per @mickqian a https://github.com/sgl-project/sglang/pull/17693</li>
+<li>[difusió] Corregir el vèrtex generat per @yashikagandhi-google a https://github.com/sgl-project/sglang/pull/17611</li>
+<li>Correcció: afegiu biaix quan activeu la variant de reserva mm per @gongyisheng a https://github.com/sgl-project/sglang/pull/17690</li>
+<li>[AMD] CI: habiliteu deepseekv3.2 a MI325-8gpu i fusioneu les suites de proves de rendiment/precisió en suites stage-b per @yctseng0211 a https://github.com/sgl-project/sglang/pull/17633</li>
+<li>[DSv32] Indexador de superposició qk projecció i quantificació d'activació per @zianglih a https://github.com/sgl-project/sglang/pull/17688</li>
+<li>[Difusió] Suprimeix sgl-kernel obsolet time_embedding kernel per @BBuf a https://github.com/sgl-project/sglang/pull/17278</li>
+<li>Afegiu un servidor de tauler de control i una interfície per a les proves CUDA nocturnes de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17725</li>
+<li>[difusió] doc: corregeix l'ordre d'execució incorrecta de docker de @mickqian a https://github.com/sgl-project/sglang/pull/17856</li>
+<li>[Nucli JIT] Actualitza la memòria cau de jit_kernel i desenvolupa el document de @BBuf a https://github.com/sgl-project/sglang/pull/17842</li>
+<li>[AMD] Afegiu proves Kimi-K2, DeepSeek-V3.2 a CI nocturn de @michaelzhang-ai a https://github.com/sgl-project/sglang/pull/17523</li>
+<li>[difusió] comfyui: corregeix l'error d'importació de @triple-mu a https://github.com/sgl-project/sglang/pull/17834</li>
+<li>[AMD][Kimi K2.5 Dia 0] ROCm: ruta W4A16 MoE a Triton i corregeix la càrrega de pes empaquetats per @jhinpan a https://github.com/sgl-project/sglang/pull/17863</li>
+<li>[MUSA][7/N] Millora l'embolcall CUDA / PyNccl per admetre la detecció de connectivitat MTLink per @gingerXue a https://github.com/sgl-project/sglang/pull/17499</li>
+<li>[Perf] Tune Llama-4-Scout-17B-16E-Instruct fusionat moe kernel per @zhendonghua a https://github.com/sgl-project/sglang/pull/17891</li>
+<li>Fes que les funcions de logits_processor.py i sampler.py siguin més modulars per @merrymercy a https://github.com/sgl-project/sglang/pull/17885</li>
+<li>[Difusió] Admet el model MOVA de @CloudRipple a https://github.com/sgl-project/sglang/pull/17704</li>
+<li>[JIT Kernel] Suport fused_add_rmsnorm al JIT Kernel per @HydraQYH a https://github.com/sgl-project/sglang/pull/17677</li>
+<li>[Corregir][trtllm-mha] Canonitzeu els passos quan num_head = 1 per @xyjixyjixyji a https://github.com/sgl-project/sglang/pull/17732</li>
+<li>Integració mori backend per a la comunicació de dades EP a2a per @kkHuang-amd a https://github.com/sgl-project/sglang/pull/17012</li>
+<li>proesa: afegiu el registre de capçalera de sol·licitud personalitzat per @joearedmond a https://github.com/sgl-project/sglang/pull/17786</li>
+<li>actualitza els documents ascendent per @amote-i a https://github.com/sgl-project/sglang/pull/17741</li>
+<li>[FIX] analitzador de raonament kimi_k2 de @JustinTong0323 a https://github.com/sgl-project/sglang/pull/17901</li>
+<li>Corregiu les trucades d'eines escamoses al model Kimi K2.5 de @JustinTong0323 a https://github.com/sgl-project/sglang/pull/17914</li>
+<li>[MUSA][4/N] Afegeix utilitats de dispositius comuns, backend distribuït i cablejat operatiu personalitzat per @yeahdongcn a https://github.com/sgl-project/sglang/pull/17246</li>
+<li>[PD] Admet la transferència de KV amb MORI-IO per @maning00 a https://github.com/sgl-project/sglang/pull/14626</li>
+<li>Correcció [Difusió][MOVA]: resoleu el desajust de la biblioteca al planificador i actualitzeu el nom del mètode de descàrrega per @CloudRipple a https://github.com/sgl-project/sglang/pull/17916</li>
+<li>Model [difusió]: mou la comprovació tp_rmsnorm a WanTransformerBlock per @triple-mu a https://github.com/sgl-project/sglang/pull/17792</li>
+<li>Afegiu suport aiter bias moe al model gpt-oss mxfp4 de @kkHuang-amd a https://github.com/sgl-project/sglang/pull/17735</li>
+<li>[difusió]: alineeu la dependència de difusió d'AMD pyproject_other.toml amb pyproject.toml de @ZiguanWang a https://github.com/sgl-project/sglang/pull/16225</li>
+<li>Sincronització [wip] amb zImage amunt de @yhyang201 a https://github.com/sgl-project/sglang/pull/17822</li>
+<li>Afegiu suport mxfp8 per a la quantificació en línia, Triton dens lineal i CUTLASS MoE de @zianglih a https://github.com/sgl-project/sglang/pull/17449</li>
+<li>Suport LightOnOCR-2-1B de @shvmjndl a https://github.com/sgl-project/sglang/pull/17806</li>
+<li>[difusió]: afegiu l'atribut de dispositiu fictici per corregir AttributeError per @Ratish1 a https://github.com/sgl-project/sglang/pull/17949</li>
+<li>Afegiu proves de trucada d'eines per a DeepSeek V3.2 en CI nocturn de @harvenstar a https://github.com/sgl-project/sglang/pull/17951</li>
+<li>[MUSA] Afegeix la configuració de l'etiqueta de @yeahdongcn a https://github.com/sgl-project/sglang/pull/17923</li>
+<li>Arregla <code>torch.__version__</code> per a PEP440 per @EduardDurech a https://github.com/sgl-project/sglang/pull/15682</li>
+<li>Corregiu l'interval capture_sizes per a pcg per @ch-wan a https://github.com/sgl-project/sglang/pull/17956</li>
+<li>Corregiu el maneig de logprob_start_len per a les sol·licituds només d'emplenament prèvia de @ch-wan a https://github.com/sgl-project/sglang/pull/17395</li>
+<li>proesa: afegeix el temps d'espera endavant per @zhooooong a https://github.com/sgl-project/sglang/pull/17831</li>
+<li>[AMD] arregla la versió pip sglang per @yctseng0211 a https://github.com/sgl-project/sglang/pull/17950</li>
+<li>Afegiu el seguiment de concurrència a l'informe d'utilització del corredor de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17963</li>
+<li>Admet DeepSeek-OCR-2 a SGLang (conducte de visió OCR2, alineació de tokenització i correccions de càrrega de pes) # 17833 de @baonudesifeizhai a https://github.com/sgl-project/sglang/pull/17897</li>
+<li>afegeix la norma qk sense pes a la interfície RMSNorm per a Llama 4 de @b8zhong a https://github.com/sgl-project/sglang/pull/12813</li>
+<li>Suport GPTJForCausalLM de @wenchen76 a https://github.com/sgl-project/sglang/pull/7839</li>
+<li>[Correcció] Elimina la importació de tipus no utilitzada a gpt_j.py per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17975</li>
+<li>Arregleu l'escenari en què eh_proj es quantifica als pesos posteriors del moe de rescat per @LHXuuu a https://github.com/sgl-project/sglang/pull/17808</li>
+<li>[GPU Intel] arregla el dispositiu a DeepseekScalingRotaryEmbedding per executar DeepSeek-V2-Lite BF16 a XPU per @polisettyvarma a https://github.com/sgl-project/sglang/pull/10021</li>
+<li>Corregiu la caiguda del rendiment de la latència d'emplenament prèvia de la funció de banc de @gaopengff a https://github.com/sgl-project/sglang/pull/14592</li>
+<li>[GPU Intel] corregeix l'error d'importació per executar el model DeepSeek-V2-Lite amb BF16 a XPU per @polisettyvarma a https://github.com/sgl-project/sglang/pull/10858</li>
+<li>[CPU] Optimitza el model Qwen3-next a la CPU per @jianan-gu a https://github.com/sgl-project/sglang/pull/12525</li>
+<li>[CPU] optimitza flash_attn_varlen_func per @mingfeima a https://github.com/sgl-project/sglang/pull/15708</li>
+<li>[CPU][INT4] Afegiu nuclis INT4 per a CPU per @jianan-gu a https://github.com/sgl-project/sglang/pull/8226</li>
+<li>correcció (punt de referència): afegiu els arguments que falten per a la referència de descodificació especulativa de @cswuyg a https://github.com/sgl-project/sglang/pull/17974</li>
+<li>[NPU] millora la precisió del model kimi-vl-a3b-instruct per @McZyWu a https://github.com/sgl-project/sglang/pull/17480</li>
+<li>Adapta la descàrrega de MODELSCOPE per @Hide-on-bushsh a https://github.com/sgl-project/sglang/pull/17922</li>
+<li>Augmenta el temps d'espera de dependència de la instal·lació per a gb200 per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17977</li>
+<li>Seguiment SGLang: millora els atributs de l'espai arrel de @zhanghaotong a https://github.com/sgl-project/sglang/pull/17008</li>
+<li>Afegiu l'estat del gràfic cuda al registre d'emplenament prèvia de @ispobock a https://github.com/sgl-project/sglang/pull/17836</li>
+<li>Arreglar la re-serialització del punter SHM a l'atenció de DP. per @FlamingoPg a https://github.com/sgl-project/sglang/pull/17930</li>
+<li>actualitza els documents de npu per @amote-i a https://github.com/sgl-project/sglang/pull/17987</li>
+<li>[Model] Afegiu el suport del model K-EXAONE per @xvyaward a https://github.com/sgl-project/sglang/pull/16294</li>
+<li>[BUGFIX] Corregiu la mida dp &gt; 1 per al model qwen3 vl de @zju-stu-lizheng a https://github.com/sgl-project/sglang/pull/17624</li>
+<li>[Difusió] Arregla l'error lora_scale predeterminat de Lora per @BBuf a https://github.com/sgl-project/sglang/pull/17982</li>
+<li>Optimitza la descodificació de GDN per a Qwen3 Next de @samuellees a https://github.com/sgl-project/sglang/pull/17094</li>
+<li>[BugFix] Corregiu els errors del servidor quan @SYChen123 ha habilitat req.grammar i ngram spec a https://github.com/sgl-project/sglang/pull/17585</li>
+<li>[NPU] admet el mode llama-3.2-11B-vision-instruct per a NPU de @JiaruiChang5268 a https://github.com/sgl-project/sglang/pull/17492</li>
+<li>[sglang] corregeix la superposició del valor encoixinat del testimoni mm amb l'identificador del testimoni de text de @bixue2010 a https://github.com/sgl-project/sglang/pull/17781</li>
+<li>actualització de documents per a la versió CANN per @wangtiance a https://github.com/sgl-project/sglang/pull/18014</li>
+<li>[NPU] corregeix l'error de l'URL del paquet sgl-kernel-npu al fitxer npu.Docker per @22dimensions a https://github.com/sgl-project/sglang/pull/18017</li>
+<li>Afegiu instruccions de compilació ROCm + Mori docker al fitxer rocm.Docker de @kkHuang-amd a https://github.com/sgl-project/sglang/pull/18018</li>
+<li>[Difusió] Arreglar el desajust d'argument d'inserció de temps FLUX.1-schnell per @BBuf a https://github.com/sgl-project/sglang/pull/17988</li>
+<li>Corregiu la detecció de cuBLAS &gt;=12.9 per a la denominació de paquets cu12/cu13 per @mmangkad a https://github.com/sgl-project/sglang/pull/17766</li>
+<li>La correcció de .gitignore pot ignorar fitxers com core_attention.py de @yeahdongcn a https://github.com/sgl-project/sglang/pull/18021</li>
+<li>【docs】【NPU】Actualitzeu els documents de paral·lelisme d'experts per a Ascend NPU per @husf1130 a https://github.com/sgl-project/sglang/pull/17940</li>
+<li>afegiu la prova d'ús de reasoning_tokens per a la trucada d'eina de @harvenstar a https://github.com/sgl-project/sglang/pull/18022</li>
+<li>Redueix la memòria compartida del nucli de topk de 128 KB a 32 KB per a una millor ocupació de @hammersam a https://github.com/sgl-project/sglang/pull/17747</li>
+<li>Arregleu OOM a la càrrega de pes DeepSeek ajornant la materialització de dict (pesos) per @hsuchifeng a https://github.com/sgl-project/sglang/pull/17744</li>
+<li>[EPD][Perf] paral·lelitza l'enviament de ZMQ per al servidor de codificació per @ZhengWG a https://github.com/sgl-project/sglang/pull/16487</li>
+<li>[Correcció] Codificador Triton TP MoE Dpsk V3/Qwen3 amb SwapAB de @b8zhong a https://github.com/sgl-project/sglang/pull/17965</li>
+<li>Afegiu l'assignació launch_command a l'abocament d'accident de @merrymercy a https://github.com/sgl-project/sglang/pull/17967</li>
+<li>[difusió] refactor: divideix component_loader en fitxers per components per @mickqian a https://github.com/sgl-project/sglang/pull/17820</li>
+<li>[Correcció] Torna a utilitzar el backend CUTLASS <code>mm_fp4</code> de @b8zhong a https://github.com/sgl-project/sglang/pull/17369</li>
+<li>[MUSA] Actualitza el directori de tercers per crear/_deps per @yeahdongcn a https://github.com/sgl-project/sglang/pull/18035</li>
+<li>Actualització del fitxer toml [CPU] per @ZailiWang a https://github.com/sgl-project/sglang/pull/17861</li>
+<li>Actualitza python/sglang/README.md per @haojin2 a https://github.com/sgl-project/sglang/pull/18045</li>
+<li>[Rendiment] Optimitza Mllama LayerNorm -&gt; Actualitzat per @vincentzed a https://github.com/sgl-project/sglang/pull/9725</li>
+<li>Correcció: elimineu l'assignació duplicada per use_w4afp8 per @tianchongchong a https://github.com/sgl-project/sglang/pull/17858</li>
+<li>[Perf] Afegeix Flashinfer DeepGEMM SM90 per a l'optimització SwapAB per @b8zhong a https://github.com/sgl-project/sglang/pull/15514</li>
+<li>proesa: validar dispositius ib als arguments del servidor per @acelyc111 a https://github.com/sgl-project/sglang/pull/17598</li>
+<li>Millora la sortida d'errors en tets cada dia de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18053</li>
+<li>Avís omès a sm100 de @mattteochen a https://github.com/sgl-project/sglang/pull/18000</li>
+<li>Corregiu l'ordre de repetició de l'etapa amb l'historial de commits combinat per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/17960</li>
+<li>[BugFix] Corregiu el fitxer de configuració especificat per al model d'esborrany per @khalil2ji3mp6 a https://github.com/sgl-project/sglang/pull/17815</li>
+<li>Estableix l'índex d'URL de la torxa a pyproject.toml per @Fridge003 a https://github.com/sgl-project/sglang/pull/16802</li>
+<li>[mètrica] Etiquetes mètriques addicionals opcionals de @yinghai a https://github.com/sgl-project/sglang/pull/18049</li>
+<li>[BugFix] soluciona el problema de precisió gpt-oss quan s'habilita el gràfic cuda a trossos per @zminglei a https://github.com/sgl-project/sglang/pull/18013</li>
+<li>Arregla l'assignació de memòria cau de swa kv per @ispobock a https://github.com/sgl-project/sglang/pull/18039</li>
+<li>Desactiveu test_mla_int8_deepseek_v3.py temporalment per @alisonshao a https://github.com/sgl-project/sglang/pull/18057</li>
+<li>Migreu els treballs de flux de treball de 4-GPU/8-GPU a l'etapa-c i afegiu decoradors de registre CI de @alisonshao a https://github.com/sgl-project/sglang/pull/17299</li>
+<li>Arreglar l'script d'instal·lació per als corredors H200 de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18050</li>
+<li>[Bugfix] corregeix l'error de visualització (context inconsistent) per @lingebeng a https://github.com/sgl-project/sglang/pull/17699</li>
+<li>[model] Admet MiniCPM-V 4.5 de @tc-mb a https://github.com/sgl-project/sglang/pull/9610</li>
+<li>Corregiu la validació de la sol·licitud de difusió per permetre els artefactes d'entrada que falten si l'entrada només conté text de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/16610</li>
+<li>Optimització de all_reduce a RMSNormTP en minimax_m2 per @rogeryoungh a https://github.com/sgl-project/sglang/pull/16483</li>
+<li>Corregiu la dependència de CUDA 12 en importar Mooncake a la imatge oficial de CUDA 13.x de @ZhenshengWu a https://github.com/sgl-project/sglang/pull/17540</li>
+<li>[Característica] Admet el format URL file:// per a entrades multimodals de @ppraneth a https://github.com/sgl-project/sglang/pull/14490</li>
+<li>suport qwen3-next eagle3 de @sleepcoo a https://github.com/sgl-project/sglang/pull/14607</li>
+<li>proesa: afegiu el suport Ling Flash v2.0 per a Eagle3 de @yefei12 a https://github.com/sgl-project/sglang/pull/15119</li>
+<li>Mou les proves de 8 GPU suprimides a prova/manual/ per @alisonshao a https://github.com/sgl-project/sglang/pull/18060</li>
+<li>Restableix l'estat d'expulsió de swa quan es retira per @ispobock a https://github.com/sgl-project/sglang/pull/18059</li>
+<li>[NPU] adaptació de paràmetres disaggregation_decode_enable_fake_auto per @Estrella-xx a https://github.com/sgl-project/sglang/pull/17811</li>
+<li>[NPU] admet els experts encaminats de retorn de Habilita de @jiashaokun-1 a https://github.com/sgl-project/sglang/pull/17025</li>
+<li>[VLM] Optimitza get_rope_index per a GLM4v per @yuan-luo a https://github.com/sgl-project/sglang/pull/17420</li>
+<li>Optimitza la reducció personalitzada per @yuan-luo a https://github.com/sgl-project/sglang/pull/17674</li>
+<li>[REPARACIÓ D'ERRORS]: utilitzar només l'idioma no hauria de reservar espai per al codificador de visió de @koush a https://github.com/sgl-project/sglang/pull/18011</li>
+<li>[TestFix] reescriure les proves de càrrega de superposició LoRA per @glenliu21 a https://github.com/sgl-project/sglang/pull/18047</li>
+<li>[Correcció] Elimina el codi de no ús a MiMo-V2-Flash de @yuan-luo a https://github.com/sgl-project/sglang/pull/18051</li>
+<li>Correcció: eviteu la doble reducció de l'atenció de VLM DP per @yhyang201 a https://github.com/sgl-project/sglang/pull/17991</li>
+<li>[difusió] cli: introdueix la configuració de fons d'atenció genèrica a ServerArgs per @mickqian a https://github.com/sgl-project/sglang/pull/18036</li>
+<li>Correcció [difusió]: corregir els noms de components que falten per a VAELoader per @mickqian a https://github.com/sgl-project/sglang/pull/18069</li>
+<li>Afegiu la validació bootstrap_room per detectar la corrupció de metadades a la desagregació de PD per @Simon-Li a https://github.com/sgl-project/sglang/pull/17430</li>
+<li>[AMD] Corregiu la versió de l'aiter a la imatge rocm de @yctseng0211 a https://github.com/sgl-project/sglang/pull/18076</li>
+<li>Refina la lògica de logprob per al maneig de sol·licituds per part de @ch-wan a https://github.com/sgl-project/sglang/pull/17986</li>
+<li>[EPD][refactor]: introdueix BaseMMReceiver per a la integració de transport gRPC per @liusy58 a https://github.com/sgl-project/sglang/pull/17921</li>
+<li>Millora el filtratge de treballs per prova de compromís per a sglang-kernel per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18054</li>
+<li>Correcció: transferència del codificador zmq_to_tokenizer quan l'amfitrió escolta 0.0.0.0 per @RangerCD a https://github.com/sgl-project/sglang/pull/17929</li>
+<li>correcció: corregeix el mapa de prefix de càrrega de pes per a Qwen3-VL per @Lollipop a https://github.com/sgl-project/sglang/pull/18024</li>
+<li>[difusió] CI: obsoleta WarmupRunner a CI per @yingluosanqian a https://github.com/sgl-project/sglang/pull/18038</li>
+<li>[AMD] permet que MoRI alliberi i les compilacions nocturnes de @HaiShaw a https://github.com/sgl-project/sglang/pull/18101</li>
+<li>[Difusió] Arregla l'error de Ring Parallel amb FA4 de @BBuf a https://github.com/sgl-project/sglang/pull/18062</li>
+<li>suport smem al nucli per_token_quant_fp8 de @zhangxin81 a https://github.com/sgl-project/sglang/pull/16725</li>
+<li>[Difusió] elimina la dependència accelerada per al mapeig de dispositius per @RubiaCx a https://github.com/sgl-project/sglang/pull/18026</li>
+<li>[NPU]mindspore model suport moe de @zzzzzzzzxh a https://github.com/sgl-project/sglang/pull/15363</li>
+<li>docs: moveu deepseek_ocr a l'ús del model popular i afegiu referència al llibre de cuina per @sglang-bot a https://github.com/sgl-project/sglang/pull/18120</li>
+<li>[NPU] actualitza les proves nocturnes de @Sugar920 a https://github.com/sgl-project/sglang/pull/17952</li>
+<li>afegiu el suport del model Step-3.5-Flash per @yhyang201 a https://github.com/sgl-project/sglang/pull/18084</li>
+<li>[DeepSeek V3.2] [Bugfix] indexador de porcions i farciment fa3 quan no es pot executar el gràfic cuda de @xu-yfei a https://github.com/sgl-project/sglang/pull/17076</li>
+<li>[NPU] admet dsv32 radixcache en ascendir per @khalil2ji3mp6 a https://github.com/sgl-project/sglang/pull/17964</li>
+<li>[MiMoV2Flash] [procesa]: admet la superposició de dos lots de @TZHelloWorld a https://github.com/sgl-project/sglang/pull/17634</li>
+<li>[Arreglar] cursa de dades al grup req_to_token per @cctry a https://github.com/sgl-project/sglang/pull/17850</li>
+<li>Torneu a activar test_mla_int8_deepseek_v3.py després de la correcció del testimoni HF per @alisonshao a https://github.com/sgl-project/sglang/pull/18123</li>
+<li>característica: afegir la prova nocturna gpt-oss 120b per @dougyster a https://github.com/sgl-project/sglang/pull/18134</li>
+<li>[Rendiment] Optimitza el rendiment de desallotjament de la memòria cau de radix per @YiXR a https://github.com/sgl-project/sglang/pull/14339</li>
+<li>[Diffsuion i JIT_kernel] QKNorm encreua el nucli de @BBuf a https://github.com/sgl-project/sglang/pull/18073</li>
+<li>[HiCache]: admet la descàrrega de CPU DeepSeek v32 per @hzh0425 a https://github.com/sgl-project/sglang/pull/17415</li>
+<li>[difusió] UX: millora el registre de @mickqian a https://github.com/sgl-project/sglang/pull/18122</li>
+<li>[Mou el nucli sgl-kernel a JIT] Afegiu nuclis MLA concat JIT per @celve a https://github.com/sgl-project/sglang/pull/17889</li>
+<li>Afegeix la configuració de triton_fused_moe per a GLM-4.7-FP8 tp8 H20 H20-3e de @HanHan009527 a https://github.com/sgl-project/sglang/pull/18091</li>
+<li>[Difusió] correcció de la publicació d'image_edit obtenir l'error de la imatge d'entrada per @BBuf a https://github.com/sgl-project/sglang/pull/18109</li>
+<li>MoE Refactor: Refactor <code>modelopt_quant.py</code> -&gt; <code>flashinfer_trllm.py</code> per @b8zhong a https://github.com/sgl-project/sglang/pull/16685</li>
+<li>Admet l'exportació de documentació Markdown/Notebook-Friendly per a la integració descendent per @klhhhhh a https://github.com/sgl-project/sglang/pull/18131</li>
+<li>[TestFix] utilitza proves d'unitats per a les proves de càrrega de superposició LoRA de @glenliu21 a https://github.com/sgl-project/sglang/pull/18140</li>
+<li>[NVIDIA] Afegeix l'argument --top-k a run_eval.py per @kaixih a https://github.com/sgl-project/sglang/pull/18025</li>
+<li>Analitzador d'eines Gigachat 3 i proves per @ajpqs a https://github.com/sgl-project/sglang/pull/14765</li>
+<li>Correcció [HiCache]: apliqueu extra_backend_tag a Mooncake batch_exists per @00fish0 a https://github.com/sgl-project/sglang/pull/17265</li>
+<li>[Perf] Utilitzeu els protectors de seguretat <code>load_file</code> al carregador multifil de @mmangkad a https://github.com/sgl-project/sglang/pull/18124</li>
+<li>[Docker] Elimineu la zona horària codificada <code>America/Los_Angeles</code>, per defecte a UTC per @mmangkad a https://github.com/sgl-project/sglang/pull/18121</li>
+<li>AMD PD/D PR ci de @Lzy17 a https://github.com/sgl-project/sglang/pull/17183</li>
+<li>Escalfament abans de perfilar la latència d'emplenament previ per a la mida dinàmica de fragments per @xiaoweiw-nv a https://github.com/sgl-project/sglang/pull/17198</li>
+<li>[PD] Feat: suporta la transferència nvlink kv intra-node mooncake per @TTThanos a https://github.com/sgl-project/sglang/pull/17866</li>
+<li>[Correcció d'errors] Arregla Mistral Large 3 NVFP4 TRTLLM MoE per @elvischenv a https://github.com/sgl-project/sglang/pull/18065</li>
+<li>Correcció: afegiu el contenidor de desenvolupament cu13 al nostre llançament de @ishandhanani a https://github.com/sgl-project/sglang/pull/18192</li>
+<li>Reverteix els patrons d'exclusió sgl_kernel trencats al filtre de camins de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18193</li>
+<li>habiliteu la prova ut per a dispositius xpu per @DiweiSun a https://github.com/sgl-project/sglang/pull/11712</li>
+<li>Procés [HiCache]: afegiu un desglossament detallat de la memòria cau per a HiCache a les mètriques <code>sglext</code> i Prometheus de @vladnosiv a https://github.com/sgl-project/sglang/pull/17648</li>
+<li>[Difusió] Només importa sgl_kernel al camí d'operació personalitzat (SiluAndMul i RMSNorm) per @yeahdongcn a https://github.com/sgl-project/sglang/pull/15592</li>
+<li>Maquinari [difusió]: suporta models de difusió a MTGPU (multi-GPU, 5/N) de @yeahdongcn a https://github.com/sgl-project/sglang/pull/17318</li>
+<li>Maquinari [difusió]: suporta models de difusió a MTGPU (doc, 6/N) de @yeahdongcn a https://github.com/sgl-project/sglang/pull/17346</li>
+<li>afegiu un cas de prova de trucada d'eina paral·lela de streaming de @harvenstar a https://github.com/sgl-project/sglang/pull/18097</li>
+<li>Actualitza la comprovació de canvi de nom del pes per a les incrustacions Qwen3 per @satyamk7054 a https://github.com/sgl-project/sglang/pull/17535</li>
+<li>correcció: assegurant-se que els whl nocturns estan etiquetats amb l'última commissió de @dougyster a https://github.com/sgl-project/sglang/pull/18204</li>
+<li>[difusió] arregla l'error de memòria cau del servidor sota les sol·licituds dinàmiques contínues de @nono-Sang a https://github.com/sgl-project/sglang/pull/17140</li>
+<li>[Docs] corregeix l'error tipogràfic Llegiu-me de @kuafou a https://github.com/sgl-project/sglang/pull/18207</li>
+<li>Arregla la sessió per al multimodal i exposa-la a través del motor de @aurickq a https://github.com/sgl-project/sglang/pull/18152</li>
+<li>fusioneu qkvbfg lineal en una gemm i f_b g_b en gemm lots. per @strgrb a https://github.com/sgl-project/sglang/pull/17801</li>
+<li>correcció: xocament de la versió nocturna de @dougyster a https://github.com/sgl-project/sglang/pull/18212</li>
+<li>Admet l'exportació de documentació de Markdown/Notebook-Friendly per a la integració descendent (copieu tots els fitxers Markdown i primers) per @klhhhhh a https://github.com/sgl-project/sglang/pull/18223</li>
+<li>[difusió] fusió del nucli: canvi d'escala de la norma de capa residual i fusió del nucli de canvi d'escala de layernorm per a Qwen-Image, WAN i HunyuanVideo de @jianyingzhu a https://github.com/sgl-project/sglang/pull/14717</li>
+<li>[DeepGemm] Afegeix una bandera per a un escalfament ràpid de @Fridge003 a https://github.com/sgl-project/sglang/pull/18111</li>
+<li>[RadixTree][5/N Refactor]: introdueix mètodes de pre i postprocessament per a la concordança de claus per @hzh0425 a https://github.com/sgl-project/sglang/pull/18147</li>
+<li>Moure _alloc_extend_naive fora de l'assignador npu per @ch-wan a https://github.com/sgl-project/sglang/pull/18200</li>
+<li>[Difusió] actualitza el propietari del codi per @BBuf a https://github.com/sgl-project/sglang/pull/18247</li>
+<li>[Difusió] Baixa el registre d'indicacions de la informació a la depuració. per @Evrard-Nil a https://github.com/sgl-project/sglang/pull/17813</li>
+<li>Assegureu-vos que sempre desactivem la memòria symm sense farciment dp per @nvcastet a https://github.com/sgl-project/sglang/pull/18129</li>
+<li>optimitzeu get_topk_ragged fusionant get k i k_scale triton kernel per @BJWang-ant a https://github.com/sgl-project/sglang/pull/16043</li>
+<li>[difusió][mova] codis nets de @CloudRipple a https://github.com/sgl-project/sglang/pull/18107</li>
+<li>[difusió] corregeix l'error de l'ús de memòria redundant a la GPU-0 per @nono-Sang a https://github.com/sgl-project/sglang/pull/18221</li>
+<li>Admet el pas de spaces_between_special_tokens per sol·licitud de @RunningLeon a https://github.com/sgl-project/sglang/pull/17939</li>
+<li>suport interns1-pro per @RunningLeon a https://github.com/sgl-project/sglang/pull/18145</li>
+<li>[difusió] refactor: mou model_stages a la carpeta stages per @mickqian a https://github.com/sgl-project/sglang/pull/18248</li>
+<li>[AMD] Afegeix la prova nocturna de kimi mi35x, l'organització de carpetes i diverses correccions d'estabilitat de @michaelzhang-ai a https://github.com/sgl-project/sglang/pull/17895</li>
+<li>correcció: arregleu MockModelRunner a les proves d'atenció de @zack041 a https://github.com/sgl-project/sglang/pull/18240</li>
+<li>Afegiu la configuració fusionada MoE per a Qwen3-Coder-Next-FP8 a H100 TP=2 per @mmangkad a https://github.com/sgl-project/sglang/pull/18195</li>
+<li>[Bugfix] corregeix un error lògic evident de @lingebeng a https://github.com/sgl-project/sglang/pull/18254</li>
+<li>Correcció: afegiu SGLANG_IS_IN_CI env var al flux de treball de release-docs per @zwang86 a https://github.com/sgl-project/sglang/pull/18225</li>
+<li>arregla l'inici de configuració de moe gemm de kimi k2.5 per @cicirori a https://github.com/sgl-project/sglang/pull/18064</li>
+<li>tasca [difusió]: prohibeix els caràcters xinesos de @mickqian a https://github.com/sgl-project/sglang/pull/18249</li>
+<li>[PD] millora el càlcul de compensació de kv per al model MHA amb diferent mida de tp per @Ch3ngY1 a https://github.com/sgl-project/sglang/pull/18163</li>
+<li>[PD] document: document SGLANG_MOONCAKE_CUSTOM_MEM_POOL i valors admesos per @stmatengss a https://github.com/sgl-project/sglang/pull/18259</li>
+<li>[docs] corregeix errors ortogràfics i errors tipogràfics de @app/ a https://github.com/sgl-project/sglang/pull/18276</li>
+<li>Admet l'exportació de documentació Markdown/Notebook-Friendly per a la integració descendent (convertiu fitxers rat a fitxers md i deseu-los) per @klhhhhh a https://github.com/sgl-project/sglang/pull/18278</li>
+<li>Corregiu test_return_routed_experts per utilitzar sglext a nivell de resposta de @alisonshao a https://github.com/sgl-project/sglang/pull/18274</li>
+<li>[Difusió] Admet la descàrrega per capa per a mova per @BBuf a https://github.com/sgl-project/sglang/pull/18272</li>
+<li>[XPU] Integra MoE i millores menors al backend d'atenció XPU per @airMeng a https://github.com/sgl-project/sglang/pull/13561</li>
+<li>[FIXA] Admet sempre TP &gt; 4 per a FP4 Gemm de @danielafrimi a https://github.com/sgl-project/sglang/pull/17300</li>
+<li>[gràfic a trossos]: admet MiniMax-M2 de @hzh0425 a https://github.com/sgl-project/sglang/pull/18217</li>
+<li>[PD] Neteja de codi menor per al backend del pastís de lluna per part de @ShangmingCai a https://github.com/sgl-project/sglang/pull/18279</li>
+<li>docker: afegiu un pegat per augmentar el temps d'espera de la GPU deepep per @ishandhanani a https://github.com/sgl-project/sglang/pull/18298</li>
+<li>[difusió][correcció ràpida] corregir l'error de precisió causat pel PR 14717 per @yingluosanqian a https://github.com/sgl-project/sglang/pull/18296</li>
+<li>[Nucli] Afegeix JIT apply_rope_with_cos_sin_cache_inplace per @pansicheng a https://github.com/sgl-project/sglang/pull/18155</li>
+<li>error de llançament si té un adaptador amb added_tokens per @glenliu21 a https://github.com/sgl-project/sglang/pull/18046</li>
+<li>Procés [difusió]: permet que el grup TP de T5 reutilitzi el grup SP del transformador de @nono-Sang a https://github.com/sgl-project/sglang/pull/17818</li>
+<li>Optimitzacions de NixlKVManager per @ovidiusm a https://github.com/sgl-project/sglang/pull/17654</li>
+<li>Arregleu test_frequency_penalty_reduces_word_repetition escamosa mitjançant l'ús de llavors deterministes de @alisonshao a https://github.com/sgl-project/sglang/pull/18285</li>
+<li>Refactor (qwen3-vl) optimitza la interpolació de codificació de posició per @aaaandychen a https://github.com/sgl-project/sglang/pull/16781</li>
+<li>[Doc] perfecciona els documents de descodificació d'especificacions per a SpecV2/STANDALONE/NGRAM per @alphabetc1 a https://github.com/sgl-project/sglang/pull/18321</li>
+<li>[Doc] afegeix una secció de resum per al document de descodificació d'especificacions per @alphabetc1 a https://github.com/sgl-project/sglang/pull/18323</li>
+<li>[Nucli] Migra el nucli GPTQ-Marlin GEMM a JIT per @celve a https://github.com/sgl-project/sglang/pull/18067</li>
+<li>Corregiu la millor pràctica npu per @amote-i a https://github.com/sgl-project/sglang/pull/18330</li>
+<li>[difusió][correcció ràpida] arregla el trencament del gràfic de torch.compile causat per torch._dynamo.disable per @yingluosanqian a https://github.com/sgl-project/sglang/pull/18336</li>
+<li>afegiu la prova d'hicache jit per @XucSh a https://github.com/sgl-project/sglang/pull/17847</li>
+<li>Correcció [difusió]: descarregueu el model de codificador de text a l'etapa de codificació d'imatges per @xiaoyewww a https://github.com/sgl-project/sglang/pull/18317</li>
+<li>Afegiu proves Nemotron 3 Nano de @shaharmor98 a https://github.com/sgl-project/sglang/pull/18119</li>
+<li>Afegiu el permís CI per a Shunkangz, dongjiyingdjy, samuellees per @Fridge003 a https://github.com/sgl-project/sglang/pull/18377</li>
+<li>[Docs] Afegiu suport de Falcon H1, Hunyuan-Large, Qwen3-Omni i actualitzeu l'ús de la difusió per part de @pokymono a https://github.com/sgl-project/sglang/pull/17888</li>
+<li>afegiu el model híbrid PD al connector NIXL de @nealvaidya a https://github.com/sgl-project/sglang/pull/16229</li>
+<li>Combina les suites stage-c-test-large-4-gpu en suites particionades per @alisonshao a https://github.com/sgl-project/sglang/pull/18325</li>
+<li>Reverteix &quot;[Build] Activa el nucli complet a la roda aarch64&quot; de @Fridge003 a https://github.com/sgl-project/sglang/pull/18385</li>
+<li>[Qwen3Next] Optimitza fused_sigmoid_gating_delta_rule_update_kernel per @hlu1 a https://github.com/sgl-project/sglang/pull/18271</li>
+<li>Suport execute_shell_command per al suport env var de @zhaochenyang20 a https://github.com/sgl-project/sglang/pull/18390</li>
+<li>[NPU] actualitza npu doc per @Hexq0210 a https://github.com/sgl-project/sglang/pull/18344</li>
+<li>[Difusió] Aplica fused_norm_scale_shift a MOVA per @BBuf a https://github.com/sgl-project/sglang/pull/18257</li>
+<li>[Doc] Actualitzeu la guia d'instal·lació de CUDA 13 per instal·lar primer la torxa per @mmangkad a https://github.com/sgl-project/sglang/pull/18404</li>
+<li>Elimineu l'argument norm_type innecessari dels dits GLM-Image de @haojin2 a https://github.com/sgl-project/sglang/pull/18382</li>
+<li>[Doc] Corregiu la documentació obsoleta de <code>--fp4-gemm-backend</code> de @mmangkad a https://github.com/sgl-project/sglang/pull/18350</li>
+<li>Correcció [difusió]: respecte l'opció dist_timeout de @mickqian a https://github.com/sgl-project/sglang/pull/18386</li>
+<li>Procés [difusió]: admet l'emmagatzematge de vídeos directament al servidor per evitar la sobrecàrrega de la transferència de tensors per part de @nono-Sang a https://github.com/sgl-project/sglang/pull/18253</li>
+<li>[Kimi-K2.5] Corregiu el mapatge de pes de NVFP4 Kimi-K2.5 i exclou la llista de @mmangkad a https://github.com/sgl-project/sglang/pull/18370</li>
+<li>Model [NPU][difusió]: suport WAN/FLUX/Qwen-Image/Qwen-Image-edit a Ascend per @Makcum888e a https://github.com/sgl-project/sglang/pull/13662</li>
+<li>[Arreglar] Arreglar la selecció de backend després de l'actualització de la versió flashinfer per part de @DarkSharpness a https://github.com/sgl-project/sglang/pull/18364</li>
+<li>correcció: sync server_args.kv_cache_dtype quan es detecta la memòria cau FP8 KV per @zack041 a https://github.com/sgl-project/sglang/pull/18394</li>
+<li>Procés [difusió]: suporta un fragment de seqüència eficient de @nono-Sang a https://github.com/sgl-project/sglang/pull/18161</li>
+<li>[ModelOpt] Arregla el llançament de Qwen3-235B-A22B-Instruct-2507-NVFP4 trencat per @vincentzed a https://github.com/sgl-project/sglang/pull/18189</li>
+<li>[difusió] refactor: agrupa els carregadors de components al directori component_loaders/ de @mickqian a https://github.com/sgl-project/sglang/pull/18438</li>
+<li>Arregla el backend TRT-LLM MLA aplicant k_scale a la memòria cau BF16 KV a BMM1 per @debo3 a https://github.com/sgl-project/sglang/pull/18396</li>
+<li>Tasca [difusió]: revisa el títol del procés per @mickqian a https://github.com/sgl-project/sglang/pull/18446</li>
+<li>Afegiu suport de paral·lelisme tensor a les capes LFM2 ShortConv de @tugot17 a https://github.com/sgl-project/sglang/pull/17777</li>
+<li>[Kimi-K2.5] Arregla el <code>quant_config</code> que falta a <code>KimiK25</code> per @mmangkad a https://github.com/sgl-project/sglang/pull/18440</li>
+<li>Actualitza la informació de l'autor a pyproject.toml per @merrymercy a https://github.com/sgl-project/sglang/pull/18453</li>
+<li>[ModelOPT] Admet Qwen 3 Next Coder NVFP4 de @vincentzed a https://github.com/sgl-project/sglang/pull/18224</li>
+<li>Refactorització de Mooncake TE com a component distribuït compartit per @ShangmingCai a https://github.com/sgl-project/sglang/pull/17810</li>
+<li>[BugFix][PD]Corregir la filtració de metadata_buffer_index quan @ZhengWG avorta a PD a https://github.com/sgl-project/sglang/pull/17483</li>
+<li>correcció: corregeix el tipus de valor de retorn incorrecte del corredor de model d'esborrany per @acelyc111 a https://github.com/sgl-project/sglang/pull/18105</li>
+<li>correcció: utilitzeu --no-build-isolation per a la instal·lació d'eval humà per @harvenstar a https://github.com/sgl-project/sglang/pull/18455</li>
+<li>[AMD] Actualitza l'aiter a v0.1.10.post2 per @bingxche a https://github.com/sgl-project/sglang/pull/18423</li>
+<li>[AMD] CI: solucioneu la publicació diària d'imatges d'AMD i instal·leu la dependència de @yctseng0211 a https://github.com/sgl-project/sglang/pull/18452</li>
+<li>[DLLM] Afegeix l'algorisme JointThreshold per a la descodificació conjunta de M2T i T2T per @edwardzjl a https://github.com/sgl-project/sglang/pull/18171</li>
+<li>Feu que els MoE de tensors comprimits admetin capes ignorades per @LHXuuu a https://github.com/sgl-project/sglang/pull/17828</li>
+<li>Reverteix &quot;optimitza get_topk_ragged fusionant get k i k_scale triton kernel&quot; de @Fridge003 a https://github.com/sgl-project/sglang/pull/18471</li>
+<li>proesa: afegiu suport ModelScope per a models multimodal_gen per @yrk111222 a https://github.com/sgl-project/sglang/pull/17924</li>
+<li>Tasca [difusió]: corregeix l'aturada impura i les fuites de recursos de @mickqian a https://github.com/sgl-project/sglang/pull/18477</li>
+<li>[Funció] Admet l'atenció bidireccional per a Gemma-3 de @zzhbrr a https://github.com/sgl-project/sglang/pull/10707</li>
+<li>Passeu <code>quantize_config</code> a <code>_initialize_model</code> per @klshuster a https://github.com/sgl-project/sglang/pull/18273</li>
+<li>Arregleu el punt de referència MMLU per baixar automàticament dades i resoldre el problema del camí de @JustinTong0323 a https://github.com/sgl-project/sglang/pull/18486</li>
+<li>[MODEL] Afegir suport per als models Qwen3.5 de @zju-stu-lizheng a https://github.com/sgl-project/sglang/pull/18489</li>
+<li>[AMD] afegeix un monitor amd ci per @bingxche a https://github.com/sgl-project/sglang/pull/17476</li>
+<li>fet (kv-events): afegiu un camp mitjà als tipus d'esdeveniments KV per al seguiment del nivell d'emmagatzematge per part de @ishandhanani a https://github.com/sgl-project/sglang/pull/18205</li>
+<li>docs: amplieu i actualitzeu la documentació del modelopt per @zack041 a https://github.com/sgl-project/sglang/pull/18479</li>
+<li>Afegeix la mètrica cache_config_info. de @kartikx a https://github.com/sgl-project/sglang/pull/17273</li>
+<li>[HiCache][PP] afegeix un cas de prova per a la compatibilitat per @stmatengss a https://github.com/sgl-project/sglang/pull/16395</li>
+<li>Corregiu el tipus de predicció del lot inactiu a l'especificació v2 de @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/18379</li>
+<li>Fes que bench_one_batch_server sigui compatible per a més backends de @maocheng23 a https://github.com/sgl-project/sglang/pull/18512</li>
+<li>[EPD] Afegiu un mecanisme de notificació per solucionar el bloqueig del servidor i afegiu el temps d'espera env var per @liusy58 a https://github.com/sgl-project/sglang/pull/18229</li>
+<li>Compatibilitat Deepseekv32 amb transformadors v5 de @JustinTong0323 a https://github.com/sgl-project/sglang/pull/18297</li>
+<li>Suport GlmMoeDsaForCausalLM de @JustinTong0323 a https://github.com/sgl-project/sglang/pull/18521</li>
+<li>[AMD] Activa aiter-prebuild per @yctseng0211 a https://github.com/sgl-project/sglang/pull/18425</li>
+<li>Correcció [HiCache]: StorageMetricsCollector va ser inicialitzat dues vegades per @alphabetc1 a https://github.com/sgl-project/sglang/pull/18354</li>
+<li>[DLLM] Estratègia bàsica de programació dLLM i implementació per @ClawSeven a https://github.com/sgl-project/sglang/pull/17484</li>
+<li>Procés [difusió]: admet la descodificació paral·lela de wan-vae per @nono-Sang a https://github.com/sgl-project/sglang/pull/18179</li>
+<li>[NPU] [CI] Habilita l'execució de CI NPU multimodal quan només es canvia a multimodal_gen per @Makcum888e a https://github.com/sgl-project/sglang/pull/18523</li>
+<li>[difusió] correcció: arregla fsdp per @mickqian a https://github.com/sgl-project/sglang/pull/18187</li>
+<li>[sgl-kernel] actualitza deepgemm per @BBuf a https://github.com/sgl-project/sglang/pull/18362</li>
+<li>[NPU][docs] millora els documents per a les millors pràctiques a Ascend NPU de @husf1130 a https://github.com/sgl-project/sglang/pull/18360</li>
+<li>[NPU] actualitza npu doc per @Hexq0210 a https://github.com/sgl-project/sglang/pull/18474</li>
+<li>Fix(config): Admet la configuració d'estat de Mamba mitjançant el fitxer de configuració de @zju-stu-lizheng a https://github.com/sgl-project/sglang/pull/18532</li>
+<li>[NPU][docs] arregla l'error sobre l'hiperenllaç per a la millor pràctica per ascendir npu per @husf1130 a https://github.com/sgl-project/sglang/pull/18561</li>
+<li>Reverteix &quot;[sgl-kernel] actualització deepgemm&quot; de @Fridge003 a https://github.com/sgl-project/sglang/pull/18562</li>
+<li>Tilelang sparse decode fwd per a dsv32 mi355 per @1am9trash a https://github.com/sgl-project/sglang/pull/18488</li>
+<li>Corregiu la clau de memòria cau de radix per incloure fitxes generades en múltiples voltes (regressió) per @ycchen-tw a https://github.com/sgl-project/sglang/pull/16521</li>
+<li>Arregla el registre d'emplenament previ incorrecte. de @hnyls2002 a https://github.com/sgl-project/sglang/pull/18570</li>
+<li>[Doc] Guia completa: navegació per les millors pràctiques de DP, DPA i SMG de @zhaohaidao a https://github.com/sgl-project/sglang/pull/18096</li>
+<li>Millora la guia SMG amb els avantatges dels sistemes de desplegament RL de @zhaochenyang20 a https://github.com/sgl-project/sglang/pull/18588</li>
+<li>Afegeix el percentatge d'èxits de la memòria cau UT per @hnyls2002 a https://github.com/sgl-project/sglang/pull/18566</li>
+<li>[AMD] Arregleu l'error Janus-Pro i afegiu la prova nocturna Kimi-K2.5 de @michaelzhang-ai a https://github.com/sgl-project/sglang/pull/18269</li>
+<li>Corregiu l'error a dsv3.2 per @BourneSun0527 a https://github.com/sgl-project/sglang/pull/18553</li>
+<li>Integració del nucli Attn de preemplenament Fp8 per @1am9trash a https://github.com/sgl-project/sglang/pull/18528</li>
+<li>Registreu els buffers cp-atten-allgather amb memòria symm per @wangfakang a https://github.com/sgl-project/sglang/pull/17756</li>
+<li>[NPU] suport al model skywork-reward-gemma2-2-27B-v0.2 de @McZyWu a https://github.com/sgl-project/sglang/pull/16947</li>
+<li>[V3.2] Canvia el mètode predeterminat de divisió del testimoni CP a <code>--round-robin-split</code> per @Fridge003 a https://github.com/sgl-project/sglang/pull/18613</li>
+<li>afegir suport per habilitar Lora amb models d'inserció de @vedantjh2 a https://github.com/sgl-project/sglang/pull/17780</li>
+<li>Corregiu les estadístiques d'emplenament previ per a dllm per @ispobock a https://github.com/sgl-project/sglang/pull/18632</li>
+<li>Afegiu l'arquitectura del model LMF2 MoE de @tugot17 a https://github.com/sgl-project/sglang/pull/17997</li>
+<li>Neteja els missatges de registre d'inici sorollosos i refactoritza loader.py per @merrymercy a https://github.com/sgl-project/sglang/pull/18531</li>
+<li>[difusió] docs: consolida la documentació de difusió en documents de @qianyue76 a https://github.com/sgl-project/sglang/pull/18095</li>
+<li>[PCG] GPT OSS Triton Kernel Support per @Oasis-Git a https://github.com/sgl-project/sglang/pull/18405</li>
+<li>[Bugfix] corregir l'error de configuració causat pel PR #18273 per @1195343015 a https://github.com/sgl-project/sglang/pull/18535</li>
+<li>Eviteu la sincronització de flux lineal kimi per @vincentzed a https://github.com/sgl-project/sglang/pull/16186</li>
+<li>Afegiu el permís CI per a Chen-0210 per @Chen-0210 a https://github.com/sgl-project/sglang/pull/18494</li>
+<li>glm5 md de @liupeng374 a https://github.com/sgl-project/sglang/pull/18655</li>
+<li>Correcció [difusió]: webui no pot mostrar correctament el vídeo generat mitjançant wan2.2 per @yeahdongcn a https://github.com/sgl-project/sglang/pull/18473</li>
+<li>Llista més circuits de CI per a <code>pr-test</code> de @hnyls2002 a https://github.com/sgl-project/sglang/pull/18650</li>
+<li>actualitzeu glm5 readme a npu per @xiaobaicxy a https://github.com/sgl-project/sglang/pull/18657</li>
+<li>arregla el paral·lel màxim per a <code>/rerun-stage</code> per @hnyls2002 a https://github.com/sgl-project/sglang/pull/18658</li>
+<li>Actualitzeu l'anàlisi de la configuració de quantificació de modelopt per @Edwardf0t1 a https://github.com/sgl-project/sglang/pull/13919</li>
+<li>[Mamba] Afegiu suport float16 per al tipus de memòria cau SSM per @danielafrimi a https://github.com/sgl-project/sglang/pull/18444</li>
+<li>Intenteu arreglar el paral·lel màxim per a la prova activada manualment de nou. de @hnyls2002 a https://github.com/sgl-project/sglang/pull/18686</li>
+<li>Actualitzeu el permís ci per @ispobock a https://github.com/sgl-project/sglang/pull/18693</li>
+<li>[AMD] llançament d'imatge rocm 7.2, prova de relacions públiques, prova nocturna de @yctseng0211 a https://github.com/sgl-project/sglang/pull/17799</li>
+<li>[Flashinfer Autotune] Corregiu l'error de l'ajust automàtic de FlashInfer FP4 MoE eliminant l'aplanament incorrecte a hidden_states_scale per @YAMY1234 a https://github.com/sgl-project/sglang/pull/18500</li>
+<li>[Qwen3_5] Refactoritza la implementació de la classe <code>Qwen3_5ForCausalLMMTP</code> per @zju-stu-lizheng a https://github.com/sgl-project/sglang/pull/18538</li>
+<li>Actualitzeu les ordres README per incloure l'opció model-path de @wplf a https://github.com/sgl-project/sglang/pull/18557</li>
+<li>Correcció: /metrics endpoint sempre informa engine_type=&quot;unified&quot; en mode de desagregació PD per @2JooYeon a https://github.com/sgl-project/sglang/pull/18552</li>
+<li>[Z-Image] Substituïu TextEncoderConfig per Qwen3TextConfig per @rootonchair a https://github.com/sgl-project/sglang/pull/18560</li>
+<li>[AMD] Activa la creació d'imatges de llançament per a ROCm 7.2.0 per @akao-amd a https://github.com/sgl-project/sglang/pull/18698</li>
+<li>[Ascend] Suport qwen3.5 de @chenxu214 a https://github.com/sgl-project/sglang/pull/18544</li>
+<li>[AMD] restableix el temps de llançament de la imatge d'AMD i redueix el temps de cua CI per @yctseng0211 a https://github.com/sgl-project/sglang/pull/18707</li>
+<li>[AMD] Solucioneu el problema de precisió en executar el model TP4 dsv3 amb mtp per @1am9trash a https://github.com/sgl-project/sglang/pull/18607</li>
+<li>afegeix tool_choice=cas de prova automàtica nocturna per @harvenstar a https://github.com/sgl-project/sglang/pull/18302</li>
+<li>Feu que el flux de treball docker i pypi basat en les relacions públiques funcioni per a les relacions públiques bifurcades de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18720</li>
+<li>Arregleu les proves de penalització escamoses utilitzant una temperatura més alta per a la comparació d'efectes de @alisonshao a https://github.com/sgl-project/sglang/pull/18380</li>
+<li>Afegiu l'estadística de sol·licitud <code>spec_accept_histogram</code> de @scottjlee a https://github.com/sgl-project/sglang/pull/18332</li>
+<li>refactor: substituïu la compilació de proto local amb el paquet smg-grpc-proto per @slin1237 a https://github.com/sgl-project/sglang/pull/18682</li>
+<li>[BUGFIX] correcció d'error a la memòria cau de mamba radix de handle a server_args per @yizhang2077 a https://github.com/sgl-project/sglang/pull/18723</li>
+<li>Solucioneu el problema d'instal·lació de B200 per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18725</li>
+<li>refactor: consolida gRPC client a la dependència de caixes compartides per @slin1237 a https://github.com/sgl-project/sglang/pull/18730</li>
+<li>accelera la construcció del nucli sgl per @BBuf a https://github.com/sgl-project/sglang/pull/18586</li>
+<li>Correcció: versió d'imatge al flux de treball de pypi pr de @dougyster a https://github.com/sgl-project/sglang/pull/18735</li>
+<li>refactor: elimineu els àlies de reexportació de caixes de lib.rs per @slin1237 a https://github.com/sgl-project/sglang/pull/18737</li>
+<li>Reutilitza el motor de transferència inicialitzat a la botiga mooncake per @ShangmingCai a https://github.com/sgl-project/sglang/pull/18460</li>
+<li>Construeix la imatge ROCm7.2 amb l'últim AITER v0.1.10.post3 de @HaiShaw a https://github.com/sgl-project/sglang/pull/18741</li>
+<li>[Difusió] [ERROR] Corregiu la inicialització que faltava de la configuració del codificador de text GLM-Image per @haojin2 a https://github.com/sgl-project/sglang/pull/18704</li>
+<li>Corregiu camins d'importació no vàlids a glm_image.py per @alisonshao a https://github.com/sgl-project/sglang/pull/18757</li>
+<li>Reverteix els canvis a weight_utils.py de @merrymercy a https://github.com/sgl-project/sglang/pull/18759</li>
+<li>proesa: admet la cerca de llançament per @alphabetc1 a https://github.com/sgl-project/sglang/pull/18450</li>
+<li>Modifiqueu glm5 readme a npu per @BourneSun0527 a https://github.com/sgl-project/sglang/pull/18768</li>
+<li>[AMD] Arregla la GPU de la prova multimodal 1 de @bingxche a https://github.com/sgl-project/sglang/pull/18716</li>
+<li>[difusió]Permet l'ajust de qualitat de les imatges/vídeos generats mitjançant sol·licituds. per @IPostYellow a https://github.com/sgl-project/sglang/pull/17937</li>
+<li>[ERROR] S'ha solucionat el problema de càrrega del model local en la prova de generació multimodal de @blazingbhavneek a https://github.com/sgl-project/sglang/pull/18687</li>
+<li>[Nucli] Afegeix JIT rotary_embedding_kernel per @pansicheng a https://github.com/sgl-project/sglang/pull/17934</li>
+<li>[Especificació] Avança el temps d'espera abans de verificar per corregir el desajust del filtre Eagle v1 per @hnyls2002 a https://github.com/sgl-project/sglang/pull/18760</li>
+<li>[difusió] fet: suport tp per a qwen-image-edit-2511 de @xiaoyewww a https://github.com/sgl-project/sglang/pull/18619</li>
+<li>Canviar el nom de la sol·licitud de temps d'espera env vars per a les etapes d'espera/execució per @hnyls2002 a https://github.com/sgl-project/sglang/pull/18766</li>
+<li>[Bugfix] Afegiu avisos quan l'índex de la memòria cau de l'indexador NSA no coincideixi amb el mòdul PD per @ShangmingCai a https://github.com/sgl-project/sglang/pull/18727</li>
+<li>Admet el model LingV2_5 de @ant-yy a https://github.com/sgl-project/sglang/pull/18598</li>
+<li>[difusió] fet: suporta el backend d'atenció de SparseVideoGen2 de @tie-pilot-qxw a https://github.com/sgl-project/sglang/pull/17507</li>
+<li>[programació] Arregla el retorn de la transmissió de customized_info per @yinghai a https://github.com/sgl-project/sglang/pull/18654</li>
+<li>Neteja les etapes de repetició no utilitzades per @ispobock a https://github.com/sgl-project/sglang/pull/18788</li>
+<li>Ajusteu l'assignació de memòria cau de mamba per @ispobock a https://github.com/sgl-project/sglang/pull/18786</li>
+<li>Millora la prova gsm8k per @ispobock a https://github.com/sgl-project/sglang/pull/18791</li>
+<li>Neteja el registre de depuració del model Ring per @ispobock a https://github.com/sgl-project/sglang/pull/18793</li>
+<li>S'ha afegit el guàrdia de disponibilitat de cuda per @mattteochen a https://github.com/sgl-project/sglang/pull/18480</li>
+<li>Refactor [difusió]: combina els paràmetres redundants default_dtype i param_dtype al carregador FSDP per @mickqian a https://github.com/sgl-project/sglang/pull/18789</li>
+<li>Correcció [difusió]: comprovació del tipus de tasca webui per @yeahdongcn a https://github.com/sgl-project/sglang/pull/18462</li>
+<li>[difusió] corregir errors tipogràfics de @triple-mu a https://github.com/sgl-project/sglang/pull/18790</li>
+<li>Tasca [difusió]: utilitzeu operacions P2P per lots a la descodificació en paral·lel VAE per @mickqian a https://github.com/sgl-project/sglang/pull/18728</li>
+<li>[Kernel Slimming] Migreu el nucli de reempaquetat GPTQ-Marlin a JIT per @celve a https://github.com/sgl-project/sglang/pull/18543</li>
+<li>refactoritzar l'estat paral·lel del context per @dongjiyingdjy a https://github.com/sgl-project/sglang/pull/17213</li>
+<li>[correcció d'errors] corregeix la fuga de ranura de mamba quan falla la programació amb la memòria cau de radix (núm. 15840) de @kuafou a https://github.com/sgl-project/sglang/pull/16067</li>
+<li>Corregiu la memòria cau kv doble lliure per a les sol·licituds que ja s'han acabat i s'han alliberat durant la preempció per @JD-ETH a https://github.com/sgl-project/sglang/pull/18694</li>
+<li>Actualitza l'usuari notificat a post_ci_failures_to_slack.py per @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18817</li>
+<li>[FlashInfer] Augmenta la versió de FlashInfer de 0.6.2 a 0.6.3 per @mmangkad a https://github.com/sgl-project/sglang/pull/18448</li>
+<li>Actualitza el tauler de rendiment per a les proves nocturnes de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18824</li>
+<li>[Perf] refactor de suport de gràfics cuda a trossos de Qwen3-Next per @zminglei a https://github.com/sgl-project/sglang/pull/17613</li>
+<li>proesa: afegiu SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE env var per @YazhiGao a https://github.com/sgl-project/sglang/pull/18743</li>
+<li>[PD-Disagg] Arregla el doble de lliure quan s'avorta el lot preconstruït. de @hnyls2002 a https://github.com/sgl-project/sglang/pull/18822</li>
+<li>Afegiu kits d'avortament de temps d'espera per a normal / àguila. de @hnyls2002 a https://github.com/sgl-project/sglang/pull/18815</li>
+<li>[Env] centralitzar hicache vars a environ.py per @alphabetc1 a https://github.com/sgl-project/sglang/pull/17204</li>
+<li>Gestionar l'avortament de les sol·licituds retractades a la cua de prealloc de descodificació disagg per @qmzznbxhl a https://github.com/sgl-project/sglang/pull/18705</li>
+<li>Correcció [difusió][MUSA]: trencament de la plataforma MUSA causat pel PR #13662 de @yeahdongcn a https://github.com/sgl-project/sglang/pull/18456</li>
+<li>Correcció/generació parcial de les metadades de falta de cua d'espera per @JD-ETH a https://github.com/sgl-project/sglang/pull/17610</li>
+<li>[VLM][LLM] Optimitza fused_moe triton kernel tma per @yuan-luo a https://github.com/sgl-project/sglang/pull/18782</li>
+<li>[AMD] Corregiu els errors de compilació de sgl-model-gateway al llançament de ROCm Docker de @bingxche a https://github.com/sgl-project/sglang/pull/18836</li>
+<li>Nucli: optimitzeu les metadades de descodificació al backend multiespecificació de la NSA amb nuclis fusionats per @Johnsonms a https://github.com/sgl-project/sglang/pull/17554</li>
+<li>Corregiu els missatges dsv32 encode_messages de @whybeyoung a https://github.com/sgl-project/sglang/pull/18126</li>
+<li>Afegiu la prova ci per al model d'anell de @ispobock a https://github.com/sgl-project/sglang/pull/18829</li>
+<li>proesa: suport <code>mrope_section</code> amb <code>rope_type: &quot;yarn&quot;</code> de @raayandhar a https://github.com/sgl-project/sglang/pull/13313</li>
+<li>Habiliteu SGLANG_ENABLE_SPEC_V2 per a les proves nocturnes de descodificació especulativa de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18719</li>
+<li>[aprimament del nucli] Mou fast_hadamard_transform a jit_kernel per @BBuf a https://github.com/sgl-project/sglang/pull/18475</li>
+<li>[Difusió] opt vae decode amb <code>channels_last_3d</code> per @BBuf a https://github.com/sgl-project/sglang/pull/18540</li>
+<li>Afegiu permisos CI per @mmangkad a https://github.com/sgl-project/sglang/pull/18847</li>
+<li>Corregiu la càrrega del model per a DeepSeek-V3.2-AWQ per @bingps a https://github.com/sgl-project/sglang/pull/16907</li>
+<li>[Doc] Converteix el quadern de descodificació especulatiu a markdow per @alphabetc1 a https://github.com/sgl-project/sglang/pull/18395</li>
+<li>Model: suport IBM Granite (Dense/Mamba + MoE) de @blazingbhavneek a https://github.com/sgl-project/sglang/pull/18040</li>
+<li>[FIX] Corregiu la compilació del nucli JIT a les GPU més noves amb metadades del controlador obsoletes. per @muse-coder a https://github.com/sgl-project/sglang/pull/18496</li>
+<li>[AMD] Fix/qwen3 5 amd rope cutedsl fallback per @andyluo7 a https://github.com/sgl-project/sglang/pull/18753</li>
+<li>[Perf] Tune MiniMax M2 fusionat el nucli moe a la GPU H100 de @zhendonghua a https://github.com/sgl-project/sglang/pull/18851</li>
+<li>perf: afegeix la configuració d'ajust de minimax-2.5 fused_moe per a h20 per @zhangxiaolei123456 a https://github.com/sgl-project/sglang/pull/18833</li>
+<li>[difusió]: habiliteu torch.compile per a UlyssesAttention per @Ratish1 a https://github.com/sgl-project/sglang/pull/18840</li>
+<li>corregir l'error a kimi2.5 quan dp2 tp4 de @haowen-han a https://github.com/sgl-project/sglang/pull/18604</li>
+<li>Extreu el dumper i les proves de retard d'emplenament previ d'utills comuns de @fzyzcjy a https://github.com/sgl-project/sglang/pull/18857</li>
+<li>Afegeix les proves de dumper que falten per @fzyzcjy a https://github.com/sgl-project/sglang/pull/18859</li>
+<li>[AMD] Corregiu els errors nocturns de les proves d'1 GPU i la regressió de bench_serving de @michaelzhang-ai a https://github.com/sgl-project/sglang/pull/18761</li>
+<li>[difusió] quant: afegiu suport per a svdquant i nunchaku per @mickqian a https://github.com/sgl-project/sglang/pull/18549</li>
+<li>canvieu el fitxer npu.docker per @chenxu214 a https://github.com/sgl-project/sglang/pull/18835</li>
+<li>[difusió]: millora la reutilització de la memòria intermèdia de descàrrega per capes i el maneig de l'emmagatzematge compartit per part de @Ratish1 a https://github.com/sgl-project/sglang/pull/18611</li>
+<li>característica: afegeix el compromís de compilació al flux de treball del nucli sgl de @dougyster a https://github.com/sgl-project/sglang/pull/18853</li>
+<li>Habiliteu l'escalfament ràpid de DeepGemm a CI per evitar els temps d'espera de la memòria cau en fred per @alisonshao a https://github.com/sgl-project/sglang/pull/18823</li>
+<li>actualitzeu la configuració prèvia a la confirmació de @SoluMilken a https://github.com/sgl-project/sglang/pull/18860</li>
+<li>Correcció: actualitzeu els missatges de registre/error de Blackwell per incloure SM12x de @blake-snc a https://github.com/sgl-project/sglang/pull/18751</li>
+<li>Correcció: afegiu SM110 (Jetson AGX Thor) a la comprovació de la capacitat de Blackwell per @WiwilZ a https://github.com/sgl-project/sglang/pull/18787</li>
+<li>prova: afegiu la prova per a Modelopt FP8 a SM90 per @zack041 a https://github.com/sgl-project/sglang/pull/18463</li>
+<li>fix_get_quant_method_in_fused_moe_condition de @tom-zju a https://github.com/sgl-project/sglang/pull/18459</li>
+<li>Utilitzeu el port nccl efímer mitjançant get_free_port() de @chanh a https://github.com/sgl-project/sglang/pull/18009</li>
+<li>proesa: exposa la política consistent_hashing al router Python CLI args de @bledden a https://github.com/sgl-project/sglang/pull/17972</li>
+<li>Milloreu les opcions del perfilador per a bench_serving per @akhilg-nv a https://github.com/sgl-project/sglang/pull/16991</li>
+<li>Arregla libnuma.so no existeix per @QiuMike a https://github.com/sgl-project/sglang/pull/15355</li>
+<li>correcció (sgl-kernel): suporta la càrrega prèvia del temps d'execució CUDA 13 per a DGX Spark per @blake-snc a https://github.com/sgl-project/sglang/pull/18747</li>
+<li>correcció (sgl-kernel): utilitzeu &gt;= 120 per a l'enviament del nucli SM12x CUDA per @blake-snc a https://github.com/sgl-project/sglang/pull/18750</li>
+<li>Crea ascend_npu_qwen3_5_examples.md per @chenxu214 a https://github.com/sgl-project/sglang/pull/18864</li>
+<li>Actualitza ascend_npu_support.rst per @chenxu214 a https://github.com/sgl-project/sglang/pull/18868</li>
+<li>Afegiu habilitats claude per a sgl-kernel i jit-kernel per @BBuf a https://github.com/sgl-project/sglang/pull/18855</li>
+<li>Nsa trtllm mla sparse fp8 suport amb Deepseek v3.2 NVFP4 de @rainj-me a https://github.com/sgl-project/sglang/pull/18389</li>
+<li>Correcció: sufix de data de desenvolupament de la nit per @dougyster a https://github.com/sgl-project/sglang/pull/18873</li>
+<li>[VLM] Optimitza la incrustació rotativa Ernie4.5-VL amb nucli de tritó fos de @yuan-luo a https://github.com/sgl-project/sglang/pull/18856</li>
+<li>Correcció [difusió]: evita desar la sortida per a les sol·licituds d'escalfament de @mickqian a https://github.com/sgl-project/sglang/pull/18867</li>
+<li>[difusió] refactor: refactor server_args ajustar i validar les lògiques per @mickqian a https://github.com/sgl-project/sglang/pull/18863</li>
+<li>[Diff]: admet la variable d'entorn SGLANG_TORCH_PROFILER_DIR per al directori de registre del perfilador de @Johnsonms a https://github.com/sgl-project/sglang/pull/18454</li>
+<li>[AMD] Interruptor de tipus entre nucli MORI-EP de @Duyi-Wang a https://github.com/sgl-project/sglang/pull/18437</li>
+<li>Gireu el dumper per desactivar de manera predeterminada i refactoritzar la gestió de l'entorn per part de @fzyzcjy a https://github.com/sgl-project/sglang/pull/18878</li>
+<li>Canvia el format de sortida d'abocament per dictar amb valor i metadades per @fzyzcjy a https://github.com/sgl-project/sglang/pull/18879</li>
+<li>Recolliu metadades de nivell superior per abocar la sortida de @fzyzcjy a https://github.com/sgl-project/sglang/pull/18880</li>
+<li>Admet gradients d'abocament, paràmetres i valors mandrosos de @fzyzcjy a https://github.com/sgl-project/sglang/pull/18881</li>
+<li>Correcció: unificació del canal de creació d'imatges docker per @dougyster a https://github.com/sgl-project/sglang/pull/18814</li>
+<li>Correcció: s'afegeix el registre de rendiment per a la difusió nocturna de @dougyster a https://github.com/sgl-project/sglang/pull/18023</li>
+<li>Solucioneu l'error nocturn test_lora_qwen3: substituïu l'adaptador amb added_tokens per @alisonshao a https://github.com/sgl-project/sglang/pull/18884</li>
+<li>Actualitza ascend_npu_qwen3_5_examples.md per @realray808 a https://github.com/sgl-project/sglang/pull/18888</li>
+<li>[Difusió] Arregleu l'àlies de la instantània de pes de LoRA en desagregar per @ChangyiYang a https://github.com/sgl-project/sglang/pull/18883</li>
+<li>Corregiu el registre del processador GLM-4V quan @alisonshao no estigui disponible glm_ocr a https://github.com/sgl-project/sglang/pull/18885</li>
+<li>[Nucli JIT] hd=512,1024 a la norma JIT QK (basada en Cta) de @vincentzed a https://github.com/sgl-project/sglang/pull/17515</li>
+<li>Registre de [difusió]: millora el registre de vram màxim per @mickqian a https://github.com/sgl-project/sglang/pull/18865</li>
+<li>Reverteix &quot;[difusió]: millora la reutilització de la memòria intermèdia de descàrrega per capa i el maneig de l'emmagatzematge compartit&quot; de @mickqian a https://github.com/sgl-project/sglang/pull/18866</li>
+<li>[Model] Afegeix Qwen3ForRewardModel i corregeix Qwen3ForSequenceClassification per @shvmjndl a https://github.com/sgl-project/sglang/pull/17992</li>
+<li>[Perf] ~9,5 vegades més ràpida càrrega de pes Blackwell MXFP4 MoE per @mmangkad a https://github.com/sgl-project/sglang/pull/18858</li>
+<li>[difusió][Wan]: corregeix els backends d'atenció escassa que s'apliquen a l'atenció creuada per @Ratish1 a https://github.com/sgl-project/sglang/pull/17596</li>
+<li>refactoritza el backend de transferència FAKE i elimina el paràmetre --disaggregation-decode-enable-fake-auto per @Estrella-xx a https://github.com/sgl-project/sglang/pull/18345</li>
+<li>[2/N] Refactor de quantització: esquemes MoE de tensors comprimits de @TamirBaydasov a https://github.com/sgl-project/sglang/pull/17503</li>
+<li>Arregla el modelpt FP8 per crear pesos de @danielafrimi a https://github.com/sgl-project/sglang/pull/18447</li>
+<li>Arregla l'expert compartit fusionat GLM-5 per @FrankMinions a https://github.com/sgl-project/sglang/pull/18804</li>
+<li>[difusió]: corregeix l'error del programador als missatges ZMQ amb recomptes de fotogrames inesperats per @Ratish1 a https://github.com/sgl-project/sglang/pull/17890</li>
+<li>Adapta el Qwen2Model._update_causal_mask per als transformadors==4.57.1 de @pansicheng a https://github.com/sgl-project/sglang/pull/18774</li>
+<li>Operador [difusió]: unifiqueu impl d'inserció rotativa per @triple-mu a https://github.com/sgl-project/sglang/pull/18164</li>
+<li>[misc] afegint un camp de metadades a UpdateWeightFromDiskReqInput per @happierpig a https://github.com/sgl-project/sglang/pull/18821</li>
+<li>Omet test_tool_choice_required_non_streaming escamoss per a Mistral de @alisonshao a https://github.com/sgl-project/sglang/pull/18889</li>
+<li>[AMD] Arregla l'error de RotaryEmbedding a AMD/ROCm (regressió de #17934) de @michaelzhang-ai a https://github.com/sgl-project/sglang/pull/18903</li>
+<li>[TBO] corregir el gràfic de cuda de manera intermitent es converteix en un error desactivat per @billishyahao a https://github.com/sgl-project/sglang/pull/18320</li>
+<li>[Difusió] [NPU] [Doc] Afegiu documentació de NPU per a la difusió de sglang per @Makcum888e a https://github.com/sgl-project/sglang/pull/18894</li>
+<li>Reverteix &quot;[AMD] Arregla l'error de RotaryEmbedding a AMD/ROCm (regressió de #17934)&quot; de @HaiShaw a https://github.com/sgl-project/sglang/pull/18922</li>
+<li>[difusió]: arregla el backend de la generació 2 de vídeo escàs que s'aplica a l'atenció creuada per part de @Ratish1 a https://github.com/sgl-project/sglang/pull/18900</li>
+<li>[Difusió] Corregiu l'obtenció del nom del model quan el camí local del model acaba amb &quot;/&quot; per @Makcum888e a https://github.com/sgl-project/sglang/pull/18918</li>
+<li>ROCm utilitza rotary_embedding de sgl-kernel per @HaiShaw a https://github.com/sgl-project/sglang/pull/18920</li>
+<li>[Difusió] [NPU] Arreglar CI executat per @Makcum888e a https://github.com/sgl-project/sglang/pull/18921</li>
+<li>Revertir &quot;operador [difusió]: unificar impl d'inserció rotativa&quot; de @mickqian a https://github.com/sgl-project/sglang/pull/18929</li>
+<li>[PCG] admet el gràfic cuda a trossos per al model kimi-lineal de @zminglei a https://github.com/sgl-project/sglang/pull/18849</li>
+<li>[difusió]: MOVA torch.compile opta per @triple-mu a https://github.com/sgl-project/sglang/pull/18914</li>
+<li>[gRPC] Corregiu l'inici del programador trencat pel refactor paral·lel de context per @slin1237 a https://github.com/sgl-project/sglang/pull/18933</li>
+<li>[difusió] actualitza el propietari del codi per @ping1jing2 a https://github.com/sgl-project/sglang/pull/18495</li>
+<li>[3/N] Refactor de quantització: esquemes ModelSlim MoE de @TamirBaydasov a https://github.com/sgl-project/sglang/pull/17993</li>
+<li>correcció (imatge glm): configuració T5 d'una sola GPU + suport SP per a latents 4D (núm. 18... de @Nickcp39 a https://github.com/sgl-project/sglang/pull/18739</li>
+<li>Corregiu el bench_serving de prefix compartit generat per @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/18769</li>
+<li>Arregla benchmark_sglang_fused_moe_triton.py per @satyamk7054 a https://github.com/sgl-project/sglang/pull/18940</li>
+<li>netejar el registre de mètriques d'emplenament previ per corregir les mètriques dp-attn per @Ratish1 a https://github.com/sgl-project/sglang/pull/18778</li>
+<li>proesa: afegiu l'ordidor CI de cuda core dump de @hnyls2002 a https://github.com/sgl-project/sglang/pull/18909</li>
+<li>Refactor sampler: utilitzeu una millor funció hash per al mostreig determinista i un enviament clar per a les rutes de mostreig probs/logprobs/logits per @merrymercy a https://github.com/sgl-project/sglang/pull/18915</li>
+<li>Arregleu les proves d'avaluació que no capturen errors d'inici del servidor per @alisonshao a https://github.com/sgl-project/sglang/pull/18886</li>
+<li>Exposa el paràmetre de prioritat a Engine.generate() i Engine.async_generate() per @PeaBrane a https://github.com/sgl-project/sglang/pull/18944</li>
+<li>Feat: [Qwen3.5] Admet la quantificació de blocs FP8 i l'adaptació del model per @zju-stu-lizheng a https://github.com/sgl-project/sglang/pull/18926</li>
+<li>Reverteix &quot;Corregir el prefix generat-compartit bench_serving&quot; per @hnyls2002 a https://github.com/sgl-project/sglang/pull/18956</li>
+<li>proesa: afegiu suport nsa i swa disagg amb nixl de @nealvaidya a https://github.com/sgl-project/sglang/pull/18939</li>
+<li>[procesa] Afegiu el paràmetre return_routed_experts a async_generate per a la paritat amb generar per @Aphoh a https://github.com/sgl-project/sglang/pull/18508</li>
+<li>[Refactor] Arregla la prova i neteja el codi hicache per @DarkSharpness a https://github.com/sgl-project/sglang/pull/18555</li>
+<li>Refactor [difusió]: unifiqueu la construcció de SamplingParams i milloreu els tipus de retorn de DiffGenerator per @mickqian a https://github.com/sgl-project/sglang/pull/18928</li>
+<li>Els models de raonament arreglen documents de @HaiShaw a https://github.com/sgl-project/sglang/pull/18963</li>
+<li>Elimineu les fonts d'extensió PyTorch de transformació ràpida hadamard no utilitzades per @BBuf a https://github.com/sgl-project/sglang/pull/18927</li>
+<li>[Correcció petita] Correcció súper petita mul_add error d'enviament ingenu de @BBuf a https://github.com/sgl-project/sglang/pull/18964</li>
+<li>Habiliteu fa3 PDL compilant-lo amb les banderes corresponents de @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/18756</li>
+<li>[AMD] ROCm7.2: afegiu /sgl-workspace/aiter a PYTHONPATH per @HaiShaw a https://github.com/sgl-project/sglang/pull/18972</li>
+<li>[ERROR] Refactoritzar la lògica de resolució de tasques a la funció de referència per a la generació multimodal per @zijiexia a https://github.com/sgl-project/sglang/pull/18948</li>
+<li>Afegiu suport DP ViT per a Kimi K2.5 per @yhyang201 a https://github.com/sgl-project/sglang/pull/18689</li>
+<li>[Correcció] Afegiu el suport de capçal Lora lligat (per a la necessitat de model Qwen2.5, Gemma, etc.) de @yushengsu-thu a https://github.com/sgl-project/sglang/pull/18634</li>
+<li>[4/N] Refactor de quantització: esquemes Quark MoE de @TamirBaydasov a https://github.com/sgl-project/sglang/pull/18252</li>
+<li>[Funció] Implementeu update_weights_from_disk per a SGLang-D (difusió... per @dreamyang-liu a https://github.com/sgl-project/sglang/pull/18306</li>
+<li>[Doc] Afegeix <code>flashinfer_deepgemm</code> a <code>--fp8-gemm-backend</code> per @mmangkad a https://github.com/sgl-project/sglang/pull/18982</li>
+<li>Arregleu les proves de divergència Qwen3-Next KL desconcertades revertint el llançament de la ranura de mamba per @alisonshao a https://github.com/sgl-project/sglang/pull/18910</li>
+<li>[AMD] Arregla mi35x dsv32 mtp cada nit per @bingxche a https://github.com/sgl-project/sglang/pull/18978</li>
+<li>Afegiu una còpia zero per lots al backend de NIXL per @hxieustc a https://github.com/sgl-project/sglang/pull/18850</li>
+<li>[Qwen3.5] Habilita el punt de control nvfp4 per @hlu1 a https://github.com/sgl-project/sglang/pull/18937</li>
+<li>Corregiu l'error PCG MoE per @Oasis-Git a https://github.com/sgl-project/sglang/pull/17739</li>
+<li>Trucada del nucli d'actualització selectiva de l'estat de Feat/add fi per part de @shaharmor98 a https://github.com/sgl-project/sglang/pull/18070</li>
+<li>[RadixTree][4/N Refactor]: mou available_and_evictable_str a classes de memòria cau de radix individuals per @pansicheng a https://github.com/sgl-project/sglang/pull/17852</li>
+<li>[Difusió] Refactor de nuclis de tritó de difusió de @BBuf a https://github.com/sgl-project/sglang/pull/18966</li>
+<li>[Correcció] Corregir el rang utilitzat a l'executor paral·lel quan enable_cfg_parallel és fals per @Prozac614 a https://github.com/sgl-project/sglang/pull/18975</li>
+<li>[Difusió] [NPU] Habilita el perfilador a NPU per @Makcum888e a https://github.com/sgl-project/sglang/pull/17807</li>
+<li>Mou la validació de la sol·licitud de lora a tokenizer_manager des del servidor per @satyamk7054 a https://github.com/sgl-project/sglang/pull/18962</li>
+<li>Tasca [difusió]: millora l'ús de la memòria a la GPU a nivell de consumidor de @mickqian a https://github.com/sgl-project/sglang/pull/18997</li>
+<li>[difusió] CI: habiliteu l'escalfament per defecte per @mickqian a https://github.com/sgl-project/sglang/pull/19010</li>
+<li>Afegiu el suport del model SDAR de @chengshuang18 a https://github.com/sgl-project/sglang/pull/18318</li>
+<li>[especificació v2]Corregir el gc de la torxa dels índexs futurs per @hnyls2002 a https://github.com/sgl-project/sglang/pull/18958</li>
+<li>Reverteix &quot;Afegeix suport al model SDAR&quot; de @ch-wan a https://github.com/sgl-project/sglang/pull/19032</li>
+<li>Registreu tensors amb memòria simètrica per a qwen de @nvcastet a https://github.com/sgl-project/sglang/pull/18643</li>
+<li>Arregleu l'assignació de KV ràpida tornant als API natius de la torxa quan supereu el límit del tensor de Tritó per @ch-wan a https://github.com/sgl-project/sglang/pull/18250</li>
+<li>Arregla l'autotune de flashinfer per embolicar només run_once() per @ch-wan a https://github.com/sgl-project/sglang/pull/19004</li>
+<li>Admet la neteja d'abocadors anteriors al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19013</li>
+<li>Indica als usuaris quan l'executen incorrectament amb rangs parcials al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19014</li>
+<li>Admet la sortida d'abocament capturada i el control de la sortida de la consola al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19017</li>
+<li>Admet etiquetes de filtratge al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19018</li>
+<li>Millora la configuració i l'anàlisi d'env al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19034</li>
+<li>Admet el restabliment i millora dels punts finals HTTP per al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19046</li>
+<li>Suport amb el port SGLang al dumper de @fzyzcjy a https://github.com/sgl-project/sglang/pull/19038</li>
+<li>Suport de funció/sdar de @chengshuang18 a https://github.com/sgl-project/sglang/pull/19044</li>
+<li>[Correcció][Qwen3.5] Passeu max_mamba_cache_size al grup de mamba a la ruta de descodificació desagregada per @YAMY1234 a https://github.com/sgl-project/sglang/pull/19002</li>
+<li>[AMD] Substituïu msgpack per msgspec a MORI-IO per @Duyi-Wang a https://github.com/sgl-project/sglang/pull/19007</li>
+<li>arregla la pelusa a la xarxa principal per @ch-wan a https://github.com/sgl-project/sglang/pull/19052</li>
+<li>característica: flux de treball del pegat docker de @dougyster a https://github.com/sgl-project/sglang/pull/19025</li>
+<li>Arregla la pelusa a la xarxa principal per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19054</li>
+<li>Registre de [difusió]: registre de memòries disponibles quan cada etapa comença al nivell de depuració per @mickqian a https://github.com/sgl-project/sglang/pull/18998</li>
+<li>[Jit kernel] Suport per_token_group_quant_8bit jit kernel per @yuan-luo a https://github.com/sgl-project/sglang/pull/18905</li>
+<li>[difusió] fet: suport nunchaku per a Z-Image-Turbo i flux.1 (int4) de @mickqian a https://github.com/sgl-project/sglang/pull/18959</li>
+<li>Arregla el camí de la memòria cau NSA FP8 KV per a tots dos trtllm MHA one-shot de @mmangkad a https://github.com/sgl-project/sglang/pull/18931</li>
+<li>[Correcció] NO salteu save_kv_cache per a dllm per @DarkSharpness a https://github.com/sgl-project/sglang/pull/19020</li>
+<li>[Correcció] Executeu l'ajust automàtic de FlashInfer en un flux no predeterminat per a la compatibilitat NCCL 2.29+ per @nvcastet a https://github.com/sgl-project/sglang/pull/18987</li>
+<li>Arreglar adjust_num_token_non_padded_for_attn_tp que retornava el tensor de la CPU per @ch-wan a https://github.com/sgl-project/sglang/pull/19051</li>
+<li>[AMD] admet la superposició de dos lots per a mori ep de @billishyahao a https://github.com/sgl-project/sglang/pull/17953</li>
+<li>[feat] feat: suport swa a trtllm_mha de @LuYanFCP a https://github.com/sgl-project/sglang/pull/18970</li>
+<li>Afegiu un conjunt de dades de prefix compartit generat a bench_one_batch per @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/18986</li>
+<li>[GPT-OSS] admet la quantificació en línia fp8 per a gpt-oss bf16 per @zminglei a https://github.com/sgl-project/sglang/pull/18988</li>
+<li>Refactoritza els buffers d'entrada del gràfic per @ch-wan a https://github.com/sgl-project/sglang/pull/18991</li>
+<li>[DSv32] Corregiu la compatibilitat MTP i CP per @vladnosiv a https://github.com/sgl-project/sglang/pull/19062</li>
+<li>Corregiu l'error a la preassignació de symm mem per defecte per @nvcastet a https://github.com/sgl-project/sglang/pull/19082</li>
+<li>Elimina l'error dllm i el document de difusió a basic_useage per @zhaochenyang20 a https://github.com/sgl-project/sglang/pull/19105</li>
+<li>[Quantització] Admet el format config.json quantization_config, corregeix la concordança exclude_modules i corregeix la càrrega d'escala de memòria cau KV per a Nemotron per @danielafrimi a https://github.com/sgl-project/sglang/pull/18546</li>
+<li>Refactor [difusió]: redueix la redundància i millora l'etapa api de @mickqian a https://github.com/sgl-project/sglang/pull/19060</li>
+<li>[FEAT] Afegeix un punt final API compatible amb Anthropic per @JustinTong0323 a https://github.com/sgl-project/sglang/pull/18630</li>
+<li>[difusió] proesa: admet el pas del camí del component mitjançant els arguments del servidor de @mickqian a https://github.com/sgl-project/sglang/pull/19108</li>
+<li>[Característica] reescriure el nucli de la corda; elimineu les dependències de flashinfer de @DarkSharpness a https://github.com/sgl-project/sglang/pull/18844</li>
+<li>[Difusió] Reestructura i neteja la incrustació rotativa de la difusió de @BBuf a https://github.com/sgl-project/sglang/pull/19064</li>
+<li>Corregiu el maneig d'eines a OpenAIServingChat per @JustinTong0323 a https://github.com/sgl-project/sglang/pull/18996</li>
+<li>Corregiu els patrons d'expressió regular de KimiK2Detector amb re.DOTALL de @JustinTong0323 a https://github.com/sgl-project/sglang/pull/19120</li>
+<li>La vista [sgl] podria contenir la memòria massa temps i va introduir una memòria gran per @bixue2010 a https://github.com/sgl-project/sglang/pull/19109</li>
+<li>[FlashInfer] Canvia FlashInfer per reduir la fusió a API unificat per @mmangkad a https://github.com/sgl-project/sglang/pull/18341</li>
+<li>[Refactor] Fase 1 de referència: extreu utils i conjunts de dades de bench_serving per @Ratish1 a https://github.com/sgl-project/sglang/pull/19077</li>
+<li>[Valor de referència] Elimineu les reexportacions de bench_serving.py de @hnyls2002 a https://github.com/sgl-project/sglang/pull/19130</li>
+<li>Reverteix &quot;[jit kernel] Suport per_token_group_quant_8bit jit kernel&quot; de @hnyls2002 a https://github.com/sgl-project/sglang/pull/19131</li>
+<li>Corregiu l'OOM de compilació de dev Docker a ARM64 cu13 afegint la poda del sistema docker de @Kangyan-Zhou a https://github.com/sgl-project/sglang/pull/18947</li>
+<li>[Correcció] Solució ràpida per al desbordament int32 a send_kvcache_slice de Mooncakes per @YAMY1234 a https://github.com/sgl-project/sglang/pull/19076</li>
+<li>[difusió] Adapta FP8 lineal a la funció sgld (Rebase) per @fy1214 a https://github.com/sgl-project/sglang/pull/17023</li>
+<li>[ERROR] [DLLM] Falta el valor max_running_requests de @blazingbhavneek a https://github.com/sgl-project/sglang/pull/18740</li>
+<li>Arregla l'atenció de l'especificació v2 + dp al backend nsa per @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/19134</li>
+<li>[Qwen3-Next] Habilita fused_qkvzba_split_reshape_cat també per a l'emplenament previ per @YAMY1234 a https://github.com/sgl-project/sglang/pull/18917</li>
+<li>[PD] Canvia el tipus de metadades bootstrap_room d'int64 a uint64 per @ShangmingCai a https://github.com/sgl-project/sglang/pull/19141</li>
+<li>Refactoritza el dúmper i canvia on_forward_pass_start API per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19065</li>
+<li>Donar suport a l'abocament no intrusiu al dúmper de @fzyzcjy a https://github.com/sgl-project/sglang/pull/19068</li>
+<li>Suport que permet l'abocament parcial no intrusiu al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19069</li>
+<li>Anotació automàtica del context al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19071</li>
+<li>Extraieu els connectors del marc al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19072</li>
+<li>Millora el mecanisme de ganxo al dumper de @fzyzcjy a https://github.com/sgl-project/sglang/pull/19073</li>
+<li>Configurar i trucar el dumper a la lògica SGLang principal per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19093</li>
+<li>Admet el dumper multi-colocat, anomenat exp cleanup, argparse config per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19094</li>
+<li>Millora el restabliment, els estats, http al dumper de @fzyzcjy a https://github.com/sgl-project/sglang/pull/19095</li>
+<li>Arregla el fitxer abocat incorrectament gran i gestiona el restabliment de ganxos no intrusius al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19124</li>
+<li>[DSv32] [GLM5] Millora la qualitat del model evitant la pèrdua de precisió FP32 a <code>weights_proj</code> de @zianglih a https://github.com/sgl-project/sglang/pull/19041</li>
+<li>Admet kwargs i anàlisi del tensor central de megatron al dumper per @fzyzcjy a https://github.com/sgl-project/sglang/pull/19138</li>
+<li>Tasca [difusió]: neteja menor de @mickqian a https://github.com/sgl-project/sglang/pull/19123</li>
+<li>[difusió] CI: relaxa el llindar de comprovació de perf per @mickqian a https://github.com/sgl-project/sglang/pull/19154</li>
+<li>Arregla el fitxer de mètriques JSONL danyat a causa de les escriptures simultànias de @talorabr a https://github.com/sgl-project/sglang/pull/19011</li>
+<li>[difusió] refactor: canvieu el nom del servidor de ruta del model quantificat arg per @mickqian a https://github.com/sgl-project/sglang/pull/19142</li>
+<li>Revertir &quot;[AMD] admet dos lots superposats per a mori ep #17953&quot; de @Fridge003 a https://github.com/sgl-project/sglang/pull/19161</li>
+<li>correcció (difusió): imposar una validació estricta d'input_reference per a T2V per @Ratish1 a https://github.com/sgl-project/sglang/pull/14825</li>
+<li>Reverteix &quot;Refactoritza els buffers d'entrada de gràfics (#18991)&quot; de @Fridge003 a https://github.com/sgl-project/sglang/pull/19173</li>
+<li>Actualitzeu el fitxer rocm7.2 Docker per instal·lar amdsmi per a la inicialització QuickReduce per @clintg6 a https://github.com/sgl-project/sglang/pull/19091</li>
+<li>Arregla bench_one_batch_server movent les declaracions d'impressió de @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/19175</li>
+<li>[AMD] Ajust i neteja de les banderes ENV per @HaiShaw a https://github.com/sgl-project/sglang/pull/19176</li>
+<li>[Difusió] Detecta el camí VAE personalitzat de Flux2 des de component_paths per @ChangyiYang a https://github.com/sgl-project/sglang/pull/19170</li>
+<li>[ROCm] Utilitzeu el camí no reg per a la reducció personalitzada durant la captura de gràfics CUDA per @zyzshishui a https://github.com/sgl-project/sglang/pull/19162</li>
+<li>Reorganitzeu la lògica topk per netejar el codi i exposar experts en lògica de @ocss884 a https://github.com/sgl-project/sglang/pull/16945</li>
+<li>Utilitzeu un grup d'ordit mma únic per a q_len curt a FA per optimitzar el rendiment de descodificació de @Qiaolin-Yu a https://github.com/sgl-project/sglang/pull/18985</li>
+<li>[NPU] bump sgl-kernel-npu a 2026.02.01.post2 per @iforgetmyname a https://github.com/sgl-project/sglang/pull/19178</li>
+<li>[Refactor] Divideix rotary_embedding.py en un paquet modular de @BBuf a https://github.com/sgl-project/sglang/pull/19144</li>
+<li>[Difusió] Coincideix amb l'estil del nom del mòdul rotary_embedding per @BBuf a https://github.com/sgl-project/sglang/pull/19179</li>
+<li>[Kernel Slimming] Migra el nucli de reempaquetat AWQ marlin a JIT per @celve a https://github.com/sgl-project/sglang/pull/18949</li>
+<li>[PD-Disagg] Admet el rang dp de consulta des del servidor d'arrencada. de @hnyls2002 a https://github.com/sgl-project/sglang/pull/19168</li>
+<li>afegeix un nou usuari ci per @narutolhy a https://github.com/sgl-project/sglang/pull/19133</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@00fish0 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17265</li>
+<li>@1195343015 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18535</li>
+<li>@1am9trash va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18488</li>
+<li>@22dimensions va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18017</li>
+<li>@2JooYeon va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18552</li>
+<li>@Aphoh va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18508</li>
+<li>@BJWang-ant va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16043</li>
+<li>@BourneSun0527 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18553</li>
+<li>@Ch3ngY1 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18163</li>
+<li>@ChangyiYang va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18883</li>
+<li>@CloudRipple va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17704</li>
+<li>@DiweiSun va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/11712</li>
+<li>@DotSlash-A va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16969</li>
+<li>@Duyi-Wang va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18437</li>
+<li>@EduardDurech va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/15682</li>
+<li>@Estrella-xx va fer la seva primera aportació a https://github.com/sgl-project/sglang/pull/17811</li>
+<li>@Evrard-Nil va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17813</li>
+<li>@FrankMinions va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18804</li>
+<li>@HaiShaw va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18101</li>
+<li>@HanHan009527 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18091</li>
+<li>@HandH1998 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16892</li>
+<li>@Hide-on-bushsh va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17922</li>
+<li>@JD-ETH va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18694</li>
+<li>@JiaruiChang5268 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17007</li>
+<li>@Lollipop va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18024</li>
+<li>@LuYanFCP va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18970</li>
+<li>@Lzy17 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17183</li>
+<li>@Mahdi-CV va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17040</li>
+<li>@Makcum888e va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17584</li>
+<li>@McZyWu va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16866</li>
+<li>@MikkoParkkola va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17816</li>
+<li>@Nickcp39 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18739</li>
+<li>@PeaBrane va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18944</li>
+<li>@RangerCD va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17929</li>
+<li>@RubiaCx va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18026</li>
+<li>@RunningLeon va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17939</li>
+<li>@Simon-Li va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17430</li>
+<li>@SoluMilken va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18860</li>
+<li>@Sugar920 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17952</li>
+<li>@TTThanos va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17866</li>
+<li>@TamirBaydasov va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17503</li>
+<li>@WiwilZ va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18787</li>
+<li>@YazhiGao va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18743</li>
+<li>@ZhenshengWu va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17540</li>
+<li>@ZiguanWang va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16225</li>
+<li>@aaaandychen va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16781</li>
+<li>@airMeng va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/13561</li>
+<li>@ajpqs va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/14765</li>
+<li>@akao-amd va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18698</li>
+<li>@akhilg-nv va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16758</li>
+<li>@amote-i va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17573</li>
+<li>@andyluo7 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18753</li>
+<li>@ant-yy va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18598</li>
+<li>@aurickq va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18152</li>
+<li>@billishyahao va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18320</li>
+<li>@bingps va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16907</li>
+<li>@bixue2010 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17781</li>
+<li>@blake-snc va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18751</li>
+<li>@blazingbhavneek va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18687</li>
+<li>@bledden va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17972</li>
+<li>@cctry va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17850</li>
+<li>@celve va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17889</li>
+<li>@chanh va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18009</li>
+<li>@chengshuang18 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18318</li>
+<li>@chenxu214 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17511</li>
+<li>@cicirori va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18064</li>
+<li>@clintg6 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/19091</li>
+<li>@cswuyg va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17974</li>
+<li>@debo3 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18396</li>
+<li>@dongjiyingdjy va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17213</li>
+<li>@dreamyang-liu va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18306</li>
+<li>@dutsc va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17301</li>
+<li>@edwardzjl va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18171</li>
+<li>@fsygd va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17751</li>
+<li>@fy1214 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17023</li>
+<li>@gaopengff va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/14592</li>
+<li>@gingerXue va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17499</li>
+<li>@glenliu21 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17464</li>
+<li>@gongyisheng va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17690</li>
+<li>@hammersam va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17747</li>
+<li>@haojin2 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18045</li>
+<li>@haowen-han va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18604</li>
+<li>@happierpig va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18821</li>
+<li>@hsuchifeng va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17744</li>
+<li>@hxieustc va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18850</li>
+<li>@jhinpan va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17863</li>
+<li>@jianyingzhu va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/14717</li>
+<li>@jiashaokun-1 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17025</li>
+<li>@joearedmond va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17786</li>
+<li>@kaixih va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18025</li>
+<li>@kartikx va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17273</li>
+<li>@klhhhhh va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18131</li>
+<li>@klshuster va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18273</li>
+<li>@koush va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18011</li>
+<li>@kuafou va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18207</li>
+<li>@laixinn va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17065</li>
+<li>@lawtherWu va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/15381</li>
+<li>@lingebeng va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17699</li>
+<li>@luke396 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17118</li>
+<li>@maning00 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/14626</li>
+<li>@mansoor-s va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17434</li>
+<li>@maocheng23 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18512</li>
+<li>@mattteochen va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18000</li>
+<li>@mengchengTang va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17545</li>
+<li>@michaelzhang-ai va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17523</li>
+<li>@mmangkad va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17662</li>
+<li>@muse-coder va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18496</li>
+<li>@nanjiangwill va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17286</li>
+<li>@nono-Sang va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17140</li>
+<li>@nvcastet va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17089</li>
+<li>@ovidiusm va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17654</li>
+<li>@pansicheng va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18155</li>
+<li>@ping1jing2 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18495</li>
+<li>@pokymono va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17888</li>
+<li>@polisettyvarma va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/10021</li>
+<li>@qianyue76 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18095</li>
+<li>@qmzznbxhl va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18705</li>
+<li>@raayandhar va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/13313</li>
+<li>@realray808 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18888</li>
+<li>@rootonchair va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18560</li>
+<li>@shaharmor98 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17700</li>
+<li>@shvmjndl va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17806</li>
+<li>@sleepcoo va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/14607</li>
+<li>@sogalin va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17656</li>
+<li>@strgrb va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17508</li>
+<li>@talorabr va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/19011</li>
+<li>@tc-mb va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/9610</li>
+<li>@tianchongchong va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17858</li>
+<li>@tie-pilot-qxw va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17507</li>
+<li>@tom-zju va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18459</li>
+<li>@triple-mu va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17834</li>
+<li>@tugot17 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17777</li>
+<li>@vedantjh2 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17780</li>
+<li>@wangfakang va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17756</li>
+<li>@wenchen76 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/7839</li>
+<li>@xiaobaicxy va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18657</li>
+<li>@xiaoweiw-nv va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17198</li>
+<li>@xiaoyewww va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18317</li>
+<li>@xu-yfei va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17076</li>
+<li>@xvyaward va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16294</li>
+<li>@xyjixyjixyji va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17347</li>
+<li>@ycchen-tw va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16521</li>
+<li>@yefei12 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/15119</li>
+<li>@yingluosanqian va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18038</li>
+<li>@yunkchen va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17129</li>
+<li>@zack041 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18240</li>
+<li>@zackyoray va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17146</li>
+<li>@zhangxiaolei123456 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18833</li>
+<li>@zhangxin81 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/16725</li>
+<li>@zhaochenyang20 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18390</li>
+<li>@zhaohaidao va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18096</li>
+<li>@zhendonghua va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17891</li>
+<li>@zianglih va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17688</li>
+<li>@zijiexia va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17663</li>
+<li>@zju-stu-lizheng va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/17624</li>
+<li>@zwang86 va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/18225</li>
+<li>@zzhbrr va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/10707</li>
+<li>@zzzzzzzxh va fer la seva primera contribució a https://github.com/sgl-project/sglang/pull/15363
+<strong>Complet Changelog</strong>: https://github.com/sgl-project/sglang/compare/v0.5.8...v0.5.9</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a> · <code>v0.5.9</code> · 2026-02-24 · <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/sglang/0.5.10"> <span class="k">← A continuació</span> <span class="t">v0.5.10</span> </a> <a href="/releases/sglang/0.5.8"> <span class="k">Anterior →</span> <span class="t">v0.5.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span>sgl-project/sglang</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Suport de nous models</a><a href="#" class>SGLang-difusió</a><a href="#" class>Rendiment</a><a href="#" class>Desagregació de preemplenament i descodificació</a><a href="#" class>LLM de difusió (dLLM)</a><a href="#" class>Descodificació especulativa</a><a href="#" class>Dependències</a><a href="#" class>Maquinari AMD</a><a href="#" class>NPU/Ascend</a><a href="#" class>Backend de la CPU</a><a href="#" class>Aprimament del nucli</a><a href="#" class>Documentació</a><a href="#" class>Col·laboradors nous</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/sglang/0.5.23"> <span class="v">v0.5.23</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/sglang/0.5.22"> <span class="v">v0.5.22</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/sglang/0.5.21"> <span class="v">v0.5.21</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/sglang/0.5.20"> <span class="v">v0.5.20</span> <span class="d">26-09-18</span> </a> </li><li> <a href="/releases/sglang/0.5.19"> <span class="v">v0.5.19</span> <span class="d">26-09-05</span> </a> </li><li> <a href="/releases/sglang/0.5.18"> <span class="v">v0.5.18</span> <span class="d">26-08-22</span> </a> </li><li> <a href="/releases/sglang/0.5.17"> <span class="v">v0.5.17</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/sglang/0.5.16"> <span class="v">v0.5.16</span> <span class="d">26-07-25</span> </a> </li> </ul> <a href="/ca/releases/sglang" class="mono rail-all"> Veure-ho tot 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

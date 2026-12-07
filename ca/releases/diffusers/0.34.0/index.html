@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>diffusers v0.34.0 — STAGS NextStack</title><meta name="description" content="Wan VACE supports various generation techniques which achieve controllable video generation. It comes in two variants: a 1.3B model for fast iteration &#38; prototyping, and a 14B for high quality generation."><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/diffusers/0.34.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="diffusers v0.34.0 — STAGS NextStack"><meta property="og:description" content="Wan VACE supports various generation techniques which achieve controllable video generation. It comes in two variants: a 1.3B model for fast iteration &#38; prototyping, and a 14B for high quality generation."><meta property="og:url" content="https://www.stags.cn/ca/releases/diffusers/0.34.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/diffusers/0.34.0/#article","headline":"diffusers v0.34.0 release notes","datePublished":"2025-06-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/diffusers"},"opinion":"要新视频图像管道的可升；其余可等下版"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/diffusers/0.34.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/diffusers/diffusers_v0.34.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/diffusers/0.34.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/diffusers/0.34.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/diffusers/0.34.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/diffusers/0.34.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/diffusers/0.34.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/diffusers/0.34.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/diffusers/0.34.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/diffusers/0.34.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/diffusers/0.34.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/diffusers/0.34.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/diffusers/0.34.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/diffusers/0.34.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/diffusers/0.34.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/diffusers/0.34.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/diffusers/0.34.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/diffusers/0.34.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/diffusers/0.34.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/diffusers/0.34.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/diffusers/0.34.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/diffusers/0.34.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/diffusers/0.34.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/diffusers/0.34.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/diffusers/0.34.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/diffusers/0.34.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/diffusers/0.34.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/diffusers/0.34.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/diffusers/0.34.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/diffusers/0.34.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/diffusers/0.34.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/diffusers/0.34.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/diffusers/0.34.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/diffusers/0.34.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/diffusers/0.34.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/diffusers">diffusers</a> </nav> <h1 class="detail-title"> <span class="p">diffusers</span> v0.34.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>5771 paraules · 27 lectura mínima</span>  <span class="by-mode mode-analysis">Anàlisi STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Jun 24, 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span class="k">Font</span>huggingface/diffusers </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/diffusers/0.34.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/diffusers/0.34.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANÀLISI DE ETAPAS</p> <div class="verdict-hd"> <h2 id="verdict-h">Veredicte d&#39;actualització</h2> <span class="verdict-level level-upgrade">Actualització recomanada</span> </div> <p class="verdict-text">要新视频图像管道的可升；其余可等下版</p> <div class="verdict-row"> <span class="verdict-k">A qui li hauria de preocupar</span> <span class="verdict-tags"> <span class="tag">视频生成</span><span class="tag">显存优化</span><span class="tag">LoRA</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Nota de risc</span> <span>无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Evidència</span> <span class="verdict-links"> <a href="https://github.com/huggingface/diffusers/pull/11582" target="_blank" rel="noopener">Evidència 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>difusors v0.34.0</h1>
+<h2>Destacats</h2>
+<ul>
+<li><strong>Nous canalitzacions de generació de vídeo</strong> — v0.34.0 afegeix un gran conjunt de famílies de vídeo alhora: Wan VACE (1,3B per a una iteració ràpida, 14B per a qualitat) per a una generació controlable (profunditat/posat/esbós/flux, inpainting/outpainting, subject-i composition-to-video), Cosmos Predict2 Video/Worical-TXAI modeling (2B2Worcald) 0.9.7 més variants destil·lades, Hunyuan Video Framepack/F1 per a la generació llarga, models FusionX/LoRA construïts amb Wan2.1-14B (càrrega mitjançant <code>from_single_file()</code> / <code>load_lora_weights()</code>) i LoRA de destil·lació AccVideo/CausVid per a un mostreig més ràpid. Si treballeu amb alguna d'aquestes famílies, aquesta és la raó per actualitzar: abans no es podia utilitzar cap.</li>
+<li><strong>Nous canalitzacions de generació d'imatges</strong>: afegeix Cosmos Predict2 Text2Image (2B/14B), Chroma (8.9B, basat en FLUX.1-schnell, totalment Apache 2.0) i VisualCloze (generació d'imatges universals en context). Chroma és el més destacat: un derivat de FLUX.1-schnell amb llicència permissiva que podeu modificar i construir lliurement.</li>
+<li><strong>Inferència més ràpida i amb poca memòria</strong>: la victòria més gran per als usuaris existents: el suport de <code>torch.compile</code> es va reforçar amb l'equip de PyTorch (proves de recompilació/ruptura de gràfics a Flux), la descàrrega ara es pot combinar amb la compilació i els models quantificats <code>bitsandbytes==0.46.0</code>+ admeten <code>model.compile(fullgraph=True)</code> (tot i que encara necessita PyTorch 4-bit) <code>fullgraph=True</code>). El nou <code>PipelineQuantizationConfig</code> ofereix quantificació a nivell de canonada sense boilerplate, i la descàrrega del grup ara pot orientar el disc mitjançant <code>offload_to_disk_path</code>, i finalment cobreix màquines de baixa RAM * i * baixa RAM. Actualitzeu si l'espai de memòria/velocitat és la vostra limitació.</li>
+<li><strong>Metadades i entrenament LoRA</strong>: els dictats d'estat de LoRA ara poden portar <code>LoraConfig</code>, de manera que <code>lora_alpha</code> personalitzat ja no ha d'igualar el rang de LoRA, amb scripts d'entrenament populars actualitzats per exposar <code>lora_alpha</code> mitjançant CLI. També afegeix un script de destil·lació de pas de temps SANA Sprint i un script HiDream LoRA DreamBooth amb suport de quantificació. Rellevant principalment si entrenes/ajustes en lloc d'executar la inferència.</li>
+<li><strong>Guia d'actualització/canvis d'interrupció</strong> — No es demanen canvis explícits ni passos de migració; els canvis són additius (canvis nous, configuracions, scripts), de manera que el codi existent hauria de seguir funcionant. Actualització per als nous models, guanys de memòria <code>torch.compile</code>/quantització/descàrrega de disc o entrenament personalitzat de LoRA alfa; ometeu-vos si només executeu canalitzacions ja admeses en maquinari que s'adapta i no necessita cap de les noves famílies.</li>
+</ul>
+<h2>📹 Nous canals de generació de vídeos</h2>
+<h3>Wan VACE</h3>
+<p>Wan VACE admet diverses tècniques de generació que aconsegueixen una generació de vídeo controlable. Es presenta en dues variants: un model 1.3B per a una ràpida iteració i prototipatge i un 14B per a una generació d'alta qualitat. Algunes de les capacitats inclouen:</p>
+<ul>
+<li>Control al vídeo (profunditat, posició, esbós, flux, escala de grisos, gargot, disseny, quadre delimitador, etc.). Biblioteca recomanada per preprocessar vídeos per obtenir vídeos de control: <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/wan"><strong>huggingface/controlnet_aux</strong></a></li>
+<li>Imatge/vídeo a vídeo (primer fotograma, darrer fotograma, clip inicial, clip final, clips aleatori)</li>
+<li>Inpainting i Outpainting</li>
+<li>Subjecte a vídeo (cares, objecte, personatges, etc.)</li>
+<li>Composició a vídeo (fer referència a qualsevol cosa, animar qualsevol cosa, intercanviar qualsevol cosa, ampliar qualsevol cosa, moure qualsevol cosa, etc.)
+Els fragments de codi disponibles a <a href="https://github.com/huggingface/diffusers/pull/11582"><strong>this</strong></a> la sol·licitud d'extracció mostren alguns exemples de com es poden generar vídeos amb senyals de control.
+Consulteu els <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/wan#any-to-video-controllable-generation">docs</a> per obtenir més informació.</li>
+</ul>
+<h3>Cosmos Predict2 Video2World</h3>
+<p>Cosmos-Predict2 és una branca clau de l'ecosistema <a href="https://www.nvidia.com/en-us/ai/cosmos">Cosmos World Foundation Models</a> (WFMs) per a la intel·ligència artificial física, especialitzada en predicció d'estats futurs mitjançant modelització mundial avançada. Ofereix dues potents capacitats: generació de text a imatge per crear imatges d'alta qualitat a partir de descripcions de text i generació de vídeo a món per produir simulacions visuals a partir d'entrades de vídeo.
+El model Video2World ve en una variant 2B i 14B. Consulteu els <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/cosmos">docs</a> per obtenir més informació.</p>
+<h3>LTX 0.9.7 i destil·lat</h3>
+<p>LTX 0.9.7 i les seves variants destil·lades són els últims de la família de models llançats per Lightricks.
+Consulteu els <a href="https://huggingface.co/docs/diffusers/en/api/pipelines/ltx_video">docs</a> per obtenir més informació.</p>
+<h3>Hunyuan Video Framepack i F1</h3>
+<p><a href="https://github.com/lllyasviel/FramePack">Framepack</a> és un mètode nou per permetre la generació de vídeos llargs. Hi ha dues variants llançades de Hunyuan Video entrenades amb aquesta tècnica. Consulteu els <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/framepack#framepack">docs</a> per obtenir més informació.</p>
+<h3>FusionX</h3>
+<p>La [família de models i LoRA FusionX] (https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX), construïda a sobre de Wan2.1-14B, ja hauria de ser compatible. Per carregar el model, utilitzeu <code>from_single_file()</code>:</p>
+<pre><code class="language-python">from diffusers import WanTransformer3DModel
+
+transformer = WanTransformer3DModel.from_single_file(
+    &quot;https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/blob/main/Wan14Bi2vFusioniX_fp16.safetensors&quot;,
+    torch_dtype=torch.bfloat16
+)
+</code></pre>
+<p>Per carregar els LoRA, utilitzeu <code>load_lora_weights()</code>:</p>
+<pre><code class="language-python">pipe = DiffusionPipeline.from_pretrained(
+    &quot;Wan-AI/Wan2.1-T2V-14B-Diffusers&quot;,
+    torch_dtype=torch.bfloat16
+).to(&quot;cuda&quot;)
+pipe.load_lora_weights(
+    &quot;vrgamedevgirl84/Wan14BT2VFusioniX&quot;, weight_name=&quot;FusionX_LoRa/Wan2.1_T2V_14B_FusionX_LoRA.safetensors&quot;
+)
+</code></pre>
+<h3>AccVideo i CausVid (només LoRA)</h3>
+<p><a href="https://github.com/aejion/AccVideo">AccVideo</a> i <a href="https://github.com/tianweiy/CausVid">CausVid</a> són dues tècniques de destil·lació noves que acceleren el temps de generació de models de difusió de vídeo alhora que conserven la qualitat. Els difusors admet la càrrega dels seus LoRA extrets amb els seus respectius models.</p>
+<h2>🌠 Nous canals de generació d'imatges</h2>
+<h3>Cosmos Predict2 Text2Image</h3>
+<p>Models de text a imatge de la versió Cosmos-Predict2. Els models es presenten en una variant 2B i 14B. Consulteu els <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/cosmos">docs</a> per obtenir més informació.</p>
+<h3>Croma</h3>
+<p>Chroma és un model de paràmetres <strong>8.9B</strong> basat en <strong>FLUX.1-schnell.</strong> Té una llicència completa <strong>Apache 2.0</strong>, cosa que garanteix que <strong>qualsevol</strong> hi pugui utilitzar, modificar i crear-hi. Consulteu els <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/chroma#chroma">docs</a> per obtenir més informació
+Gràcies a @Ednaordinary per contribuir-hi en <a href="https://github.com/huggingface/diffusers/pull/11698">aquest PR</a>!</p>
+<h3>VisualCloze</h3>
+<p><a href="https://huggingface.co/papers/2504.07960">VisualCloze: A Universal Image Generation Framework via Visual In-Context Learning</a> és un marc d'aprenentatge en context innovador basat en un marc universal de generació d'imatges que ofereix funcions clau:</p>
+<ol>
+<li>Suport per a diverses tasques dins del domini</li>
+<li>Generalització a tasques no vistes mitjançant l'aprenentatge en context</li>
+<li>Unifiqueu múltiples tasques en un sol pas i genereu tant la imatge objectiu com els resultats intermedis</li>
+<li>Admet condicions d'enginyeria inversa a partir d'imatges de destinació
+Consulteu els <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/visualcloze">docs</a> per obtenir més informació. Gràcies a @lzyhha per contribuir amb això en <a href="https://github.com/huggingface/diffusers/pull/11377">aquest PR</a>!</li>
+</ol>
+<h2>Millor suport <code>torch.compile</code></h2>
+<p>Hem treballat amb l'equip de PyTorch per millorar la manera com oferim compatibilitat <code>torch.compile()</code> a tota la biblioteca. Més concretament, ara provem els models àmpliament utilitzats com Flux per a qualsevol problema de recompilació i trencament de gràfics que pugui impedir la plena realització dels beneficis de <code>torch.compile()</code>. Consulteu els enllaços següents per obtenir més informació:</p>
+<ul>
+<li>https://github.com/huggingface/diffusers/pull/11085</li>
+<li>https://github.com/huggingface/diffusers/issues/11430
+A més, els usuaris poden combinar la descàrrega amb la compilació per obtenir una millor compensació entre velocitat i memòria. A continuació es mostra un exemple:
+&lt;detalls&gt;</li>
+</ul>
+&lt;summary&gt;Codi&lt;/summary&gt;
+```py
+import torch
+from diffusers import DiffusionPipeline
+torch._dynamo.config.cache_size_limit = 10000
+<p>pipeline = DiffusionPipeline.from_pretrained(
+&quot;black-forest-labs/FLUX.1-schnell&quot;, torch_dtype=torch.bfloat16
+)
+pipline.enable_model_cpu_offload()</p>
+<h1>Compile.</h1>
+<p>pipeline.transformer.compile()</p>
+<p>image = pipeline(
+prompt=&quot;An astronaut riding a horse on Mars&quot;,
+guidance_scale=0.,
+height=768,
+width=1360,
+num_inference_steps=4,
+max_sequence_length=256,
+).images[0]
+print(f&quot;Max memory reserved: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB&quot;)</p>
+<pre><code>&lt;/detalls&gt;
+Això també és compatible amb [descàrrega de grup] (https://huggingface.co/docs/diffusers/main/en/optimization/memory#group-offloading). Els lectors interessats poden consultar els PR en qüestió a continuació:
+- https://github.com/huggingface/diffusers/pull/11605
+- https://github.com/huggingface/diffusers/pull/11670
+Podeu reduir substancialment els requisits de memòria combinant la quantificació amb la descàrrega i després millorant la velocitat amb `torch.compile()`. A continuació es mostra un exemple:
+&lt;detalls&gt;
+&lt;summary&gt;Codi&lt;/summary&gt;
+```py
+from diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig
+from transformers import BitsAndBytesConfig as TransformersBitsAndBytesConfig
+from diffusers import AutoModel, FluxPipeline
+from transformers import T5EncoderModel
+
+import torch
+torch._dynamo.config.recompile_limit = 1000 
+
+quant_kwargs = {&quot;load_in_4bit&quot;: True, &quot;bnb_4bit_compute_dtype&quot;: torch_dtype, &quot;bnb_4bit_quant_type&quot;: &quot;nf4&quot;}
+text_encoder_2_quant_config = TransformersBitsAndBytesConfig(**quant_kwargs)
+dit_quant_config = DiffusersBitsAndBytesConfig(**quant_kwargs)
+
+ckpt_id = &quot;black-forest-labs/FLUX.1-dev&quot;
+text_encoder_2 = T5EncoderModel.from_pretrained(
+    ckpt_id,
+    subfolder=&quot;text_encoder_2&quot;,
+    quantization_config=text_encoder_2_quant_config,
+    torch_dtype=torch_dtype,
+)
+transformer = AutoModel.from_pretrained(
+    ckpt_id,
+    subfolder=&quot;transformer&quot;,
+    quantization_config=dit_quant_config,
+    torch_dtype=torch_dtype,
+)
+pipe = FluxPipeline.from_pretrained(
+    ckpt_id,
+    transformer=transformer,
+    text_encoder_2=text_encoder_2,
+    torch_dtype=torch_dtype,
+)
+pipe.enable_model_cpu_offload()
+pipe.transformer.compile()
+
+image = pipeline(
+    prompt=&quot;An astronaut riding a horse on Mars&quot;,
+    guidance_scale=3.5,
+    height=768,
+    width=1360,
+    num_inference_steps=28,
+    max_sequence_length=512,
+).images[0]
+</code></pre>
+&lt;/detalls&gt;
+A partir de `bitsandbytes==0.46.0`, els models quantificats amb bnb haurien de ser totalment compatibles amb `torch.compile()` sense trencaments de gràfics. Això vol dir que quan es compila un model quantificat en bnb, els usuaris poden fer: `model.compile(fullgraph=True)`. Això pot millorar significativament la velocitat alhora que ofereix avantatges de memòria. La figura següent proporciona una comparació amb Flux.1-Dev. Consulteu [aquest script d'avaluació comparativa](https://gist.github.com/sayakpaul/0db9d8eeeb3d2a0e5ed7cf0d9ca19b7d) per obtenir més informació. 
+![imatge](https://github.com/user-attachments/assets/d0fd34bf-618e-41d2-b2bb-e821fe02f59b)
+Tingueu en compte que per als models bnb de 4 bits, actualment és necessari instal·lar PyTorch cada nit si s'especifica `fullgraph=True` durant la compilació.
+Un gran crit a @anijain2305 i @StrongerXi de l'equip de PyTorch pel suport increïble.
+## PipelineQuantizationConfig
+Els usuaris ara poden proporcionar una configuració de quantificació mentre inicialitzen un pipeline:
+```python
+import torch
+from diffusers import DiffusionPipeline
+from diffusers.quantizers import PipelineQuantizationConfig
+<p>pipeline_quant_config = PipelineQuantizationConfig(
+quant_backend=&quot;bitsandbytes_4bit&quot;,
+quant_kwargs={&quot;load_in_4bit&quot;: True, &quot;bnb_4bit_quant_type&quot;: &quot;nf4&quot;, &quot;bnb_4bit_compute_dtype&quot;: torch.bfloat16},
+components_to_quantize=[&quot;transformer&quot;, &quot;text_encoder_2&quot;],
+)
+pipe = DiffusionPipeline.from_pretrained(
+&quot;black-forest-labs/FLUX.1-dev&quot;,
+quantization_config=pipeline_quant_config,
+torch_dtype=torch.bfloat16,
+).to(&quot;cuda&quot;)</p>
+<p>image = pipe(&quot;photo of a cute dog&quot;).images[0]</p>
+<pre><code>Això redueix la barrera d'entrada per als nostres usuaris disposats a utilitzar la quantificació sense haver d'escriure massa codi. Consulteu la documentació per obtenir més informació sobre [diferents configuracions](https://huggingface.co/docs/diffusers/main/en/quantization/overview#pipeline-level-quantization) permeses mitjançant `PipelineQuantizationConfig`.
+## Descàrrega de grup amb disc
+A la [edició anterior](https://github.com/huggingface/diffusers/releases/tag/v0.33.0), vam enviar &quot;descàrrega de grup&quot; que us permet descarregar blocs/nodes dins d'un model, optimitzant el seu consum de memòria. També us permet superposar aquesta descàrrega amb la computació, proporcionant una bona compensació velocitat-memòria, especialment en entorns de VRAM baixa.
+Tanmateix, encara necessiteu una quantitat considerable de memòria RAM del sistema perquè la descàrrega funcioni amb eficàcia. Per tant, els entorns de VRAM i RAM baixa encara no funcionaran. 
+A partir d'aquesta versió, els usuaris també tindran l'opció de descarregar-se al disc en lloc de la memòria RAM, reduint encara més el consum de memòria. Configureu el `offload_to_disk_path` per habilitar aquesta funció.
+```python
+pipeline.transformer.enable_group_offload(
+    onload_device=&quot;cuda&quot;, 
+    offload_device=&quot;cpu&quot;, 
+    offload_type=&quot;leaf_level&quot;, 
+    offload_to_disk_path=&quot;path/to/disk&quot;
+)
+</code></pre>
+<p>Consulteu aquestes <a href="https://github.com/huggingface/diffusers/pull/11682#issue-3129365363">dos</a> <a href="https://github.com/huggingface/diffusers/pull/11682#issuecomment-2955715126">taules</a> per comparar les compensacions de velocitat i memòria.</p>
+<h2>Anàlisi de metadades LoRA</h2>
+<p>És beneficiós incloure el <code>LoraConfig</code> en un dictat d'estat LoRA que es va utilitzar per entrenar el LoRA. En la seva absència, els usuaris estaven restringits a utilitzar el mateix LoRA alfa que el rang LoRA. Hem modificat els scripts d'entrenament més populars per permetre passar <code>lora_alpha</code> personalitzat pel CLI. Consulteu <a href="https://github.com/huggingface/diffusers/pull/11723">aquest fil</a> per obtenir més actualitzacions. Consulteu <a href="https://github.com/huggingface/diffusers/pull/11324#issuecomment-2998516012">aquest comentari</a> per obtenir alguns aclariments ampliats.</p>
+<h2>Nous guions d'entrenament</h2>
+<ul>
+<li>Ara disposem d'un script d'entrenament capaç per entrenar models robustos destil·lats per pas de temps mitjançant el marc SANA Sprint. Consulteu [aquest recurs] (https://github.com/huggingface/diffusers/tree/main/examples/research_projects/sana) per obtenir més detalls. Gràcies a @scxue i @lawrence-cj per contribuir-hi en <a href="https://github.com/huggingface/diffusers/pull/11514">aquest PR</a>.</li>
+<li>Guió d'entrenament HiDream LoRA DreamBooth (<a href="https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_hidream.md">docs</a>). El script admet l'entrenament amb quantificació. <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/hidream">HiDream</a> és un model amb llicència del MIT. Per tant, feu-lo vostre amb aquest guió d'entrenament.</li>
+</ul>
+<h2>Actualitzacions de materials educatius sobre quantificació</h2>
+<p>Hem treballat en una sèrie de dues parts que discuteix el suport de la quantificació als difusors. Consulteu-los:</p>
+<ul>
+<li><a href="https://huggingface.co/blog/diffusers-quantization">Explorant backends de quantització als difusors</a></li>
+<li><a href="https://huggingface.co/blog/flux-qlora">(LoRA) afinació de FLUX.1-dev en maquinari de consum</a></li>
+</ul>
+<h2>Tots els compromisos</h2>
+<ul>
+<li>[LoRA] dóna suport a musubi wan loras.  de @sayakpaul a #11243</li>
+<li>arregla l'error test_vanilla_funetuning a XPU i A100 per @yao-matrix a #11263</li>
+<li>fer que test_stable_diffusion_inpaint_fp16 passi a XPU per @yao-matrix a #11264</li>
+<li>fer passar test_dict_tuple_outputs_equivalent a XPU per @yao-matrix a #11265</li>
+<li>afegiu onnxruntime-qnn i onnxruntime-cann de @xieofxie a #11269</li>
+<li>fer que test_instant_style_multiple_masks passi a XPU per @yao-matrix a #11266</li>
+<li>[ERROR] Corregiu l'error convert_vae_pt_to_diffusers de @lavinal712 a #11078</li>
+<li>Arregla el fitxer únic LTX 0.9.5 de @hlky al número 11271</li>
+<li>[Proves] Neteja lora proves utils per @sayakpaul a #11276</li>
+<li>[CI] relaxa encara més la tolerància per a unclip per @sayakpaul a #11268</li>
+<li>no utilitzeu <code>DIFFUSERS_REQUEST_TIMEOUT</code> per al bot de notificació de @sayakpaul a #11273</li>
+<li>Corregiu el càlcul incorrecte de tile_latent_min_width a AutoencoderKLMochi per @kuantuna a #11294</li>
+<li>Imatge HiDream de @hlky a #11231</li>
+<li>planificador de lcm que coincideix amb el flux de @quickjkee a #11170</li>
+<li>Actualitza autoencoderkl_allegro.md per @Forbu a #11303</li>
+<li>Seguiments de refactorització de Hidream per @a-r-r-o-w a #11299</li>
+<li>Corregiu els càlculs incorrectes de tile_latent_min_width de @kuantuna a #11305</li>
+<li>[ControlNet] Afegeix controlnet per a SanaTransformer de @ishan-modi al número 11040</li>
+<li>fer que KandinskyV22PipelineInpaintCombinedFastTests::test_float16_inference passi a XPU per @yao-matrix a #11308</li>
+<li>fer que test_stable_diffusion_karras_sigmas passi a XPU per @yao-matrix a #11310</li>
+<li>Feu que <code>KolorsPipelineFastTests::test_inference_batch_single_identical</code> passi a XPU per @faaany al número 11313</li>
+<li>[LoRA] admet més loras SDXL.  de @sayakpaul a #11292</li>
+<li>Exemple de codi [HiDream] de @linoytsaban a #11317</li>
+<li>importació per a FlowMatchLCMScheduler per @asomoza a #11318</li>
+<li>Utilitzeu float32 a mps o npu a la corda de transformer_hidream_image de @hlky a #11316</li>
+<li>Afegeix la secció <code>skrample</code> a <code>community_projects.md</code> de @Beinsezii a #11319</li>
+<li>[docs] Promou l'ús de <code>AutoModel</code> per part de @sayakpaul a #11300</li>
+<li>[LoRA] Afegeix el suport de LoRA a AuraFlow per @hameerabbasi al número 10216</li>
+<li>Arregla vae.Decoder prev_output_channel per @hlky a #11280</li>
+<li>Corregiu els casos d'error relacionats amb la descàrrega de la CPU a XPU per @yao-matrix a #11288</li>
+<li>[docs] corregir les cadenes de documents hidream.  de @sayakpaul a #11325</li>
+<li>Torna a escriure AuraFlowPatchEmbed.pe_selection_index_based_on_dim perquè sigui compatible amb torch.compile per @AstraliteHeart a #11297</li>
+<li>publicació posterior 0.33.0 de @sayakpaul al número 11255</li>
+<li>una altra solució per a la importació oblidada de FlowMatchLCMScheduler per @asomoza a #11330</li>
+<li>Arregla Hunyuan I2V per a <code>transformers&gt;4.47.1</code> per @DN6 a #11293</li>
+<li>desenganxa les versions de la torxa per al fitxer onnx Docker de @sayakpaul a #11290</li>
+<li>[fitxer únic] habiliteu la telemetria per a la càrrega de fitxers únics quan feu servir GGUF.  de @sayakpaul a #11284</li>
+<li>[docs] afegeix un fragment per a la compilació als documents d'auraflow.  de @sayakpaul a #11327</li>
+<li>Les proves ràpides de Hunyuan I2V solucionen per @DN6 a #11341</li>
+<li>[ERROR] S'ha solucionat l'ordre alfabètic de _toctree.yml per @ishan-modi a #11277</li>
+<li>Corregiu el nom de l'argument dtype incorrecte com a torch_dtype per @nPeppon a #11346</li>
+<li>[chore] arregla els utils de lora docs de @sayakpaul a #11338</li>
+<li>[docs] afegeix una nota sobre use_duck_shape als documents d'auraflow.  de @sayakpaul a #11348</li>
+<li>[LoRA] Propaga millor <code>hotswap</code> per @sayakpaul a #11333</li>
+<li>Seguiment [Hi Dream] de @yiyixuxu a #11296</li>
+<li>[bitsandbytes] millora el maneig de desajustaments de tipus d' per a bnb + lora.  de @sayakpaul a #11270</li>
+<li>Actualitza controlnet_flux.py per @haofanwang a #11350</li>
+<li>habiliteu 2 casos de prova a XPU per @yao-matrix a #11332</li>
+<li>[BNB] Arreglat test_moving_to_cpu_throws_warning de @SunMarc a #11356</li>
+<li>suport Wan-FLF2V per @yiyixuxu a #11353</li>
+<li>Correcció: <code>StableDiffusionXLControlNetAdapterInpaintPipeline</code> va heretar incorrectament <code>StableDiffusionLoraLoaderMixin</code> per @Kazuki-Yoda al número 11357</li>
+<li>Actualització de la sortida per al transformador Hidream per @yiyixuxu a #11366</li>
+<li>[Wan2.1-FLF2V] actualitza l'script de conversió de @yiyixuxu a #11365</li>
+<li>[Flux LoRAs] corregeix l'error del programador lr en escenaris distribuïts per @linoytsaban a #11242</li>
+<li>[train_dreambooth_lora_sdxl.py] Corregiu els programadors LR quan num_train_epochs es passa en un env d'entrenament distribuït per @kghamilton89 a #11240</li>
+<li>solucionar el problema que el control de flux d'entrenament era inestable i la validació r... per @PromeAIpro a #11373</li>
+<li>Arregla Wan I2V prepare_latents dtype per @a-r-r-o-w a #11371</li>
+<li>[BUG] correccions al pipeline de kadinsky per @ishan-modi a #11080</li>
+<li>Afegiu el nom del tipus serialitzat kwarg a la sortida del model per @anzr299 al número 10502</li>
+<li>[cogview4][feat] Mecanisme d'atenció de suport amb suport de longitud variable i embalatge per lots per @OleehyO a #11349</li>
+<li>Admet indicacions pos/neg de longitud diferent per a variants FLUX.1-schnell com Chroma de @josephrocca a #11120</li>
+<li>[Refactor] Millora menor per a les utilitats d'importació de @ishan-modi a #11161</li>
+<li>Afegiu mostreig estocàstic a FlowMatchEulerDiscreteScheduler per @apolinario a #11369</li>
+<li>[LoRA] afegeix suport LoRA a HiDream i script d'ajustament per @linoytsaban a #11281</li>
+<li>Actualitza les importacions de modelatge per @a-r-r-o-w a #11129</li>
+<li>[HiDream] mou l'abandonament a 0.35.0 per @yiyixuxu a #11384</li>
+<li>Actualitza README_hidream.md per @AMEERAZAM08 a #11386</li>
+<li>Corregiu la descàrrega del grup amb block_level i use_stream=True per @a-r-r-o-w a #11375</li>
+<li>[train_dreambooth_flux] Afegeix LANCZOS com a mode d'interpolació predeterminat per canviar la mida de la imatge per @ishandutta0098 a #11395</li>
+<li>[Característica] S'ha afegit el suport de Xlab Controlnet per @ishan-modi a #11249</li>
+<li>Conductes addicionals de Kolors, contribució de la comunitat de @Teriks a #11372</li>
+<li>Optimitzacions [HiDream LoRA] + petites actualitzacions de @linoytsaban a #11381</li>
+<li>Corregiu l'argument de l'adaptador IP de Flux a l'exemple de canalització de @AeroDEmi a #11402</li>
+<li>[BUG] S'ha solucionat la cadena de documents WAN per @ishan-modi a #11226</li>
+<li>Corregiu errors ortogràfics a les cadenes i als comentaris de @co63oc a #11407</li>
+<li>[train_dreambooth_lora.py] Estableix LANCZOS com a mode d'interpolació predeterminat per canviar la mida per @merterbak a #11421</li>
+<li>[proves] afegeix proves per comprovar si hi ha trencaments de gràfics, recompilació, sincronitzacions de cuda a les canalitzacions durant torch.compile() de @sayakpaul a #11085</li>
+<li>habiliteu els casos group_offload i els casos quanto a XPU per @yao-matrix a #11405</li>
+<li>habiliteu els casos test_layerwise_casting_memory a XPU per @yao-matrix a #11406</li>
+<li>[proves] arregla la importació.  de @sayakpaul a #11434</li>
+<li>[train_text_to_image] Una millor interpolació d'imatges en els scripts d'entrenament seguit per @tongyu0924 a #11426</li>
+<li>[train_text_to_image_lora] Una millor interpolació d'imatges en els scripts d'entrenament seguit per @tongyu0924 a #11427</li>
+<li>habiliteu 28 casos de prova GGUF a XPU per @yao-matrix a #11404</li>
+<li>[Hi-Dream LoRA] soluciona l'error en validació per @linoytsaban a #11439</li>
+<li>S'estan corregint l'argument d'opcions del proveïdor de @urpetkov-amd a #11397</li>
+<li>Estableix LANCZOS com a interpolació predeterminada per canviar la mida de la imatge a l'entrenament ControlNet per @YoulunPeng a #11449</li>
+<li>Aixeca un avís en lloc d'error per a la descàrrega de bloqueig amb fluxos de @a-r-r-o-w a #11425</li>
+<li>habiliteu els casos marigold_intrinsics a XPU per @yao-matrix a #11445</li>
+<li>Compatibilitat de gràfics complets <code>torch.compile</code> per a Hunyuan Video by @a-r-r-o-w a #11457</li>
+<li>habilitar casos de prova de coherència a XPU, tots passats per @yao-matrix a #11446</li>
+<li>habiliteu els casos de prova unidiffuser a xpu per @yao-matrix a #11444</li>
+<li>Afegiu suport genèric per a l'accelerador Intel Gaudi (dispositiu hpu) per @dsocek a #11328</li>
+<li>Afegeix StableDiffusion3InstructPix2PixPipeline de @xduzhangjiayu a #11378</li>
+<li>fer que els casos de prova de difusió segura passin a XPU i A100 per @yao-matrix a #11458</li>
+<li>[test_models_transformer_hunyuan_video] ajudeu-nos a provar torch.compile() per a models impactants de @tongyu0924 a #11431</li>
+<li>Afegiu LANZOS com a mode d'interplotació predeterminat.  de @Va16hav07 a #11463</li>
+<li>Fer codificadors automàtics. controlnet_flux i wan_transformer3d_single_file passen xpu per @yao-matrix a #11461</li>
+<li>[WAN] soluciona els problemes de recompilació per @sayakpaul a #11475</li>
+<li>Corregiu les errades ortogràfiques als documents i als comentaris de @co63oc a #11416</li>
+<li>[proves] xfail proves recents de pipeline per a mètodes específics.  de @sayakpaul a #11469</li>
+<li>cache packages_distributions de @vladmandic a #11453</li>
+<li>[docs] Optims de memòria de @stevhliu a #11385</li>
+<li>[docs] Adaptadors de @stevhliu a #11331</li>
+<li>[train_dreambooth_lora_sdxl_advanced] Afegeix LANZOS com a mode d'interpolació predeterminat per canviar la mida de la imatge per @yuanjua a #11471</li>
+<li>[train_dreambooth_lora_flux_advanced] Afegeix LANCZOS com a mode d'interpolació predeterminat per canviar la mida de la imatge per @ysurs a #11472</li>
+<li>habiliteu la difusió semàntica i els casos panoràmics de difusió estable a XPU per @yao-matrix a #11459</li>
+<li>[Característica] Implementeu la codificació/descodificació VAE en mosaic per al model Wan.  de @c8ef a #11414</li>
+<li>[train_text_to_image_sdxl]Afegiu LANCZOS com a mode d'interpolació predeterminat per canviar la mida de la imatge per @ParagEkbote a #11455</li>
+<li>[train_dreambooth_lora_sdxl] Afegeix l'opció --image_interpolation_mode per canviar la mida de la imatge (per defecte a lanczos) per @MinJu-Ha a #11490</li>
+<li>[train_dreambooth_lora_lumina2] Afegeix LANCZOS com a mode d'interpolació predeterminat per canviar la mida de la imatge per @cjfghk5697 a #11491</li>
+<li>[training] feat: habilitar la quantificació per a l'entrenament hidream lora.  de @sayakpaul a #11494</li>
+<li>Estableix LANZOS com a mètode d'interpolació predeterminat per canviar la mida de la imatge.  de @yijun-lee a #11492</li>
+<li>Actualitzeu l'script d'entrenament per a txt a img sdxl amb lora supp amb una nova interpolació.  de @RogerSinghChugh a #11496</li>
+<li>Corregiu l'error ortogràfic de torchao docs per a la quantificació granular fp8 per @a-r-r-o-w a #11473</li>
+<li>Actualitza setup.py per fixar la versió mínima de <code>peft</code> de @sayakpaul a #11502</li>
+<li>Actualitzar la taula de dep.  de @sayakpaul a #11504</li>
+<li>[LoRA] utilitza <code>removeprefix</code> per preservar el seny.  de @sayakpaul a #11493</li>
+<li>Hunyuan Video Framepack de @a-r-r-o-w a #11428</li>
+<li>habiliteu els casos Lora a XPU per @yao-matrix a #11506</li>
+<li>[lora_conversion] Millora el maneig de claus per als components OneTrainer a la utilitat de conversió LORA de @iamwavecut a #11441)</li>
+<li>[docs] actualitzacions menors a bitsandbytes docs.  de @sayakpaul a #11509</li>
+<li>Cosmos de @a-r-r-o-w a #10660</li>
+<li>netejar la <strong>Init</strong> per a la difusió estable de @yiyixuxu a #11500</li>
+<li>arregla audioldm per @sayakpaul (commissió directa a v0.34.0-release)</li>
+<li>Reverteix &quot;fix audioldm&quot; de @sayakpaul (commissió directa a v0.34.0-release)</li>
+<li>[LoRA] fa que @linoytsaban pugui configurar lora alfa i abandonament a #11467</li>
+<li>Afegiu tipus d'atenció creuada per a l'entrenament Sana-Sprint en difusors.  de @scxue a #11514</li>
+<li>Importa condicionalment la torchvision al transformador Cosmos per @a-r-r-o-w a #11524</li>
+<li>[proves] arreglar audioldm2 per als transformadors principals.  de @sayakpaul a #11522</li>
+<li>proesa: configuració de quantificació a nivell de canalització per @sayakpaul a #11130</li>
+<li>[Proves] Activeu proves més generals per a <code>torch.compile()</code> amb l'intercanvi en calent de LoRA per @sayakpaul a #11322</li>
+<li>[LoRA] admet els no difusors hidream loras de @sayakpaul a #11532</li>
+<li>habiliteu 7 casos a XPU per @yao-matrix a #11503</li>
+<li>[LTXPipeline] Actualitza el dtype latents perquè coincideixi amb el dtype VAE de @james-p-xu a #11533</li>
+<li>habiliteu aquests casos d'integració a xpu per @yao-matrix a #11523</li>
+<li>habiliteu print_env a xpu per @yao-matrix a #11507</li>
+<li>Canvieu l'ordre d'inicialització de la capa del transformador Framepack per @a-r-r-o-w a #11535</li>
+<li>[proves] afegeix proves per al model de transformador de framepack.  de @sayakpaul a #11520</li>
+<li>Hunyuan Video Framepack F1 de @a-r-r-o-w al número 11534</li>
+<li>habiliteu diverses proves d'integració de pipelines a XPU per @yao-matrix a #11526</li>
+<li>[test_models_transformer_ltx.py] ajudeu-nos a provar torch.compile() per a models impactants de @cjfghk5697 a #11512</li>
+<li>Afegeix VisualCloze de @lzyhha a #11377</li>
+<li>Arreglar errors ortogràfics a train_diffusion_orpo_sdxl_lora_wds.py de @Meeex2 a #11541</li>
+<li>correcció: elimineu l'opció <code>torch_dtype=&quot;auto&quot;</code> de les cadenes de documents de @johannaSommer a #11513</li>
+<li>[train_dreambooth.py] Arregleu els programadors LR quan num_train_epochs es passa en un env d'entrenament distribuït per @kghamilton89 a #11239</li>
+<li>[LoRA] petit canvi per donar suport a la càrrega de Hunyuan LoRA per FramePack de @linoytsaban a #11546</li>
+<li>Vídeo LTX 0.9.7 de @a-r-r-o-w al número 11516</li>
+<li>[proves] Activa les proves per al transformador HiDream per @sayakpaul a #11478</li>
+<li>Actualitzeu pipeline_flux_img2img.py per afegir les trucades vae_slicing i vae_tiling que falten.  de @Meatfucker a #11545</li>
+<li>Corregiu els avisos de desús a test_ltx_image2video.py de @AChowdhury1211 a #11538</li>
+<li>[proves] Afegeix la prova torch.compile per UNet2DConditionModel de @olccihyeon a #11537</li>
+<li>[Fitxer únic] Compatibilitat GGUF/Fitxer únic per a HiDream per @DN6 a #11550</li>
+<li>[gguf] Refactoritza <strong>torch_function</strong> per evitar càlculs innecessaris per part de @anijain2305 a #11551</li>
+<li>[proves] afegeix proves per combinar l'upcasting per capes i la descàrrega de grup.  de @sayakpaul a #11558</li>
+<li>[docs] Documents de compilació regional de @sayakpaul a #11556</li>
+<li>Millora la protecció de valor de _device_agnostic_dispatch per @yao-matrix a #11553</li>
+<li>Actualització del document per @Player256 a #11531</li>
+<li>Reverteix l'error a l'avís en carregar LoRA des del repo amb diversos pesos per @apolinario a #11568</li>
+<li>Consell [docs] per a la descàrrega de grups + quantificació de @sayakpaul a #11576</li>
+<li>[LoRA] admet les loras LTX-Video no difusores de @linoytsaban a #11572</li>
+<li>[WIP][LoRA] comença a donar suport a kijai wan lora.  de @sayakpaul a #11579</li>
+<li>[Fitxer únic] S'ha solucionat la càrrega del transformador LTX 0.9.7 per @DN6 a #11578</li>
+<li>Utilitzeu HF Papers de @qgallouedec a #11567</li>
+<li>LTX 0.9.7-distilled; millores de documentació per @a-r-r-o-w a #11571</li>
+<li>[LoRA] suport de kijai wan lora per a I2V per @linoytsaban a #11588</li>
+<li>docs: corregeix els enllaços no vàlids de @osrm a #11505</li>
+<li>[docs] Elimina el tutorial de difusió ràpida de @stevhliu a #11583</li>
+<li>RegionalPrompting: hereta de Stable Diffusion de @b-sai al número 11525</li>
+<li>[chore] permet que el dispositiu de cadena es passi a randn_tensor.  de @sayakpaul a #11559</li>
+<li>Escriviu la correcció d'anotacions per @DN6 a #11597</li>
+<li>[LoRA] correcció menor per a <code>load_lora_weights()</code> per a Flux i una prova de @sayakpaul a #11595</li>
+<li>Actualitza el document d'Intel Gaudi per @regisss a #11479</li>
+<li>habiliteu els casos de prova de pipeline a xpu per @yao-matrix a #11527</li>
+<li>[Funció] AutoModel pot carregar components mitjançant model_index.json de @ishan-modi a #11401</li>
+<li>[docs] Quantització a nivell de pipeline per @stevhliu a #11604</li>
+<li>Corregiu l'error quan el fitxer <code>variant</code> i <code>safetensor</code> no coincideix amb @kaixuanliu a #11587</li>
+<li>[proves] Canvis al <code>torch.compile()</code> CI i proves de @sayakpaul a #11508</li>
+<li>Corregiu la descàrrega de variants mixtes per @DN6 a #11611</li>
+<li>solucioneu el problema de seguretat a la compilació docker ci de @sayakpaul a #11614</li>
+<li>Feu que la descàrrega del grup sigui compatible amb torch.compile() de @sayakpaul a #11605</li>
+<li>[training docs] actualització smol als fitxers README per @linoytsaban a #11616</li>
+<li>Afegint NPU per obtenir la funció del dispositiu per @leisuzz a #11617</li>
+<li>[LoRA] millora les proves de fusió LoRA de @sayakpaul a #11274</li>
+<li>[Sana Sprint] afegeix un pipeline d'imatge a imatge per @linoytsaban a #11602</li>
+<li>[CI] arregla el nom del fitxer per mostrar errors a lora ci.  de @sayakpaul a #11600</li>
+<li>[docs] PyTorch 2.0 de @stevhliu a #11618</li>
+<li>[textual_inversion_sdxl.py] corregir el recompte de passos del programador lr per @yuanjua a #11557</li>
+<li>Corregiu el sagnat incorrecte per a exemples d'script de controlnet de @Justin900429 a #11632</li>
+<li>eliminant la declaració else innecessària de @YanivDorGalron a #11624</li>
+<li>habiliteu group_offloading i PipelineDeviceAndDtypeStabilityTests a XPU, tot aprovat per @yao-matrix a #11620</li>
+<li>Error: Imatge fixada 2 Exemple d'imatge de @vltmedia a #11619</li>
+<li>Correcció d'errors ortogràfics a pipeline_flux.py per @YanivDorGalron a #11623</li>
+<li>Corregiu les errades d'ortografia a les cadenes i els comentaris de @co63oc a #11476</li>
+<li>[docs] actualitza l'enllaç del document de torchao per @sayakpaul a #11634</li>
+<li>Utilitzeu freqüències de RoPE float32 a Wan amb backends MPS de @hvaara a #11643</li>
+<li>[chore] diversos canvis a les proves de bnb per a la coherència.  de @sayakpaul a #11355</li>
+<li>Tasca [proves]: canviar el nom de les proves a nivell de model Lora.  de @sayakpaul a #11481</li>
+<li>[docs] Mètodes de memòria cau de @stevhliu a #11625</li>
+<li>[docs] Model de targetes de @stevhliu a #11112</li>
+<li>[CI] Algunes millores als resums d'informes nocturns de @DN6 a #11166</li>
+<li>[chore] porta PipelineQuantizationConfig a la part superior de la cadena d'importació.  de @sayakpaul a #11656</li>
+<li>[exemples] control de flux: utilitzeu num_training_steps_for_scheduler de @Markus-Pobitzer a #11662</li>
+<li>Utilitzeu el determinista per obtenir un resultat estable per @jiqing-feng a #11663</li>
+<li>[proves] afegeix una prova per a torch.compile + descàrrega de grup per @sayakpaul a #11670</li>
+<li>Wan VACE de @a-r-r-o-w a #11582</li>
+<li>S'ha corregit axes_dims_rope init (huggingface#11641) per @sofinvalery a #11678</li>
+<li>[proves] Corregiu com @sayakpaul utilitza les classes mixin del compilador a #11680</li>
+<li>Introduïu DeprecatedPipelineMixin per simplificar el procés d'abandonament de la canalització per @DN6 a #11596</li>
+<li>Afegeix la classe comunitària StableDiffusionXL_T5Pipeline de @ppbrown a #11626</li>
+<li>Actualitza pipeline_flux_inpaint.py per arreglar padding_mask_crop retornant només l'àrea pintada per @Meatfucker a #11658</li>
+<li>Permet que els noms de repositori de codi remot continguin &quot;.&quot;  per @akasharidas a #11652</li>
+<li>[LoRA] admet Flux Control LoRA amb bnb 8bit.  de @sayakpaul a #11655</li>
+<li>[<code>Wan</code>] Arregla el mode de mostreig VAE a <code>WanVideoToVideoPipeline</code> de @tolgacangoz al número 11639</li>
+<li>habiliteu els casos de prova de torchao a XPU i canvieu als APIs independents del dispositiu per als casos de prova de @yao-matrix a #11654</li>
+<li>[proves] proves de compilació + quantificació (bnb) per @sayakpaul a #11672</li>
+<li>[proves] aclariments a nivell de model <code>device_map</code> de @sayakpaul a #11681</li>
+<li>Millora les cadenes de documents Wan per @a-r-r-o-w a #11689</li>
+<li>Estableix _torch_version a N/A si la torxa està desactivada.  de @rasmi a #11645</li>
+<li>Eviteu la sincronització DtoH des de l'accés a l'element diferent de zero () al planificador per @jbschlosser a #11696</li>
+<li>Apliqueu la navalla d'Occam al càlcul d'inserció de posicions de @tolgacangoz a #11562</li>
+<li>[docs] afegeix bits de compilació als documents bitsandbytes.  de @sayakpaul a #11693</li>
+<li>Canvia el testimoni per un bot d'estil.  de @sayakpaul a #11701</li>
+<li>[docs] esmenta els avantatges de fp8 en el maquinari compatible.  de @sayakpaul a #11699</li>
+<li>Admet Wan AccVideo lora de @a-r-r-o-w a #11704</li>
+<li>[LoRA] analitza les metadades de LoRA i desa les metadades de @sayakpaul a #11324</li>
+<li>Cosmos Predict2 de @a-r-r-o-w a #11695</li>
+<li>Chroma Pipeline de @Ednaordinary a #11698</li>
+<li>[LoRA] arregla el carregador de flux Lora quan return_metadata és cert per als no difusors de @sayakpaul a #11716</li>
+<li>[formació] mostra com s'han d'incorporar les metadades als scripts d'entrenament.  de @sayakpaul a #11707</li>
+<li>Corregiu el comentari enganyós de @carlthome a #11722</li>
+<li>Afegiu la documentació del marc d'optimització de Pruna de @davidberenstein1957 al número 11688</li>
+<li>Admet més Wan loras (VACE) de @a-r-r-o-w a #11726</li>
+<li>[Formació LoRA] actualitza l'ús de metadades per a lora alpha + README per @linoytsaban a #11723</li>
+<li>⚡️ Accelera el mètode <code>AutoencoderKLWan.clear_cache</code> un 886% de @misrasaurabh1 a #11665</li>
+<li>[entrenament] afegeix suport ds a lora hidream per @leisuzz a #11737</li>
+<li>[proves] proves de device_map per a tots els models.  de @sayakpaul a #11708</li>
+<li>[chore] canvi a la llicència de 2025 per quedar-se per @sayakpaul a #11741</li>
+<li>Seguiment de Chroma per @DN6 a #11725</li>
+<li>[Quantitzadors] afegeix la propietat <code>is_compileable</code> als quantitzadors.  de @sayakpaul a #11736</li>
+<li>Actualitza més llicències fins al 2025 per @a-r-r-o-w a #11746</li>
+<li>Afegeix la llicència d'HiDream que falta per @a-r-r-o-w al número 11747</li>
+<li>Bump urllib3 de 2.2.3 a 2.5.0 a /examples/server per @dependabot[bot] a #11748</li>
+<li>[LoRA] refactor de càrrega de lora a nivell de model per @sayakpaul a #11719</li>
+<li>[CI] Arregleu les proves WAN VACE per @DN6 a #11757</li>
+<li>[CI] Corregiu les proves SANA per @DN6 a #11756</li>
+<li>Arregla el mòdul de prova de pipelines d'HiDream per @DN6 a #11754</li>
+<li>fer que la descàrrega del grup funcioni amb transferències de disc/nvme per @sayakpaul a #11682</li>
+<li>Actualitza Chroma Docs per @DN6 a #11753</li>
+<li>Corregiu el comportament de manipulació de components no vàlids a <code>PipelineQuantizationConfig</code> per @sayakpaul a #11750</li>
+<li>Corregiu la prova de descàrrega de la CPU que fallava per a LTX Latent Upscale per @DN6 a #11755</li>
+<li>[docs] Quantització + torch.compile + descàrrega de @stevhliu a #11703</li>
+<li>[docs] device_map de @stevhliu a #11711</li>
+<li>[docs] Programació d'escala LoRA per @stevhliu a #11727</li>
+<li>Corregiu les dimensionalitats als comentaris de les funcions <code>apply_rotary_emb</code> de @tolgacangoz a #11717</li>
+<li>habiliteu les proves deterministes de bnb de 4 bits per @jiqing-feng a #11738</li>
+<li>habiliteu la descàrrega de la CPU de nous canalitzacions a XPU i utilitzeu el dispositiu agnòstic buit per fer que les canalitzacions funcionin a XPU per @yao-matrix a #11671</li>
+<li>[proves] saltar correctament les proves en lloc de <code>return</code> de @sayakpaul a #11771</li>
+<li>[CI] Omet les proves ONNX Upscale per @DN6 a #11774</li>
+<li>[Wan] Arregla el farciment de la màscara a la canalització Wan VACE.  de @bennyguo a #11778</li>
+<li>Afegiu --lora_alpha i gestió de metadades a train_dreambooth_lora_sana.py per @imbr92 a #11744</li>
+<li>[docs] neteja menor a la lora docs.  de @sayakpaul a #11770</li>
+<li>[lora] només elimina els ganxos que afegim de nou per @yiyixuxu a #11768</li>
+<li>[proves] Arregleu les proves del dispositiu HunyuanVideo Framepack per @a-r-r-o-w a #11789</li>
+<li>[chore] augmenta tan aviat com sigui possible en la descàrrega del grup per @sayakpaul a #11792</li>
+<li>[proves] Arreglar la descàrrega de grup i la interacció de prova d'emissió per capes per @a-r-r-o-w a #11796</li>
+<li>guarda el processador omnigen.  de @sayakpaul a #11799</li>
+<li>Publicació: v0.34.0 de @sayakpaul (commissió directa a v0.34.0-release)</li>
+</ul>
+<h2>Contribucions significatives de la comunitat</h2>
+<p>Els col·laboradors següents han fet canvis significatius a la biblioteca durant la darrera versió:</p>
+<ul>
+<li>@yao-matrix
+<ul>
+<li>Corregiu l'error test_vanilla_funetuning a XPU i A100 (#11263)</li>
+<li>fer que test_stable_diffusion_inpaint_fp16 passi a XPU (#11264)</li>
+<li>fer passar test_dict_tuple_outputs_equivalent a XPU (#11265)</li>
+<li>fer que test_instant_style_multiple_masks passi a XPU (#11266)</li>
+<li>fer que KandinskyV22PipelineInpaintCombinedFastTests::test_float16_inference passi a XPU (#11308)</li>
+<li>fer que test_stable_diffusion_karras_sigmas passi a XPU (#11310)</li>
+<li>Corregiu els casos d'error relacionats amb la descàrrega de la CPU a XPU (#11288)</li>
+<li>activa 2 casos de prova a XPU (#11332)</li>
+<li>activa els casos group_offload i els casos quanto a XPU (#11405)</li>
+<li>activa els casos de test_layerwise_casting_memory a XPU (#11406)</li>
+<li>habiliteu 28 casos de prova GGUF a XPU (#11404)</li>
+</ul>
+</li>
+<li>activa els casos marigold_intrinsics a XPU (#11445)
+<ul>
+<li>habilitar casos de prova de coherència a XPU, tots superats (#11446)</li>
+<li>activa els casos de prova de l'unidifusor a xpu (#11444)</li>
+<li>fer que els casos de prova de difusió segura passin a XPU i A100 (#11458)</li>
+<li>Fer codificadors automàtics. controlnet_flux i wan_transformer3d_single_file passen a xpu (#11461)</li>
+<li>habiliteu la difusió semàntica i els casos panoràmics de difusió estable a XPU (#11459)</li>
+<li>activa els casos Lora a XPU (#11506)</li>
+<li>activa 7 casos a XPU (#11503)</li>
+<li>habiliteu els casos d'integració a xpu (#11523)</li>
+<li>activa print_env a xpu (#11507)</li>
+<li>habiliteu diverses proves d'integració de pipelines a XPU (#11526)</li>
+<li>Millora la protecció de valor de _device_agnostic_dispatch (#11553)</li>
+<li>habilitar casos de prova de pipeline a xpu (#11527)</li>
+<li>habilitar group_offloading i PipelineDeviceAndDtypeStabilityTests a XPU, tot aprovat (#11620)</li>
+<li>habiliteu els casos de prova de torchao a XPU i canvieu als APIs independents del dispositiu per als casos de prova (#11654)</li>
+<li>habiliteu la descàrrega de la CPU de canalitzacions noves a XPU i utilitzeu el dispositiu agnòstic buit per fer que les canalitzacions funcionin a XPU (#11671)</li>
+</ul>
+</li>
+<li>@hlky
+<ul>
+<li>Arregla el fitxer únic LTX 0.9.5 (#11271)</li>
+<li>Imatge HiDream (#11231)</li>
+<li>Utilitzeu float32 a mps o npu a la corda de transformer_hidream_image (#11316)</li>
+<li>Arreglar vae.Decoder prev_output_channel (#11280)</li>
+</ul>
+</li>
+<li>@quickjkee
+<ul>
+<li>planificador de lcm que coincideix amb el flux (#11170)</li>
+</ul>
+</li>
+<li>@ishan-modi
+<ul>
+<li>[ControlNet] Afegeix controlnet per a SanaTransformer (#11040)</li>
+<li>[ERROR] S'ha corregit l'ordre alfabètic de _toctree.yml (#11277)</li>
+<li>Correccions [BUG] al pipeline de kadinsky (#11080)</li>
+<li>[Refactor] Millora menor per a les utilitats d'importació (#11161)</li>
+<li>[Característica] S'ha afegit el suport de Xlab Controlnet (#11249)</li>
+<li>[ERROR] S'ha corregit la cadena de documents WAN (#11226)</li>
+<li>[Funció] AutoModel pot carregar components mitjançant model_index.json (#11401)</li>
+</ul>
+</li>
+<li>@linoytsaban
+<ul>
+<li>Exemple de codi [HiDream] (#11317)</li>
+<li>[Flux LoRAs] corregeix l'error del programador lr en escenaris distribuïts (#11242)</li>
+<li>[LoRA] afegeix suport LoRA a HiDream i script d'ajustament (#11281)</li>
+<li>Optimitzacions [HiDream LoRA] + petites actualitzacions (#11381)</li>
+<li>[Hi-Dream LoRA] correcció d'error en validació (#11439)</li>
+<li>[LoRA] fa que Lora alfa i abandonament es puguin configurar (#11467)</li>
+<li>[LoRA] petit canvi per admetre la càrrega de Hunyuan LoRA per FramePack (#11546)</li>
+<li>[LoRA] admet loras LTX-Video no difusores (#11572)</li>
+<li>[LoRA] suport de kijai wan lora per a I2V (#11588)</li>
+<li>[training docs] actualització smol als fitxers README (#11616)</li>
+<li>[Sana Sprint] afegeix un canal d'imatge a imatge (núm. 11602)</li>
+<li>[Formació LoRA] actualitza l'ús de metadades per a Lora alpha + README (#11723)</li>
+</ul>
+</li>
+<li>@hameerabbasi
+<ul>
+<li>[LoRA] Afegeix suport LoRA a AuraFlow (#10216)</li>
+</ul>
+</li>
+<li>@DN6
+<ul>
+<li>Arregla Hunyuan I2V per a <code>transformers&gt;4.47.1</code> (#11293)</li>
+<li>Correcció de proves ràpides de Hunyuan I2V (#11341)</li>
+<li>[Fitxer únic] Compatibilitat GGUF/Fitxer únic per a HiDream (#11550)</li>
+<li>[Fitxer únic] Corregiu la càrrega per al transformador LTX 0.9.7 (#11578)</li>
+<li>Correcció d'anotacions de tipus (#11597)</li>
+<li>Corregiu la descàrrega de variants mixtes (#11611)</li>
+<li>[CI] Algunes millores als resums d'informes nocturns (#11166)</li>
+<li>Introduïu DeprecatedPipelineMixin per simplificar el procés de depreciació de la canalització (#11596)</li>
+<li>Seguiment de Chroma (#11725)</li>
+<li>[CI] Corregiu les proves de WAN VACE (#11757)</li>
+<li>[CI] Corregiu les proves SANA (#11756)</li>
+<li>Arregla el mòdul de prova de la canalització d'HiDream (#11754)</li>
+<li>Actualitza Chroma Docs (#11753)</li>
+<li>Corregiu la prova de descàrrega de la CPU fallida per a l'escalada latent LTX (#11755)</li>
+<li>[CI] Omet les proves ONNX Upscale (#11774)</li>
+</ul>
+</li>
+<li>@yiyixuxu</li>
+<li>Seguiment [Hi Dream] (#11296)
+<ul>
+<li>suport Wan-FLF2V (#11353)</li>
+<li>actualització de la sortida per al transformador Hidream (#11366)</li>
+<li>Script de conversió d'actualització [Wan2.1-FLF2V] (#11365)</li>
+<li>[HiDream] mou l'abandonament a 0.35.0 (#11384)</li>
+<li>netejar <strong>Init</strong> per a una difusió_estable (#11500)</li>
+<li>[lora] només elimina els ganxos que tornem a afegir (#11768)</li>
+</ul>
+</li>
+<li>@Teriks
+<ul>
+<li>Conductes addicionals de Kolors, contribució de la comunitat (#11372)</li>
+</ul>
+</li>
+<li>@co63oc
+<ul>
+<li>Corregiu errors ortogràfics a les cadenes i als comentaris (#11407)</li>
+<li>Corregir errors ortogràfics en documents i comentaris (#11416)</li>
+<li>Corregiu errors ortogràfics a les cadenes i als comentaris (#11476)</li>
+</ul>
+</li>
+<li>@xduzhangjiayu
+<ul>
+<li>Afegeix StableDiffusion3InstructPix2PixPipeline (#11378)</li>
+</ul>
+</li>
+<li>@scxue
+<ul>
+<li>Afegiu tipus d'atenció creuada per a l'entrenament Sana-Sprint en difusors. (#11514)</li>
+</ul>
+</li>
+<li>@lzyhha
+<ul>
+<li>Afegeix VisualCloze (#11377)</li>
+</ul>
+</li>
+<li>@b-sai
+<ul>
+<li>Avís regional: hereta de la difusió estable (#11525)</li>
+</ul>
+</li>
+<li>@Ednaordinary
+<ul>
+<li>Chroma Pipeline (#11698)</li>
+</ul>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/huggingface/diffusers">huggingface/difusors</a> · <code>v0.34.0</code> · 2025-06-24 · <a href="https://github.com/huggingface/diffusers/releases/tag/v0.34.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/diffusers/0.35.0"> <span class="k">← A continuació</span> <span class="t">v0.35.0</span> </a> <a href="/releases/diffusers/0.33.0"> <span class="k">Anterior →</span> <span class="t">v0.33.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/diffusers/releases/tag/v0.34.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span>huggingface/diffusers</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Destacats</a><a href="#" class>📹 Nous canals de generació de vídeos</a><a href="#" class="lv3">Wan VACE</a><a href="#" class="lv3">Cosmos Predict2 Video2World</a><a href="#" class="lv3">LTX 0.9.7 i destil·lat</a><a href="#" class="lv3">Hunyuan Video Framepack i F1</a><a href="#" class="lv3">FusionX</a><a href="#" class="lv3">AccVideo i CausVid (només LoRA)</a><a href="#" class>🌠 Nous canals de generació d&#39;imatges</a><a href="#" class="lv3">Cosmos Predict2 Text2Image</a><a href="#" class="lv3">Croma</a><a href="#" class="lv3">VisualCloze</a><a href="#" class>Millor suport torch.compile</a><a href="#" class>PipelineQuantizationConfig</a><a href="#" class>Descàrrega de grup amb disc</a><a href="#" class>Anàlisi de metadades LoRA</a><a href="#" class>Nous guions d&#39;entrenament</a><a href="#" class>Actualitzacions de materials educatius sobre quantificació</a><a href="#" class>Tots els compromisos</a><a href="#" class>Contribucions significatives de la comunitat</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/diffusers/0.43.0"> <span class="v">v0.43.0</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/diffusers/0.42.1"> <span class="v">v0.42.1</span> <span class="d">26-10-27</span> </a> </li><li> <a href="/releases/diffusers/0.42.0"> <span class="v">v0.42.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/diffusers/0.41.0"> <span class="v">v0.41.0</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/diffusers/0.40.0"> <span class="v">v0.40.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/diffusers/0.39.0"> <span class="v">v0.39.0</span> <span class="d">26-07-03</span> </a> </li><li> <a href="/releases/diffusers/0.38.0"> <span class="v">v0.38.0</span> <span class="d">26-05-01</span> </a> </li><li> <a href="/releases/diffusers/0.37.1"> <span class="v">v0.37.1</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/ca/releases/diffusers" class="mono rail-all"> Veure-ho tot 16 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

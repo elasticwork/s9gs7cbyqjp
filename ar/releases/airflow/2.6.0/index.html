@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>airflow 2.6.0 — STAGS NextStack</title><meta name="description" content="Default setting handles case where impersonation is needed and both users (airflow and the impersonated user) have the same group set as main group."><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/airflow/2.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="airflow 2.6.0 — STAGS NextStack"><meta property="og:description" content="Default setting handles case where impersonation is needed and both users (airflow and the impersonated user) have the same group set as main group."><meta property="og:url" content="https://www.stags.cn/ar/releases/airflow/2.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/airflow/2.6.0/#article","headline":"airflow 2.6.0 release notes","datePublished":"2023-04-30","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/airflow"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/airflow/2.6.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/airflow/2.6.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/airflow/2.6.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/airflow/2.6.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/airflow/2.6.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/airflow/2.6.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/airflow/2.6.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/airflow/2.6.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/airflow/2.6.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/airflow/2.6.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/airflow/2.6.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/airflow/2.6.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/airflow/2.6.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/airflow/2.6.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/airflow/2.6.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/airflow/2.6.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/airflow/2.6.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/airflow/2.6.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/airflow/2.6.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/airflow/2.6.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/airflow/2.6.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/airflow/2.6.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/airflow/2.6.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/airflow/2.6.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/airflow/2.6.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/airflow/2.6.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/airflow/2.6.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/airflow/2.6.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/airflow/2.6.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/airflow/2.6.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/airflow/2.6.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/airflow/2.6.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/airflow/2.6.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/airflow/2.6.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/airflow">airflow</a> </nav> <h1 class="detail-title"> <span class="p">airflow</span> 2.6.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>2484 كلمات · 12 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٣٠ أبريل ٢٠٢٣</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/airflow" target="_blank" rel="noopener"> <span class="k">مصدر</span>apache/airflow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/airflow/2.6.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/airflow/2.6.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>تدفق الهواء 2.6.0</h1>
+<h2>أبرز</h2>
+<ul>
+<li><strong>فاصل: تنظيف المشغل المخصص</strong> — أصبح <code>BaseTrigger.cleanup()</code> الآن غير متزامن. يجب أن تنتقل المشغلات المخصصة التي تتجاوزها إلى <code>async def cleanup()</code> وتنتظر العمل غير المتزامن؛ تم تشغيل التنظيف المتزامن مسبقًا في حلقة حدث Triggerer وقد يؤدي إلى تأخير المشغلات الأخرى (#30152).</li>
+<li><strong>الترحيل: مهلة المهام الموضوعة في قائمة الانتظار</strong> — استخدم <code>[scheduler] task_queued_timeout</code> للمضي قدمًا. تم إهمال <code>[kubernetes] worker_pods_pending_timeout</code> و<code>[celery] stalled_task_timeout</code> و<code>[celery] task_adoption_timeout</code> وتم دمجهما فيه. بينما تبقى الإعدادات القديمة، فإن أطول مهلة هي التي تفوز — على سبيل المثال، 1200 ثانية تتجاوز 600 — لذلك قم بتعيين القيمة الجديدة والتحقق منها أثناء الترحيل (#30375).</li>
+<li><strong>موثوقية المجدول وأمان السجل</strong> — لم تعد عمليات رد اتصال SLA تغمر قائمة انتظار معالج DAG، مما يقلل من استخدام وحدة المعالجة المركزية ويسمح باكتشاف تغييرات ملف DAG؛ تمت إضافة مقاييس قائمة الانتظار. تمت إزالة المقياس غير الوظيفي <code>scheduler.tasks.running</code>. أصبحت أدلة وملفات <code>FileTaskHandler</code> افتراضية للمالك + المجموعة القابلة للكتابة بدلاً من الملفات الأخرى القابلة للكتابة؛ قم بتكوين <code>file_task_handler_new_folder_permissions</code> و<code>file_task_handler_new_file_permissions</code> إذا كانت السجلات القابلة للكتابة العالمية مطلوبة (#30076، #30374، #29506).</li>
+<li><strong>عمليات الترحيل والإهمال الأخرى</strong> — تتطلب الآن وحدات ماكرو Hive <code>hive.max_partition</code> و<code>hive.closest_ds_partition</code> موفر Hive &gt; 5.1.0. تم إهمال <code>BashOperator.skip_exit_code</code> لصالح <code>skip_on_exit_code</code> متعدد الأكواد، والمتوفر أيضًا على <code>ExternalPythonOperator</code>. تم إهمال نقطة النهاية <code>/configuration?raw=true</code> غير الموثقة؛ استخدم REST API <code>/config</code> بدلاً من ذلك (#28538، #30692، #30738، #28892).</li>
+<li><strong>إمكانات جديدة ونصائح للترقية</strong> — مكاسب تعيين المهام الديناميكية <code>max_active_tis_per_dagrun</code>، والجداول المستمرة تكسب <code>ContinuousTimetable</code> و<code>@continuous</code>، ويصبح <code>TriggerDagRunOperator</code> مؤجلاً. قم بالترقية إذا كنت بحاجة إلى هذه الإمكانات، أو تجربة جوع معالجة SLA/DAG، أو تريد أذونات سجل أكثر صرامة؛ يمكن تخطي عمليات النشر المستقرة التي لم تتأثر بهذه التغييرات.</li>
+</ul>
+<h2>تغييرات هامة</h2>
+<h3>تم تغيير الأذونات الافتراضية لأدلة وملفات سجل معالج المهام إلى &quot;مالك + مجموعة&quot; قابلة للكتابة (#29506).</h3>
+<p>يعالج الإعداد الافتراضي الحالة التي تتطلب انتحال الهوية وكلا المستخدمين (تدفق الهواء والمستخدم المنتحل)
+لديك نفس المجموعة المحددة كالمجموعة الرئيسية. في السابق، كان الإعداد الافتراضي أيضًا قابلاً للكتابة ويمكن للمستخدم الاختيار
+لاستخدام الإعداد القابل للكتابة للآخرين إذا رغبوا في ذلك من خلال تكوين &quot;<code>file_task_handler_new_folder_permissions</code>&quot;.
+وقسم &quot;<code>file_task_handler_new_file_permissions`` in ``logging</code>&quot;.</p>
+<h3>لم تعد عمليات رد اتصال SLA تضيف ملفات إلى قائمة انتظار مدير المعالج dag (#30076)</h3>
+<p>يؤدي هذا إلى إيقاف عمليات الاسترجاعات لاتفاقية مستوى الخدمة (SLA) من إبقاء مدير معالج dag مشغولاً بشكل دائم. وهذا يعني انخفاض وحدة المعالجة المركزية،
+ويصلح المشكلات التي تمنع اتفاقيات مستوى الخدمة النظام من رؤية التغييرات على ملفات dag الموجودة. تمت إضافة مقاييس إضافية للمساعدة في تتبع حالة قائمة الانتظار.</p>
+<h3>تم الآن تعريف طريقة <code>cleanup()</code> في BaseTrigger على أنها نمط غير متزامن (يتبع غير المتزامن/الانتظار) (#30152).</h3>
+<p>من المحتمل أن يكون هذا تغييرًا جذريًا لأي تطبيقات تشغيل مخصصة تتجاوز <code>cleanup()</code>
+الطريقة وتستخدم تعليمات برمجية متزامنة، ولكن استخدام العمليات المتزامنة في التنظيف كان خاطئًا من الناحية الفنية،
+لأنه تم تنفيذ الطريقة في الحلقة الرئيسية للمشغل وكانت تؤدي إلى تأخيرات غير ضرورية
+التأثير على المحفزات الأخرى. من غير المرجح أن يؤثر هذا التغيير على أي تطبيقات تشغيل موجودة.</p>
+<h3>المقياس <code>scheduler.tasks.running</code> لم يعد موجودا (#30374)</h3>
+<p>لم يعمل المقياس أبدًا وكانت قيمته دائمًا 0. وجود دقة
+تعد قيمة هذا المقياس معقدة، لذا فقد تقرر أن إزالة هذا المقياس ستؤدي إلى تفاقم المشكلة
+أكثر منطقية من تثبيته مع عدم اليقين في صحة قيمته.</p>
+<h3>توحيد التعامل مع المهام العالقة في قائمة الانتظار ضمن التكوين الجديد <code>task_queued_timeout</code> (#30375)</h3>
+<p>تم دمج منطق التعامل مع المهام العالقة في حالة قائمة الانتظار، وتم دمج كافة التكوينات
+المسؤول عن انتهاء مهلة المهام المعلقة في قائمة الانتظار، تم إهمالها ودمجها في
+&quot;<code>[scheduler] task_queued_timeout</code>&quot;. التكوينات التي تم إهمالها هي
+&quot;<code>[kubernetes] worker_pods_pending_timeout``, ``[celery] stalled_task_timeout</code>&quot;، و
+&quot;<code>[celery] task_adoption_timeout</code>&quot;. إذا تم تعيين أي من هذه التكوينات، فستكون أطول مهلة
+محترم. على سبيل المثال، إذا كان <code>[celery] stalled_task_timeout</code> is 1200, and <code>[scheduler] task_queued_timeout`' هو 600، سيضبط تدفق الهواء </code>[scheduler] task_queued_timeout`` على 1200.</p>
+<h2>تغييرات التحسين</h2>
+<h3>عرض التكوينات قيد التشغيل فقط في عرض التكوينات (#28892)</h3>
+<p>تعرض طريقة عرض التكوينات الآن التكوين الجاري تشغيله فقط. سابقا، التكوين الافتراضي
+تم عرضه في الأعلى ولكن لم يكن من الواضح ما إذا كان هذا التكوين الافتراضي قد تم تجاوزه أم لا.
+وبعد ذلك، تم إهمال نقطة النهاية غير الموثقة <code>/configuration?raw=true</code> وستتم إزالتها في
+تدفق الهواء 3.0. تقوم استجابة HTTP الآن بإرجاع نقطة نهاية إضافية <code>Deprecation</code> header. The <code>/config</code> على
+REST API هي الطريقة القياسية لجلب تكوين Airflow برمجيًا.</p>
+<h3>قائمة الحالات التي تم تخطيها بشكل صريح لـ ExternalTaskSensor (#29933)</h3>
+<p>يحتوي ExternalTaskSensor الآن على قائمة &quot;<code>skipped_states</code>&quot; واضحة</p>
+<h2>تغييرات متنوعة</h2>
+<h3>التعامل مع خطأ تجاوز السعة عند التراجع الأسي في next_run_calculation (#28172)</h3>
+<p>يتم تعيين الحد الأقصى لتأخير مهمة إعادة المحاولة على 24 ساعة (86400 ثانية) بشكل افتراضي. يمكنك تغييره عالميًا عبر &quot;<code>core.max_task_retry_delay</code>&quot;.
+المعلمة.</p>
+<h3>نقل وحدات ماكرو الخلية إلى الموفر (#28538)</h3>
+<p>وحدات ماكرو الخلية ('<code>hive.max_partition``, ``hive.closest_ds_partition</code>') متاحة فقط عندما يكون موفر الخلية
+مثبتة. الرجاء تثبيت Hive Provider &gt; 5.1.0 عند استخدام وحدات الماكرو هذه.</p>
+<h2>ميزات جديدة</h2>
+<ul>
+<li>تخطي مهمة PythonVirtualenvOperator عندما تقوم بإرجاع رمز الخروج المقدم (#30690)</li>
+<li>إعادة تسمية Skip_exit_code إلى Skip_on_exit_code والسماح بتوفير رموز متعددة (#30692)</li>
+<li>أضف Skip_on_exit_code أيضًا إلى ExternalPythonOperator (#30738)</li>
+<li>إضافة <code>max_active_tis_per_dagrun</code> لتعيين المهام الديناميكية (#29094)</li>
+<li>إضافة مُسلسل لإطار بيانات الباندا (#30390)</li>
+<li>مؤجل <code>TriggerDagRunOperator</code> (#30292)</li>
+<li>إضافة أمر للحصول على تفاصيل DAG عبر CLI (#30432)</li>
+<li>إضافة جدول زمني مستمر ودعم @Continiousschedul_interval (#29909)</li>
+<li>السماح بقواعد مخصصة للتحقق مما إذا كان الملف يحتوي على dag (#30104)</li>
+<li>أضف ملف Airflow conf جديد لتحديد شهادة SSL ca لـ Kubernetes client (#30048)</li>
+<li>مستشعر باش لديه رمز إعادة المحاولة الصريح (#30080)</li>
+<li>إضافة مهمة التصفية لأعلى/لأسفل لعرض الشبكة (#29885)</li>
+<li>إضافة اختبار الاتصال عبر Airflow CLI (#29892)</li>
+<li>دعم حذف ملفات السجل المحلي عند استخدام التسجيل عن بعد (#29772)</li>
+<li><code>Blocklist</code> لتعطيل علامات القياس أو أسماء المقاييس المحددة (#29881)</li>
+<li>إضافة رسم بياني جديد داخل عرض الشبكة (#29413)</li>
+<li>إضافة تكوين قاعدة البيانات <code>check_migrations</code> (#29714)</li>
+<li>إضافة وسيطة تنسيق الإخراج لـ <code>cli.dags.trigger</code> (#29224)</li>
+<li>جعل json و yaml متاحين في القوالب (#28930)</li>
+<li>تمكين أسماء المقاييس ذات العلامات لأحداث نشر مقاييس Statsd الحالية | دعم influxdb-statsd (#29093)</li>
+<li>أضف arg --yes إلى الأمر &quot;<code>db export-archived</code>&quot;. (#29485)</li>
+<li>جعل وظائف السياسة قابلة للتوصيل (#28558)</li>
+<li>إضافة أمر <code>airflow db drop-archived</code> (#29309)</li>
+<li>تمكين تسجيل المشغل الفردي (#27758)</li>
+<li>تنفيذ خيارات تصفية جديدة في عرض الرسم البياني (#29226)</li>
+<li>إضافة مشغلات للمهمة الخارجية (#29313)</li>
+<li>إضافة أمر لتصدير السجلات المحذوفة إلى ملفات CSV (#29058)</li>
+<li>إضافة <code>FileTrigger</code> (#29265)</li>
+<li>إصدار مقاييس DataDog statsd مع علامات البيانات الوصفية (#28961)</li>
+<li>إضافة بعض المقاييس الإحصائية لمجموعة البيانات (#28907)</li>
+<li>إضافة خيار الكتابة فوق إلى الأمر <code>connections import</code> CLI (#28738)</li>
+<li>إضافة مفهوم &quot;المخطر&quot; للأغراض العامة إلى DAGs (#28569)</li>
+<li>أضف conf جديد للانتظار Past_deps قبل تخطي المهمة (#27710)</li>
+<li>إضافة Flink على مشغل K8s (#28512)</li>
+<li>السماح للمستخدمين بتعطيل SwaggerUI عبر التكوين (#28354)</li>
+<li>إظهار مجموعات المهام المعينة في الرسم البياني (#28392)</li>
+<li>قم بتسجيل FileTaskHandler للعمل مع وضع multi_namespace_mode الخاص بـ KubernetesExecutor (#28436)</li>
+<li>إضافة تكوين جديد لتكييف الأسرار المقنعة لتسهيل منع تسرب الأسرار في السجلات (#28239)</li>
+<li>قم بإدراج قسم التكوين المحدد وقيمه باستخدام cli (#28334)</li>
+<li>يمكن لـ KubernetesExecutor multi_namespace_mode استخدام قائمة مساحة الاسم لتجنب طلب دور المجموعة (#28047)</li>
+<li>الحفظ التلقائي والسماح باستعادة إعدادات تشغيل DAG الأخيرة (#27805)</li>
+<li>تمت إضافة استثناء_ميكروثانية إلى cli (#27640)</li>
+</ul>
+<h2>التحسينات</h2>
+<ul>
+<li>إعادة تسمية معظم استخدامات pod_id إلى pod_name في KubernetesExecutor (#29147)</li>
+<li>تحديث رسالة الخطأ الخاصة بالاستخدام غير الصالح لأجهزة استشعار الوخز فقط (#30821)</li>
+<li>تحديث مستوى السجل في حالة حافة القسم الحرج للمجدول (#30694)</li>
+<li>AIP-51 إزالة قارنة المنفذ من تدفق الهواء الأساسي (<code>AIP-51 &lt;https://github.com/apache/airflow/pulls?q=is%3Apr+is%3Amerged+label%3AAIP-51+milestone%3A%22Airflow+2.6.0%22&gt;</code>_)</li>
+<li>إضافة معالجة أكواد الخروج المتعددة في منطق التخطي لـ BashOperator (#30739)</li>
+<li>تطبيق محدث لدعم تكوين طريقة تجزئة التخزين المؤقت لـ FIPS v2 (#30675)</li>
+<li>تحميل واردات تدفق الهواء مسبقًا قبل التحليل لتوفير الوقت (#30495)</li>
+<li>تحسين المهام وتنفيذ الإجراءات <code>UX</code> في عرض الشبكة (#30373)</li>
+<li>تسريع مجموعات المهام باستخدام خاصية التخزين المؤقت لـ group_id (#30284)</li>
+<li>استخدم المحرك الموجود في الجلسة (#29804)</li>
+<li>تحسين الاستيراد المتعلق بالنوع للمنفذين (#30361)</li>
+<li>إضافة المزيد من تلميحات الكتابة إلى قاعدة التعليمات البرمجية (#30503)</li>
+<li>استخدم دائمًا self.appbuilder.get_session في مديري الأمان (#30233)</li>
+<li>تحديث SQLAlchemy <code>select()</code> إلى النمط الجديد (#30515)</li>
+<li>إعادة صياغة ثوابت xcom من النماذج (#30180)</li>
+<li>إضافة اسم فئة الاستثناء إلى رسالة خطأ تحليل DAG (#30105)</li>
+<li>إعادة تسمية statsd_allow_list و statsd_block_list إلى <code>metrics_*_list</code> (#30174)</li>
+<li>تحسين تسلسل الصف والمجموعات (#29019)</li>
+<li>تفعيل طريقة التنظيف في تشغيل غير متزامن (#30152)</li>
+<li>وحدات تسلسل التحميل البطيء (#30094)</li>
+<li>لم تعد عمليات رد اتصال SLA تضيف ملفات إلى قائمة انتظار إدارة dag_processing (#30076)</li>
+<li>إضافة قاعدة Task.trigger إلى الشبكة_بيانات (#30130)</li>
+<li>تسريع مزامنة قالب السجل عن طريق تجنب ORM (#30119)</li>
+<li>فصل cli_parser.py إلى وحدتين (#29962)</li>
+<li>قائمة الحالات التي تم تخطيها بشكل صريح لـ ExternalTaskSensor (#29933)</li>
+<li>إضافة تمييز حالة المهمة إلى الرسم البياني الجديد (#30100)</li>
+<li>تخزين علامات تبويب الشبكة في محددات URL (#29904)</li>
+<li>استخدم محلل الاتصال المخصص للتحميل بتكاسل (#29992)</li>
+<li>تأخير استيراد Kubernetes في المقنع السري (#29993)</li>
+<li>تأخير التهيئة الخاصة بـ ConnectionModelView حتى الوصول إليه (#29946)</li>
+<li>المجدول، اجعل حد إلغاء تنشيط DAG القديم قابلاً للتكوين بدلاً من استخدام مهلة معالجة dag (#29446)</li>
+<li>تحسين حسابات ارتفاع عرض الشبكة (#29563)</li>
+<li>تجنب استيراد المنفذ أثناء التحقق من صحة conf (#29569)</li>
+<li>منح الأذونات لمجموعة FileTaskHandler القابلة للكتابة والتكوين (#29506)</li>
+<li>إضافة الألوان في مخرجات المساعدة لأوامر Airflow CLI رقم 28789 (#29116)</li>
+<li>أضف معلمة لنقطة النهاية get_dags لسرد البيانات غير المتوقفة مؤقتًا فقط (#28713)</li>
+<li>كشف عامل التصفية Update_at لتشغيل dag ونقاط نهاية مثيل المهمة (#28636)</li>
+<li>زيادة طول أعمدة معرف المستخدم (#29061)</li>
+<li>تحديث واجهة المستخدم لمخطط جانت لعرض حالة المهام في قائمة الانتظار (#28686)</li>
+<li>إضافة فهرس على log.dttm (#28944)</li>
+<li>عرض التكوينات قيد التشغيل فقط في عرض التكوينات (#28892)</li>
+<li>حجم القائمة المنسدلة ديناميكيًا (#28736)</li>
+<li>تمت إضافة Linter JSON إلى تحرير الاتصال / إضافة واجهة المستخدم للحقل الإضافي. في شاشة تحرير الاتصال، سيتم عرض البيانات الإضافية الموجودة بمسافة بادئة (#28583)</li>
+<li>استخدم التسميات بدلاً من اسم pod لقراءة سجل pod في k8s exec (#28546)</li>
+<li>استخدام الوقت في عدم محاولة إجراء عمليات إعادة الفحص في قائمة الانتظار. (#28586)</li>
+<li>يجب أن يرث CustomTTYColoredFormatter مُنسق TimezoneAware (#28439)</li>
+<li>تحسين التعامل مع المهام السابقة في أمر Airflow CLI.run (#28113)</li>
+<li>دعم باستخدام قائمة ردود الاتصال في <code>on_*_callback/sla_miss_callbacks</code> (#28469)</li>
+<li>التحقق بشكل أفضل من اسم الجدول لتنظيف قاعدة البيانات (#28246)</li>
+<li>استخدم الكائن بدلاً من المصفوفة في config.yml لقالب التكوين (#28417)</li>
+<li>إضافة عرض تخفيض السعر لملاحظات المهمة. (#28245)</li>
+<li>إظهار مجموعات المهام المعينة في عرض الشبكة (#28208)</li>
+<li>إضافة <code>renamed</code> and <code>previous_name</code> في أقسام التكوين (#28324)</li>
+<li>تسريع معظم المستخدمين/أوامر الدور CLI (#28259)</li>
+<li>أمر قائمة أدوار تسريع تدفق الهواء (#28244)</li>
+<li>تسلسل إعادة البناء (#28067، #30819، #30823)</li>
+<li>السماح بأسماء pod أطول لمنفذ k8s / KPO (#27736)</li>
+<li>تحديث نقطة نهاية الفحص الصحي لتشمل حالة <code>triggerer</code> (#27755)</li>
+</ul>
+<h2>إصلاحات الأخطاء</h2>
+<ul>
+<li>إصلاح static_folder لتطبيق cli (#30952)</li>
+<li>تهيئة المكونات الإضافية لمنشئ التطبيقات cli (#30934)</li>
+<li>إصلاح نبضات معالج الملفات dag بحيث لا يعمل إلا عند الضرورة (#30899)</li>
+<li>إصلاح حالة إرسال KubernetesExecutor إلى المجدول (#30872)</li>
+<li>العد المعين في المنبع فقط في حالة الانتهاء من كل شيء (#30641)</li>
+<li>ExternalTaskSensor: إضافة External_task_group_id إلى template_fields (#30401)</li>
+<li>تحسين اكتشاف عنوان url للحصول على تفاصيل مثيلات المهمة (#30779)</li>
+<li>استخدم أيقونات المواد لشعار خطأ استيراد dag (#30771)</li>
+<li>إصلاح أخطاء واجهة المستخدم الخاصة بعرض الشبكة/الرسم البياني (#30752)</li>
+<li>إضافة زر طي الشبكة (#30711)</li>
+<li>إصلاح تبعيات d3 (#30702)</li>
+<li>تبسيط المنطق لحل المهام العالقة في قائمة الانتظار على الرغم من توقف_مهمة_المهمة (#30375)</li>
+<li>عند مسح مثيلات المهمة، حاول الحصول على DAGs المرتبطة من قاعدة البيانات (#29065)</li>
+<li>إصلاح الوسيطات الجزئية للمهام المعينة عند توفير الوسائط الافتراضية لـ DAG (#29913)</li>
+<li>إلغاء تنشيط ملفات DAG المحذوفة من الملفات المضغوطة (#30608)</li>
+<li>الاسترجاع من <code>too old resource version exception</code> by retrieving the latest <code>resource_version</code> (#30425)</li>
+<li>إصلاح حالة السباق المحتملة عند تحديث DAGs (#30392)</li>
+<li>استخدم أداة التحقق المخصصة لنص طلب OpenAPI (#30596)</li>
+<li>إصلاح <code>TriggerDagRunOperator</code> مع المعلمة المؤجلة (#30406)</li>
+<li>تسريع عملية الحذف (#30330)</li>
+<li>لا تستخدم القيم الحرفية للقالب لإنشاء عناصر html (#30447)</li>
+<li>إصلاح تحذير الإهمال في <code>example_sensor_decorator</code> DAG (#30513)</li>
+<li>تجنب تسجيل المعلومات الحساسة في سجل مهام المشغل (#30110)</li>
+<li>إضافة معلمة جديدة للمستشعر الأساسي لالتقاط الاستثناءات في طريقة النخز (#30293)</li>
+<li>إصلاح تشفير dag run conf بقيم غير قابلة للتسلسل JSON (#28777)</li>
+<li>تمت إضافة إصلاحات لإمكانية استخدام Airflow على Windows Dask-Workers (#30249)</li>
+<li>فرض وقت آخر تعديل لـ DAG على UTC (#30243)</li>
+<li>إصلاح EmptySkipOperator في المثال dag (#30269)</li>
+<li>جعل بدء تشغيل خادم الويب يحترم update_fab_perms (#30246)</li>
+<li>تجاهل الخطأ عند تغيير صلاحيات مجلد السجل (#30123)</li>
+<li>تعطيل ترتيب DagRuns حسب الملاحظة (#30043)</li>
+<li>إصلاح سجلات القراءة من حجرة عامل KubernetesExecutor النهائية (#28817)</li>
+<li>إخفاء البتات التي لا يمكن الوصول إليها عند مقارنة أوضاع الملفات (#29886)</li>
+<li>إزالة إجراء مهمة التشغيل من واجهة المستخدم (#29706)</li>
+<li>إصلاح مشاكل مخلفات السجل في عرض السجل القديم (#29496)</li>
+<li>إصلاحات لكيفية تعامل DebugExecutor مع أجهزة الاستشعار (#28528)</li>
+<li>تأكد من استدعاء pod_mutation_hook قبل تسجيل اسم البود (#28534)</li>
+<li>التعامل مع OverflowError عند التراجع الأسي في next_run_calculation (#28172)</li>
+</ul>
+<h2>متنوع/داخلي</h2>
+<ul>
+<li>جعل التبعيات الإضافية للترقية المتلهفة اختيارية (#30811)</li>
+<li>الترقية إلى النقطة 23.1.1 (#30808)</li>
+<li>إزالة قيود البروتوبوف من الترقية المتحمسة (#30182)</li>
+<li>إزالة قيود البروتوبوف من الترقية المتحمسة (#30182)</li>
+<li>إهمال <code>skip_exit_code</code> in <code>BashOperator</code> (#30734)</li>
+<li>إزالة المقياس <code>scheduler.tasks.running</code> (#30374)</li>
+<li>نقل json5 إلى 1.0.2 واستيراد eslint-plugin إلى 2.27.5 في <code>/airflow/www</code> (#30568)</li>
+<li>إضافة اختبارات إلى PythonOperator (#30362)</li>
+<li>إضافة asgiref كإعتماد أساسي (#30527)</li>
+<li>اكتشاف الوضع الآمن لتبديل توضيح التعليق (#30459)</li>
+<li>ترقية حزمة moment-timezone لإصلاح طهران tz (#30455)</li>
+<li>أدوات تحميل الصدمات من 2.0.0 إلى 2.0.4 في <code>/airflow/www</code> (#30319)</li>
+<li>رفع بابل لودر من 8.1.0 إلى 9.1.0 في <code>/airflow/www</code> (#30316)</li>
+<li>DagBag: استخدم <code>dag.fileloc</code> instead of <code>dag.full_filepath</code> في رسالة الاستثناء (#30610)</li>
+<li>تغيير مستوى سجل معلومات التسلسل (#30239)</li>
+<li>تنظيف طريقة المساعدة البسيطة DagRun (#30092)</li>
+<li>تحسين تلميحات الكتابة في stats.py (#30024)</li>
+<li>قصر المنفذ الخلفي <code>importlib-metadata</code> على &lt; 5.0.0 (#29924)</li>
+<li>محاذاة أسماء ملفات موفر cncf مع AIP-21 (#29905)</li>
+<li>ترقية FAB إلى 4.3.0 (#29766)</li>
+<li>مسح ذاكرة التخزين المؤقت ExecutorLoader في الاختبارات (#29849)</li>
+<li>التحميل البطيء لسجلات مثيلات المهمة في واجهة المستخدم (#29827)</li>
+<li>تمت إضافة سجل تحذير للحد الأقصى للصفحة الذي يتجاوز مكالمات api (#29788)</li>
+<li>تخزين نقاط الإدخال قيد المعالجة بقوة (#29625)</li>
+<li>لا تستخدم <code>importlib.metadata</code> للحصول على إصدار السرعة (#29723)</li>
+<li>ترقية Mypy إلى 1.0 (#29468)</li>
+<li>إعادة تسمية <code>db export-cleaned</code> to <code>db export-archived</code> (#29450)</li>
+<li>المستمع: تبسيط API عن طريق استبدال الاستماع إلى أحداث SQLAlchemy بالمكالمات المباشرة (#29289)</li>
+<li>لا يوجد إدخال سجل متعدد الأسطر لـ bash env vars (#28881)</li>
+<li>قم بالتبديل إلى الكشكشة لإجراء فحوصات ثابتة أسرع (#28893)</li>
+<li>إزالة الخطوط الأفقية في سجلات TI (#28876)</li>
+<li>جعل الفئات المسموح بها إلغاء التسلسل أكثر سهولة (#28829)</li>
+<li>نشر السجلات إلى stdout عندما تكون في حجرة تنفيذ k8s (#28440, #30860)</li>
+<li>إصلاح إمكانية قراءة التعليمات البرمجية، وإضافة مستندات إلى json_client (#28619)
+-AIP-51 -متفرقات. اختبارات التوافق (#28375)</li>
+<li>إصلاح is_local لـ LocalKubernetesExecutor (#28288)</li>
+<li>نقل وحدات ماكرو الخلية إلى الموفر (#28538)</li>
+<li>أعد تشغيل اختبار تكامل PinotDB غير المستقر (#28562)</li>
+<li>إضافة رابط الالتزام المسبق للتحقق من القيمة الافتراضية للجلسة (#28007)</li>
+<li>إعادة تصميم get_mapped_group_summaries لواجهة مستخدم الويب (#28374)</li>
+<li>إضافة دعم لـ k8s 1.26 (#28320)</li>
+<li>استبدل <code>freezegun</code> بآلة الزمن (#28193)</li>
+<li>تم إكمال D400 لـ <code>airflow/kubernetes/*</code> (#28212)</li>
+<li>تم الانتهاء من D400 لمجلدات متعددة (#27969)</li>
+<li>إسقاط دعم k8s 1.21 و1.22 (#28168)</li>
+<li>إزالة attr Task_queue غير المستخدمة من فئة جدولة k8s (#28049)</li>
+<li>تم الانتهاء من D400 لمجلدات متعددة (#27767، #27768)</li>
+</ul>
+<h2>الوثيقة تتغير فقط</h2>
+<ul>
+<li>أضف تعليمات حول كيفية تجنب ترقية/تخفيض تدفق الهواء العرضي (#30813)</li>
+<li>إضافة معلومات واضحة حول كيفية كتابة سجلات المهام (#30732)</li>
+<li>شرح أفضل لكيفية التسجيل من المهام (#30746)</li>
+<li>استخدم مسار الاستيراد الصحيح لمجموعة البيانات (#30617)</li>
+<li>إنشاء <code>audit_logs.rst</code> (#30405)</li>
+<li>إضافة مثال لسير المهام API لأجهزة الاستشعار (#30344)</li>
+<li>إضافة توضيح حول البيانات المتعلقة بالمنطقة الزمنية (#30467)</li>
+<li>وثائق معلمات الوضوح (#30345)</li>
+<li>إصلاح وحدة قياس مدة المهمة (#30273)</li>
+<li>تحديث dag-run.rst للروابط الميتة لأوامر cli (#30254)</li>
+<li>إضافة قسم كود Python الفعال للكتابة لتقليل تعقيد DAG (#30158)</li>
+<li>السماح بتحديد الاتصال أو المتغير أو التكوين الذي سيتم البحث عنه في الواجهة الخلفية باستخدام معلمات <code>*_lookup_pattern</code> (#29580)</li>
+<li>إضافة توثيق لملحق خاصية الإشعارات (#29191)</li>
+<li>توضيح أن واجهة المنفذ عامة ولكن المثيلات ليست كذلك (#29200)</li>
+<li>إضافة وصف الواجهة العامة إلى وثائق تدفق الهواء (#28300)</li>
+<li>إضافة وثائق لتعيين مجموعة المهام (#28001)</li>
+<li>بعض الإصلاحات في مستند المقاييس (#30290)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/apache/airflow">Apache/airflow</a> · <code>2.6.0</code> · 30/04/2023 · <a href="https://github.com/apache/airflow/releases/tag/2.6.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/airflow/2.6.1"> <span class="k">← التالي</span> <span class="t">2.6.1</span> </a> <a href="/releases/airflow/1.9.0"> <span class="k">سابق →</span> <span class="t">1.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/airflow/releases/tag/2.6.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/airflow" target="_blank" rel="noopener"> <span>apache/airflow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>أبرز</a><a href="#" class>تغييرات هامة</a><a href="#" class="lv3">تم تغيير الأذونات الافتراضية لأدلة وملفات سجل معالج المهام إلى &quot;مالك + مجموعة&quot; قابلة للكتابة (#29506).</a><a href="#" class="lv3">لم تعد عمليات رد اتصال SLA تضيف ملفات إلى قائمة انتظار مدير المعالج dag (#30076)</a><a href="#" class="lv3">تم الآن تعريف طريقة cleanup() في BaseTrigger على أنها نمط غير متزامن (يتبع غير المتزامن/الانتظار) (#30152).</a><a href="#" class="lv3">المقياس scheduler.tasks.running لم يعد موجودا (#30374)</a><a href="#" class="lv3">توحيد التعامل مع المهام العالقة في قائمة الانتظار ضمن التكوين الجديد taskqueuedtimeout (#30375)</a><a href="#" class>تغييرات التحسين</a><a href="#" class="lv3">عرض التكوينات قيد التشغيل فقط في عرض التكوينات (#28892)</a><a href="#" class="lv3">قائمة الحالات التي تم تخطيها بشكل صريح لـ ExternalTaskSensor (#29933)</a><a href="#" class>تغييرات متنوعة</a><a href="#" class="lv3">التعامل مع خطأ تجاوز السعة عند التراجع الأسي في nextruncalculation (#28172)</a><a href="#" class="lv3">نقل وحدات ماكرو الخلية إلى الموفر (#28538)</a><a href="#" class>ميزات جديدة</a><a href="#" class>التحسينات</a><a href="#" class>إصلاحات الأخطاء</a><a href="#" class>متنوع/داخلي</a><a href="#" class>الوثيقة تتغير فقط</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/airflow/1.0.0"> <span class="v">v1.0.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/airflow/3.4.0"> <span class="v">3.4.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/airflow/3.3.2"> <span class="v">3.3.2</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/airflow/3.3.1"> <span class="v">3.3.1</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/airflow/3.3.0"> <span class="v">3.3.0</span> <span class="d">26-07-06</span> </a> </li><li> <a href="/releases/airflow/1.22.0"> <span class="v">1.22.0</span> <span class="d">26-06-13</span> </a> </li><li> <a href="/releases/airflow/0.1.5"> <span class="v">0.1.5</span> <span class="d">26-06-03</span> </a> </li><li> <a href="/releases/airflow/3.2.2"> <span class="v">3.2.2</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/ar/releases/airflow" class="mono rail-all"> عرض الكل 80 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

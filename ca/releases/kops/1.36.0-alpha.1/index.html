@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kops v1.36.0-alpha.1 — STAGS NextStack</title><meta name="description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/kops/1.36.0-alpha.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="kops v1.36.0-alpha.1 — STAGS NextStack"><meta property="og:description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta property="og:url" content="https://www.stags.cn/ca/releases/kops/1.36.0-alpha.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/kops/1.36.0-alpha.1/#article","headline":"kops v1.36.0-alpha.1 release notes","datePublished":"2026-05-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/kubernetes/kops"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/kops/1.36.0-alpha.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/kops/kops_1.36.0-alpha.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/kops/1.36.0-alpha.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/kops/1.36.0-alpha.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/kops/1.36.0-alpha.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/kops/1.36.0-alpha.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/kops/1.36.0-alpha.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/kops/1.36.0-alpha.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/kops/1.36.0-alpha.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/kops/1.36.0-alpha.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/kops/1.36.0-alpha.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/kops/1.36.0-alpha.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/kops/1.36.0-alpha.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/kops/1.36.0-alpha.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/kops/1.36.0-alpha.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/kops/1.36.0-alpha.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/kops/1.36.0-alpha.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/kops/1.36.0-alpha.1/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/kops/1.36.0-alpha.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/kops/1.36.0-alpha.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/kops/1.36.0-alpha.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/kops/1.36.0-alpha.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/kops/1.36.0-alpha.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/kops/1.36.0-alpha.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/kops/1.36.0-alpha.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/kops/1.36.0-alpha.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/kops/1.36.0-alpha.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/kops/1.36.0-alpha.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/kops/1.36.0-alpha.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/kops/1.36.0-alpha.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/kops/1.36.0-alpha.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/kops/1.36.0-alpha.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/kops/1.36.0-alpha.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/kops/1.36.0-alpha.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/kops/1.36.0-alpha.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/kops">kops</a> </nav> <h1 class="detail-title"> <span class="p">kops</span> v1.36.0-alpha.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>4229 paraules · 20 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--pre">preestrena</span> <span><span class="k">Publicat</span>May 27, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span class="k">Font</span>kubernetes/kops </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/kops/1.36.0-alpha.1/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/kops/1.36.0-alpha.1/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>cops v1.36.0-alpha.1</h1>
+<h2>Destacats</h2>
+<ul>
+<li><strong>El suport d'Amazon Linux 2 s'ha eliminat (s'ha trencat)</strong> — PR #17898 deixa caure Amazon Linux 2 completament i #17943 reescriu la matriu de distribució perquè coincideixi. Qualsevol node InstanceGroup que encara fixi una imatge AL2 s'ha de migrar a una distribució compatible abans d'adoptar v1.36; no hi ha cap senyal de compatibilitat ni alternativa. Pausa dura per als usuaris d'AL2, no esdeveniment per a tots els altres.</li>
+<li><strong>S'han canviat la botiga de descobriment i els miralls d'artefactes (migració per a alguns)</strong>: es va eliminar el maneig de <code>DISCOVERY_STORE</code> (#17969), <code>cdn.dl.k8s.io</code> i <code>storage.googleapis.com/k8s-artifacts-cni</code> es van deixar caure com a miralls (#17976, #17987), mentre que la creació de cubs de descobriment/botiga estatal es va arreglar (#17961) i es va reparar ZZPH3 a S3301. (#18109). Qualsevol persona amb una configuració personalitzada de la botiga de descobriment o una sortida molt restringida hauria d'auditar abans d'actualitzar; la majoria dels usuaris només aconsegueixen un desmuntatge més net.</li>
+<li><strong>Nou proveïdor i superfície API</strong>: suport VFS d'emmagatzematge d'objectes Linode (Akamai) (núm. 18138), controlador Azure Disk CSI (núm. 18141) i suport experimental de Terraform (núm. 18149), GCE <code>role=apiserver</code> (núm. 18147); camps nous <code>EnableOutOfServiceTaint</code> a NodeTerminationHandler (#18140), <code>EnableHostFirewall</code> a CiliumNetworkingSpec (#18152), <code>NodeLeaseDurationSeconds</code>/<code>EventRecordQPS</code> (#18153), més <code>--node-volume-type</code> a la creació de clúster (#18145), <code>--use-kubeconfig</code> a https://github.com/kubernetes/kops/pull/181161 (#1812ZZ1) (#18113). Problemes de dependència: Cluster Autoscaler 1.35.0 (núm. 18110), kube-router 2.7.1 (núm. 17966), etcd-manager v3.0.20260227 (núm. 18026), Go 1.25.8 (núm. 18058). Val la pena actualitzar només si aquestes característiques específiques són importants.</li>
+<li><strong>Comportament de xarxa i etcd per validar en un canari</strong> — etcd es va traslladar a ports coneguts amb nous ports cilium etcd (#18035) i es va consolidar el suport CNI basat en ENI (#17940); <code>nf_conntrack</code> ara està habilitat a Rocky 9 (núm. 17968) i es crea un enllaç simbòlic <code>iproute2</code> per al kube-router a les distribucions més antigues (núm. 17945). Risc de compensació: correccions per a les VPC/subxarxes IPv6 existents (núm. 18089), hashing de desafiament-resposta d'arrencada de nodes (núm. 18043) i diversos guàrdies de pànic (núm. 18010, núm. 18072). Els canvis de port/CNI encara mereixen un clúster de prova.</li>
+<li><strong>Alfa i aclaparadorament una versió de prova/CI</strong>: això és v1.36.0-alpha.1, una versió prèvia: la majoria del changelog és una gran suite de conformitat amb AI/GPU, escalabilitat i treball d'arnès e2e, i problemes de dependabot en lloc de comportament davant l'usuari. Els usuaris de producció haurien de saltar-se aquest alfa i esperar que estigui estable; Els primers usuaris que necessitin les funcions del nou proveïdor/API o que validin les càrregues de treball d'AI/GPU haurien de provar-ho en un clúster no crític. No es tracta d'una operació sense operació ni de tornar a etiquetar: hi ha una funcionalitat real.</li>
+</ul>
+<h2>Què ha canviat</h2>
+<ul>
+<li>Elimina el suport per a Amazon Linux 2 per @rifelpet a https://github.com/kubernetes/kops/pull/17898</li>
+<li>Actualitza la matriu de distribució per a Amazon Linux 2 per @rifelpet a https://github.com/kubernetes/kops/pull/17943</li>
+<li>metall: Unpin K8s versió de @hakman a https://github.com/kubernetes/kops/pull/17944</li>
+<li>Creeu un enllaç simbòlic iproute2 per a kuberouter en distribucions més antigues de @rifelpet a https://github.com/kubernetes/kops/pull/17945</li>
+<li>tasca (canals): actualitzeu les versions alfa k8s amb els llançaments de febrer de @moshevayner a https://github.com/kubernetes/kops/pull/17948</li>
+<li>versionbump: aneu a 1.25.7 de @justinsb a https://github.com/kubernetes/kops/pull/17956</li>
+<li>Característica: extreu imatges definides per l'usuari per a instàncies de piscina càlida per @dezmodue a https://github.com/kubernetes/kops/pull/17861</li>
+<li>Arregla la creació de cubs de descobriment i botigues estatals per part de @rifelpet a https://github.com/kubernetes/kops/pull/17961</li>
+<li>Migreu més scripts d'escenari a --test=exec per @rifelpet a https://github.com/kubernetes/kops/pull/17962</li>
+<li>Migreu les AMI de plantilla e2e a paràmetres SSM per @rifelpet a https://github.com/kubernetes/kops/pull/17964</li>
+<li>Escenari LBC: passa la regió a AWS CLI per @rifelpet a https://github.com/kubernetes/kops/pull/17965</li>
+<li>Estableix kubeconfig per a la suite de proves LBC per @rifelpet a https://github.com/kubernetes/kops/pull/17967</li>
+<li>Habilita el mòdul del nucli nf_conntrack a Rocky 9 per @rifelpet a https://github.com/kubernetes/kops/pull/17968</li>
+<li>Elimina la gestió de DISCOVERY_STORE per part de @rifelpet a https://github.com/kubernetes/kops/pull/17969</li>
+<li>kube-router: versió bump v2.5.0 -&gt; 2.7.1 de @aauren a https://github.com/kubernetes/kops/pull/17966</li>
+<li>tasca: afegiu hash de recursos per als llançaments de febrer de 2026 de @hakman a https://github.com/kubernetes/kops/pull/17980</li>
+<li>Elimina la referència a la variable no vinculada per @rifelpet a https://github.com/kubernetes/kops/pull/17985</li>
+<li>Utilitzeu l'eina basada en golang per a la disponibilitat d'instàncies d'AWS per @ameukam a https://github.com/kubernetes/kops/pull/17953</li>
+<li>deixa anar cdn.dl.k8s.io com a mirall de @upodroid a https://github.com/kubernetes/kops/pull/17976</li>
+<li>deixa anar storage.googleapis.com/k8s-artifacts-cni com a mirall de @hakman a https://github.com/kubernetes/kops/pull/17987</li>
+<li>proves/ai-conformitat: no us espanteu si no hi ha zones per a AWS per @justinsb a https://github.com/kubernetes/kops/pull/17994</li>
+<li>Correccions d'escenari per @rifelpet a https://github.com/kubernetes/kops/pull/17997</li>
+<li>Utilitzeu un nom de cub determinista als treballs de proa de @rifelpet a https://github.com/kubernetes/kops/pull/17998</li>
+<li>Feu que la selecció de regió sigui determinant a partir de BUILD_ID de @rifelpet a https://github.com/kubernetes/kops/pull/18000</li>
+<li>Escenari de complement: elimina la marca de funció antiga de @rifelpet a https://github.com/kubernetes/kops/pull/17963</li>
+<li>aws: ometre el webhook de LBC per a cert-manager per @hakman a https://github.com/kubernetes/kops/pull/17999</li>
+<li>Accions d'impacte/acció de revisió de dependències de 4.8.2 a 4.8.3 de @dependabot[bot] a https://github.com/kubernetes/kops/pull/18002</li>
+<li>proves/ai-conformance: corregir la sintaxi per habilitar la passarel·la API amb cilium per @justinsb a https://github.com/kubernetes/kops/pull/17992</li>
+<li>proves/ai-conformance: corregir la sintaxi per habilitar la GPU nvidia al containerd per @justinsb a https://github.com/kubernetes/kops/pull/18001</li>
+<li>Consolidar el suport per als CNI basats en ENI per part de @rifelpet a https://github.com/kubernetes/kops/pull/17940</li>
+<li>proves/ai-conformance: utilitzeu l'operador de GPU nvidia per @justinsb a https://github.com/kubernetes/kops/pull/18005</li>
+<li>proves/ai-conformance: creeu un clúster amb alguns nodes que no siguin GPU per @justinsb a https://github.com/kubernetes/kops/pull/18006</li>
+<li>proves/ai-conformance: actualitza el treball de prova per a DRA v1 per @justinsb a https://github.com/kubernetes/kops/pull/18008</li>
+<li>proves/ai-conformance: utilitzeu l'aplicació del costat del servidor per a l'operador KubeRay per @justinsb a https://github.com/kubernetes/kops/pull/18007</li>
+<li>Correcció: eviteu el pànic si l'identificador de subxarxa és nul per @justinsb a https://github.com/kubernetes/kops/pull/18010</li>
+<li>proves/ai-conformance: creeu les primeres proves per a la conformitat de la IA per @justinsb a https://github.com/kubernetes/kops/pull/18009</li>
+<li>gce: no sol·liciteu la migració en tipus d'instàncies que no l'admeten per @justinsb a https://github.com/kubernetes/kops/pull/18004</li>
+<li>gce: espereu per suprimir InstanceManagers i InstanceTemplates de @Camila-B a https://github.com/kubernetes/kops/pull/18013</li>
+<li>Eines d'alliberament de bump per a proves E2E de @ameukam a https://github.com/kubernetes/kops/pull/18017</li>
+<li>Afegiu un avís per a un ús que no sigui de producció a README per @ritazh a https://github.com/kubernetes/kops/pull/17952</li>
+<li>Continueu saltant certes proves en versions antigues de cilium de @rifelpet a https://github.com/kubernetes/kops/pull/18019</li>
+<li>tasca: afegiu hash per a versions addicionals de febrer de @hakman a https://github.com/kubernetes/kops/pull/18021</li>
+<li>tasca: augmenta els canals alfa amb llançaments addicionals de febrer de @hakman a https://github.com/kubernetes/kops/pull/18020</li>
+<li>tasca: Bump etcd-manager a v3.0.20260227 per @hakman a https://github.com/kubernetes/kops/pull/18026</li>
+<li>build(deps): pujar accions/càrrega-artefacte de 6 a 7 per @dependabot[bot] a https://github.com/kubernetes/kops/pull/18029</li>
+<li>build(deps): bump actions/setup-go de 6.2.0 a 6.3.0 per @dependabot[bot] a https://github.com/kubernetes/kops/pull/18030</li>
+<li>tasca (canals): promou l'alfa a estable per @moshevayner a https://github.com/kubernetes/kops/pull/18033</li>
+<li>proesa: utilitzeu els ports coneguts per a etcd i afegiu ports cilium etcd per @apeabody a https://github.com/kubernetes/kops/pull/18035</li>
+<li>proves/ai-conformance: instal·leu prometheus per a mètriques de @ameukam a https://github.com/kubernetes/kops/pull/18018</li>
+<li>build(deps): bump actions/dependency-review-action de 4.8.3 a 4.9.0 per @dependabot[bot] a https://github.com/kubernetes/kops/pull/18042</li>
+<li>Arregla el hashing de resposta de desafiament d'arrencada del node per @rifelpet a https://github.com/kubernetes/kops/pull/18043</li>
+<li>Afegiu un node de complements a les proves d'escalabilitat de @serathius a https://github.com/kubernetes/kops/pull/18036</li>
+<li>prova: Omet l'abocament de nodes no trobats per a GCE per @hakman a https://github.com/kubernetes/kops/pull/18049</li>
+<li>permet que els pods arribin als ports mètrics que s'executen als nodes del pla de control quan s'utilitzen gce alias ip per @upodroid a https://github.com/kubernetes/kops/pull/18052</li>
+<li>[aiconformance] Afegeix una prova per a la programació de grups amb kueue de @justinsb a https://github.com/kubernetes/kops/pull/18053</li>
+<li>tasca: Bump Go to v1.25.8 de @hakman a https://github.com/kubernetes/kops/pull/18058</li>
+<li>[aiconformance] Afegiu proves de seguretat / aïllament per @justinsb a https://github.com/kubernetes/kops/pull/18055</li>
+<li>scaletest: mou Prometheus als nodes addicionals per @serathius a https://github.com/kubernetes/kops/pull/18048</li>
+<li>[aiconformance]: afegiu la prova robust_controller mitjançant KubeRay de @justinsb a https://github.com/kubernetes/kops/pull/18056</li>
+<li>scaletest: utilitzeu la repòs en comptes d'esperar a grups grans de @serathius a https://github.com/kubernetes/kops/pull/18065</li>
+<li>[aiconformance]: activa Cluster Autoscaler per a nodes GPU per @ameukam a https://github.com/kubernetes/kops/pull/18066</li>
+<li>scaletest: augmenta la verbositat del registre de les proves d'escalabilitat a 3 per @serathius a https://github.com/kubernetes/kops/pull/18069</li>
+<li>[aiconformance]: activa el servidor de mètriques per @ameukam a https://github.com/kubernetes/kops/pull/18067</li>
+<li>correcció: no us espanteu quan aboqueu nodes si no hem capturat els recursos del núvol per @justinsb a https://github.com/kubernetes/kops/pull/18072</li>
+<li>[aiconformance]: valideu els requisits de xarxa/ai_inference per @justinsb a https://github.com/kubernetes/kops/pull/18063</li>
+<li>[aiconformance]: afegiu una prova de validació de mètriques de l'accelerador per @justinsb a https://github.com/kubernetes/kops/pull/18064</li>
+<li>[aiconformance]: observability/ai_service_metrics per @justinsb a https://github.com/kubernetes/kops/pull/18071</li>
+<li>[aiconformance]: afegiu l'embolcall K8s per a l'objecte DaemonSet per @ameukam a https://github.com/kubernetes/kops/pull/18073</li>
+<li>[aiconformance]: afegiu el validador driver_runtime_management per @ameukam a https://github.com/kubernetes/kops/pull/18074</li>
+<li>[aiconformance]: unifica la sortida al directori tests/ per @justinsb a https://github.com/kubernetes/kops/pull/18076</li>
+<li>[aiconformance]: renderitza el marcador a HTML per @justinsb a https://github.com/kubernetes/kops/pull/18077</li>
+<li>scaletest: alineeu la configuració d'escalabilitat de kops amb kube-up per a kube-apiserver <code>deleteCollectionsWorkers</code> i <code>MaxRequestInflight</code> de @ronaldngounou a https://github.com/kubernetes/kops/pull/18081</li>
+<li>[aiconformance]: escriviu un informe de conformitat al fitxer de @justinsb a https://github.com/kubernetes/kops/pull/18084</li>
+<li>[aiconformance]: unifiquem com escrivim els artefactes de prova per @justinsb a https://github.com/kubernetes/kops/pull/18087</li>
+<li>scaletest: alineeu la configuració d'escalabilitat de kops amb kube-up per a kubeapisever <code>CompactionInterval</code> de @ronaldngounou a https://github.com/kubernetes/kops/pull/18086</li>
+<li>Comprovació del tipus d'interfície de refactor a una sintaxi més idiomàtica per @rramkumar1 a https://github.com/kubernetes/kops/pull/17951</li>
+<li>scaletest: alineeu la configuració d'escalabilitat de kops amb kube-up per a kubelet kubeAPIQPS de @ronaldngounou a https://github.com/kubernetes/kops/pull/18085</li>
+<li>Apropeu el marc VFS acls al codi d'implementació VFS per @rramkumar1 a https://github.com/kubernetes/kops/pull/17949</li>
+<li>Arregleu les VPC/subxarxes existents amb IPv6 per @rlees85 a https://github.com/kubernetes/kops/pull/18089</li>
+<li>[aiconformance]: prova per a la programació de l'escalat automàtic del pod d'orquestració per @justinsb a https://github.com/kubernetes/kops/pull/18075</li>
+<li>Habiliteu les proves CSI externes E2E a GCP per @rifelpet a https://github.com/kubernetes/kops/pull/18098</li>
+<li>[aiconformance] afegiu una prova per a la programació Clúster d'orquestració Autoscaling per @justinsb a https://github.com/kubernetes/kops/pull/18100</li>
+<li>Substituïu cwd per go:embed per als manifestos storage.testdriver per @rifelpet a https://github.com/kubernetes/kops/pull/18102</li>
+<li>tasca (canals): bump canal alfa k8s i versions AMI d'ubuntu de @moshevayner a https://github.com/kubernetes/kops/pull/18103</li>
+<li>[aiconformance]: defineix l'espai de noms explícitament per a les dades de prova per @ameukam a https://github.com/kubernetes/kops/pull/18101</li>
+<li>tasca: Bump Google Cloud deps a kubetest per @hakman a https://github.com/kubernetes/kops/pull/18107</li>
+<li>[aiconformance] L'explicitat estableix l'espai de noms per a les ordres kubectl per @ameukam a https://github.com/kubernetes/kops/pull/18108</li>
+<li>Arregla la redirecció S3 DeleteBucket 301 durant el desmuntatge per @ameukam a https://github.com/kubernetes/kops/pull/18109</li>
+<li>Actualitza Cluster Autoscaler a 1.35.0 per @ameukam a https://github.com/kubernetes/kops/pull/18110</li>
+<li>[aiconformance] afegeix una prova per a la programació Clúster d'orquestració Autoscaling per @hakman a https://github.com/kubernetes/kops/pull/18112</li>
+<li>Fixeu els artefactes de càrrega GHA per comprometre sha per @rifelpet a https://github.com/kubernetes/kops/pull/18114</li>
+<li>Afegiu informació de resolució de problemes per a les feines E2E de @rifelpet a https://github.com/kubernetes/kops/pull/18116</li>
+<li>Arregla HasHighlyAvailableControlPlane per utilitzar AllInstanceGroups de @pkubicsek-sb a https://github.com/kubernetes/kops/pull/17740</li>
+<li>Honor stderrthreshold quan @pierluigilenoci ha activat logtostderr a https://github.com/kubernetes/kops/pull/18115</li>
+<li>Afegiu excludedInstanceTypes a instanceRequirements de @jim-barber-he a https://github.com/kubernetes/kops/pull/18113</li>
+<li>tasca (canals): promou l'alfa a estable per @moshevayner a https://github.com/kubernetes/kops/pull/18122</li>
+<li>Corregiu l'error d'assignació de memòria instanceRequirements per @jim-barber-he a https://github.com/kubernetes/kops/pull/18123</li>
+<li>Afegiu --use-kubeconfig al clúster de reconciliació kops per @rifelpet a https://github.com/kubernetes/kops/pull/18126</li>
+<li>vfs: silencia els avisos quan el proveïdor S3 no té cap suma de verificació admesa per @hakman a https://github.com/kubernetes/kops/pull/18128</li>
+<li>vfs: passa l'esquema VFS a S3 client per @hakman a https://github.com/kubernetes/kops/pull/18129</li>
+<li>fer: actualitzar CSI i habilitar E2E per @rifelpet a https://github.com/kubernetes/kops/pull/18131</li>
+<li>fet (vfs): afegeix el suport d'esquema d'emmagatzematge d'objectes Linode (Akamai) per @moshevayner a https://github.com/kubernetes/kops/pull/18138</li>
+<li>aws: afegiu el camp EnableOutOfServiceTaint a NodeTerminationHandler per @rifelpet a https://github.com/kubernetes/kops/pull/18140</li>
+<li>prova: aboca els registres per a l'escenari d'actualització ab quan falla durant la validació per @hakman a https://github.com/kubernetes/kops/pull/18143</li>
+<li>azure: afegiu suport per a Azure Disk CSI Driver per @hakman a https://github.com/kubernetes/kops/pull/18141</li>
+<li>gce: suport per rol=apiserver per @rifelpet a https://github.com/kubernetes/kops/pull/18147</li>
+<li>Arregla cilium-etcd a GCE per @rifelpet a https://github.com/kubernetes/kops/pull/18146</li>
+<li>gce: corregeix la supressió del grup d'instàncies per part de @rifelpet a https://github.com/kubernetes/kops/pull/18148</li>
+<li>Mou johngmyers a emèrit per @johngmyers a https://github.com/kubernetes/kops/pull/18144</li>
+<li>prova: actualitzeu verifica-terraform per utilitzar v1.14.8 i admeti el filtre opcional de @hakman a https://github.com/kubernetes/kops/pull/18150</li>
+<li>Afegiu un indicador de tipus de volum de node per crear l'ordre del clúster per @rifelpet a https://github.com/kubernetes/kops/pull/18145</li>
+<li>Afegiu camps NodeLeaseDurationSeconds i EventRecordQPS API de @rifelpet a https://github.com/kubernetes/kops/pull/18153</li>
+<li>Afegiu alguns aclariments a KubeSchedulerConfiguration de @rifelpet a https://github.com/kubernetes/kops/pull/18151</li>
+<li>Afegiu el camp EnableHostFirewall a CiliumNetworkingSpec per @rifelpet a https://github.com/kubernetes/kops/pull/18152</li>
+<li>azure: utilitzeu SKU de VM més gran de manera predeterminada a les proves i salts d'actualització de @hakman a https://github.com/kubernetes/kops/pull/18154</li>
+<li>proesa: substituir shipbot per un script basat en gh per promocionar binaris per @hakman a https://github.com/kubernetes/kops/pull/18095</li>
+<li>azure: afegiu suport experimental de Terraform per @hakman a https://github.com/kubernetes/kops/pull/18149</li>
+<li>azure: defineix l'identificador del proveïdor quan s'inicia kubelet per @hakman a https://github.com/kubernetes/kops/pull/18155</li>
+<li>azure: corregeix les dependències de les tasques durant l'actualització del clúster per @hakman a https://github.com/kubernetes/kops/pull/18156</li>
+<li>azure: solucioneu les dependències de la tasca de Terraform LoadBalancer a PublicIP per @hakman a https://github.com/kubernetes/kops/pull/18157</li>
+<li>gce: arregla la plantilla apiserver e2e per @rifelpet a https://github.com/kubernetes/kops/pull/18158</li>
+<li>gce: corregeix les etiquetes d'instància amb role=apiserver per @rifelpet a https://github.com/kubernetes/kops/pull/18159</li>
+<li>build(deps): bump actions/setup-go de 6.3.0 a 6.4.0 per @dependabot[bot] a https://github.com/kubernetes/kops/pull/18161</li>
+<li>gce: Allow role=apiserver amb dns=none per @rifelpet a https://github.com/kubernetes/kops/pull/18162</li>
+<li>gce: afegiu kops-controller a l'equilibrador de càrrega intern per @rifelpet a https://github.com/kubernetes/kops/pull/18169</li>
+<li>blau: redueix la flacness de les proves CSI e2e de @hakman a https://github.com/kubernetes/kops/pull/18168</li>
+<li>gce: utilitzeu la comprovació d'estat SSL per a kops-controller de @rifelpet a https://github.com/kubernetes/kops/pull/18171</li>
+<li>proesa: afegiu un fragment opcional <code>leases</code> etcd de @apeabody a https://github.com/kubernetes/kops/pull/18054</li>
+<li>Afegiu la bandera --control-plane-volume-type a kops create cluster per @Camila-B a https://github.com/kubernetes/kops/pull/17955</li>
+<li>Reverteix &quot;gce: utilitza la comprovació de salut SSL per al controlador kops&quot; de @hakman a https://github.com/kubernetes/kops/pull/18172</li>
+<li>Actualitza Golang a 1.25.9 per @ameukam a https://github.com/kubernetes/kops/pull/18173</li>
+<li>Torneu a aplicar &quot;gce: utilitzeu la comprovació de salut SSL per al kops-controller&quot; de @rifelpet a https://github.com/kubernetes/kops/pull/18174</li>
+<li>prova: executeu el clúster d'actualització sense --yes primer per a les plantilles E2E de @rifelpet a https://github.com/kubernetes/kops/pull/18175</li>
+<li>linode: afegiu la configuració i la identitat del node Linode (Akamai) per @moshevayner a https://github.com/kubernetes/kops/pull/18166</li>
+<li>Carregueu el mòdul nf_tables i instal·leu iptables-nft a RHEL10+ per @rifelpet a https://github.com/kubernetes/kops/pull/18179</li>
+<li>aws: utilitzeu HTTPS per a la comprovació de l'estat de kops-controller TG de @rifelpet a https://github.com/kubernetes/kops/pull/18178</li>
+<li>build(deps): bump actions/upload-artefact de 7.0.0 a 7.0.1 per @dependabot[bot] a https://github.com/kubernetes/kops/pull/18180</li>
+<li>tasca: fes que AssetBuilder sigui segur de concurrència per @hakman a https://github.com/kubernetes/kops/pull/18181</li>
+<li>fet (núvol): afegeix el registre API del proveïdor de núvol Linode (Akamai) per @moshevayner a https://github.com/kubernetes/kops/pull/18177</li>
+<li>azure: utilitzeu la comprovació de salut HTTPS per a kops-controller de @hakman a https://github.com/kubernetes/kops/pull/18182</li>
+<li>azur: corregeix possibles desreferències de punter nul per part de @hakman a https://github.com/kubernetes/kops/pull/18184</li>
+<li>azure: solucioneu els problemes d'ordre d'eliminació de @hakman a https://github.com/kubernetes/kops/pull/18185</li>
+<li>azure: suprimiu RoleAssignment després de VMScaleSet durant la supressió del clúster per part de @hakman a https://github.com/kubernetes/kops/pull/18186</li>
+<li>azure: obteniu informació de nodes de les etiquetes de nodes per al controlador CSI de @hakman a https://github.com/kubernetes/kops/pull/18170</li>
+<li>azure: mou la sonda de l'equilibri de càrrega i la configuració de regles al model de @hakman a https://github.com/kubernetes/kops/pull/18183</li>
+<li>prova: estableix E2E --node-os-arch=arm64 per a Rocky10 per @rifelpet a https://github.com/kubernetes/kops/pull/18192</li>
+<li>Continueu saltant les proves de xarxa a k8s 1.37 de @rifelpet a https://github.com/kubernetes/kops/pull/18193</li>
+<li>azure: solucioneu el bucle d'eliminació del disc durant la desmuntatge del clúster per @hakman a https://github.com/kubernetes/kops/pull/18191</li>
+<li>proves: solucioneu KOPS_BASE_URL per a build-kubernetes executat per @hakman a https://github.com/kubernetes/kops/pull/18189</li>
+<li>Solucioneu el pànic nul durant la supressió de GCE per part de @rifelpet a https://github.com/kubernetes/kops/pull/18195</li>
+<li>azure: gestiona el grup de recursos que falten a la llista de disc de @hakman a https://github.com/kubernetes/kops/pull/18194</li>
+<li>azure: mou la configuració de la tasca codificada al model mitjançant els tipus SDK de @hakman a https://github.com/kubernetes/kops/pull/18190</li>
+<li>azure: solucioneu l'eliminació del disc bloquejant-lo al VMSS principal en lloc de la instància de VM de @hakman a https://github.com/kubernetes/kops/pull/18196</li>
+<li>vfs: passa opcions específiques del proveïdor S3 a clients per @hakman a https://github.com/kubernetes/kops/pull/18132</li>
+<li>azure: implementeu el gestor de controlador de núvol per al cicle de vida del node i el suport de LB per @hakman a https://github.com/kubernetes/kops/pull/18197</li>
+<li>Correcció: utilitzeu la versió d'imatge KOPS_BASE_URL quan la càrrega lateral de @hakman a https://github.com/kubernetes/kops/pull/18200</li>
+<li>tasca: elimina el suport per a Kubernetes 1.30 a kOps 1.36 de @hakman a https://github.com/kubernetes/kops/pull/18202</li>
+<li>e2e: deixa d'executar proves de volum a l'arbre per als controladors migrats per CSI per @hakman a https://github.com/kubernetes/kops/pull/18201</li>
+<li>tasca (canals): actualitzeu les versions de k8s i ubuntu jammy ami al canal alfa de @moshevayner a https://github.com/kubernetes/kops/pull/18203</li>
+<li>gce: no permet el rol=apiserver amb dns=none per @rifelpet a https://github.com/kubernetes/kops/pull/18214</li>
+<li>hetzner: afegiu el complement de clúster-autoscaler per al proveïdor de núvol Hetzner per @bjornharrtell a https://github.com/kubernetes/kops/pull/18135</li>
+<li>upgrade-ab: fitxer d'env d'origen per obtenir CLUSTER_NAME per @hakman a https://github.com/kubernetes/kops/pull/18219</li>
+<li>aws: actualitzeu el controlador EBS CSI a 1.58.0 per @rifelpet a https://github.com/kubernetes/kops/pull/18220</li>
+<li>aws: actualitzeu LBC a v3.2.2 mitjançant helm+customize per @hakman a https://github.com/kubernetes/kops/pull/18221</li>
+<li>aws: Prune el desplegament de LBC per @rifelpet a https://github.com/kubernetes/kops/pull/18222</li>
+<li>aws: executeu proves LBC E2E en paral·lel per @rifelpet a https://github.com/kubernetes/kops/pull/18223</li>
+<li>azure: afegiu regenerate.sh per als complements de @hakman a https://github.com/kubernetes/kops/pull/18225</li>
+<li>fer: migrar a NodeReconciler i deixar anar el codi heretat de @hakman a https://github.com/kubernetes/kops/pull/18227</li>
+<li>correcció: honor klog -stderrthreshold fins i tot quan -logtostderr és cert per @pierluigilenoci a https://github.com/kubernetes/kops/pull/18231</li>
+<li>Suport inicial per a Ubuntu 26.04 per @upodroid a https://github.com/kubernetes/kops/pull/18232</li>
+<li>aws: elimineu ALBTargetControlConfig CRD del manifest LBC de @rifelpet a https://github.com/kubernetes/kops/pull/18233</li>
+<li>Obsoleu Debian 10 i Ubuntu 20.04 a kops 1.35 de @rifelpet a https://github.com/kubernetes/kops/pull/18234</li>
+<li>Elimina el suport per a Ubuntu 20.04 i Debian 10 per @rifelpet a https://github.com/kubernetes/kops/pull/18235</li>
+<li>aws: utilitzeu la comprovació de salut HTTPS amb /healthz per a kops-controller de @hakman a https://github.com/kubernetes/kops/pull/18236</li>
+<li>Suport NLBSecurityGroupMode per a AWS Cloud Controller Manager per @mfbonfigli a https://github.com/kubernetes/kops/pull/18211</li>
+<li>cilium: requereix connectivitat k8s a la sonda de vivacitat de @hakman a https://github.com/kubernetes/kops/pull/18237</li>
+<li>fet: verificar les IP del servidor de configuració amb el nom DNS per @hakman a https://github.com/kubernetes/kops/pull/18241</li>
+<li>gce: inclou errors d'escala MIG quan @rifelpet no troba instàncies a https://github.com/kubernetes/kops/pull/18247</li>
+<li>azur: elimina la clàusula UsesPrivateDNS no utilitzada de API LB de @hakman a https://github.com/kubernetes/kops/pull/18252</li>
+<li>aws: saltar els permisos del node S3 quan kops-controller serveix la configuració del node per @hakman a https://github.com/kubernetes/kops/pull/18251</li>
+<li>proves: afegiu proves d'integració de creació/actualització de xafarderies mínimes per @hakman a https://github.com/kubernetes/kops/pull/18256</li>
+<li>validació: aplica la topologia DNS admesa per proveïdor de núvol per @hakman a https://github.com/kubernetes/kops/pull/18255</li>
+<li>Release note per a 1.35 de @hakman a https://github.com/kubernetes/kops/pull/18250</li>
+<li>addons: deixa anar la versió heretada de 9.99.0 de @hakman a https://github.com/kubernetes/kops/pull/18257</li>
+<li>e2e: Passeu el nom del treball de proa a les etiquetes del núvol kops per @rifelpet a https://github.com/kubernetes/kops/pull/18258</li>
+<li>Elimina la configuració explícita de sysctl fs.inotify.max_user_watches per @ajoga a https://github.com/kubernetes/kops/pull/17556</li>
+<li>tasca (canals): promou l'alfa a estable per @moshevayner a https://github.com/kubernetes/kops/pull/18259</li>
+<li>azure: habiliteu les rutes al núvol CCM per a kubenet i kindnet per @hakman a https://github.com/kubernetes/kops/pull/18262</li>
+<li>build: elimina els binaris de llançament per defecte per @hakman a https://github.com/kubernetes/kops/pull/18263</li>
+<li>Corregiu el suport per a VPC CNI + Debian 11 de @rifelpet a https://github.com/kubernetes/kops/pull/18261</li>
+<li>Actualitzeu les dependències de k8s.io i aneu a v1.26.2 de @hakman a https://github.com/kubernetes/kops/pull/18267</li>
+<li>Corregiu el suport per a VPC CNI + RHEL9 de @rifelpet a https://github.com/kubernetes/kops/pull/18264</li>
+<li>protobuf: migra a google.golang.org/protobuf per @hakman a https://github.com/kubernetes/kops/pull/18230</li>
+<li>tasca: deixar anar la dependència del timó i els strvals de forquilla de @hakman a https://github.com/kubernetes/kops/pull/18272</li>
+<li>tasca: canvia la diferència de combinació estructurada de v4 a v6 per @hakman a https://github.com/kubernetes/kops/pull/18273</li>
+<li>tasca: deixa anar la dependència del proveïdor de núvol-gcp i bifurca NewAltTokenSource per @hakman a https://github.com/kubernetes/kops/pull/18274</li>
+<li>Actualitzeu el controlador d'equilibrador de càrrega AWS a 3.3.0 de @rifelpet a https://github.com/kubernetes/kops/pull/18276</li>
+<li>azure: codifica el compte d'emmagatzematge als URL azureblob:// per @hakman a https://github.com/kubernetes/kops/pull/18260</li>
+<li>nodeup: transmetre bytes d'imatge verificats a la importació de ctr per @hakman a https://github.com/kubernetes/kops/pull/18278</li>
+<li>nodeup: deixa anar el muntador en contenidors i la tasca d'arxiu de @hakman a https://github.com/kubernetes/kops/pull/18277</li>
+<li>hetzner: actualitzeu hcloud-cloud-controller-manager a v1.30.1 per @bjornharrtell a https://github.com/kubernetes/kops/pull/18281</li>
+<li>Migra els indicadors de kubelet obsolets al fitxer de configuració de @rifelpet a https://github.com/kubernetes/kops/pull/18280</li>
+<li>cilium: permet establir entrades arbitràries de cilium-config per @hakman a https://github.com/kubernetes/kops/pull/18285</li>
+<li>etcd-manager: bump etcd pedaços i deixar anar el suport 3.4 per @hakman a https://github.com/kubernetes/kops/pull/18290</li>
+<li>gce: redueix l'etiqueta del disc etcd-cluster per ajustar-se al límit de 63 caràcters per @hakman a https://github.com/kubernetes/kops/pull/18292</li>
+<li>protokube: deixa anar banderes, camps i mètodes no utilitzats i neteja per @hakman a https://github.com/kubernetes/kops/pull/18293</li>
+<li>dns-controller: feu que priorityClassName sigui configurable per @hakman a https://github.com/kubernetes/kops/pull/18298</li>
+<li>dns-controller: proveïdor per defecte quan @hakman configura parcialment ExternalDNS a https://github.com/kubernetes/kops/pull/18302</li>
+<li>e2e: afegiu una prova d'actualització per a xafarderies de @hakman a https://github.com/kubernetes/kops/pull/18296</li>
+<li>aws: només defineix nodeAllocatableUpdatePeriodSeconds a K8s 1.35+ per @rifelpet a https://github.com/kubernetes/kops/pull/18305</li>
+<li>build(deps): bump actions/dependency-review-action de 4.9.0 a 5.0.0 per @dependabot[bot] a https://github.com/kubernetes/kops/pull/18297</li>
+<li>gce: exposa el controlador kops a la LB interna per a grups de xafarderies de @hakman a https://github.com/kubernetes/kops/pull/18307</li>
+<li>e2e: arrendament de Heartbeat Boskos durant la prova d'actualització per @hakman a https://github.com/kubernetes/kops/pull/18310</li>
+<li>e2e: millora la fiabilitat de l'abocament de recursos per @rifelpet a https://github.com/kubernetes/kops/pull/18311</li>
+<li>Adreceu diversos comentaris TODO de @rifelpet a https://github.com/kubernetes/kops/pull/18314</li>
+<li>blau: coincideix amb els ID ARM VM/NIC de VMSS sense distinció de majúscules i minúscules al dumper de @hakman a https://github.com/kubernetes/kops/pull/18315</li>
+<li>Aboca els fitxers de configuració del contenidor de @rifelpet a https://github.com/kubernetes/kops/pull/18313</li>
+<li>azur: llista les NIC VMSS al descobriment de llavors de xafarderies de protokube per @hakman a https://github.com/kubernetes/kops/pull/18319</li>
+<li>etcd-manager: actualitzeu a v3.0.20260512 per @hakman a https://github.com/kubernetes/kops/pull/18323</li>
+<li>Utilitzeu el tipus de màquina N4A a GCE de @rifelpet a https://github.com/kubernetes/kops/pull/18330</li>
+<li>hetzner: actualitzeu CCM a v1.31.0 per @hakman a https://github.com/kubernetes/kops/pull/18317</li>
+<li>hetzner: actualitzeu el controlador CSI a v2.20.2 per @hakman a https://github.com/kubernetes/kops/pull/18318</li>
+<li>Correccions d'abocament de la caixa d'eines kops per @rifelpet a https://github.com/kubernetes/kops/pull/18326</li>
+<li>Desactiveu kube-proxy quan Calico s'executi en mode eBPF per @rifelpet a https://github.com/kubernetes/kops/pull/18334</li>
+<li>vfs: utilitzeu HeadBucket per resoldre la regió del bucket S3 per @hakman a https://github.com/kubernetes/kops/pull/18335</li>
+<li>aws: elimina la dependència de cloud-provider-aws per @hakman a https://github.com/kubernetes/kops/pull/18336</li>
+<li>Avortar l'actualització continuada en cas d'error de cancel·lació del registre de l'equilibrador de càrrega per part de @hakman a https://github.com/kubernetes/kops/pull/18338</li>
+<li>aws: permet desactivar NTH enableScheduledEventDraining en mode de processador de cua per @hakman a https://github.com/kubernetes/kops/pull/18339</li>
+<li>Rebutja els URL que no siguin http per a assets.fileRepository de @hakman a https://github.com/kubernetes/kops/pull/18340</li>
+<li>Alineeu l'etiqueta del node del grup d'instàncies a través de la creació de clúster/grup d'instàncies per @hakman a https://github.com/kubernetes/kops/pull/18341</li>
+<li>aws: apliqueu onDemandAllocationStrategy a la política d'instàncies mixtes ASG per @hakman a https://github.com/kubernetes/kops/pull/18342</li>
+<li>aws: propaga taints sense valor a les etiquetes ASG per @hakman a https://github.com/kubernetes/kops/pull/18343</li>
+<li>kube-proxy: bind-mount directori kubeconfig en lloc del fitxer de @hakman a https://github.com/kubernetes/kops/pull/18344</li>
+<li>e2e: retalla el nom del treball per @hakman a https://github.com/kubernetes/kops/pull/18346</li>
+<li>Elimineu la configuració del núvol de l'arbre no utilitzada per @hakman a https://github.com/kubernetes/kops/pull/18347</li>
+<li>azure: carregueu la configuració del núvol des d'un secret en lloc de azure.json de @hakman a https://github.com/kubernetes/kops/pull/18345</li>
+<li>abocament: el temps d'espera de l'abocament del registre per node després d'un minut per @hakman a https://github.com/kubernetes/kops/pull/18349</li>
+<li>e2e: suprimiu els clústers actualitzats amb el nou binari kops de @hakman a https://github.com/kubernetes/kops/pull/18350</li>
+<li>xafarderies: introduïu un sistema d'arrencada de treballador híbrid per a grups de xafarderies per @hakman a https://github.com/kubernetes/kops/pull/18245</li>
+<li>gce: permet BGP des dels nodes per controlar el pla de Calico per @hakman a https://github.com/kubernetes/kops/pull/18351</li>
+<li>xafarderies: restringeix el descobriment de llavors als nodes del pla de control per @hakman a https://github.com/kubernetes/kops/pull/18352</li>
+<li>azur: corregeix l'ortografia de l'etiqueta de rol del pla de control de @hakman a https://github.com/kubernetes/kops/pull/18353</li>
+<li>xafarderies: deixeu d'exportar les credencials del núvol no utilitzades als nodes de treball de @hakman a https://github.com/kubernetes/kops/pull/18354</li>
+<li>azure: restringeix les assignacions de rol VMSS al pla de control per @hakman a https://github.com/kubernetes/kops/pull/18357</li>
+<li>gce: deixa de concedir compute.viewer als nodes de treball de @hakman a https://github.com/kubernetes/kops/pull/18356</li>
+<li>aws: elimineu els permisos de certificat del servidor IAM no utilitzats per @hakman a https://github.com/kubernetes/kops/pull/18355</li>
+<li>nodeup: omet els actius de protokube/canals als treballadors per @hakman a https://github.com/kubernetes/kops/pull/18358</li>
+<li>aws: elimineu la sembra RNG basada en KMS a nodeup per @hakman a https://github.com/kubernetes/kops/pull/18359</li>
+<li>Augmenta la memòria CoreDNS en grans clústers en un escenari d'escalabilitat per @Jefftree a https://github.com/kubernetes/kops/pull/18361</li>
+<li>vfs: rebutja els camins GCS sense cubs per @immanuwell a https://github.com/kubernetes/kops/pull/18360</li>
+<li>aws: àmbit ec2:DescribeInstances/DescribeRegions als rols que els utilitzen @hakman a https://github.com/kubernetes/kops/pull/18362</li>
+<li>Admet l'esquema de configuració containerd v3 de @rifelpet a https://github.com/kubernetes/kops/pull/18291</li>
+<li>aws: utilitzeu la condició kms:ViaService a les accions de dades KMS de @rifelpet a https://github.com/kubernetes/kops/pull/18363</li>
+<li>tasca (canals): bump k8s versions al canal alfa per @moshevayner a https://github.com/kubernetes/kops/pull/18367</li>
+<li>linode: afegiu la tasca de núvol VPC de @moshevayner a https://github.com/kubernetes/kops/pull/18316</li>
+<li>nodeup: omple DefaultMachineType per a clústers Cilium-ENI per @hakman a https://github.com/kubernetes/kops/pull/18365</li>
+<li>Actualitza els coredns a v1.14.3 per @Jefftree a https://github.com/kubernetes/kops/pull/18368</li>
+<li>Rebaixar els coredns a v1.14.2 de @hakman a https://github.com/kubernetes/kops/pull/18369</li>
+<li>Actualitza el contenidor a v2.3.0 per @hakman a https://github.com/kubernetes/kops/pull/18364</li>
+<li>aws: utilitzeu el sufix amazonaws.com per a kms:ViaService a totes les particions de @rifelpet a https://github.com/kubernetes/kops/pull/18372</li>
+<li>canals: passar de protokube a un pod estàtic de @hakman a https://github.com/kubernetes/kops/pull/18328</li>
+<li>desacobla el trànsit HTTP client a les proves d'escalabilitat kops de @Jefftree a https://github.com/kubernetes/kops/pull/18370</li>
+<li>cilium: afegiu banderes per a bpf-lb-sock i bpf-lb-sock-hostns-only per @hakman a https://github.com/kubernetes/kops/pull/18375</li>
+<li>Correcció d'errors de kops-controller i nodeup per @rifelpet a https://github.com/kubernetes/kops/pull/18379</li>
+<li>nodeup: solucioneu l'omissió de protokube als treballadors de bootstrap híbrid per @hakman a https://github.com/kubernetes/kops/pull/18378</li>
+<li>canals: deixeu de distribuir el binari autònom de @hakman a https://github.com/kubernetes/kops/pull/18374</li>
+<li>kubetest2-kops: arregla el truncament de DNS de GCE per @Jefftree a https://github.com/kubernetes/kops/pull/18382</li>
+<li>canals: creeu un manifest de pod estàtic a cloudup per @hakman a https://github.com/kubernetes/kops/pull/18373</li>
+<li>Corregiu els kops obtenen actius quan spec.dnsZone és un nom DNS de @hakman a https://github.com/kubernetes/kops/pull/18384</li>
+<li>Canals: corregeix el soroll del permís de la memòria cau de detecció i descobriment de la regió per @hakman a https://github.com/kubernetes/kops/pull/18390</li>
+<li>Valideu els noms dels grups d'instàncies a kops-controller per @rifelpet a https://github.com/kubernetes/kops/pull/18391</li>
+<li>Actualització Aneu a 1.26.3 de @hakman a https://github.com/kubernetes/kops/pull/18395</li>
+<li>Actualitza les dependències per @hakman a https://github.com/kubernetes/kops/pull/18398</li>
+<li>gomod: ordena i verifica tots els mòduls per @hakman a https://github.com/kubernetes/kops/pull/18401</li>
+<li>e2e: defineix la ruta de classe de temps d'execució v3 a les plantilles del servidor api per @hakman a https://github.com/kubernetes/kops/pull/18402</li>
+<li>build: utilitzeu gcr.io/distroless/static com a imatge base de @hakman a https://github.com/kubernetes/kops/pull/18403</li>
+<li>addons: representa els complements com a tasques de @hakman a https://github.com/kubernetes/kops/pull/18215</li>
+<li>tasca (canals): promou l'alfa a estable per @moshevayner a https://github.com/kubernetes/kops/pull/18409</li>
+<li>hetzner: habiliteu Cluster Autoscaler per @hakman a https://github.com/kubernetes/kops/pull/18226</li>
+<li>tasca (en xarxa): bump aws cni a la versió 1.21.2 de @moshevayner a https://github.com/kubernetes/kops/pull/18410</li>
+<li>Utilitzeu protobuf de @serathius a https://github.com/kubernetes/kops/pull/18068</li>
+<li>Allibera 1.36.0-alpha.1 de @hakman a https://github.com/kubernetes/kops/pull/18413</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@ritazh va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/17952</li>
+<li>@serathius va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/18036</li>
+<li>@pkubicsek-sb va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/17740</li>
+<li>@pierluigilenoci va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/18115</li>
+<li>@mfbonfigli va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/18211</li>
+<li>@ajoga va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/17556</li>
+<li>@Jefftree va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/18361</li>
+<li>@immanuwell va fer la seva primera contribució a https://github.com/kubernetes/kops/pull/18360
+** Changelog complet**: https://github.com/kubernetes/kops/compare/v1.35.0-beta.1...v1.36.0-alpha.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/kubernetes/kops">kubernetes/kops</a> · <code>v1.36.0-alpha.1</code> · 2026-05-27 · <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/kops/1.35.1"> <span class="k">← A continuació</span> <span class="t">v1.35.1</span> </a> <a href="/releases/kops/1.34.3"> <span class="k">Anterior →</span> <span class="t">v1.34.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span>kubernetes/kops</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Destacats</a><a href="#" class>Què ha canviat</a><a href="#" class>Col·laboradors nous</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/kops/1.37.0"> <span class="v">v1.37.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.36.3"> <span class="v">v1.36.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.37.0-beta.1"> <span class="v">v1.37.0-beta.1</span> <span class="d">26-08-29</span> </a> </li><li> <a href="/releases/kops/1.36.2"> <span class="v">v1.36.2</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/kops/1.36.1"> <span class="v">v1.36.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/kops/1.37.0-alpha.1"> <span class="v">v1.37.0-alpha.1</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.36.0"> <span class="v">v1.36.0</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.35.2"> <span class="v">v1.35.2</span> <span class="d">26-07-15</span> </a> </li> </ul> <a href="/ca/releases/kops" class="mono rail-all"> Veure-ho tot 18 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

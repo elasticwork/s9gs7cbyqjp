@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.15.0 — STAGS NextStack</title><meta name="description" content="SFT, DPO, KTO, GRPO, RLOO and Distillation now score tokens with a fused LM head: a Triton kernel projects the hidden states through the LM head in tiles and reduces to per-token log-probs and entropy directly, so the…"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/trl/1.15.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.15.0 — STAGS NextStack"><meta property="og:description" content="SFT, DPO, KTO, GRPO, RLOO and Distillation now score tokens with a fused LM head: a Triton kernel projects the hidden states through the LM head in tiles and reduces to per-token log-probs and entropy directly, so the…"><meta property="og:url" content="https://www.stags.cn/ar/releases/trl/1.15.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/trl/1.15.0/#article","headline":"trl v1.15.0 release notes","datePublished":"2026-10-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/trl/1.15.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.15.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.15.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.15.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.15.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.15.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.15.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.15.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.15.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.15.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.15.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.15.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.15.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.15.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.15.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.15.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.15.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.15.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.15.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.15.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.15.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.15.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.15.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.15.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.15.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.15.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.15.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.15.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.15.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.15.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.15.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.15.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.15.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.15.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.15.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.15.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>3921 كلمات · 18 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٨ أكتوبر ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">مصدر</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.15.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/trl/1.15.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>ترل v1.15.0</h1>
+&lt;img width=&quot;1672&quot; height=&quot;941&quot; alt=&quot;صمام صناعي بقبضة نيون&quot; src=&quot;https://github.com/user-attachments/assets/329793d4-cef1-49ae-9ab6-5b1387d13071&quot; /&gt;
+## الميزات
+### ⚡ رأس LM مدمج: ما يصل إلى 6.9× تسلسلات أطول على نفس وحدة معالجة الرسومات
+تقوم SFT وDPO وKTO وGRPO وRLOO وDistillation الآن بتسجيل الرموز المميزة باستخدام **رأس LM مدمج**: تقوم نواة Triton بإسقاط الحالات المخفية من خلال رأس LM في المربعات وتقلل من احتمالات السجل والإنتروبيا لكل رمز مميز بشكل مباشر، لذلك لا يتم إنشاء موتر تسجيل الدخول `[batch, seq, vocab]` أبدًا. إنه ** قيد التشغيل بشكل افتراضي **، ولا يوجد شيء لتشغيله.
+**الحد الأقصى لطول التسلسل القابل للتدريب** (gemma-3-1b، 262 ألف مفردات، 79 جيجا بايت من ذاكرة وحدة معالجة الرسومات، bf16، حجم الدفعة 1، فحص التدرج، sdpa):
+| المدرب | v1.14.2 | v1.15.0 | |
+| --- | --- | --- | --- |
+| دبو | 10,240 | **59,392** | **5.80×** |
+| KTO (حجم الدفعة 2) | 9,216 | **63,488** | **6.89×** |
+| GRPO (تسجيل النقاط فقط) | 28,672 | **114,688** | **4.00×** |
+| RLOO (تسجيل الأهداف فقط) | 23,552 | **100,352** | **4.26×** |
+| إس إف تي (`loss_type=&quot;nll&quot;`) | 20,480 | **107,520** | **5.25×** |
+| SFT (افتراضي `chunked_nll`) | 107,520 | 107,520 | 1.00× |
+**عند 8,192 رمزًا**، تنخفض الذاكرة القصوى بنسبة 52% إلى 82% وتكون الخطوات أسرع من 2.3% إلى 10.9%:
+| المدرب | ذروة جيب v1.14.2 → v1.15.0 | الرموز/الرموز |
+| --- | --- | --- |
+| دبو | 48.97 → **12.00** (-75.5%) | 1.035× |
+| كتو | 64.91 → **11.98** (-81.5%) | 1.045× |
+| جربو | 24.15 → **10.30** (-57.4%) | 1.023× |
+| رلو | 29.28 → **14.02** (-52.1%) | 1.029× |
+| إس إف تي (`nll`) | 30.33 → **8.87** (-70.7%) | 1.029× |
+يكون المكسب أكبر بالنسبة للنماذج الصغيرة ذات المفردات الكبيرة. لقد تجنب الإعداد الافتراضي السابق لـ SFT (`chunked_nll`) بالفعل عمليات التسجيل الكاملة، لذلك لم يتغير. يتطلب التسجيل وجود Triton على وحدة معالجة الرسومات (Linux مع CUDA أو ROCm أو XPU).
+**💥 ما الذي تغير بالنسبة لك.** لقد اختفى مسار التسجيل الكامل للسجلات والمسار المقسم `use_liger_kernel` و`_forward_redirection` من GRPO وRLOO وDPO وKTO:
+* يتم الآن رفع محول PEFT ** الموجود على `lm_head` **. استخدم `modules_to_save=[&quot;lm_head&quot;]` بدلاً من ذلك.
+* تم إهمال `use_liger_kernel=True` في هذه المدربين الأربعة وستتم إزالته في v2.0.0. لا تزال نواة طبقة Liger مطبقة، لكن `fused_linear_cross_entropy` مجبر على `False` (سيحل محل الرأس المنصهر) ويرفع إعداده بشكل صريح. استخدم `model_init_kwargs={&quot;use_kernels&quot;: True}`.
+* في DPO وKTO، لا يزال `compute_metrics` و`compute_loss(..., return_outputs=True)` يتلقيان التسجيلات الكاملة، من تمريرة أمامية إضافية يتم الحصول عليها فقط عند استخدامها. يحذر كلاهما من إهمال هذا وستتم إزالته في v2.0.0.
+لم يتم فقدان أي شيء آخر سجله المدربون: اكتسبت النواة `log_sum_sq_probs` (وزن WPO)، و`mean_logits` (`logits/chosen`، `logits/rejected`) و`is_top1` (`mean_token_accuracy` الخاص بـ DPO) كمخرجات اختيارية، وتم فحص كل منها مقابل السجلات الكاملة في الاختبارات.
+&lt;التفاصيل&gt;
+&lt;summary&gt;تفاصيل المعيار&lt;/summary&gt;
+1 × B300 مع مخصص PyTorch بحد أقصى 79 جيجا بايت (حوالي ذاكرة قابلة للاستخدام لـ H100 80 جيجابايت)، تم إنشاء `google/gemma-3-1b-pt` من تكوينه بأوزان bf16 عشوائية، lr 1e-6، AdamW، معرفات الرموز المميزة الاصطناعية بالطول المحدد. الحد الأقصى للطول: عملية جديدة واحدة لكل محاولة، خطوتان تدريبيتان، المضاعفة من 8 كيلو ثم التنصيف إلى 1024 رمزًا، وتشابك الأذرع في نفس المهمة. الإنتاجية: 12 خطوة، تم تجاهل أول خطوتين، متوسط ​​3 تكرارات A/B/A/B في نفس المهمة. تتراوح أرضية الضوضاء (A مقابل A) من 0.1% إلى 0.8%، أسفل كل فجوة تم الإبلاغ عنها. يستبدل GRPO/RLOO التوليد بإكمالات عشوائية ثابتة، لذلك يتم قياس النقاط فقط.
+لم يتم القياس: جهاز H100 نفسه، انتباه الفلاش (sdpa فقط)، الجيل الحقيقي، وحدة معالجة الرسومات المتعددة.
+&lt;/التفاصيل&gt;
+* حساب احتمالات السجل المقسم باستخدام نواة Triton بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7386
+* أضف رأس LM مدمجًا إلى الأمام المصحح بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7387
+* 💥 سجل رموز GRPO وRLOO باستخدام رأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7389
+* 💥 سجل رموز DPO وKTO باستخدام رأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7390
+* سجل رموز SFT باستخدام رأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7466
+* حساب تباعد التقطير باستخدام نواة تريتون بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7465
+* حساب فقط مخرجات رأس LM المنصهرة المطلوبة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7406
+* إعادة تسمية `patch_fused_lm_head` إلى `add_fused_lm_head` بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7415
+* تكريم `logits_scaling` و `lm_head_multiplier` في رأس LM المنصهر بواسطة @YaseenBashaT في https://github.com/huggingface/trl/pull/7439
+* إصلاح رأس LM المندمج للنماذج المقسمة عبر الأجهزة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7479
+### فحص التنشيط الانتقائي في SFT
+مع تشغيل فحص التدرج، يتم الآن حفظ مخرجات الانتباه أثناء التقدم للأمام بدلاً من إعادة حسابه في الخلف، مما يؤدي إلى استعادة معظم تباطؤ نقاط التحقق في سياق طويل لموتر إضافي بحجم حالة مخفية لكل طبقة. نفس أسلوب SAC المتلهف الذي يستخدمه torchtitan تحت FSDP2، لا حاجة إلى `torch.compile`.
+```python
+SFTConfig(
+    gradient_checkpointing=True,
+    gradient_checkpointing_kwargs={&quot;selective&quot;: True},
+)
+```
+تم رفض PEFT + DeepSpeed ZeRO-3: تحتاج هذه المجموعة إلى نقطة تفتيش إعادة الدخول، والتي لا يمكن لـ SAC استخدامها.
+بواسطة @kashif في https://github.com/huggingface/trl/pull/7194
+### خسارة المساعد فقط في مجموعات بيانات الرؤية في SFT
+يعمل `assistant_only_loss=True` الآن على مجموعات بيانات الرؤية. اعتاد `SFTTrainer` على رفضه لأن المعالجات لم تُرجع أقنعة مساعدة قابلة للاستخدام بمجرد توسيع العناصر النائبة للصور؛ [المحولات # 48793] (https://github.com/huggingface/transformers/pull/48793) تم إصلاح ذلك، ويتم شحنه في `transformers` 5.18.
+```python
+SFTConfig(assistant_only_loss=True)  # now fine with an image dataset
+```
+يقوم مُجمِّع الرؤية بتمثيل أمثلة المحادثة من خلال `apply_chat_template` الخاص بالمعالج ويطلب من الأقنعة المساعدة إخفاء الرموز المميزة غير المساعدة في الملصقات. أقدم `transformers` لا يزال يثير، والآن مع الإصدار المطلوب في الرسالة.
+بواسطة @ ألبرتفيلانوفا في https://github.com/huggingface/trl/pull/7377
+### المحادثات في جدول الإكمال
+يتم تسجيل المطالبات والإكمالات كقوائم محادثات أولية بدلاً من سلاسل `batch_decode` المسطحة، بحيث يتم عرض الجدول بدوره تلو الآخر. أكثر قابلية للقراءة بالنسبة لإعدادات المنعطفات المتعددة واستدعاء الأدوات ولأجهزة VLM.
+&lt;img width=&quot;1627&quot; alt=&quot;يتم عرض جدول الإكمال بدوره تلو الآخر&quot; src=&quot;https://github.com/user-attachments/assets/649cf786-d4e5-4955-b486-ff7cd8d7439b&quot; /&gt;
+لم تعد مطالبة النظام المقدمة (بما في ذلك تعريفات الأدوات التي تم إدخالها بواسطة قالب الدردشة) مرئية، حيث يتم عرض الرسائل الأصلية بدلاً من السلسلة ذات القالب الكامل.
+بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/5309
+### AsyncGRPO وAsyncDistillation
+* AsyncGRPO: تدريب أدوات OpenEnv من عمليات التقاط الرمز المميز التي تم التحقق منها بواسطة @adithya-s-k في https://github.com/huggingface/trl/pull/6947
+* إضافة دعم PEFT إلى `AsyncDistillationTrainer` بواسطة @kashif في https://github.com/huggingface/trl/pull/7476
+* إصلاح الإكمالات المكررة في مجموعات AsyncGRPO باستخدام vLLM المتوازي للبيانات بواسطةlewtun في https://github.com/huggingface/trl/pull/7549
+### أخرى
+* أضف قالب SmolVLM الأصلي والتدريبي للدردشة مع علامات التوليد بواسطة @aazizyan في https://github.com/huggingface/trl/pull/5868
+* أعلن عن قياس خسارة تراكم التدرج باستخدام `loss_is_scaled_for_ga` بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7508
+* حافظ على خسارة SFT's MoE aux مستقلة عن الحجم العالمي وتراكم التدرج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7570
+* اكتشف أدوات البيئة في الفصل، وليس مثيل @ Rome-1 في https://github.com/huggingface/trl/pull/7360
+* قبول IPv6 `base_url` في `VLLMClient` بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7462
+* قم بتمرير kwargs للمعالج عبر `processor_kwargs` في أداة تجميع VLM SFT بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7547
+* اتصل بـ `trainer.end()` في نهاية النصوص والأمثلة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7384
+* قم بتثبيت vLLM في صور TRL Docker بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7464
+* قطار عبر المرفأ: قم بإسقاط مثال الكود المفتوح المستقل بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/7457
+* إضافة دعم لـ vLLM 0.31.0 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7567
+## كسر التغييرات والإزالة
+* **أسقط دعم Python 3.10** بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7497
+* **رفض `nn.DataParallel`** (واسقط مهمة الاختبار البطيء لوحدة معالجة الرسومات المتعددة) بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7407
+* ** قم بإزالة مدرب MiniLLM التجريبي ** بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7500
+* **تم إهمال `use_liger_kernel`** في `DPOTrainer` و`KTOTrainer` و`GRPOTrainer` و`RLOOTrainer` وستتم إزالته في v2.0.0. يستخدم هؤلاء المدربون الآن رأس LM المندمج، لذلك يتم تطبيق حبات طبقة Liger فقط؛ استخدم `model_init_kwargs={&quot;use_kernels&quot;: True}` بدلاً من ذلك. تم تحديث المستندات بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7535
+* إسقاط دعم vLLM 0.20.0 / 0.20.1 / 0.20.2 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7435, https://github.com/huggingface/trl/pull/7499 وhttps://github.com/huggingface/trl/pull/7568
+* قم بإزالة `prepare_multimodal_messages_vllm` الذي لا يمكن الوصول إليه بواسطة @behroozazarkhalili في https://github.com/huggingface/trl/pull/6946
+## الإصلاحات
+* **إصلاح انحراف قالب الدردشة**: التعرف على قوالب الدردشة الحالية LFM2 (#7494) وLFM2.5 (#7493)، ومراجعات Gemma 4 الأخرى (#7495)، وتحليل استدعاءات أداة LFM2 الحالية (#7522)، وقراءة القوالب التي تم شحنها كمتغيرات مسماة بواسطة متغيرها الافتراضي (#7530)، كل ذلك بواسطة @albertvillanova
+* **إصلاح عدم إلحاق `SFTTrainer` EOS عندما لا يكون `dataset_text_field` `&quot;text&quot;`** بواسطة @JoeyTan21 في https://github.com/huggingface/trl/pull/7446
+* **الإكمال النهائي في كل معرف eos يعلنه النموذج** في GRPO وRLOO وDistillation بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7505, وفي المدربين التجريبيين في https://github.com/huggingface/trl/pull/7506
+* **ابدأ عملية الإكمال حيث يتباعد الموجه المميز والموجه+الإكمال** بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7463
+* **إصلاح العطل في وضع الخادم عند أول مزامنة للوزن على vLLM 0.20 إلى 0.25** بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7410
+* ** قم بإنشاء إكمال واحد لكل عينة بعد استدعاءات الأداة في وضع خادم vLLM ** بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7418
+* **إصلاح `precompute_ref_log_probs` ضمن FSDP بدون نموذج مرجعي** بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7507
+* **حافظ على خسارة DFT محدودة على دفعة واحدة بدون رموز قابلة للتدريب** بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7471
+* ** قم بحماية واردات `requests` و`urllib3` في vLLM client ** بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7545, وفي vLLM clients التجريبي غير المتزامن بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7561
+* `fix(cpo, orpo)`: اقتطاع الاستجابات بشكل مستقل لمنع الإكمال الفارغ بواسطة @RohanMali2003 في https://github.com/huggingface/trl/pull/6588
+* إصلاح عدد FLOPs الزائد للنماذج ذات تضمينات الكلمات غير المقيدة بواسطةjayzuccarelli في https://github.com/huggingface/trl/pull/7450
+* `[MFU]` استخدم جهاز Peak Flops بدلاً من H100 المضمن بواسطةdwarez في https://github.com/huggingface/trl/pull/7197
+* إصلاح segfault على Apple Silicon عند تحميل نقاط تفتيش bf16 من معرف النموذج بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7455
+* احتفظ بمتجه حجم DoRA في float32 تحت QLoRA بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7342
+* إصلاح مكافآت نتائج OpenReward المفقودة بواسطة @adithya-s-k في https://github.com/huggingface/trl/pull/7467
+* احتفظ بالرمز الأول للدور التالي من قناع مساعد Lava-Next بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7375
+* ربط الأوزان بعد تحميل نماذج الكود البعيد بالمحولات 5.3.0 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7559
+* اجعل SDFT قابلاً للاستيراد بدون بيفت وقم بمحاذاة SSD بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7562
+* الحفاظ على `model_init_kwargs` الصريح في البرامج النصية CLI بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/trl/pull/7394
+* تكريم `resume_from_checkpoint` في البرامج النصية CLI بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/trl/pull/7391
+* قم بالبذرة قبل إنشاء النموذج بحيث يمكن إعادة إنتاج محول PEFT init بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7385, وفي المدربين التجريبيين بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7401
+* قم بإسقاط طريقة بدء النشر الزائدة من `trl vllm-serve` بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/7379
+* `FIX`: `test_offloading_with_peft_models` على L40، قم بتسجيل معلمات النموذج في اختبارات تفريغ التنشيط بواسطةAmineDiro في https://github.com/huggingface/trl/pull/7380
+* أسقط هدف `gate_proj` LoRA الميت من مثال Nemotron 3 SFT بواسطةbehroozazarkhalili في https://github.com/huggingface/trl/pull/6866
+* استهدف Mamba `in_proj` في مثال Nemotron 3 LoRA بواسطة @behroozazarkhalili في https://github.com/huggingface/trl/pull/6870
+* استبدل حارس الاستبطان في `sft_qwen3_8b_1m_context.py` بفحص الإصدار بواسطة @kumarrah2002 في https://github.com/huggingface/trl/pull/7537
+## التوثيق
+* قم بتوسيع دليل التدريب على الوظائف بواسطة @davanstrien في https://github.com/huggingface/trl/pull/7441
+* مستند تكوين مخصص `expandable_segments` لضبط الذاكرة بواسطة @akshansh47 في https://github.com/huggingface/trl/pull/5794
+* تحديث &quot;ما الجديد&quot; لرأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7593
+* قم بتوثيق كل قالب محادثة مخزن والتحقق منه في CI بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7502
+* قم بتوثيق ما يدخل في إصدار التصحيح بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7440
+* إرشادات التحقق من صحة إدخال المستند بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7472
+* قم بفك الفقرات المغلفة بشدة في المستندات بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7405
+* تثبيط `SimpleNamespace` و`object.__new__` والسخرية في الاختبارات في تعليمات الوكيل بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7459
+* مطالبة المساهمين لأول مرة بربط المشكلة المخصصة لهم بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7313
+* توسيع سياسة استخدام الذكاء الاصطناعي لتشمل المشكلات التي كتبها @albertvillanova في https://github.com/huggingface/trl/pull/7473
+* اطلب تقارير الأخطاء لتوضيح كيفية حدوث المشكلة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7474
+* يتغير تصنيف CONTRIBUTING.md كوثائق بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7475
+## سي آي
+**تغطية قالب الدردشة**، بحيث يتوقف الانحراف عن التكرار، كل هذا بواسطة @albertvillanova: قم بتوثيق كل قالب محادثة مخزن وتحقق منه في CI (#7502)، أضف برنامجًا نصيًا للتحقق من أن مستودعات Hub المرجعية لا تزال تشحن قالب دردشة مخزنًا (#7523)، وتحقق منه أسبوعيًا (#7521)، واحتفظ بمراجعة LFM2 السابقة قيد الاختبار (#7527)
+**محاذاة تكوين النموذج الصغير**، مواصلة المسح، كل ذلك بواسطة @albertvillanova: أقسام DeepSeek-V3 (#7398) وV3-0528 (#7399)، وGPT-OSS (#7424)، وQwen2-VL (#7425)، وQwen2.5-VL (#7426)، وأقسام mrope Nemotron-3-Nano (#7443)، نيموترون-3.5-Lightning (#7444)، نيموترون-3-سوبر (#7447)، نيموترون-3-أولترا (#7448)، LFM2 (#7400)، LFM2.5 (#7532)
+**اختبار الجودة**، باتباع قاعدة &quot;الكائنات الحقيقية، وليس الصور الوهمية&quot;، كل ذلك بواسطة @albertvillanova: قم ببناء مدربين حقيقيين بدلاً من `object.__new__` في اختبارات GRPO وSDFT (#7531)، وقم ببناء تكوينات حقيقية بدلاً من `SimpleNamespace` في اختبارات GOLD وGKD (#7564)، وقم ببناء حلقات الطرح غير المتزامنة من خلال `__init__` (#7555)، وقم بتشغيل غير المتزامن اختبارات حلقة طرح GRPO على المُرمز الحقيقي ومحلل الاستجابة (#7556)، ومحاذاة اختبارات خسارة DFT على مخرجات النموذج الحقيقي (#7481)
+**نظافة المجموعة**، كل ذلك بواسطة @albertvillanova ما لم تتم الإشارة إليه: انقل تدريب vLLM (#7488)، والتجميع المستمر (#7487) واختبارات تفريغ تنشيط SFT (#7477) إلى المجموعة العادية، وقم بإلغاء تحديد اختبارات vLLM client/server على أنها بطيئة (#7490)، وقم بتشغيلها على عامل xdist واحد (#7489)، واستبدل اختبارات SFT البطيئة باختبار fp16 (#7550)، وإزالة اختبارات Gemma 3n التي تم تخطيها دائمًا (#7485)، وإسقاط علامات عدم التشغيل البطيئة ومنخفضة الأولوية (#7486)، وإيقاف توصيل مخرجات خادم اختبار vLLM (#7414)، وتشغيل خادم اختبار VLM على آخر مسرع مرئي (#7412)، واختبار vLLM client مقابل أمر `vllm serve` الموثق (#7378)، أدخل `MODEL_REVISIONS` في أدوات التحميل التلقائية (#7528)، اعكس رمز اللوحة على تكوين النموذج في اختبارات رد الاتصال (#7383)، قم بإزالة مرشح تحذير جمع DataParallel (#7554)، اربط إزالة مرشح تحذير البث التلقائي mamba-ssm بالمحولات 5.6 (#7431)، قم بإزالة سير عمل تنظيف ذاكرة التخزين المؤقت ليلاً (#7395)، النطاق أذونات `GITHUB_TOKEN` لكل مهمة عن طريق @hf-security-analyse (#7381)، ورفع دبوس سير عمل doc-builder بواسطة @paulinebm (#7542)، وعثرة مجموعة Dependabot (#7411)
+**الإصلاحات العاجلة**: xfail اختبار الدفع المستمر GRPO ضمن DataParallel (#7422)، xfail اختبارات Qwen3.5-MoE VLM مقابل بنية مطور محولات معطلة (#7437) والعودة بمجرد الإصلاح (#7460)
+## المساهمون الجدد
+* قدمت @dwarez أول مساهمة لها في https://github.com/huggingface/trl/pull/7197
+* قدمت @Rome-1 أول مساهمة لها في https://github.com/huggingface/trl/pull/7360
+* قام @JoeyTan21 بأول مساهمة له في https://github.com/huggingface/trl/pull/7446
+* @jayzuccarelli قدم أول مساهمة له في https://github.com/huggingface/trl/pull/7450
+* @RohanMali2003 قدموا أول مساهمة لهم في https://github.com/huggingface/trl/pull/6588
+* @kumarrah2002 قاموا بأول مساهمة لهم في https://github.com/huggingface/trl/pull/7537
+## ما الذي تغير
+* ⬆️ إصدار Bump dev بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7393
+* نطاق أذونات GITHUB_TOKEN لكل مهمة بواسطة @hf-security-analyse[bot] في https://github.com/huggingface/trl/pull/7381
+* اعكس رمز اللوحة على تكوين النموذج في اختبارات رد الاتصال بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7383
+* قم بإسقاط طريقة بدء النشر الزائدة من `trl vllm-serve` بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/7379
+* قم بالبذرة قبل إنشاء النموذج بحيث يمكن إعادة إنتاج محول PEFT init بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7385
+* حساب احتمالات السجل المقسم باستخدام نواة Triton بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7386
+* أضف رأس LM مدمجًا إلى الأمام المصحح بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7387
+* قم بفك الفقرات المغلفة بشدة في المستندات بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7405
+* سجل رموز GRPO وRLOO باستخدام رأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7389
+* إصلاح تعطل وضع الخادم عند مزامنة الوزن الأولى على vLLM 0.20 إلى 0.25 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7410
+* قم بتعزيز مجموعة &quot;github-actions-and-pre-commit&quot; مع تحديثين عبر أنظمة بيئية متعددة بواسطة @dependabot[bot] في https://github.com/huggingface/trl/pull/7411
+* البذور قبل إنشاء النموذج في المدربين التجريبيين بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7401
+* قم بمحاذاة تكوين DeepSeek-V3-0528 الصغير مع Deepseek-ai/DeepSeek-R1-0528 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7399
+* Hotfix CI: xfail في اختبار الخلط المستمر GRPO ضمن DataParallel بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7422
+* قم بمحاذاة تكوين DeepSeek-V3 الصغير مع Deepseek-ai/DeepSeek-R1 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7398
+* قم بإزالة سير عمل تنظيف ذاكرة التخزين المؤقت الليلي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7395
+* [تم] إنشاء إكمال واحد لكل عينة بعد استدعاءات الأداة في وضع خادم vLLM بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7418
+* الحفاظ على model_init_kwargs الصريح في البرامج النصية CLI بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/trl/pull/7394
+* تكريم استئناف_من_شيكبوينت في البرامج النصية CLI بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/trl/pull/7391
+* اتصل بـ Trainer.end() في نهاية البرامج النصية والأمثلة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7384
+* إعادة تسمية `patch_fused_lm_head` إلى `add_fused_lm_head` بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7415
+* Hotfix CI: اختبارات Xfail Qwen3.5-MoE VLM ضد محولات معطلة تم إنشاؤها بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7437
+* قم بمحاذاة تكوين GPT-OSS الصغير مع openai/gpt-oss-20b بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7424
+* قم بمحاذاة قسم Qwen2-VL mrope_section الصغير مع Qwen/Qwen2-VL-2B-Instruct بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/7425
+* قم بمحاذاة قسم mrope_section الصغير من Qwen2.5-VL مع تعليمات Qwen/Qwen2.5-VL-3B بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7426
+* قم بتوسيع دليل التدريب على الوظائف بواسطة @davanstrien في https://github.com/huggingface/trl/pull/7441
+* احتفظ بالرمز الأول للدور التالي من قناع مساعد Lava-Next بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7375
+* ربط إزالة مرشح تحذير البث التلقائي mamba-ssm بالمحولات 5.6 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7431
+* توقف عن توصيل مخرجات خادم اختبار vLLM حتى لا يخفي الأخطاء أو يحظر الخادم بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7414
+* قم بتشغيل خادم اختبار VLM على آخر مسرع مرئي حتى يتمكن من البدء على وحدات معالجة الرسومات بسعة 24 جيجابايت بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7412
+* قم بمحاذاة تكوين Nemotron-3-Nano الصغير مع nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7443
+* قم بمحاذاة تكوين Nemotron-3.5-Lightning الصغير مع nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7444
+* قم بمحاذاة تكوين Nemotron-3-Super الصغير مع nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7447
+* قم بمحاذاة تكوين Nemotron-3-Ultra الصغير مع nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7448
+* إصلاح عدد FLOPs الزائد للنماذج ذات تضمينات الكلمات غير المقيدة بواسطةjayzuccarelli في https://github.com/huggingface/trl/pull/7450
+* إضافة نقطة تفتيش التنشيط الانتقائية (SAC) إلى SFT بواسطةkashif في https://github.com/huggingface/trl/pull/7194
+* إصلاح عدم قيام SFTTrainer بإلحاق EOS عندما لا يكون `dataset_text_field` `&quot;text&quot;` بواسطة @JoeyTan21 في https://github.com/huggingface/trl/pull/7446
+* مطالبة المساهمين لأول مرة بربط المشكلة المخصصة لهم بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7313
+* التراجع عن xfail لاختبارات Qwen3.5-MoE VLM الآن بعد أن قامت المحولات بإصلاح router_logits بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/7460
+* إسقاط دعم vLLM 0.20.0 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7435
+* [MFU] استخدم جهاز Peak Flops بدلاً من H100 المضمن بواسطةdwarez في https://github.com/huggingface/trl/pull/7197
+* إصلاح segfault على Apple Silicon عند تحميل نقاط فحص bf16 من معرف النموذج بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7455
+* اختبر vLLM client مقابل أمر `vllm serve` الموثق بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/7378
+* دعم فقدان المساعد فقط لمجموعات بيانات الرؤية في SFT بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/7377
+* AsyncGRPO: تدريب أدوات OpenEnv من عمليات التقاط الرمز المميز التي تم التحقق منها بواسطة @adithya-s-k في https://github.com/huggingface/trl/pull/6947
+* عدم تشجيع SimpleNamespace وobject.__new__ والسخرية في الاختبارات في تعليمات الوكيل بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7459
+* قبول عنوان URL الأساسي لـ IPv6 في VLLMClient بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7462
+* الإصلاح: test_offloading_with_peft_models على L40. قم بتسجيل معلمات النموذج في اختبارات تفريغ التنشيط بواسطةAmineDiro في https://github.com/huggingface/trl/pull/7380
+* إزالة إعداد_multimodal_messages_vllm الذي لا يمكن الوصول إليه بواسطةbehroozazarkhalili في https://github.com/huggingface/trl/pull/6946
+* المستندات: تكوين مخصص المستند القابل للتوسيع_المقاطع لضبط الذاكرة بواسطة @akshansh47 في https://github.com/huggingface/trl/pull/5794
+* إرشادات التحقق من صحة إدخال المستند بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7472
+* توسيع سياسة استخدام الذكاء الاصطناعي لتشمل المشكلات التي كتبها @albertvillanova في https://github.com/huggingface/trl/pull/7473
+* اطلب تقارير الأخطاء لتوضيح كيفية حدوث المشكلة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7474
+* يتغير تصنيف CONTRIBUTING.md كوثائق بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7475
+* حافظ على خسارة DFT محدودة على مجموعة بدون رموز قابلة للتدريب بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7471
+* انقل اختبار تفريغ تنشيط SFT إلى المجموعة العادية بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7477
+* احتفظ بمتجه حجم DoRA في float32 تحت QLoRA بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7342
+* قم بتوثيق ما يدخل في إصدار التصحيح بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7440
+* قم بتثبيت vLLM في صور TRL Docker بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7464
+* أسقط هدف gate_proj LoRA الميت من مثال Nemotron 3 SFT بواسطة @behroozazarkhalili في https://github.com/huggingface/trl/pull/6866
+* استهدف Mamba in_proj في مثال Nemotron 3 LoRA بواسطة @behroozazarkhalili في https://github.com/huggingface/trl/pull/6870
+* أضف قالب SmolVLM الأصلي والتدريبي للدردشة مع علامات التوليد بواسطة @aazizyan في https://github.com/huggingface/trl/pull/5868
+* تكريم logits_scaling و lm_head_multiplier في رأس LM المنصهر بواسطة @YaseenBashaT في https://github.com/huggingface/trl/pull/7439
+* اكتشف أدوات البيئة في الفصل، وليس مثيل @ Rome-1 في https://github.com/huggingface/trl/pull/7360
+* الإصلاح (cpo، orpo): اقتطاع الاستجابات بشكل مستقل لمنع الإكمال الفارغ بواسطة @RohanMali2003 في https://github.com/huggingface/trl/pull/6588
+* تعرف على قالب الدردشة LFM2.5 الحالي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7493
+* تعرف على مراجعات قالب دردشة Gemma 4 الأخرى بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7495
+* قم بإجراء اختبارات خادم vLLM على عامل xdist واحد بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7489
+* قم بإلغاء تحديد اختبارات vLLM client/server على أنها بطيئة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7490
+* تعرف على قالب دردشة LFM2 الحالي لخسارة المساعد فقط بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7494
+* قم بمحاذاة تكوين LFM2 الصغير مع LiquidAI/LFM2-1.2B بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7400
+* قم بإزالة اختبارات Gemma 3n التي تم تخطيها دائمًا بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7485
+* قم بإسقاط علامات عدم التشغيل البطيئة والأولوية المنخفضة من الاختبارات التجريبية التي أجراها @albertvillanova في https://github.com/huggingface/trl/pull/7486
+* انقل اختبار تدريب vLLM إلى المجموعة العادية وأضفه إلى RLOO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7488
+* قم بإسقاط دعم Python 3.10 بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7497
+* إسقاط دعم vLLM 0.20.1 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7499
+* قطارات عبر المرفأ: قم بإسقاط مثال الكود المفتوح المستقل بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/7457
+* إصلاح `precompute_ref_log_probs` ضمن FSDP مع عدم وجود نموذج مرجعي بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7507
+* إصلاح مكافآت نتائج OpenReward المفقودة بواسطة @adithya-s-k في https://github.com/huggingface/trl/pull/7467
+* إصلاح رأس LM المندمج للنماذج المقسمة عبر الأجهزة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7479
+* أدخل MODEL_REVISIONS في أداة الرمز المميز التلقائي ومحمل المعالج في الاختبارات التي أجراها @albertvillanova في https://github.com/huggingface/trl/pull/7528
+* قم بمحاذاة تكوين LFM2.5 الصغير مع LiquidAI/LFM2.5-230M بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7532
+* أضف برنامجًا نصيًا للتحقق من أن مستودعات Hub المرجعية لا تزال تشحن قالب دردشة مخزنًا بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7523
+* تحقق أسبوعيًا من أن مستودعات Hub المرجعية لا تزال تشحن قالب دردشة مخزنًا بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7521
+* قم بمحاذاة اختبارات خسارة DFT على مخرجات نموذجية حقيقية بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7481
+* قم بتوثيق كل قالب محادثة مخزن والتحقق منه في CI بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7502
+* دبوس سير عمل Bump doc-builder بواسطة @paulinebm في https://github.com/huggingface/trl/pull/7542
+* قم بإزالة مدرب MiniLLM التجريبي بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7500
+* رفض nn.DataParallel وإسقاط مهمة الاختبار البطيئة لوحدة معالجة الرسومات المتعددة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7407
+* استبدل حارس الاستبطان في sft_qwen3_8b_1m_context.py بفحص الإصدار بواسطة @kumarrah2002 في https://github.com/huggingface/trl/pull/7537
+* الإصلاح: بدء الإكمال حيث يتباعد الموجه المميز والموجه + الإكمال بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7463
+* إظهار المحادثات بدلاً من النص الذي تم فك تشفيره في جدول الإكمال بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/5309
+* الإكمال النهائي في كل معرف eos يعلنه النموذج في GRPO وRLOO وDistillation بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7505
+* حماية الطلبات وواردات urllib3 في vLLM client بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/7545
+* إضافة دعم PEFT إلى AsyncDistillationTrainer بواسطة @kashif في https://github.com/huggingface/trl/pull/7476
+* إصلاح الإكمالات المكررة في مجموعات AsyncGRPO باستخدام vLLM المتوازي للبيانات بواسطة @lewtun في https://github.com/huggingface/trl/pull/7549
+* الإكمال النهائي في كل معرف eos يعلنه النموذج في المدربين التجريبيين بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7506
+* قم ببناء أحذية رياضية حقيقية بدلاً من الكائن.__new__ في اختبارات GRPO وSDFT بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7531
+* انقل اختبار الخلط المستمر إلى المجموعة العادية وأضفه إلى RLOO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7487
+* قم بتمرير kwargs للمعالج عبرprocess_kwargs في أداة تجميع VLM SFT بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7547
+* حساب فقط مخرجات رأس LM المنصهرة المطلوبة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7406
+* سجل رموز DPO وKTO باستخدام رأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7390
+* إضافة دعم لـ vLLM 0.31.0 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7567
+* إسقاط دعم vLLM 0.20.2 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7568
+* سجل رموز SFT باستخدام رأس LM المدمج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7466
+* تحليل استدعاءات الأداة لقالب الدردشة LFM2 الحالي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7522
+* احتفظ بمراجعة قالب الدردشة LFM2 السابقة قيد الاختبار بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7527
+* قراءة قوالب الدردشة التي يتم شحنها كمتغيرات مسماة حسب متغيرها الافتراضي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7530
+* استبدل اختبارات SFT البطيئة باختبار fp16 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7550
+* قم بإزالة عامل تصفية تحذير جمع DataParallel بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7554
+* ربط الأوزان بعد تحميل نماذج الكود البعيد بالمحولات 5.3.0 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7559
+* حماية طلبات الاستيراد في الإصدار التجريبي غير المتزامن vLLM clients بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7561
+* اجعل SDFT قابلاً للاستيراد بدون بيفت وقم بمحاذاة SSD بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7562
+* أنشئ تكوينات حقيقية بدلاً من SimpleNamespace في اختبارات GOLD وGKD بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7564
+* حافظ على خسارة SFT's MoE aux مستقلة عن الحجم العالمي وتراكم التدرج بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7570
+* قم ببناء حلقات الطرح غير المتزامنة في الاختبارات من خلال __init__ بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7555
+* قم بإجراء اختبارات حلقة بدء تشغيل GRPO غير المتزامنة على محلل الرموز والاستجابة الحقيقي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/7556
+* حساب تباعد التقطير باستخدام نواة تريتون بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7465
+* قم بإسقاط `use_liger_kernel` المهمل من المستندات بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7535
+* أعلن عن قياس خسارة تراكم التدرج باستخدام `loss_is_scaled_for_ga` بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7508
+* تحديث &quot;ما الجديد&quot; لرأس LM المنصهر بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7593
+* الإصدار: v1.15 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/7594
+** Changelog الكامل **: https://github.com/huggingface/trl/compare/v1.14.0...v1.15.0
+---
+&gt; **المصدر** [huggingface/trl](https://github.com/huggingface/trl) · `v1.15.0` · 08/10/2026 · [الإصدار الأولي](https://github.com/huggingface/trl/releases/tag/v1.15.0)
+* معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.16.0"> <span class="k">← التالي</span> <span class="t">v1.16.0</span> </a> <a href="/releases/trl/1.14.2"> <span class="k">سابق →</span> <span class="t">v1.14.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.15.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>الميزات</a><a href="#" class="lv3">⚡ رأس LM مدمج: ما يصل إلى 6.9× تسلسلات أطول على نفس وحدة معالجة الرسومات</a><a href="#" class="lv3">فحص التنشيط الانتقائي في SFT</a><a href="#" class="lv3">خسارة المساعد فقط في مجموعات بيانات الرؤية في SFT</a><a href="#" class="lv3">المحادثات في جدول الإكمال</a><a href="#" class="lv3">AsyncGRPO وAsyncDistillation</a><a href="#" class="lv3">أخرى</a><a href="#" class>كسر التغييرات والإزالة</a><a href="#" class>الإصلاحات</a><a href="#" class>التوثيق</a><a href="#" class>سي آي</a><a href="#" class>المساهمون الجدد</a><a href="#" class>ما الذي تغير</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0" aria-current="true"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/ar/releases/trl" class="mono rail-all"> عرض الكل 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

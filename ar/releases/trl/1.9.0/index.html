@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.9.0 — STAGS NextStack</title><meta name="description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/trl/1.9.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.9.0 — STAGS NextStack"><meta property="og:description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta property="og:url" content="https://www.stags.cn/ar/releases/trl/1.9.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/trl/1.9.0/#article","headline":"trl v1.9.0 release notes","datePublished":"2026-07-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/trl/1.9.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.9.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.9.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.9.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.9.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.9.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.9.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.9.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.9.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.9.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.9.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.9.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.9.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.9.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.9.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.9.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.9.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.9.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.9.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.9.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.9.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.9.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.9.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.9.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.9.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.9.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.9.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.9.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.9.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.9.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.9.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.9.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.9.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.9.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.9.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.9.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>2999 كلمات · 14 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٢١ يوليو ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">مصدر</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.9.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/trl/1.9.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>ترل v1.9.0</h1>
+<h2>الميزات</h2>
+<h3>مجموعات البيانات القابلة للتكرار/التدفق في GRPO وRLOO</h3>
+<p>وصل الطلب الذي طال أمده أخيرًا. يعتمد GRPO وRLOO على <code>RepeatSampler</code> لتكرار كل مرات <code>num_generations</code> السريعة وتجميعها عبر العمليات - ولكن لا يمكن لأخذ العينات إرفاقها بمجموعات بيانات قابلة للتكرار (بدون طول، ولا فهرسة)، وقد تجاوز السلوك القديم أداة أخذ العينات بصمت، مما أدى إلى إفساد حساب المزايا بهدوء.
+يقوم مولد <code>repeat_iterable_dataset</code> الجديد بإعادة إنتاج الترتيب الدقيق لـ <code>RepeatSampler</code> عن طريق تحويل التدفق نفسه بدلاً من إعادة ترتيب المؤشرات. يقوم المدربون بتغليف مجموعات البيانات القابلة للتكرار عبر <code>IterableDataset.from_generator</code>، وفرض <code>dispatch_batches=False</code>، وتقسيم الدفق لكل عملية للحفاظ على المجموعات الفورية بعد التجميع المشترك للعمليات.</p>
+<pre><code class="language-python">from datasets import load_dataset
+from trl import GRPOConfig, GRPOTrainer
+
+dataset = load_dataset(&quot;trl-lib/DeepMath-103K&quot;, split=&quot;train&quot;, streaming=True)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(max_steps=1000),  # required for iterable datasets
+    train_dataset=dataset,
+    reward_funcs=accuracy_reward,
+)
+</code></pre>
+<p><code>max_steps</code> مطلوب لمجموعات البيانات القابلة للتكرار (بدون طول). يحدث خطأ واضح أيضًا إذا تم دمج <code>dispatch_batches=True</code> مع مجموعة بيانات قابلة للتكرار.
+بواسطة @ ألبرتفيلانوفا في https://github.com/huggingface/trl/pull/6351</p>
+<h3>مجموعات البيانات المملوكة للبيئة</h3>
+<p>عند توفير <code>environment_factory</code>، يمكن للبيئة الآن امتلاك البيانات. يصبح <code>train_dataset</code> اختياريًا: يقوم <code>reset()</code> بإرجاع المطالبة. لا مزيد من تصنيع مجموعة بيانات وهمية فقط لقيادة الحلقة.</p>
+<pre><code class="language-python">class WordleEnv:
+    def reset(self, **kwargs) -&gt; str:      # returns the prompt
+        self._target = sample(words)
+        return f&quot;Guess a {len(self._target)}-letter word.&quot;
+    def get_reward(self) -&gt; float:
+        return 1.0 if self._solved else 0.0
+    def guess(self, word: str) -&gt; str:     # exposed tool
+        self._solved = word == self._target
+        return _feedback(word, self._target)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(max_steps=1000),
+    environment_factory=WordleEnv,          # no train_dataset needed
+)
+</code></pre>
+<p>ينطبق على كل من <code>GRPOTrainer</code> و<code>AsyncGRPOTrainer</code>. لا يزال <code>train_dataset</code> المقدم يعمل تمامًا كما كان من قبل؛ يمكن الآن أن تكون مجموعات بيانات التوجيه متعددة البيئات <strong><code>environment</code> فقط</strong> (لا يلزم وجود عمود <code>prompt</code>).
+بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6349</p>
+<h3>عمليات الطرح على مستوى الرسالة في AsyncGRPO</h3>
+<p>طريقة الاشتراك لإنشاء صفوف تدريب من محادثة متعددة المنعطفات. يحتفظ وضع الرسالة بالمحادثة كرسائل و<strong>يعيد ترميز كل شيء في كل دورة</strong>، ثم يتحقق مما إذا كانت الرموز المميزة الجديدة لا تزال تبدأ بالرموز المميزة الموجودة حتى الآن. إذا كانت الإجابة بنعم → قم بإلحاق الجزء الجديد (مثل وضع الرمز المميز). إذا لم يكن هناك → حدثت إعادة كتابة → أغلق الصف وافتح صفًا جديدًا يطابق ما قرأه النموذج بالفعل.</p>
+<pre><code class="language-python">AsyncGRPOConfig(
+    rollout_protocol=&quot;message&quot;,   # &quot;token&quot; (default) | &quot;message&quot;
+    fork_threshold_tokens=1024,   # message-mode only
+)
+</code></pre>
+<p>يتم تصنيف الانحراف لكل دورة على أنه <strong>نظيف</strong> (إلحاق)، <strong>REALIGN</strong> (تمايل ذيل الإجابة الأخيرة ← الكتابة فوق نفس الصف)، أو <strong>FORK</strong> (إعادة كتابة حقيقية ← صف جديد). ميزة واحدة لكل محادثة، يتم ختمها على كل صف يتم إنتاجه؛ تحت خسارة الرمز المميز، تكون الشوكة غير مرئية. يقوم بإعداد السباكة لدعم مسار الشجرة في المستقبل - التسجيل هو بالفعل حيادي للفروع (مجموعات حسب <code>rollout_id</code>).
+بواسطةAmineDiro في https://github.com/huggingface/trl/pull/6250</p>
+<h3>AsyncGRPO: <code>VLLMClient</code> ومزامنة الوزن المنفصلة</h3>
+<p>متابعة لتقسيم العاملين في طرح v1.8. يصبح <code>VLLMClient</code> الصغير هو المكان الوحيد الذي يتحدث HTTP إلى خادم vLLM (الطرق المسماة لـ <code>wait_for_server_ready</code>، <code>get_max_model_len</code>، <code>pause</code>/<code>resume</code>، نقاط نهاية تحديث الوزن - عديمة الحالة، لذا يمكن اختيارها). يبقى الجيل عمدًا في جلسة <code>aiohttp</code> غير المتزامنة الخاصة به في الطفل القابل للطرح.
+تم الآن إنشاء مزامنة الوزن من التكوين المستقل عن <code>rollout_worker</code> (في السابق كانت قوة عامل الطرح المخصصة تضبطه على <code>None</code>)، ويمكن حقنه عبر <code>WeightTransferProtocol</code> الجديد. ينتظر <code>token_budget</code> الآن <code>/health</code> قبل التعيين الافتراضي إلى <code>get_max_model_len()</code>، لذلك ينتظر vLLM ذو البداية البطيئة بدلاً من فشل التشغيل.
+بواسطةAmineDiro في https://github.com/huggingface/trl/pull/6269</p>
+<h3>إعادة بناء <code>DistillationTrainer</code></h3>
+<p>عملية مسح ~ 13-PR تعيد تشكيل <code>DistillationTrainer</code> التجريبي لتحقيق الاستقرار في المستقبل:</p>
+<ul>
+<li><strong>استخرج <code>ServerDistillationTrainer</code></strong> لمسار خادم المعلم (#6454)</li>
+<li><strong>نقل IW-OPD</strong> إلى مدرب تجريبي مخصص (#6453)</li>
+<li><strong>إزالة مسار الخسارة المحلي المتفرق من أعلى 1</strong> من المدرب الأساسي (#6455)</li>
+<li><strong>إزالة دعم top-k</strong> من خسارة JSD الأساسية المعممة (#6456)</li>
+<li><strong>التحقق من صحة المعلم من خلال حجم المفردات</strong> بدلاً من هوية الرمز المميز (#6457)</li>
+<li><strong>إهمال وإزالة <code>lmbda</code></strong> خلط التشغيل/إيقاف السياسة وفرع التدريب خارج السياسة (#6458, #6460); يشير استنساخ ورق GKD الآن إلى <code>GKDTrainer</code> (#6459)</li>
+<li><strong>قبول عمود <code>prompt</code></strong> بجانب <code>messages</code> (#6461); <strong>إيقاف مجموعات البيانات بتنسيق الرسائل</strong> (#6474)</li>
+<li>⚠️ <strong>إصلاح <code>num_items_in_batch</code></strong> لحساب رموز الإكمال المميزة — كان مقام الخسارة خاطئًا في التدريب على السياسة (إكمالات مجموعة البيانات المحتسبة، وليس تلك التي تم إنشاؤها) و<strong>NaN'd في مجموعات البيانات السريعة فقط</strong>. يؤدي هذا إلى تغيير قيم الخسارة لأي شخص على المسار القديم (#6478)</li>
+<li>دبابيس تحضيرية حول الهدف وسلوك التشغيل/إيقاف السياسة من البداية إلى النهاية (#6450، #6451، #6452)
+كل هذا بواسطة @qgallouedec.</li>
+</ul>
+<h3>هدف التقطير الجديد IW-OPD</h3>
+<p>يعتبر التقطير على أساس السياسة ذو الأهمية كهدف اختياري في <code>DistillationTrainer</code> التجريبي - مزايا IW-OPD المنفصلة المبنية من معلم الرمز المميز لعينات وسجلات بدء التشغيل (مع سجلات بدء تشغيل vLLM المخزنة مؤقتًا عند <code>use_vllm=True</code>).</p>
+<pre><code class="language-python">DistillationConfig(
+    distillation_objective=&quot;iw_opd&quot;,
+    iw_opd_gamma=1.0,
+    iw_opd_epsilon=0.2,
+    lmbda=1.0, reverse_kl_top_1_mode=&quot;sampled&quot;,  # required
+)
+</code></pre>
+<p>انقسمت الآن إلى المدرب التجريبي الخاص بها كجزء من إعادة البناء أعلاه.
+بواسطة @kashif في https://github.com/huggingface/trl/pull/6191</p>
+<h3><code>log_multimodal</code> لـ GRPO / RLOO</h3>
+<p>تبديل التكوين الجديد للتحكم في ما إذا كانت الصور من عمليات إكمال الوسائط المتعددة يتم تسجيلها في أدوات التتبع. يتم تطبيقه أيضًا على DPPO التجريبي وGRPO-with-replay-buffer.
+بواسطةapardyl في https://github.com/huggingface/trl/pull/5408 وبواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6352</p>
+<h3>عملية مسح إصدار vLLM</h3>
+<ul>
+<li>دعم vLLM 0.24.0 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6355</li>
+<li>دعم vLLM 0.25.0 و0.25.1 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6406</li>
+<li>قم بإسقاط vLLM 0.16 بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6404</li>
+</ul>
+<h3>أخرى</h3>
+<ul>
+<li>تبسيط بناء إكمال KTO KL في خريطة مجمعة واحدة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6335</li>
+<li>أضف سياسة الأمان إلى الريبو بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6362</li>
+<li>تمت إزالة <code>generate_rollout_completions</code> بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/5870</li>
+<li>قم بتعيين <code>top_p</code> المحايد الصريح في إنشاء سياسة GKD بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6337</li>
+<li>دعم <code>DatasetDict</code> و<code>IterableDatasetDict</code> مثل <code>eval_dataset</code> في <code>evaluate</code> بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6326</li>
+<li>حساب العصر المستقل عن الشوكة AsyncGRPO بواسطة @AmineDiro في https://github.com/huggingface/trl/pull/6385</li>
+<li>قم بمحاذاة التعامل مع args <code>AsyncGRPOTrainer</code> مع المدربين المستقرين بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6377</li>
+<li>رفض <code>auto_find_batch_size</code> في GRPO وRLOO بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6411</li>
+<li>قم بإسقاط الأمثلة المقنعة بالكامل بعد الاقتطاع في SFT بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6320</li>
+<li>قم بإسقاط الأمثلة التي لم يكتمل إكمالها بعد الاقتطاع في DPO وKTO بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6321</li>
+<li>أضف <code>GMPOTrainer</code> إلى القائمة المسموح بها للقياس عن بعد بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6410</li>
+<li><code>[GRPO]</code> تعامل مع <code>max_tool_calling_iterations=0</code> الصريح على أنه صفر، وليس غير محدود بواسطة @Strongich في https://github.com/huggingface/trl/pull/6423</li>
+<li>أضف نصيحة إلى فهرس الورق عند قراءة الأوراق باستخدام <code>hf</code> CLI بواسطة @davanstrien في https://github.com/huggingface/trl/pull/6422</li>
+</ul>
+<h2>الإهمال والإزالة</h2>
+<ul>
+<li>** قم بإزالة مدرب DPPO التجريبي ** بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6402</li>
+<li><strong>إيقاف مجموعات البيانات بتنسيق <code>messages</code> في <code>DistillationTrainer</code></strong> — استخدم عمود <code>prompt</code> بدلاً من ذلك — بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6474</li>
+<li><strong>إهمال خلط تشغيل/إيقاف سياسة <code>lmbda</code></strong> في <code>DistillationTrainer</code> - تمت إزالة المسار خارج السياسة بالكامل بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6458 وhttps://github.com/huggingface/trl/pull/6460</li>
+</ul>
+<h2>الإصلاحات</h2>
+<ul>
+<li><strong>إصلاح التجميع المتحيز عبر الرتب للمقاييس المرجحة بالرمز المميز</strong> في GRPO / RLOO - كان متوسط الوسائل متحيزًا عندما يختلف عدد الرموز المميزة لكل رتبة؛ الآن يقلل البسط + العد معًا للحصول على متوسط ​​عالمي حقيقي. يعمل أيضًا على إصلاح <code>clip_ratio/low_min</code> / <code>high_max</code> ليكون لكل إكمال بدلاً من متوسط ​​الدفعة لكل رتبة (مستقل عن تخطيط DP). تسجيل فقط، لا تغيير الخسارة. بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6380</li>
+<li><strong>إصلاح DPO/KTO <code>use_liger_kernel</code> ضمن DeepSpeed ZeRO-3</strong> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6372</li>
+<li>**فرض <code>use_reentrant=True</code> لـ PEFT + ZeRO-3 + نقاط تفتيش متدرجة ** عبر جميع المدربين بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6356</li>
+<li><strong>إصلاح <code>precompute_ref_log_probs=True</code> مع DeepSpeed في DPO وKTO</strong> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6403</li>
+<li><strong>إصلاح <code>cast_lm_head_to_fp32</code> ضمن FSDP2 / DeepSpeed ZeRO-3</strong> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6330</li>
+<li><strong>إصلاح الكتل المنطقية التالفة في قوالب الدردشة التدريبية لعائلة Qwen3</strong> — قام حارس العلامتين بتعطيل إعادة تشغيل آثار التفكير المولدة ذاتيًا (SFT / التقطير على مخرجات النموذج)؛ عادت إلى الشيك الأصلي <code>&lt;/think&gt;</code> فقط. بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6363</li>
+<li><strong>إصلاح إخفاء EOS عند <code>pad_token_id == eos_token_id</code> في GKD وGOLD</strong> بواسطة @roycho96 في https://github.com/huggingface/trl/pull/6357</li>
+<li><strong>إصلاح تطبيع فقدان الإكمال المقطوع لـ GRPO</strong> بواسطة @Functionhx في https://github.com/huggingface/trl/pull/6439</li>
+<li>** أصلح <code>apply_chat_template</code> إسقاط الرموز المميزة من <code>chosen</code> ** عندما تتقلص البادئة الشائعة للمطالبة مقابل <code>rejected</code> بواسطة @ sohumt123 في https://github.com/huggingface/trl/pull/6433</li>
+<li>إصلاح العطل عندما تكون وظيفة المكافأة هي <code>functools.partial</code> أو مثيل قابل للاستدعاء بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6313</li>
+<li>إصلاح تعطل QLoRA + FSDP1 المختلط في <code>prepare_peft_model</code> بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6343</li>
+<li>اقتطاع مطالبات السياسة الخاصة بـ GOLD قبل الإنشاء، مع الاحتفاظ بنهاية المطالبة بواسطة @roycho96 في https://github.com/huggingface/trl/pull/6359</li>
+<li>إصلاح <code>FileNotFoundError</code> في DPO/KTO <code>precompute_ref_log_probs</code> بواسطة @Functionhx في https://github.com/huggingface/trl/pull/6348</li>
+<li>إصلاح تعطل <code>GeometricMixtureWrapper.generate()</code> بعد تغيير تحسين فك تشفير MoE للمحولات بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6413</li>
+<li>إصلاح فحص GKD <code>vocab_size</code> لتكوينات النموذج متعدد الوسائط بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6340</li>
+<li>إصلاح نموذج OpenEnv docker للصورة التمهيدية بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6329</li>
+<li>إصلاح نوع الخطأ لـ <code>IterableDataset</code> في GRPO وRLOO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6324</li>
+<li>إصلاح KTO تقييم التعطل في مجموعات البيانات المتدفقة مع بيانات التفضيلات غير المقترنة بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6325</li>
+<li>إصلاح عطل تقييم DPO/KTO باستخدام الإملاء <code>eval_dataset</code> و<code>precompute_ref_log_probs</code> بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6370</li>
+<li>إصلاح DPO/KTO المعالجة المسبقة المزدوجة <code>eval_dataset</code> التي تم تمريرها إلى <code>evaluate()</code> بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6434</li>
+<li>يتم رفعه عندما يتعذر على DPO/KTO حساب مشكلات السجل المرجعي الصحيح مسبقًا في وقت التقييم بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6443</li>
+<li>تجنب التحول الموضعي لمطالبات الإدخال في حلقات بيئة GRPO وDPPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6364 وhttps://github.com/huggingface/trl/pull/6366</li>
+<li>قم بمحاذاة KTO مع DPO: قم بإسقاط حراس <code>hasattr</code> على <code>lm_head.bias</code> في مسار Liger بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6425</li>
+<li>قم بمحاذاة KTO مع DPO: قم بإصلاح مقاييس <code>logits/chosen</code> و<code>logits/rejected</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6424</li>
+<li>إصلاح <code>eos_token_id</code> المفقود في بذرة اختبار GOLD غير التابعة لـ vLLM بواسطة @kashif في https://github.com/huggingface/trl/pull/6394</li>
+<li>إصلاح <code>BEMACallback</code> <code>bias_power</code> docstring بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/trl/pull/6390</li>
+</ul>
+<h2>الوثائق والأمثلة</h2>
+<ul>
+<li>توثيق متطلبات <code>max_steps</code> لمجموعات البيانات القابلة للتكرار في GRPO وRLOO بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6432</li>
+<li>قم بمحاذاة وصف <code>AsyncGRPOConfig.max_completion_length</code> مع <code>GRPOConfig</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6374</li>
+<li>قم بمحاذاة مستند <code>AsyncGRPOTrainer.processing_class</code> مع <code>GRPOTrainer</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6375</li>
+<li>قم بمحاذاة تعليق نسبة <code>AsyncGRPOTrainer</code> clip مع <code>GRPOTrainer</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6376</li>
+<li>إصلاح تنسيق رسالة الخطأ لـ <code>loss_type</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6373</li>
+<li>إصلاح الاسم المضلل لاختبار <code>BEMACallback</code> <code>bias_power=0.0</code> بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6464</li>
+</ul>
+<h2>سي آي</h2>
+<ul>
+<li>قم بتدمير مجموعة معالجة وضع التجميع vLLM بعد كل اختبار CI بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6353</li>
+<li>اختبار تدريب KTO على مجموعات البيانات القابلة للتكرار مع فقدان KL بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6338</li>
+<li>اختبر جميع أنواع مدخلات <code>eval_dataset</code> المدعومة في اختبارات <code>init</code> / <code>evaluate()</code> للمدرب الأساسي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6336 وhttps://github.com/huggingface/trl/pull/6371</li>
+<li>إضافة اختبارات init <code>eval_dataset</code> لمدربي GRPO / Online-DPO / SFT والتقطير / التفضيل / BCO+CPO+ORPO+PRM بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6395, https://github.com/huggingface/trl/pull/6396, https://github.com/huggingface/trl/pull/6397, https://github.com/huggingface/trl/pull/6398 وhttps://github.com/huggingface/trl/pull/6399</li>
+<li>صمت التحذير التجريبي <code>environment_factory</code> في اختبارات GRPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6445</li>
+<li>صمت تحذير PEFT <code>ensure_weight_tying</code> على PEFT الأحدث في اختبارات GRPO / اختبارات liger DPO+KTO بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6446 وhttps://github.com/huggingface/trl/pull/6463</li>
+<li>تجاهل <code>bitsandbytes</code> الحميدة <code>_check_is_size</code> <code>FutureWarning</code> في CI بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6448</li>
+<li>تجاهل تحذير <code>IndexPutBackward0</code> الحميد من خسارة Liger SAPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6436</li>
+<li>تصفية تحذير <code>torch.jit.script_method</code> المعاد صياغته على Python 3.14 بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6465</li>
+<li>تصفية تريتون <code>AnnAssign</code> <code>DeprecationWarning</code> على Python 3.14 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6467</li>
+<li>إصلاح تحذير إهمال <code>create_reference_model</code> بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6418</li>
+<li>إصلاح تحذير VLM غير الملتقط للبنية المتقاطعة في اختبارات CI لمدرب GOLD بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6419</li>
+<li>أعد تسجيل المرجع الثابت <code>dpo</code> بعد #6321 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6421</li>
+<li>قم بإزالة إعادة تغليف <code>torch.tensor</code> الزائدة لملصقات الدُفعات في KTO بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6431</li>
+<li>قم بتعزيز مجموعة الإجراءات عبر دليل واحد مع 10 تحديثات بواسطة @dependabot[bot] في https://github.com/huggingface/trl/pull/6442</li>
+</ul>
+<h2>المساهمون الجدد</h2>
+<ul>
+<li>قدمت @Functionhx أول مساهمة لها في https://github.com/huggingface/trl/pull/6348</li>
+<li>قام @sohumt123 بأول مساهمة له في https://github.com/huggingface/trl/pull/6433</li>
+</ul>
+<h2>ما الذي تغير</h2>
+<ul>
+<li>⬆️ إصدار Bump dev بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6347</li>
+<li>إصلاح FileNotFoundError في DPO/KTO precompute_ref_log_probs بواسطةFunctionhx في https://github.com/huggingface/trl/pull/6348</li>
+<li>أضف معلمة <code>log_multimodal</code> إلى GRPOConfig وRLOOConfig للتحكم في تسجيل الصور بواسطةapardyl في https://github.com/huggingface/trl/pull/5408</li>
+<li>قم بتعيين top_p محايد صريح في إنشاء سياسة GKD بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6337</li>
+<li>إصلاح فحص GKD vocab_size لتكوينات النموذج متعدد الوسائط بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6340</li>
+<li>إصلاح نموذج OpenEnv docker للصورة التمهيدية بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6329</li>
+<li>قم بمحاذاة log_multimodal في المدربين التجريبيين DPPO وGRPO مع إعادة التشغيل بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6352</li>
+<li>إصلاح تعطل QLoRA + FSDP1 المختلط في إعداد_peft_model بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/6343</li>
+<li>قم بتدمير مجموعة معالجة وضع التجميع vLLM بعد كل اختبار CI بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6353</li>
+<li>إصلاح نوع الخطأ في IterableDataset في GRPO وRLOO بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6324</li>
+<li>إصلاح KTO تقييم التعطل في مجموعات البيانات المتدفقة مع بيانات التفضيلات غير المقترنة بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6325</li>
+<li>دعم DatasetDict وIterableDatasetDict كمجموعة eval_dataset قيد التقييم بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6326</li>
+<li>تبسيط بناء إكمال KTO KL في خريطة مجمعة واحدة بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6335</li>
+<li>تنفيذ طرح مستوى الرسالة بمسارات خطية بواسطة @AmineDiro في https://github.com/huggingface/trl/pull/6250</li>
+<li>أضف سياسة الأمان إلى الريبو بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6362</li>
+<li>تمت إزالة <code>generate_rollout_completions</code> بواسطة @sergiopaniego في https://github.com/huggingface/trl/pull/5870</li>
+<li>إصلاح العطل عندما تكون وظيفة المكافأة هي <code>functools.partial</code> أو مثيل قابل للاستدعاء بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6313</li>
+<li>قم بإسقاط الأمثلة المقنعة بالكامل بعد الاقتطاع في SFT بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6320</li>
+<li>إصلاح <code>cast_lm_head_to_fp32</code> تحت FSDP2 / DeepSpeed ZeRO-3 بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6330</li>
+<li>إضافة دعم لـ vLLM 0.24.0 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6355</li>
+<li>إصلاح DPO/KTO <code>use_liger_kernel</code> ضمن DeepSpeed ZeRO-3 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6372</li>
+<li>اختبار تدريب KTO على مجموعات البيانات القابلة للتكرار مع فقدان KL بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6338</li>
+<li>تجنب التحول الموضعي لمطالبات الإدخال في حلقة بيئات GRPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6364</li>
+<li>تجنب التحول الموضعي لمطالبات الإدخال في حلقة بيئات DPPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6366</li>
+<li>إصلاح عطل تقييم DPO/KTO باستخدام مجموعة بيانات dict eval_dataset وprecompute_ref_log_probs بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6370</li>
+<li>اختبر جميع أنواع مدخلات eval_dataset المدعومة في اختبارات init للمدرب الأساسي بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6336</li>
+<li>اختبر جميع أنواع مدخلات eval_dataset المدعومة في اختبارات تقييم المدرب الأساسي () بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6371</li>
+<li>قم بإسقاط الأمثلة التي لم يتم إكمالها بعد الاقتطاع في DPO وKTO بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6321</li>
+<li>إصلاح إخفاء EOS عندما يساوي Pad_token_id eos_token_id في GKD وGOLD بواسطة @roycho96 في https://github.com/huggingface/trl/pull/6357</li>
+<li>اقتطاع مطالبات السياسة الخاصة بـ GOLD قبل الإنشاء، مع الاحتفاظ بنهاية المطالبة بواسطة @roycho96 في https://github.com/huggingface/trl/pull/6359</li>
+<li>إصلاح eos_token_id المفقود في بذرة اختبار GOLD غير التابعة لـ vLLM بواسطة @kashif في https://github.com/huggingface/trl/pull/6394</li>
+<li>أضف تقطير iw-opd بواسطة @kashif في https://github.com/huggingface/trl/pull/6191</li>
+<li>Force <code>use_reentrant=True</code> لـ PEFT + ZeRO-3 + نقاط تفتيش متدرجة في جميع المدربين بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6356</li>
+<li>إصلاح تعطل GeometricMixtureWrapper.generate() بعد تغيير تحسين فك تشفير MoE للمحولات بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6413</li>
+<li>إضافة اختبارات init eval_dataset لمدربي عائلة GRPO التجريبيين بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6395</li>
+<li>إضافة اختبارات init eval_dataset للمدربين التجريبيين عبر الإنترنت-DPO-family بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6396</li>
+<li>إضافة اختبارات init eval_dataset لمدربي SFT والتقطير التجريبيين بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6397</li>
+<li>إضافة اختبارات init لـ eval_dataset لمدربي التفضيلات التجريبية بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6398</li>
+<li>إضافة اختبارات init eval_dataset لمدربي BCO وCPO وORPO وPRM التجريبيين بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6399</li>
+<li>إصلاح الكتل المنطقية التالفة في قوالب الدردشة التدريبية لـ Qwen3-family بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6363</li>
+<li>إصلاح تحذير VLM غير الملتقط للبنية المتقاطعة في اختبارات CI لمدرب GOLD بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6419</li>
+<li>إصلاح تحذير إهمال create_reference_model بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6418</li>
+<li>أضف <code>GMPOTrainer</code> إلى القائمة المسموح بها للقياس عن بعد بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6410</li>
+<li>Async grpo vllm client بواسطة @AmineDiro في https://github.com/huggingface/trl/pull/6269</li>
+<li>أعد تسجيل المرجع الثابت <code>dpo</code> بعد #6321 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6421</li>
+<li>أضف نصيحة إلى فهرس الورق عند قراءة الأوراق باستخدام hf CLI بواسطة @davanstrien في https://github.com/huggingface/trl/pull/6422</li>
+<li>[GRPO] تعامل مع max_tool_calling_iterations=0 الصريح على أنه صفر، وليس غير محدود بواسطةStrongich في https://github.com/huggingface/trl/pull/6423</li>
+<li>قم بمحاذاة KTO مع DPO: قم بإسقاط حراس <code>hasattr</code> على <code>lm_head.bias</code> في مسار Liger بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6425</li>
+<li>محاذاة KTO مع DPO: أصلح مقاييس <code>logits/chosen</code> و<code>logits/rejected</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6424</li>
+<li>دعم مجموعات البيانات القابلة للتكرار في GRPO وRLOO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6351</li>
+<li>قم بمحاذاة تعليق نسبة <code>AsyncGRPOTrainer</code> clip مع <code>GRPOTrainer</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6376</li>
+<li>تجاهل تحذير IndexPutBackward0 الحميد من خسارة Liger SAPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6436</li>
+<li>قم بمحاذاة وصف <code>AsyncGRPOConfig.max_completion_length</code> مع <code>GRPOConfig</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6374</li>
+<li>إصلاح تنسيق رسالة الخطأ لنوع الخسارة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6373</li>
+<li>قم بمحاذاة مستند <code>AsyncGRPOTrainer.processing_class</code> مع <code>GRPOTrainer</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6375</li>
+<li>قم بإزالة إعادة تغليف torch.tensor الزائدة لملصقات الدُفعات في KTO بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6431</li>
+<li>توثيق متطلبات max_steps لمجموعات البيانات القابلة للتكرار في GRPO وRLOO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6432</li>
+<li>إصلاح DPO/KTO المعالجة المسبقة المزدوجة eval_dataset التي تم تمريرها لتقييم () بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6434</li>
+<li>قم بتعزيز مجموعة الإجراءات عبر دليل واحد مع 10 تحديثات بواسطة @dependabot[bot] في https://github.com/huggingface/trl/pull/6442</li>
+<li>إصلاح تطبيع فقدان الإكمال المقطوع لـ GRPO بواسطة @Functionhx في https://github.com/huggingface/trl/pull/6439</li>
+<li>مجموعة البيانات المملوكة للبيئة: اجعل <code>train_dataset</code> اختياريًا بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6349</li>
+<li>قم بمحاذاة التعامل مع الحجج <code>AsyncGRPOTrainer</code> مع المدربين المستقرين بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6377</li>
+<li>إصلاح التجميع المتحيز عبر الرتب للمقاييس المرجحة بالرمز المميز (GRPO، RLOO) بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6380</li>
+<li>صمت تحذير البيئة التجريبية_المصنع في اختبارات GRPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6445</li>
+<li>تجاهل وحدات البت والبايت الحميدة _check_is_size FutureWarning في CI بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6448</li>
+<li>صمت تحذير PEFT يضمن_وزن_ربط PEFT الأحدث في اختبارات GRPO بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6446</li>
+<li>إصلاح BEMAcallbackbias_power docstring، الذي وصف عكس السلوك الفعلي بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/trl/pull/6390</li>
+<li>حساب العصر المستقل عن الشوكة AsyncGRPO بواسطة @AmineDiro في https://github.com/huggingface/trl/pull/6385</li>
+<li>إضافة دعم لـ vLLM 0.25.0 و0.25.1 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6406</li>
+<li>إسقاط دعم vLLM 0.16 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6404</li>
+<li>قم بإزالة مدرب DPPO التجريبي بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6402</li>
+<li>رفض <code>auto_find_batch_size</code> في GRPO وRLOO بواسطة @ qgallouedec في https://github.com/huggingface/trl/pull/6411</li>
+<li>إصلاح <code>precompute_ref_log_probs=True</code> مع DeepSpeed في DPO وKTO بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6403</li>
+<li>[إعادة بناء DistillationTrainer] قم بتثبيت هدف التقطير قبل إعادة البناء بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6450</li>
+<li>[إعادة بناء DistillationTrainer] قم بتثبيت التدريب على السياسة وخارجها من النهاية إلى النهاية بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6451</li>
+<li>[إعادة بناء DistillationTrainer] قم بتوثيق خطأ مقام num_items_in_batch بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6452</li>
+<li>إصلاح <code>apply_chat_template</code> إسقاط الرموز المميزة من <code>chosen</code> عندما تتقلص البادئة الشائعة المطالبة مقابل <code>rejected</code> بواسطة @ sohumt123 في https://github.com/huggingface/trl/pull/6433</li>
+<li>[إعادة بناء DistillationTrainer] انقل IW-OPD إلى مدرب تجريبي مخصص بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6453</li>
+<li>[مُعاد تصنيع DistillationTrainer] قم باستخراج مسار خادم المعلم إلى ServerDistillationTrainer بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6454</li>
+<li>[إعادة بناء DistillationTrainer] قم بإزالة مسار الخسارة المحلي المتفرق من أعلى 1 من المدرب الأساسي بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6455</li>
+<li>[إعادة بناء DistillationTrainer] قم بإزالة دعم top-k من خسارة JSD الأساسية المعممة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6456</li>
+<li>[إعادة بناء DistillationTrainer] التحقق من صحة المعلم من خلال حجم المفردات بدلاً من هوية الرمز المميز بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6457</li>
+<li>[إعادة بناء DistillationTrainer] إهمال خلط تشغيل/إيقاف سياسة <code>lmbda</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6458</li>
+<li>[مُعاد تصنيع DistillationTrainer] قم بتوجيه نسخة ورق GKD إلى <code>GKDTrainer</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6459</li>
+<li>[إعادة بناء DistillationTrainer] قم بإزالة <code>lmbda</code> وفرع التدريب خارج السياسة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6460</li>
+<li>يتم رفعه عندما يتعذر على DPO/KTO حساب مشكلات السجل المرجعي الصحيح مسبقًا في وقت التقييم بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6443</li>
+<li>صمت PEFT يضمن تحذير الوزن في اختبارات DPO و KTO liger بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6463</li>
+<li>إصلاح الاسم المضلل لاختبار BEMAcallbackbias_power=0.0 بواسطة @albertvillanova في https://github.com/huggingface/trl/pull/6464</li>
+<li>تصفية تحذير torch.jit.script_method المعاد صياغته على Python 3.14 بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6465</li>
+<li>تصفية تريتون AnnAssign DeprecationWarning على Python 3.14 بواسطةalbertvillanova في https://github.com/huggingface/trl/pull/6467</li>
+<li>[مُعاد تصنيع DistillationTrainer] اقبل عمود <code>prompt</code> بجانب <code>messages</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6461</li>
+<li>[إعادة بناء DistillationTrainer] إهمال مجموعات البيانات بتنسيق <code>messages</code> بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6474</li>
+<li>[إعادة بناء DistillationTrainer] إصلاح <code>num_items_in_batch</code> لحساب رموز الإكمال التي تم إنشاؤها ⚠️ تغيير قيم الخسارة بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6478</li>
+<li>الإصدار: v1.9 بواسطة @qgallouedec في https://github.com/huggingface/trl/pull/6495
+** Changelog الكامل **: https://github.com/huggingface/trl/compare/v1.8.0...v1.9.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/huggingface/trl">huggingface/trl</a> · <code>v1.9.0</code> · 21/07/2026 · <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.9.1"> <span class="k">← التالي</span> <span class="t">v1.9.1</span> </a> <a href="/releases/trl/1.8.0"> <span class="k">سابق →</span> <span class="t">v1.8.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>الميزات</a><a href="#" class="lv3">مجموعات البيانات القابلة للتكرار/التدفق في GRPO وRLOO</a><a href="#" class="lv3">مجموعات البيانات المملوكة للبيئة</a><a href="#" class="lv3">عمليات الطرح على مستوى الرسالة في AsyncGRPO</a><a href="#" class="lv3">AsyncGRPO: VLLMClient ومزامنة الوزن المنفصلة</a><a href="#" class="lv3">إعادة بناء DistillationTrainer</a><a href="#" class="lv3">هدف التقطير الجديد IW-OPD</a><a href="#" class="lv3">logmultimodal لـ GRPO / RLOO</a><a href="#" class="lv3">عملية مسح إصدار vLLM</a><a href="#" class="lv3">أخرى</a><a href="#" class>الإهمال والإزالة</a><a href="#" class>الإصلاحات</a><a href="#" class>الوثائق والأمثلة</a><a href="#" class>سي آي</a><a href="#" class>المساهمون الجدد</a><a href="#" class>ما الذي تغير</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/ar/releases/trl" class="mono rail-all"> عرض الكل 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

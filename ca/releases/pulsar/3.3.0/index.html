@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v3.3.0 — STAGS NextStack</title><meta name="description" content="PIP-315: Configurable max delay limit for delayed delivery (#21798) · PIP-321 Introduce allowed-cluster at the namespace level (#21648) · PIP-324: Alpine Docker images (#21716)"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/pulsar/3.3.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v3.3.0 — STAGS NextStack"><meta property="og:description" content="PIP-315: Configurable max delay limit for delayed delivery (#21798) · PIP-321 Introduce allowed-cluster at the namespace level (#21648) · PIP-324: Alpine Docker images (#21716)"><meta property="og:url" content="https://www.stags.cn/ca/releases/pulsar/3.3.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/pulsar/3.3.0/#article","headline":"pulsar v3.3.0 release notes","datePublished":"2024-06-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/pulsar/3.3.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v3.3.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/3.3.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/3.3.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/3.3.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/3.3.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/3.3.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/3.3.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/3.3.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/3.3.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/3.3.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/3.3.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/3.3.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/3.3.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/3.3.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/3.3.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/3.3.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/3.3.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/3.3.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/3.3.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/3.3.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/3.3.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/3.3.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/3.3.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/3.3.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/3.3.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/3.3.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/3.3.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/3.3.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/3.3.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/3.3.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/3.3.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/3.3.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/3.3.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/3.3.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v3.3.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>4902 paraules · 23 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Jun 5, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Font</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/3.3.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/pulsar/3.3.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>pulsar v3.3.0</h1>
+<h3>PIP</h3>
+<ul>
+<li>PIP-315: límit de retard màxim configurable per a lliurament retardat (#21798)</li>
+<li>PIP-321 Introdueix <code>allowed-cluster</code> al nivell d'espai de noms (#21648)</li>
+<li>PIP-324: imatges d'Alpine Docker (#21716)</li>
+<li>PIP-325: Afegeix una ordre per avortar la transacció (#21731)</li>
+<li>PIP-326: creeu una BOM per facilitar la gestió de dependències (#21747)</li>
+<li>PIP-329: estratègia per mantenir l'etiqueta més recent a les imatges de Pulsar docker (#21872)</li>
+<li>PIP-330: getMessagesById obté tots els missatges (#21873)</li>
+<li>PIP 342: admet les mètriques OpenTelemetry a Pulsar client (#22178)</li>
+<li>PIP-343: utilitzeu picocli en comptes de jcommander (#22181)</li>
+<li>PIP-344 Corregiu el comportament del públic API pulsarClient.getPartitionsForTopic(topicName) (#22182)</li>
+<li>PIP-335: connector de metadades d'Oxia (#22009)</li>
+<li>PIP-339: Presentació de l'opció --log-topic per a dipòsits i fonts Pulsar (#22071)</li>
+</ul>
+<h3>Corredor</h3>
+<ul>
+<li>[administrador][broker] Arreglar que la subscripció de supressió forçada no funcionava (#22423)</li>
+<li>[neteja][administrador] Elimina els mètodes no utilitzats a PersistentTopicsBase (#22424)</li>
+<li>[neteja][broker] Elimina el paràmetre NamespaceBundleFactory no utilitzat en crear OwnershipCache (#22482)</li>
+<li>[neteja][corredor]∂ document de correcció per a TransactionBuffer#isTxnAborted (#21956)</li>
+<li>[neteja][corredor] corregeix el valor de retorn de TransactionTimeoutTrackerImpl#addTransaction (#22020)</li>
+<li>[neteja][corredor] elimina el comentari de codi inútil (#22459)</li>
+<li>[neteja][meta] Elimina la importació com.beust.jcommander.internal (#22294)</li>
+<li>[neteja][ml] Neteja de ManagedCursor. (#22246)</li>
+<li>[neteja][prova] elimina TestAuthorizationProvider2 inútil (#22595)</li>
+<li>[feat][admin] Activa la compressió Gzip de manera predeterminada a Administrador Client (#22464)</li>
+<li>[feat][admin] PIP-330: getMessagesById rep tots els missatges (#21918)</li>
+<li>[feat][broker] Implementació de PIP-323: telemetria completa de la quota de backlog (núm. 21816)</li>
+<li>[feat][broker] PIP-264: afegiu mètriques de temps d'execució de Java (#22616)</li>
+<li>[feat][broker] PIP-264: afegiu mètriques de missatgeria de tema (#22467)</li>
+<li>[feat][misc] Afegeix Pulsar BOM (Llista de materials) (#21871)</li>
+<li>[feat][misc] PIP-264: implementeu mètriques de cerca de temes mitjançant OpenTelemetry (#22058)</li>
+<li>[procesa][misc] PIP-320: Afegeix bastida OpenTelemetry (#22010)</li>
+<li>[correcció] Fix Reader es pot bloquejar dels missatges avortats de transaccions. (#22610)</li>
+<li>[correcció] S'han corregit les conversions implícites de long -&gt; int (#22055)</li>
+<li>[arreglar] Inclou anotacions arrodonides a la lib client ombrejada (#22570)</li>
+<li>[correcció] Mètode restaurat tal com estava obsolet a AbstractMetadataStore (#21950)</li>
+<li>[correcció] La prova deixava la instància client com a nul·la (#22631)</li>
+<li>[fix][administrador] Definiu clarament REST API a Open API (#22783)</li>
+<li>[fix][administrador] Definiu clarament REST API a Open API per Namesaces@v2 (#22775)</li>
+<li>[correcció][administrador] Definiu clarament REST API a Open API per a temes (#22782)</li>
+<li>[fix][administrador] La correcció no pot suprimir l'inquilí per a la v1 (#22550)</li>
+<li>[fix][administrador] Arregla la comprovació obsoleta (#22653)</li>
+<li>[fix][admin] Corregiu la resposta d'excepció de l'administrador de l'espai de noms api (núm. 22587)</li>
+<li>[fix][admin][part-1]Definiu clarament REST API a Open API (#22774)</li>
+<li>[fix][broker] Afegiu la dependència de proves opentelemetry-sdk perduda a les proves de pulsar-broker-auth-sasl (#22665)</li>
+<li>[correcció][corredor] Eviteu quedar-vos encallats quan tanqueu l'agent amb el gestor de càrrega extensible (#22573)</li>
+<li>[correcció][corredor] Eviteu que els consumidors rebin missatges reconeguts d'un tema compactat després de la reconnexió (#21187)</li>
+<li>[fix][broker] Eviteu executar prepareInitPoliciesCacheAsync si s'elimina l'espai de noms (#22268)</li>
+<li>[correcció][corredor] Eviteu els llibres de llibres no tancats caducats quan comproveu els missatges caducats per l'hora de tancament del llibre major (núm. 22335)</li>
+<li>[correcció][corredor] Comproveu l'estat del cursor abans d'afegir-lo a <code>waitingCursors</code> (#22191)</li>
+<li>[fix][broker] Comproveu que l'agent estigui disponible per al paquet de monitor de SLA quan l'ExtensibleLoadManager estigui habilitat (#22485)</li>
+<li>[arreglar][corredor] Tanca els despatxadors enganxats a causa d'una discrepància entre dispatcher.consumerList i dispatcher.consumerSet (#22270)</li>
+<li>[correcció][corredor] Continueu tancant fins i tot quan l'executor estigui tancat (#22599)</li>
+<li>[arreglar][corredor] Crea un registre nou després de tancar el registre actual (#22034)</li>
+<li>[correcció][corredor] Suprimeix el llibre major compactat quan s'elimina el tema (#21745)</li>
+<li>[correcció][corredor] Desactiva la desduplicació de missatges de tema del sistema (#22582)</li>
+<li>[correcció][corredor] No migreu temes interns durant la migració blau-verda quan s'utilitza ExtensibleLoadBalancer (#22478)</li>
+<li>[correcció][corredor] L'habilitació del lot provoca missatges negatius sense marcar a causa de la concurrència de confirmació i lliurament (#22090)</li>
+<li>[arreglar][corredor] Expira els missatges segons l'hora de tancament del llibre major per evitar la inclinació del rellotge client (núm. 21940)</li>
+<li>[correcció][corredor] Corregiu els errors de BufferOverflowException i EOFException a la compressió gzip /metrics (#22576)</li>
+<li>[correcció][corredor] S'ha solucionat el NPE que provocava que l'enviament s'aturi quan s'utilitza el mode Key_Shared i allowOutOfOrderDelivery=true (#22533)</li>
+<li>[fix][corredor] Solucioneu el problema de NPE OpReadEntry.skipCondition (núm. 22367)</li>
+<li>[correcció][corredor] Subscripció de la interfície d'implementació duplicada de PersistentSubscription (núm. 22359)</li>
+<li>[correcció][corredor] Corregiu l'error de descàrrega del tema replicat quan l'ExtensibleLoadManager està habilitat (#22496)</li>
+<li>[fix][corredor] Corregiu l'ús local de l'informe de ResourceGroup (#22340)</li>
+<li>[corregir][corredor] Corregir la càrrega de ResourceGroups (#21781)</li>
+<li>[corregir][corredor] Corregir el format incorrecte de la cadena (#21829)</li>
+<li>[fix][broker] Solucioneu un bloqueig a SystemTopicBasedTopicPoliciesService durant l'inici de NamespaceEventsSystemTopicFactory (#22528)</li>
+<li>[arreglar][corredor] Arreglar el canvi d'interrupció: no s'ha pogut subscriure el tema particionat amb una expressió regular coincident amb sufix a causa d'un error de PIP-145 (#21885)</li>
+<li>[corregir][corredor] Arreglar la compatibilitat amb la implementació de polítiques de temes trencades amb la versió antiga de pulsar (#22535)</li>
+<li>[fix][broker] Corregiu l'agent que no s'inicia quan les dues transaccions i el Gestor de càrrega extensible estan habilitats (#22139)</li>
+<li>[correcció][corredor] La correcció no pot subscriure un tema particionat amb una expressió regular que coincideixi amb el sufix (#22025)</li>
+<li>[corregir][corredor] Arreglar la pèrdua de dades de compactació/replica quan caduquen els missatges (#21865)</li>
+<li>[correcció][corredor] Corregir la configuracióMetadataSyncEventTopic està marcada com a compatible amb la configuració dinàmica, però no s'ha implementat (#22684)</li>
+<li>[arreglar][corredor] Arreglar que el consumidor deixa de rebre missatges quan es processen grans endarreriments (#22454)</li>
+<li>[arreglar][corredor] Arreglar el bloqueig mentre s'omet els llibres majors no recuperables. (#21915)</li>
+<li>[fix][corredor] Arregla getMessageById llança 500 (#21919)</li>
+<li>[correcció][corredor] Corregiu la col·lisió hash quan s'utilitza un nom de consumidor que acaba amb un número (#22053)</li>
+<li>[correcció][corredor] Solucioneu la condició no vàlida a les excepcions de registre (núm. 22412)</li>
+<li>[corregir][corredor] Solucionar el problema del camp &quot;tema&quot; no s'estableix quan es gestiona la sol·licitud GetSchema (#22377)</li>
+<li>[arreglar][corredor] Solucionar el problema amb GetMessageIdByTimestamp no pot trobar coincidència amb messageId del llibre major compactat (núm. 21600)</li>
+<li>[fix][broker] No es pot determinar l'agent líder de correccions quan es configuren l'adreça anunciada i els oients anunciats (#21894)</li>
+<li>[corregir][corredor] Arreglar el registre de llançament de missatges a l'estadística del productor (núm. 22458)</li>
+<li>[fix][broker] Corregiu les mètriques pulsar_topic_load_failed_count és 0 quan la càrrega d'un tema no persistent falla i solucioneu la prova escamosa testBrokerStatsTopicLoadFailed (#22580)</li>
+<li>[corregir][corredor] No s'ha solucionat res després d'eliminar les configuracions dinàmiques (#22673)</li>
+<li>[arreglar][corredor] Corregiu el possible NPE en desactivar la comprovació de vivacitat (#21840)</li>
+<li>[arreglar][corredor] Arreglar el lector enganxat quan es llegeix des d'un tema compactat amb el mode de lectura compacta desactivat (#21969)</li>
+<li>[fix][corredor] La correcció retorna un webServiceUrl incorrecte quan s'estableixen tant webServicePort com webServicePortTls (#21842)</li>
+<li>[correcció][corredor] Corregiu l'error de supressió d'esquemes en suprimir un tema particionat amb moltes particions i esquemes (#21977)</li>
+<li>[fix][broker] Corregiu la seguretat del fil dels camps loadSheddingTask i loadResourceQuotaTask (#22660)</li>
+<li>[corregir][corredor] Corregir errors ortogràfics (#21843)</li>
+<li>[arreglar][corredor] Arreglar errors ortogràfics a CompactedTopicImpl. (#22235)</li>
+<li>[corregir][corredor] Corregir errors ortogràfics a la classe Consumer (#22532)</li>
+<li>[corregir][corredor] Corregir errors ortogràfics a la classe PersistentTopic (#22364)</li>
+<li>[corregir][corredor] Corregir errors ortogràfics a la classe UniformLoadShedder (#21907)</li>
+<li>[corregir][corredor] Corregir l'escriptura de totes les entrades compactades al tema compactat (#21917)</li>
+<li>[arreglar][corredor] Corregiu el bloqueig de doble verificació incorrecte per a readOnActiveConsumerTask al despatxador (núm. 22279)</li>
+<li>[correcció][corredor] Fes que ExtensibleLoadManagerImpl.getOwnedServiceUnits se sincronitzi (#22727)</li>
+<li>[correcció][corredor] Un tema es pot tancar diverses vegades simultàniament (#17524)</li>
+<li>[arreglar][corredor] Optimitzar /metrics, solucionar el problema de la cua de sol·licituds il·limitades i corregir les condicions de carrera en el mode metricsBufferResponse (núm. 22494)</li>
+<li>[correcció][corredor] Part-1: el replicador no es pot crear correctament a causa d'un replicador orfe al propietari del tema anterior (#21946)</li>
+<li>[correcció][corredor] Part-2: el replicador no es pot crear correctament a causa d'un replicador orfe al propietari del tema anterior (#21948)</li>
+<li>[correcció][corredor] Evitar un retard llarg del cursor de deduplicació perquè la càrrega del tema no s'esgoti (#22479)</li>
+<li>[correcció][corredor] El lector s'ha enganxat després de la trucada ha Missatge disponible quan s'habilita replicateSubscriptionState (núm. 22572)</li>
+<li>[correcció][corredor] La replicació s'ha aturat a causa d'un error en la descàrrega del tema (#21947)</li>
+<li>[fix][broker] Restaura l'identificador de l'agent perquè coincideixi amb el format utilitzat en les versions de Pulsar existents (#21937)</li>
+<li>[fix][broker] Retorna getOwnerAsync sense esperar a l'agent d'origen en assignar i alliberar i gestionar el canvi de rol durant l'inici de rol (#22112)</li>
+<li>[arreglar][corredor] Desinfecteu els valors abans d'iniciar la sessió a l'script apply-config-from-env.py (núm. 22044)</li>
+<li>[fix][broker] Estableix explícitament el llindar de compactació del tema ServiceUnitStateChannel, millora getOwnerAsync i corregeix altres errors (#22064)</li>
+<li>[fix][broker] Omet topic.close durant la descàrrega si el tema futur falla amb la comprovació de propietat i corregeix isBundleOwnedByAnyBroker perquè utilitzi ns.checkOwnershipPresentAsync per a ExtensibleLoadBalancer (#22379)</li>
+<li>[correcció][corredor] Subscripció bloquejada a causa de l'administrador anomenat API analysisSubscriptionBacklog (núm. 22019)</li>
+<li>[fix][broker] Admet els proveïdors d'OIDC amb JWK sense el camp alg establert a les claus (#22421)</li>
+<li>[correcció][corredor] Opcions de cerca de suport per al gestor de càrrega extensible (#22487)</li>
+<li>[correcció][corredor] Admet l'execució del contenidor docker amb gid != 0 (#22081)</li>
+<li>[corregir][corredor] Unificar les polítiques a nivell de tema permeten les condicions de judici (núm. 19501)</li>
+<li>[correcció][corredor] Actualitzeu la comprovació de l'agent amb càrrega insuficient de TransferShedder per tenir en compte el msgThroughputEMA de l'agent carregat al màxim i actualitzar la comprovació IsExtensibleLoadBalancerImpl (núm. 22321)</li>
+<li>[fix][corredor] L'actualització de la partició del tema ha fallat quan la configuració maxNumPartitionsPerPartitionedTopic &lt;0 (#22397)</li>
+<li>[arreglar][corredor] Actualitzeu les polítiques del tema tant com sigui possible quan es va llançar algun ex (#21810)</li>
+<li>[corregir][corredor] afegir temps d'espera per a la lectura de la comprovació de salut. (#21990)</li>
+<li>[corregir][corredor] evitar la baixada del tema del sistema (#22497)</li>
+<li>[corregir][corredor] significat de temps d'espera de la fase de compactació correcta (núm. 21908)</li>
+<li>[fix][broker] corregeix el desajust entre dispatcher.consumerList i dispatcher.consumerSet (#22283)</li>
+<li>[fix][broker] corregeix el valor incorrecte de BrokerSrevice.maxUnackedMsgsPerDispatcher (#21765)</li>
+<li>[corregir][corredor] imprimir no registre quan no s'ha pogut suprimir el tema particionat (#22153)</li>
+<li>[fix][broker]Fix NonPersistentDispatcherMultipleConsumers ArrayIndexOutOfBoundsException (#21856)</li>
+<li>[arreglar][broker]Compatible amb la configuració dinàmica de <code>autoSkipNonRecoverableData</code> a expiryMon... (#21991)</li>
+<li>[fix][broker][administrador] La correcció no pot actualitzar les propietats de la subscripció a NonDurable. (#22411)</li>
+<li>[fix][misc] Fes que el fil ConcurrentBitSet sigui segur (#22361)</li>
+<li>[correcció][diversos] NPE durant l'aturada autònoma (#22636)</li>
+<li>[fix][misc] Canvia el nom de totes les biblioteques natives Netty ombrejades (#22415)</li>
+<li>[fix][ml] Corregiu el NPE de getValidPositionAfterSkippedEntries en recuperar un registre gestionat finalitzat (#22552)</li>
+<li>[fix][ml] S'ha corregit el mecanisme de reintent d'eliminació de llibres majors per invalidar (#21869)</li>
+<li>[fix][ml] Marca la supressió enganxada a causa d'un error en canviar el registre del cursor (#22662)</li>
+<li>[correcció][ml] No hi ha cap desplaçament de registres inactius quan el servei de metadades no és vàlid (#22284)</li>
+<li>[fix][ml]Exposa la marca de temps del llibre major (núm. 22338)</li>
+<li>[arreglar][descarregar] Trenqueu el bucle de fullbuffer quan es compleixi l'EOF (#22722)</li>
+<li>[correcció][descàrrega] Corregiu l'OOM a l'emmagatzematge en nivells, causat per la memòria cau de desplaçaments il·limitats (#22679)</li>
+<li>[fix][descarrega] Fix Offload readHandle no es pot tancar diverses vegades. (#22162)</li>
+<li>[correcció][descàrrega] Augmenta el límit de càrrega de fitxers de 2048 MiB a 4096 MiB per a la descàrrega de GCP/GCS (#22554)</li>
+<li>[fix][sec] Reverteix &quot;[fix][sec] Afegeix una comprovació del valor del temps d'entrada (apache#22023)&quot; (#22243)</li>
+<li>[fix][s] Afegiu una comprovació del valor del temps d'entrada (#22023)</li>
+<li>[fix][s] Ignora l'avís sobre MD5 ja que és suficient per a aquests casos d'ús (#22282)</li>
+<li>[fix][s] Actualitzacions de seguretat de Go Functions (#21844)</li>
+<li>[fix][s] conversió implícita de reducció en l'assignació composta (#22074)</li>
+<li>[correcció][emmagatzematge] La inicialització de ReadonlyManagedLedger no omple les propietats (#22630)</li>
+<li>[fix][txn] Obteniu la posició anterior mitjançant el registre gestionat. (#22024)</li>
+<li>[fix][txn]Soluciona el possible problema de seguretat del fil de TopicTransactionBuffer (#22149)</li>
+<li>[fix][txn]Gestiona les excepcions a la transacció pendent d'inici de confirmació (#21274)</li>
+<li>[fix][ws] Comproveu la validesa de la configuració abans d'iniciar el servei websocket (#22231)</li>
+<li>[millora] S'ha afegit l'escàner estàtic CodeQL (#22037)</li>
+<li>[millora] Fes que la descripció de configuració <code>metricsBufferResponse</code> sigui més efectiva (#22490)</li>
+<li>[millorar] PIP-335: prova d'integració de Pulsar amb Oxia (#22045)</li>
+<li>[millora] PIP-342: suport de mètriques d'OTel client (#22179)</li>
+<li>[millora] S'han eliminat les biblioteques natives innecessàries de les imatges Docker (#22230)</li>
+<li>[millora] Torneu a provar de tornar a validar ResourceLock amb un backoff després d'errors (#22617)</li>
+<li>[millorar] Executeu l'escàner d'imatges Trivy amb la imatge actual (#22386)</li>
+<li>[Millora] Actualitza Oxia client a 0.1.6 (#22525)</li>
+<li>[millora][administrador] Alineeu l'autenticació i comproveu-la en primer lloc per a API relacionat amb el tema (#22507)</li>
+<li>[millora][administrador] Afegeix una prova d'autorització per a l'esquema i alinea l'autenticació per a la transacció (#22399)</li>
+<li>[millora][administrador] Alineeu l'autenticació i comproveu-la en primer lloc per a API relacionat amb el tema (#22342)</li>
+<li>[millora][administrador] Comproveu si el tema existia abans de les operacions de permís (#22547)</li>
+<li>[millora][administrador] Exposeu el llindar de descàrrega en segons a l'amdin (#22101)</li>
+<li>[millora][administrador] Solucioneu que <code>createMissingPartitions</code> no respon correctament (#22311)</li>
+<li>[millorar][corredor] Afegiu un registre d'errors per solucionar el problema d'iniciar el registre d'agents. (#22065)</li>
+<li>[millora][corredor] Afegeix l'opció createTopicIfDoesNotExist al constructor de RawReader (#22264)</li>
+<li>[millora][corredor] Afegeix una autorització detallada als punts finals de gestió de ns/temes (#22305)</li>
+<li>[millora][corredor] Afegeix una autorització detallada a l'administrador de retenció API (#22163)</li>
+<li>[millora][corredor] Afegeix el registre a l'elecció del líder (#22645)</li>
+<li>[millorar][corredor] Afegiu registres a <code>getInternalStats</code> per localitzar ràpidament el problema quan es perd el registre d'esquemes (#22233)</li>
+<li>[millora][corredor] Afegeix les claus de configuració que falten per a la memòria cau de les lectures de recuperació (núm. 22295)</li>
+<li>[millora][corredor] Afegeix el nom del tema als missatges d'error emesos. (#22506)</li>
+<li>[millora][broker] Aplica loadBalancerDebugModeEnabled a LeastResourceUsageWithWeight (#22549)</li>
+<li>[millora][corredor] Eviteu la lectura i descartat repetida quan feu servir el mode Key_Shared (#22245)</li>
+<li>[millorar][broker] Posa en memòria cau l'escriptor intern quan s'envia al tema del sistema. (#22099)</li>
+<li>[millora][corredor] Canvia el nivell de registre per reduir els registres duplicats (#22147)</li>
+<li>[millora][corredor] Tanca el servei de polítiques de tema per permetre l'aturada elegant del corredor Pulsar (núm. 22589)</li>
+<li>[millorar][corredor] Afegiu constantment autorització de gra fi a REST API (#22202)</li>
+<li>[millora][corredor] Crea temes particionats automàticament quan s'habilita la rèplica a nivell de tema (#22537)</li>
+<li>[millora][broker] Obsoleta la configuració enableNamespaceIsolationUpdateOnTime no utilitzada (núm. 22449)</li>
+<li>[millora][corredor] Desactiva els informes de mètriques JFR a OpenTelemetry (#22669)</li>
+<li>[millora][corredor] No tanqueu el sòcol si la cerca ha fallat a causa de LockBusyException (#21993)</li>
+<li>[millora][broker] No imprimiu un registre d'errors quan responeu a <code>HTTP-404</code> quan truqueu a <code>Admin API</code> i el tema no existeix. (#21995)</li>
+<li>[millora][corredor] No conservi les dades al tema del sistema (#22022)</li>
+<li>[millorar][corredor] No intenteu obrir ML quan el meta del tema no existeix i no espereu crear-ne un de nou. #21995 (#22004)</li>
+<li>[millorar][corredor] No registreu els paràmetres d'authentication de l'agent Client i el comptador ClientAuthenticationParameters de manera predeterminada (#22395)</li>
+<li>[millorar][corredor] No enrotlleu els llibres de llibres buits basats en la inactivitat (#21893)</li>
+<li>[millorar][broker] No utilitzeu el grup de forkjoin de manera predeterminada per suprimir temes particionats (#22598)</li>
+<li>[millora][corredor] Exclou els productors per a la replicació geogràfica del camp de les estadístiques de temes dels editors (núm. 22556)</li>
+<li>[millora][corredor] Millora la compressió Gzip, permet excloure camins específics o desactiva-la (#22370)</li>
+<li>[millora][corredor] Missatge d'error de la millora de NamespaceUnloadStrategy (#21880)</li>
+<li>[millora][corredor] Inclou dependències en temps d'execució a la distribució del servidor (#22001)</li>
+<li>[millorar][broker] Fer que BrokerSelectionStrategy es pugui connectar (#22553)</li>
+<li>[millorar][broker] Optimitzar la compressió gzip per al punt final /metrics compartint/emmagatzemant a la memòria cau el resultat comprimit (#22521)</li>
+<li>[millora][corredor] Optimitza la interfície web deleteDynamicConfiguration retorna el missatge d'error (núm. 22356)</li>
+<li>[millora][corredor] PIP-299-part-1: Atureu els missatges d'enviament si les accions individuals es perdran a l'emmagatzematge persistent (#21423)</li>
+<li>[millora][corredor] PIP-299-part-2: afegiu el dispatcher de configuracióPauseOnAckStatePersistentEnabled (#21370)</li>
+<li>[millora][corredor] PIP-299-part-3: afegiu suport de configuració dinàmica: dispatcherPauseOnAckStatePersistentEnabled (#21837)</li>
+<li>[millora][corredor] PIP-299-part-4: afegiu una política a nivell de tema: dispatcherPauseOnAckStatePersistent (#21874)</li>
+<li>[millora][corredor] PIP-299-part-5: afegiu una política a nivell d'espai de noms: dispatcherPauseOnAckStatePersistent (#21926)</li>
+<li>[millora][corredor] PIP-307: Afegeix l'opció de configuració de la marca de la funció (#21866)</li>
+<li>[millora][corredor] PIP-307: afegiu mètriques de seguiment per al tancament elegant de productors/consumidors (núm. 21854)</li>
+<li>[millora][corredor] Propaga l'excepció de causa a TopicBusyException quan escaigui (#22596)</li>
+<li>[millora][corredor] Recupereu la creació de subscripcions al tema del llibre major d'esquemes trencats (#22469)</li>
+<li>[millora][corredor] Redueix el registre del grup de recursos (#21957)</li>
+<li>[millora][corredor] Redueix la comprovació nul·la duplicada per a LeaderElectionService (núm. 22465)</li>
+<li>[millora][corredor] Elimina l'atomicitat del consumidor actiu d'un despatxador (#22285)</li>
+<li>[millora][broker] Repetiu la devolució de trucada de handleMetadataChanges quan configurationMetadataStore sigui igual a localMetadataStore (#22519)</li>
+<li>[Millora][corredor] Compressió de resposta de suport de servlet (#21667)</li>
+<li>[millora][corredor] Omet la càrrega dels paquets NAR si no està configurat (#21867)</li>
+<li>[millorar][broker] Admet el protocol X-Forwarded-For i HA Proxy per resoldre l'IP original client de sol·licituds http/https (#22524)</li>
+<li>[millorar][corredor] Suport per crear RawReader basat en la configuració (#22280)</li>
+<li>[millora] [corredor] la quota d'endarreriment supera el registre límit substituït per <code>debug</code> (#22488)</li>
+<li>[millorar][corredor] ajornar les comprovacions de propietat si el propietari està inactiu (ExtensibleLoadManager) (#21811)</li>
+<li>[millorar][corredor] perf: redueix els càlculs de stickyHash de temes no persistents a les subscripcions COMPARTITS (#22536)</li>
+<li>[millora][doc] Millora la documentació per a <code>maxTotalReceiverQueueSizeAcrossPartitions</code> i <code>receiverQueueSize</code> de ConsumerBuilder (#21841)</li>
+<li>[millora][registre] Imprimeix l'adreça client de la font quan està haProxyProtocolEnabled (#22686)</li>
+<li>[millora][meta] Registreu un avís quan el lot ZK falla amb pèrdua de connexió (#22566)</li>
+<li>[millora][misc] Afegeix una casella de selecció obligatòria sobre la política de llançament a la plantilla del problema (#22267)</li>
+<li>[millora][misc] Inclou la biblioteca epoll nativa per a Netty per a arm64 (#22319)</li>
+<li>[millora][misc] Elimina la trucada a sun InetAddressCachePolicy (#22329)</li>
+<li>[millora][misc] Especifiqueu /pulsar/data com a directori inicial de l'usuari a la imatge basada en Alpine (#22447)</li>
+<li>[millora][ml] Filtra les entrades suprimides abans de llegir les entrades del llibre major. (#21739)</li>
+<li>[millora][descàrrega] Aplica la configuració autoSkipNonRecoverableData a l'emmagatzematge en nivells (#22531)</li>
+<li>[millora][descàrrega] Substitueix l'ús de la classe ombrejada a OffsetsCache (#22683)</li>
+<li>[millora][proxy] Afegiu una comprovació per a brokerServiceURL que encara no admet multi uri (#21972)</li>
+<li>[millora][emmagatzematge] Passa periòdicament els registres del cursor (#22622)</li>
+<li>[millora][pip] PIP-339: Presentació de l'opció --log-topic per a fonts i dipòsits Pulsar (#22071)</li>
+<li>[improve][txn] Afegeix una ordre per avortar la transacció (#21630)</li>
+<li>[millora][ws] Afegeix la configuració del límit de memòria per al Pulsar client utilitzat al servidor intermediari Websocket (#22666)</li>
+<li>[millora][pip] PIP-324: imatge alpina (#22054)</li>
+</ul>
+<h3>Pulsar IO i Funcions Pulsar</h3>
+<ul>
+<li>[error][fn] Evita que <code>putstate</code> utilitzi valors buits (#22127)</li>
+<li>[correcció][fn] Torna a afegir el camp <code>version</code> que falta a <code>querystate</code> API (#21966)</li>
+<li>[fix][fn] Impedeix la creació d'una taula d'estats a partir de les trucades API per a instàncies que no existeixen (#22107)</li>
+<li>[fix][fn] Llenceu 404 RestException quan no s'ha trobat la clau d'estat (#21921)</li>
+<li>[fix][fn] Utilitzeu el servei de gestió de paquets unificat per descarregar paquets (#21955)</li>
+<li>[fix][fn] corregeix la prova de funció de marxa trencada (#22260)</li>
+<li>[fix][fn]assegureu-vos que el carregador de classes per a ContextImpl sigui <code>functionClassLoader</code> en diferents temps d'execució (#22501)</li>
+<li>[millora][fn] Afegeix la configuració per a les fonts d'URL del paquet de connectors i funcions (#22184)</li>
+<li>[millora][fn] Afegeix l'argument &quot;excepció&quot; que falta a algun <code>log.error</code> (#22140)</li>
+<li>[millora][fn] Exposa <code>RuntimeFlags</code> com a opció CLI per a funcions i connectors Pulsar (#22514)</li>
+<li>[millora][fn] Optimitza l'inici de Function Worker mitjançant la càrrega mandrosa i l'accés directe al codi postal/bytecode (núm. 22122)</li>
+<li>[millora][fn] Passeu la instància FunctionDetails a Go (núm. 22350)</li>
+<li>[millora][fn] Mostra el nom de classe de les excepcions per a les funcions pulsar (#21833)</li>
+<li>[feat][io] AzureDataExplorer/Kusto Sink per a Pulsar (núm. 22006)</li>
+<li>[fix][io] CompressionEnabled no funcionava a la pica elasticsearch (#22565)</li>
+<li>[fix][io] Fixa la creació de l'índex (#22654)</li>
+<li>[fix][io] Potser el connector Kafka Source s'ha enganxat (#22511)</li>
+<li>[millora][io]: afegiu la validació per a la pica JDBC que no admet l'esquema primitiu (#22376)</li>
+</ul>
+<h3>CLI</h3>
+<ul>
+<li>[neteja][cli] Neteja jcommander (#22337)</li>
+<li>[millora][cli] CmdConsume print publishTime i eventTime info. (#22308)</li>
+<li>[millora][cli] PIP-343: Refactor de pulsar-perf al subordre (#22388)</li>
+<li>[millora][cli] PIP-343: utilitzeu picocli en comptes de jcommander a bin/pulsar (#22288)</li>
+<li>[millora][cli] PIP-343: utilitzeu picocli en comptes de jcommander a pulsar-client-tools (#22209)</li>
+<li>[millora][cli] PIP-343: utilitzeu picocli en comptes de jcommander a la funció pulsar (#22331)</li>
+<li>[millora][cli] PIP-343: utilitzeu picocli en comptes de jcommander a pulsar-perf (#22303)</li>
+<li>[millora][cli] Elimina el codi innecessari de cli (#22161)</li>
+<li>[millora][cli] error quan s'estableix --destinationBroker quan --bundle està buit (#21879)</li>
+<li>[fix][cli] Corregir l'opció d'ajuda (#22408)</li>
+<li>[correcció][cli] Solucioneu l'error quan s'especificava la mida de retenció fixada amb -T (#22150)</li>
+<li>[corregir][cli] Corregir errors ortogràfics a la classe CmdSinks (#22358)</li>
+<li>[fix][cli] Elimina el valor predeterminat de l'inquilí/espai de noms per a CmdFunctions (#22764)</li>
+</ul>
+<h3>Client</h3>
+<ul>
+<li>[feat][client] Introdueix Refresh API a TableView (#21417)</li>
+<li>[correcció][client] Confirmació de missatges perduts per part del consumidor a causa de la condició de carrera en reconeixement amb missatge de lot (#22353)</li>
+<li>[fix][client] No torneu a intentar la subscripció d'error que no s'ha trobat quan està desactivada allowAutoSubscriptionCreation (#22164)</li>
+<li>[fix][client] Fix El consumidor hauria de retornar el lot configurat per rebre missatges màxims (#22619)</li>
+<li>[fix][client] Arregla ConsumerBuilderImpl#subscribe silenciós encallat quan s'utilitza pulsar-client:3.0.x amb anotacions jackson anteriors a 2.12.0 (#21985)</li>
+<li>[fix][client] Solucioneu els conflictes de nom de productor de DLQ quan diversos consumidors envien missatges a DLQ (#21890)</li>
+<li>[fix][client] Solucioneu la fuita de memòria lateral de client quan truqueu MessageImpl.create i solucioneu mètriques imprecises de client: pendingMessagesUpDownCounter, pendingBytesUpDownCounter, latencyHistogram (#22393)</li>
+<li>[fix][client] Corregiu el temps d'espera dels missatges del contenidor per lots inesperadament (#21889)</li>
+<li>[fix][client] Corregiu els temes múltiples que el consumidor podria rebre missatges antics després de la cerca (#21945)</li>
+<li>[fix][client] Corregiu els resultats incorrectes de hasMessageAvailable i llegiu el següent després de cercar per marca de temps (#22363)</li>
+<li>[fix][client] GenericProtobufNativeSchema no implementa el mètode getNativeSchema. (#22204)</li>
+<li>[fix][client] Missatges perduts a causa de la tornada a connectar TopicListWatcher (#21853)</li>
+<li>[fix][client] Missatge d'error poc clar en crear un consumidor amb dos temes iguals (#22255)</li>
+<li>[fix][client] fix Reader.hasMessageAvailable pot tornar veritat després de cercar el darrer (#22201)</li>
+<li>[fix][client] corregeix grans permisos si s'admet un missatge mig lot (#22091)</li>
+<li>[fix][client]S'ha solucionat l'obtenció d'un valor <code>maxMessageSize</code> incorrecte en accedir a diversos clústers en el mateix procés (#22306)</li>
+<li>[millora][client] Esmenta el particionament a javaDoc de prioritat de migració per error (#21980)</li>
+<li>[millora][client] afegeix l'adreça física com a part de la clau del grup de connexions (#22196)
+Actualitzacions de la biblioteca</li>
+<li>[arreglar] Puja google.golang.org/protobuf de 1.32.0 a 1.33.0 a /pulsar-function-go/examples (#22262)</li>
+<li>[Correcció] Bump golang.org/x/net de 0.17.0 a 0.23.0 a /pulsar-function-go (#22540)</li>
+<li>[Correcció] Bump org.apache.solr:solr-core de 8.11.1 a 8.11.3 a /pulsar-io/solr (#22047)</li>
+<li>[correcció] Actualitzeu els paquets Alpine en el moment de la construcció per solucionar CVE-2023-4236 (#22763)</li>
+<li>[correcció] Actualitza jose4j a 0.9.4 (#22273)</li>
+<li>[corregir][corredor] actualització jclouds 2.5.0 -&gt; 2.6.0 (#22220)</li>
+<li>[correcció][s] Actualitza Bouncycastle a 1.78 (#22509)</li>
+<li>[fix][s] Actualitzeu la versió del connector Oracle Debezium per evitar CVE-2023-4586 (#22641)</li>
+<li>[correcció][s] Actualitza Jetty a 9.4.54.v20240208 per adreçar CVE-2024-22201 (#22144)</li>
+<li>[correcció][s] Actualitza Zookeeper a 3.9.2 per adreçar CVE-2024-23944 (#22275)</li>
+<li>[fix][s] Actualitza aws-sdk.version per evitar CVE-2024-21634 (#22633)</li>
+<li>[fix][s] Actualitza commons-compress a 1.26.0 (#22086)</li>
+<li>[fix][s] Actualitza la versió elasticsearch-java per evitar CVE-2023-4043 (#22640)</li>
+<li>[millora] Actualitza a Oxia client 0.2.0 (#22663)</li>
+<li>[millora][diversos] Actualitza a Bookkeeper 4.17.0 (#22551)</li>
+<li>[millora][diversos] Actualitza a Bookkeeper 4.16.5 (#22484)</li>
+<li>[millora][bk] Actualitza la dependència de BookKeeper a 4.16.4 (#21983)</li>
+<li>[millorar][construir] Actualitza Lombok a 1.18.32 per al suport de Java 22 (#22425)</li>
+<li>[millora][construeix] Actualitza les versions de la biblioteca d'OTel (#22649)</li>
+<li>[millora][construeix] Actualitza la versió de comprovació de dependències d'OWASP a 9.1.0 (#22530)</li>
+<li>[millora][ci] Actualitzeu les versions de GitHub Actions per corregir l'avís de desús (#21978)</li>
+<li>[millora][ci] Actualitza la versió de l'extensió de maven de Gradle Enterprise (#22096)</li>
+<li>[millora][ci] Actualitza la versió de codecov-action (#22123)</li>
+<li>[millora][ci] Actualitza les accions obsoletes de GitHub a les versions compatibles (#22620)</li>
+<li>[millora][ci] Actualitzeu pulsar-client-python a 3.4.0 per evitar CVE-2023-1428 (#21899)</li>
+<li>[millora][ci] Actualitza a actions/upload-artifact@v4 (#21836)</li>
+<li>[millora][misc] Actualitza la versió Netty a 4.1.105.Final (#21923)</li>
+<li>[millora][varia] Actualitza l'estil de comprovació a 10.14.2 (#22291)</li>
+<li>[Millora][Mic] Actualitza la samarreta a 2.41 (#22290)</li>
+<li>[millora][misc] Actualitza log4j2 a 2.23.1 (#22327)</li>
+<li>[millora][varia] Actualitza slf4j a 2.0.13 (#22391)</li>
+<li>[millora][variable] Actualitza a Netty 4.1.108 i tcnative 2.0.65 (#22369)</li>
+<li>[millorar][construir] Utilitzeu slf4j-bom per alinear les versions de slf4j (#22646)</li>
+</ul>
+<h3>Proves i CI</h3>
+<ul>
+<li>[feat][ci] Afegeix el flux de treball d'escaneig de contenidors Trivy Github (#22063)</li>
+<li>[fix][ci] No permeteu la fusió de PR sense un resultat satisfactori (#22563)</li>
+<li>[arreglar][ci] Arreglar el flux de treball d'accions GH de comprovació de dep d'OWASP (#21831)</li>
+<li>[fix][ci] Corregiu el flux de treball d'accions de l'etiqueta GitHub, adaptar-se al format de configuració v5 (#22628)</li>
+<li>[fix][ci] Corregiu les etiquetes per a la plantilla de problemes GitHub de prova escamosa (núm. 22434)</li>
+<li>[fix][ci] La solució nativa de snappy-java no es pot carregar a x86 alpine (#22804)</li>
+<li>[fix][ci] Tolerar el canvi d'opció de muntatge fallat a CI (#22241)</li>
+<li>[millora][ci] Desactiveu la prova que provoca OOME fins que s'hagi resolt el problema (#22586)</li>
+<li>[millora][ci] Millora les comprovacions de dependència OWASP (#21817)</li>
+<li>[millora][ci] Només executeu CodeQL quan el PR conté canvis al codi java que no és de prova (#22146)</li>
+<li>[millora][ci] Requereix que es resolguin totes les converses sobre el codi abans de combinar els PR (#21832)</li>
+<li>[millora][ci] Executeu CodeQL dins del flux de treball de Pulsar CI com a verificació obligatòria (#22132)</li>
+<li>[millora][ci] Executeu la comprovació de dependència OWASP per a descarregadors i pulsar-io fins i tot quan la comprovació principal falla (#21826)</li>
+<li>[millora][ci] Canvia la distribució JDK de temurin a corretto (#22238)</li>
+<li>[millorar][ci] revisar l'acció tune-runner-vm, baixar l'afinació per a docker (#22448)</li>
+<li>[correcció][prova] Esborra els camps de MockedPulsarServiceBaseTest per evitar la fuga de memòria en temps d'execució de la prova (#22659)</li>
+<li>[correcció][prova] Esborra els camps de la neteja de prova per reduir el consum de memòria (#22583)</li>
+<li>[arreglar][prova] Arreglar NPE al desmuntatge de BookKeeperClusterTestCase (#22493)</li>
+<li>[fix][prova] Fixa Thread.getThreadGroup().getName() NPE (#22070)</li>
+<li>[arreglar][prova] Arreglar ManagedLedgerErrorsTest.recoverAfterZnodeVersionError (núm. 22368)</li>
+<li>[arreglar][prova] Arreglar RGUsageMTAggrWaitForAllMsgsTest descabellat (#22252)</li>
+<li>[corregir][prova] Corregir la prova escamosa BrokerServiceAutoSubscriptionCreationTest (#22190)</li>
+<li>[corregir][prova] Corregir la prova escamosa ManagedLedgerTest.testGetNumberOfEntriesInStorage (#22344)</li>
+<li>[corregir][prova] Corregir la prova escamosa ReplicatorTest (#22594)</li>
+<li>[corregir][prova] Corregir la prova escamosa testPerTopicExpiredStat (#22018)</li>
+<li>[corregir][prova] Arreglar el codi de prova per crear un conflicte d'espai de noms (#21941)</li>
+<li>[corregir][prova] Corregir la prova testAsyncFunctionMaxPending (#22121)</li>
+<li>[corregir][prova] Corregir la prova testTransactionBufferMetrics (#22117)</li>
+<li>[corregir][prova] Arreglar les proves escamoses de ManagedLedgerImplUtilsTest (#22611)</li>
+<li>[corregir][prova] Corregiu les proves amb el mateix nom d'espai de noms (#22240)</li>
+<li>[corregir][prova] Arreglar la fuita de fil a InjectedClientCnxClientBuilder i EnableProxyProtocolTest (#21878)</li>
+<li>[corregir][prova] Arreglar la fuga de fils a TopicPoliciesAuthZTest (#22257)</li>
+<li>[correcció][prova] Prova escamosa: ManagedLedgerTest.testTimestampOnWorkingLedger (#22600)</li>
+<li>[correcció][prova] Flaky-test: testMessageExpiryWithTimestampNonRecoverableException i testIncorrectClientClock (#22489)</li>
+<li>[fix][prova] Protegeix el mètode de classe de prova base perquè passi la validació de ReportUnannotatedMethods (#21976)</li>
+<li>[correcció][prova] Mou ExtensibleLoadManagerImplTest a proves escamoses (#22495)</li>
+<li>[correcció][prova] SchemaMap a AutoConsumeSchema s'ha reutilitzat (#22500)</li>
+<li>[arreglar][prova] arreglar la prova escamosa ha de proporcionar una resposta coherent a les cerques del temaUsing AdminApi (#22249)</li>
+<li>[correcció][prova] prova de correcció provaSyncNormalPositionWhenTBRecover (#22120)</li>
+<li>[millora][prova] Afegeix una prova d'autenticació d'operacions per a l'espai de noms API (#22398)</li>
+<li>[millora][prova] Afegeix una prova d'autenticació de polítiques per a l'espai de noms API (#22593)</li>
+<li>[millora][prova] Afegeix un verificador d'operacions del tema per al tema API (#22468)</li>
+<li>[millora][prova] Afegeix una prova de política de temes per al tema API (#22546)</li>
+<li>[millora][prova] Esborra els camps de les classes AuthZTest a la neteja (#22661)</li>
+<li>[millora][prova] No configureu l'espionatge de Mockito per a MultiBrokerTestZKBaseTest (#22250)</li>
+<li>[millora][prova] Mou ShadowManagedLedgerImplTest a proves escamoses (#22526)</li>
+<li>[millora][prova] Mou la majoria de proves escamoses al grup escamoso (#22433)</li>
+<li>[millora][prova] Redueix els oients anunciatsMultiBrokerLeaderElectionTest flakness (#22258)</li>
+<li>[millora][prova] Redueix la sobrecàrrega de registre a les proves (#22251)</li>
+<li>[millora][prova] Elimina el codi de prova redundant (#21999)</li>
+<li>[millora][prova] Substitueix l'ús de curl a la prova de Java i corregeix les fuites de flux (núm. 22463)- [correcció][prova] Esborra els camps de MockedPulsarServiceBaseTest per evitar la fuga de memòria en temps d'execució de la prova (núm. 22659)</li>
+<li>[correcció][prova] Esborra els camps de la neteja de prova per reduir el consum de memòria (#22583)</li>
+<li>[arreglar][prova] Arreglar NPE al desmuntatge de BookKeeperClusterTestCase (#22493)</li>
+<li>[fix][prova] Fixa Thread.getThreadGroup().getName() NPE (#22070)</li>
+<li>[arreglar][prova] Arreglar ManagedLedgerErrorsTest.recoverAfterZnodeVersionError (núm. 22368)</li>
+<li>[arreglar][prova] Arreglar RGUsageMTAggrWaitForAllMsgsTest descabellat (#22252)</li>
+<li>[corregir][prova] Corregir la prova escamosa BrokerServiceAutoSubscriptionCreationTest (#22190)</li>
+<li>[corregir][prova] Corregir la prova escamosa ManagedLedgerTest.testGetNumberOfEntriesInStorage (#22344)</li>
+<li>[corregir][prova] Corregir la prova escamosa ReplicatorTest (#22594)</li>
+<li>[corregir][prova] Corregir la prova escamosa testPerTopicExpiredStat (#22018)</li>
+<li>[corregir][prova] Arreglar el codi de prova per crear un conflicte d'espai de noms (#21941)</li>
+<li>[corregir][prova] Corregir la prova testAsyncFunctionMaxPending (#22121)</li>
+<li>[corregir][prova] Corregir la prova testTransactionBufferMetrics (#22117)</li>
+<li>[corregir][prova] Arreglar les proves escamoses de ManagedLedgerImplUtilsTest (#22611)</li>
+<li>[corregir][prova] Corregiu les proves amb el mateix nom d'espai de noms (#22240)</li>
+<li>[arreglar][prova] Arreglar la fuita de fil a InjectedClientCnxClientBuilder i EnableProxyProtocolTest (#21878)</li>
+<li>[corregir][prova] Arreglar la fuga de fils a TopicPoliciesAuthZTest (#22257)</li>
+<li>[correcció][prova] Prova escamosa: ManagedLedgerTest.testTimestampOnWorkingLedger (#22600)</li>
+<li>[correcció][prova] Flaky-test: testMessageExpiryWithTimestampNonRecoverableException i testIncorrectClientClock (#22489)</li>
+<li>[fix][prova] Protegeix el mètode de classe de prova base perquè passi la validació de ReportUnannotatedMethods (#21976)</li>
+<li>[correcció][prova] Mou ExtensibleLoadManagerImplTest a proves escamoses (#22495)</li>
+<li>[correcció][prova] SchemaMap a AutoConsumeSchema s'ha reutilitzat (#22500)</li>
+<li>[arreglar][prova] arreglar la prova escamosa ha de proporcionar una resposta coherent a les cerques del temaUsing AdminApi (#22249)</li>
+<li>[correcció][prova] prova de correcció provaSyncNormalPositionWhenTBRecover (#22120)</li>
+<li>[millora][prova] Afegeix una prova d'autenticació d'operacions per a l'espai de noms API (#22398)</li>
+<li>[millora][prova] Afegeix una prova d'autenticació de polítiques per a l'espai de noms API (#22593)</li>
+<li>[millora][prova] Afegeix un verificador d'operacions del tema per al tema API (#22468)</li>
+<li>[millora][prova] Afegeix una prova de política de temes per al tema API (#22546)</li>
+<li>[millora][prova] Esborra els camps de les classes AuthZTest a la neteja (#22661)</li>
+<li>[millora][prova] No configureu l'espionatge de Mockito per a MultiBrokerTestZKBaseTest (#22250)</li>
+<li>[millora][prova] Mou ShadowManagedLedgerImplTest a proves escamoses (#22526)</li>
+<li>[millora][prova] Mou la majoria de proves escamoses al grup escamoso (#22433)</li>
+<li>[millora][prova] Redueix els oients anunciatsMultiBrokerLeaderElectionTest flakness (#22258)</li>
+<li>[millora][prova] Redueix la sobrecàrrega de registre a les proves (#22251)</li>
+<li>[millora][prova] Elimina el codi de prova redundant (#21999)</li>
+<li>[millora][prova] Substitueix l'ús de curl a la prova de Java i corregeix les fuites de flux (#22463)</li>
+</ul>
+<h3>Altres</h3>
+<ul>
+<li>[fix][build] Afegeix l'ordre curl per a la imatge pulsar (#22732)</li>
+<li>[fix][build] Afegeix un maneig especial per a pulsar-bom a set-project-version.sh (#22272)</li>
+<li>[corregir][construir] Corregiu CVE-2024-2511 actualitzant a OpenSSL a la imatge docker (núm. 22731)</li>
+<li>[fix][build] S'ha solucionat la creació de la imatge de prova de java sense configurar IMAGE_JDK_MAJOR_VERSION (#22095)</li>
+<li>[arreglar][construir] Corregir les configuracions potencialment insuficients relacionades amb protostuff (#21629)</li>
+<li>[fix][build] Fixa l'ordre ps (#22451)</li>
+<li>[corregir][construir] Arreglar la instal·lació de pulsar-client-python a l'arc ARM (núm. 22733)</li>
+<li>[fix][build] Corregiu el perfil de maven propens a errors (#21834)</li>
+<li>[arreglar][construir] Corregir errors ortogràfics a l'script de canvi de nom per al cmd de Windows (#22426)</li>
+<li>[fix][build] S'ha corregit la creació del directori <code>packages-storage</code> a la imatge docker (#22730)</li>
+<li>[arreglar][construir] Eliminar la clau de mapatge duplicada al fitxer yaml de composició docker (núm. 21979)</li>
+<li>[millorar][construir] Versió de millora a 3.3.0-SNAPSHOT (#21818)</li>
+<li>[millorar][construir] Actualitzar la data dels drets d'autor (#21830)</li>
+</ul>
+<blockquote>
+<p>Un agraïment especial als següents col·laboradors que han contribuït a Pulsar 3.3.0:
+@freeznet, @dragosvictor, @poorbarcode, @merlimat, @jiangpengcheng, @heesung-sn, @crossoverJie, @mattisonchao, @hanmz, @nikhilerigila09, @izumo27, @pgier, @sherlock-lin, @yaalsn, @thetumbled, @muchen1Z2, @4, @kehongZ2 @gvanyao, @nodece, @Denovo1998, @coderzc, @zhangqian321, @eolivelli, @rdhabalia, @lhotari, @Shawyeok, @BewareMyPower, @dao-jun, @massakam, @teet-vaher-sympower, @Demogorlichhuii, @Teet-vaher-sympower, @DemogorlinonHhui, @Demogorlich31, @liangyepianzhou, @zymap, @jianyun8023, @shibd, @dlg99, @onobc, @nicoloboschi</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v3.3.0</code> · 2024-06-05 · <a href="https://github.com/apache/pulsar/releases/tag/v3.3.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/3.0.6"> <span class="k">← A continuació</span> <span class="t">v3.0.6</span> </a> <a href="/releases/pulsar/3.2.3"> <span class="k">Anterior →</span> <span class="t">v3.2.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v3.3.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class="lv3">PIP</a><a href="#" class="lv3">Corredor</a><a href="#" class="lv3">Pulsar IO i Funcions Pulsar</a><a href="#" class="lv3">CLI</a><a href="#" class="lv3">Client</a><a href="#" class="lv3">Proves i CI</a><a href="#" class="lv3">Altres</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/ca/releases/pulsar" class="mono rail-all"> Veure-ho tot 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

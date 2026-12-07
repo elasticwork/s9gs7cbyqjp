@@ -1,0 +1,582 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 31.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 31.0.0 contains over 589 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 64 contributors."><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/druid/31.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 31.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 31.0.0 contains over 589 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 64 contributors."><meta property="og:url" content="https://www.stags.cn/ar/releases/druid/31.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/druid/31.0.0/#article","headline":"druid 31.0.0 release notes","datePublished":"2024-10-22","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/druid/31.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_Druid 31.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/31.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/31.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/31.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/31.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/31.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/31.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/31.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/31.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/31.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/31.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/31.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/31.0.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/31.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/31.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/31.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/31.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/31.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/31.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/31.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/31.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/31.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/31.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/31.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/31.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/31.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/31.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/31.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/31.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/31.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/31.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/31.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/31.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/31.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 31.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>5495 كلمات · 25 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--major">رئيسي</span> <span><span class="k">تم النشر</span>٢٢ أكتوبر ٢٠٢٤</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">مصدر</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/31.0.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/druid/31.0.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>الكاهن الكاهن-31.0.0</h1>
+<h2>أبرز</h2>
+<ul>
+<li><strong>توصية الترقية</strong> — هذا إصدار رئيسي كبير، وليس إعادة وضع علامة أو تحديث بيانات التعريف فقط. الفرق التي تحتاج إلى وظائف نافذة جاهزة للإنتاج، أو ضغط واستيعاب متزامنين، أو ضغط MSQ أسرع، أو أدوات محسنة لوحدة التحكم/البحيرة، لديها أسباب واضحة للترقية؛ يمكن للمجموعات التي لم تتأثر بالتغييرات العاجلة أن تتخطي إذا لم تلبي أي من هذه الإمكانات الاحتياجات الحالية.</li>
+<li><strong>التغييرات العاجلة والترحيل</strong> — أصبح استيعاب المصفوفة افتراضيًا الآن على وضع <code>array</code>، وتم إهمال <code>arrayIngestMode</code>. تم تعطيل تحميل المقطع المستند إلى ZK؛ تتم إزالة تسجيل تدقيق إجراء المهمة، و<code>Firehose</code>، و<code>FirehoseFactory</code>، والوضع القديم لاستعلام المسح الضوئي؛ تتم إزالة <code>/lockedIntervals</code> أيضًا. تدقيق مواصفات/رمز الاستيعاب، وتكوين التحميل، والاستعلام عن clients، وتبعيات التدقيق/المراقبة، ومراجعة ملاحظات الترقية لأي إصدارات متداخلة. تم إهمال دعم Java 8 وستتم إزالته في 32.0.0، لذا خطط لترقية JDK.</li>
+<li><strong>الضغط</strong> — تعمل أداة الجدولة الأكثر مرونة والضغط التلقائي المستند إلى محرك المهام MSQ على تحسين التحكم والأداء. أصبح الإلحاق/الاستبدال المتزامن الآن GA، مما يسمح باستبدال الفاصل الزمني الآمن أثناء إلحاق البيانات الجديدة - مثل استيعاب البث. يتجاهل الضغط على مستوى المجموعة API ضغط فتحات المهام API، لذلك يجب أن تنتقل الأتمتة الحالية إلى API على مستوى المجموعة.</li>
+<li><strong>أداء الاستعلام والتخزين</strong> — وظائف النافذة هي GA في محركات المهام الأصلية ومحركات MSQ ولم تعد تتطلب <code>enableWindowing</code>. توفر الإسقاطات التجريبية تجميعات مسبقة محلية للقطاعات تستخدمها الاستعلامات المطابقة تلقائيًا لتقليل الحساب والإدخال/الإخراج، على حساب المقاطع الأكبر؛ يدعم الإنشاء حاليًا استيعاب JSON فقط، بينما يمكن تشغيل الاستعلامات من خلال MSQ أو Dart. يضيف Dart دعمًا تجريبيًا للصلات الكبيرة، والمجموعات الفرعية عالية الترابط، والاستعلامات الفرعية، وCTEs. يكتسب التخزين أيضًا أعمدة مضغوطة وفرزًا مرنًا للقطاعات.</li>
+<li><strong>دعم وحدة التحكم وLakehouse</strong> — تضيف وحدة تحكم الويب رسومًا بيانية لمرحلة الاستعلام ومقاييس وحدة المعالجة المركزية، وتنفيذ/مراقبة استعلام Dart، وطرق عرض أكثر ثراءً للاستكشاف مدعومة باستعلامات المصدر، ونسخ النتائج مثل Druid SQL. تحظى Delta Lake بدعم محمل البيانات والأنواع المعقدة وإصدارات اللقطات؛ كما تم تحسين دعم Iceberg وKinesis. تفيد هذه التغييرات في المقام الأول المستخدمين التفاعليين ومستخدمي Lakehouse وهي أقل إلحاحًا لعمليات نشر API فقط.
+يحتوي Apache Druid 31.0.0 على أكثر من 589 ميزة جديدة وإصلاحات للأخطاء وتحسينات في الأداء وتحسينات في التوثيق وتغطية اختبار إضافية من 64 مساهمًا.
+راجع <a href="https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A31.0.0+sort%3Aupdated-desc+">المجموعة الكاملة من التغييرات</a> للحصول على تفاصيل إضافية، بما في ذلك إصلاحات الأخطاء.
+راجع <a href="#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes">ملاحظات الترقية</a> و<a href="#31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes">التغييرات غير المتوافقة</a> قبل الترقية إلى Druid 31.0.0.
+إذا كنت تقوم بالترقية عبر إصدارات متعددة، فراجع صفحة <a href="https://druid.apache.org/docs/latest/release-info/upgrade-notes">ملاحظات الترقية</a>، التي تسرد ملاحظات الترقية لأحدث إصدارات Druid.</li>
+</ul>
+<h2>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations&quot;&gt;#&lt;/a&gt; الميزات والتغييرات والإهمال المهمة</h2>
+<p>يحتوي هذا القسم على معلومات مهمة حول الميزات الجديدة والحالية.</p>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-compaction-features&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-compaction-features&quot;&gt;#&lt;/a&gt; ميزات الضغط</h3>
+<p>يدعم Druid الآن الميزات التالية:</p>
+<ul>
+<li>جدولة الضغط مع قدر أكبر من المرونة والتحكم في متى وماذا يتم الضغط.</li>
+<li>الضغط التلقائي المستند إلى محرك المهام MSQ للحصول على وظائف ضغط أكثر أداءً.
+لمزيد من المعلومات، راجع <a href="#31.0.0-functional-areas-and-related-changes-data-management-compaction-compaction-supervisors">مشرفو الضغط</a>.
+<a href="https://github.com/apache/druid/pull/16291">#16291</a> <a href="https://github.com/apache/druid/pull/16768">#16768</a>
+بالإضافة إلى ذلك، أصبحت الآن مهام الضغط التي تستفيد من الإلحاق والاستبدال المتزامنين متاحة بشكل عام كجزء من الإلحاق والاستبدال المتزامن لتصبح GA.</li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-window-functions-are-ga&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-window-functions-are-ga&quot;&gt;#&lt;/a&gt; وظائف النافذة هي GA</h3>
+<p>[وظائف النافذة] (https://druid.apache.org/docs/latest/querying/sql-window-functions) متاحة الآن بشكل عام في محرك Druid الأصلي وفي محرك مهام MSQ.</p>
+<ul>
+<li>لم تعد بحاجة إلى استخدام سياق الاستعلام <code>enableWindowing</code> لاستخدام وظائف النافذة. <a href="https://github.com/apache/druid/pull/17087">#17087</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-ga&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-ga&quot;&gt;#&lt;/a&gt; إلحاق واستبدال GA بشكل متزامن</h3>
+<p>أصبح الإلحاق والاستبدال المتزامنان الآن GA. تستبدل الميزة بشكل آمن البيانات الموجودة في فاصل زمني لمصدر البيانات أثناء إلحاق البيانات الجديدة بهذا الفاصل الزمني. أحد التطبيقات الأكثر شيوعًا لهذه الميزة هو إلحاق بيانات جديدة (مثل استيعاب البث) بفاصل زمني بينما يكون ضغط هذا الفاصل الزمني قيد التقدم بالفعل.</p>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-delta-lake-improvements&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-delta-lake-improvements&quot;&gt;#&lt;/a&gt; تحسينات دلتا ليك</h3>
+<p>تم تحسين الامتداد المجتمعي لـ Delta Lake لدعم <a href="#delta-lake-complex-types">الأنواع المعقدة</a> و<a href="#delta-lake-snapshot-versions">إصدارات اللقطات</a>.</p>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-iceberg-improvements&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-iceberg-improvements&quot;&gt;#&lt;/a&gt; تحسينات Iceberg</h3>
+<p>تم تحسين امتداد المجتمع لـ Iceberg. لمزيد من المعلومات، راجع <a href="#iceberg-improvements">تحسينات جبل الجليد</a></p>
+<h3>&lt;a name=&quot;31.0.0-important-features-changes-and-deprecations-projections-experimental&quot; href=&quot;#31.0.0-important-features-changes-and-deprecations-projections-experimental&quot;&gt;#&lt;/a&gt; التوقعات (تجريبية)</h3>
+<p>يتضمن Druid 31.0.0 دعمًا تجريبيًا لميزة جديدة تسمى الإسقاطات. يتم تجميع الإسقاطات بشكل مجمع مسبقًا لمقطع يتم استخدامه تلقائيًا في وقت الاستعلام لتحسين التنفيذ لأي استعلامات &quot;تناسب&quot; شكل الإسقاط عن طريق تقليل تكلفة الحساب وتكلفة الإدخال/الإخراج عن طريق تقليل عدد الصفوف التي تحتاج إلى معالجة. يتم تضمين الإسقاطات ضمن مقاطع مصدر البيانات وتؤدي إلى زيادة حجم المقطع. لكن يمكنهم مشاركة البيانات، مثل قواميس القيمة الخاصة بأعمدة القاموس المشفرة، مع أعمدة المقطع الأساسي.
+تدعم الإسقاطات حاليًا فقط العرض المستند إلى JSON، ولكن يمكن استخدامها بواسطة الاستعلامات التي تستخدم محرك مهام MSQ أو محرك Dart الجديد. سيسمح التطوير المستقبلي بإنشاء الإسقاطات كجزء من الاستيعاب المستند إلى SQL.
+لدينا الكثير من الخطط لمواصلة تحسين هذه الميزة في الإصدارات القادمة، ولكننا متحمسون لطرحها حتى يتمكن المستخدمون من بدء التجربة نظرًا لأن التوقعات يمكنها تحسين أداء الاستعلام بشكل كبير.
+لمزيد من المعلومات، راجع <a href="#31.0.0-functional-areas-and-related-changes-querying-projections">التوقعات</a>.</p>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-low-latency-high-complexity-queries-using-dart-%28experimental%29&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-low-latency-high-complexity-queries-using-dart-%28experimental%29&quot;&gt;#&lt;/a&gt; استعلامات عالية التعقيد بزمن انتقال منخفض باستخدام Dart (تجريبي)</h3>
+<p>تم تصميم طبولوجيا وقت التشغيل الموزعة غير المتزامنة (Dart) لدعم الاستعلامات عالية التعقيد، مثل الصلات الكبيرة، ومجموعة العناصر الأساسية العالية حسب، والاستعلامات الفرعية وتعبيرات الجدول الشائعة، والتي توجد بشكل شائع في أعباء عمل مستودع البيانات المخصصة. بدلاً من استخدام محركات مستودع البيانات مثل Spark أو Presto لتنفيذ استعلامات عالية التعقيد، يمكنك استخدام Dart، مما يخفف الحاجة إلى بنية تحتية إضافية.
+لمزيد من المعلومات، راجع <a href="#dart">Dart</a>.
+<a href="https://github.com/apache/druid/pull/17140">#17140</a></p>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-storage-improvements&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-storage-improvements&quot;&gt;#&lt;/a&gt; تحسينات التخزين</h3>
+<p>يتضمن Druid 31.0.0 العديد من التحسينات لكيفية تخزين البيانات بواسطة Druid، بما في ذلك الأعمدة المضغوطة والفرز المرن للقطاعات. لمزيد من المعلومات، راجع <a href="#storage-improvements-1">تحسينات التخزين</a>.</p>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-upgrade-dependent-changes&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-upgrade-dependent-changes&quot;&gt;#&lt;/a&gt; التغييرات المتعلقة بالترقية</h3>
+<p>راجع <a href="#upgrade-notes">ملاحظات الترقية</a> لمزيد من المعلومات حول التغييرات التالية المتعلقة بالترقية:</p>
+<ul>
+<li><a href="#array-ingest-mode-now-defaults-to-array">وضع استيعاب المصفوفة هو الآن الوضع الافتراضي للمصفوفة</a></li>
+<li>[تعطيل تحميل المقطع المستند إلى ZK](#تحميل المقطع المستند إلى zk)</li>
+<li><a href="#removed-task-action-audit-logging">تمت إزالة تسجيل تدقيق إجراء المهمة</a></li>
+<li><a href="#removed-hose-and-firehosefactory">إزالة خرطوم الإطفاء ومصنع خرطوم الإطفاء</a></li>
+<li><a href="#removed-the-scan-query-legacy-mode">إزالة الوضع القديم لاستعلام المسح</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations&quot;&gt;#&lt;/a&gt; الإهمال</h3>
+<h4>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations-java-8-support&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations-java-8-support&quot;&gt;#&lt;/a&gt; دعم Java 8</h4>
+<p>تم الآن إهمال دعم Java 8 وستتم إزالته في 32.0.0.</p>
+<h4>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations-other-deprecations&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations-other-deprecations&quot;&gt;#&lt;/a&gt; عمليات إهمال أخرى</h4>
+<ul>
+<li>تمت الآن إزالة API <code>/lockedIntervals</code> المهملة <a href="https://github.com/apache/druid/pull/16799">#16799</a></li>
+<li><a href="#api-for-cluster-level-compaction-configuration">الضغط على مستوى المجموعة API</a> يوقف ضغط فتحات المهام API <a href="https://github.com/apache/druid/pull/16803">#16803</a></li>
+<li>تم إهمال معلمة السياق <code>arrayIngestMode</code> وستتم إزالتها. لمزيد من المعلومات، راجع <a href="#array-ingest-mode-now-defaults-to-array">وضع استيعاب المصفوفة أصبح الآن افتراضيًا كمصفوفة</a>.</li>
+</ul>
+<h2>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes&quot; href=&quot;#31.0.0-functional-areas-and-related-changes&quot;&gt;#&lt;/a&gt; المجالات الوظيفية والتغييرات ذات الصلة</h2>
+<p>يحتوي هذا القسم على تفاصيل release note مفصولة بالمناطق.</p>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; وحدة تحكم الويب</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-improvements-to-the-stages-display&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-improvements-to-the-stages-display&quot;&gt;#&lt;/a&gt; تحسينات على عرض المراحل</h4>
+<p>تم إجراء عدد من التحسينات على تصور مراحل الاستعلام
+<img src="https://github.com/user-attachments/assets/1a3b9a69-36d7-4632-8afd-d927d4648e0f" alt="new_stages" />
+تشمل هذه التغييرات:</p>
+<ul>
+<li>تمت إضافة تصور بياني لتوضيح تدفق مراحل الاستعلام <a href="https://github.com/apache/druid/pull/17135">#17135</a></li>
+<li>تمت إضافة عمود لعدادات وحدة المعالجة المركزية في عرض تفاصيل مراحل الاستعلام عند وجودها. تمت أيضًا إضافة تلميحات الأدوات لكشف البيانات التي يحتمل أن تكون مخفية مثل وقت وحدة المعالجة المركزية <a href="https://github.com/apache/druid/pull/17132">#17132</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-dart&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-dart&quot;&gt;#&lt;/a&gt; دارت</h4>
+<p>تمت إضافة القدرة على اكتشاف وجود محرك Dart وتشغيل استعلامات Dart من وحدة التحكم بالإضافة إلى رؤية استعلامات Dart قيد التشغيل حاليًا.
+<img src="https://github.com/user-attachments/assets/e6dcf241-b44c-409c-afd6-65c4135383e6" alt="dart.png" />
+<a href="https://github.com/apache/druid/pull/17147">#17147</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-copy-query-results-as-sql&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-copy-query-results-as-sql&quot;&gt;#&lt;/a&gt; نسخ نتائج الاستعلام بتنسيق SQL</h4>
+<p>يمكنك الآن نسخ نتائج الاستعلام كعبارة Druid SQL:
+<img src="https://github.com/user-attachments/assets/f39cfae2-81cb-4d84-98bd-c7ef1a45a928" alt="نسخ النتائج بصيغة SQL" />
+عند نسخ نتائج الاستعلام المصور، تحصل على الاستعلام التالي:</p>
+<pre><code class="language-sql">SELECT
+  CAST(&quot;c1&quot; AS VARCHAR) AS &quot;channel&quot;,
+  CAST(&quot;c2&quot; AS VARCHAR) AS &quot;cityName&quot;,
+  DECODE_BASE64_COMPLEX('thetaSketch', &quot;c3&quot;) AS &quot;user_theta&quot;
+FROM (
+  VALUES
+  ('ca', NULL, 'AQMDAAA6zJOcUskA1pEMGA=='),
+  ('de', NULL, 'AQMDAAA6zJP43ITYexvoEw=='),
+  ('de', NULL, 'AQMDAAA6zJNtue8WOvrJdA=='),
+  ('en', NULL, 'AQMDAAA6zJMruSUUqmzufg=='),
+  ('en', NULL, 'AQMDAAA6zJM6dC5sW2sTEg=='),
+  ('en', NULL, 'AQMDAAA6zJM6dC5sW2sTEg=='),
+  ('en', NULL, 'AQMDAAA6zJPqjEoIBIGtDw=='),
+  ('en', 'Caulfield', 'AQMDAAA6zJOOtGipKE6KIA=='),
+  ('fa', NULL, 'AQMDAAA6zJM8nxZkoGPlLw=='),
+  ('vi', NULL, 'AQMDAAA6zJMk4ZadSFqHJw==')
+) AS &quot;t&quot; (&quot;c1&quot;, &quot;c2&quot;, &quot;c3&quot;)
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/16458">#16458</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-explore-view-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-explore-view-improvements&quot;&gt;#&lt;/a&gt; استكشاف تحسينات العرض</h4>
+<p>يمكنك الآن تكوين طريقة العرض &quot;استكشاف&quot; أعلى الاستعلام المصدر بدلاً من الجداول الموجودة فقط.
+يمكنك أيضًا الإشارة إلى click لتحرير الاستعلام المصدر وتخزين القياسات في الاستعلام المصدر،
+والعودة إلى حالة العرض الخاصة بك باستخدام عناوين URL ذات الحالة.
+<a href="https://github.com/apache/druid/pull/17180">#17180</a>
+تتضمن التغييرات الأخرى في طريقة العرض &quot;استكشاف&quot; ما يلي:</p>
+<ul>
+<li>أضيفت القدرة على تحديد التعبيرات والمقاييس على الطاير</li>
+<li>أضيفت القدرة على إخفاء كافة الأعمدة الفارغة في جدول التسجيل</li>
+<li>تمت إضافة القدرة على توسيع عمود متداخل إلى المسارات المكونة له
+<a href="https://github.com/apache/druid/pull/17213">#17213</a> <a href="https://github.com/apache/druid/pull/17225">#17225</a> <a href="https://github.com/apache/druid/pull/17234">#17234</a> <a href="https://github.com/apache/druid/pull/17180">#17180</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-support-delta-lake-ingestion-in-the-data-loaders&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-support-delta-lake-ingestion-in-the-data-loaders&quot;&gt;#&lt;/a&gt; دعم استيعاب بحيرة دلتا في محمل البيانات</h4>
+<ul>
+<li>تمت إضافة مربع Delta إلى أداة تحميل البيانات للدفعة المستندة إلى SQL وطرق استيعاب الدفعة الكلاسيكية
+<a href="https://github.com/apache/druid/pull/17160">#17160</a> <a href="https://github.com/apache/druid/pull/17023">#17023</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-support-kinesis-input-format&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-support-kinesis-input-format&quot;&gt;#&lt;/a&gt; دعم تنسيق إدخال Kinesis</h4>
+<p>تدعم وحدة تحكم الويب الآن تنسيق إدخال Kinesis.
+<a href="https://github.com/apache/druid/pull/16850">#16850</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; تحسينات أخرى لوحدة تحكم الويب</h4>
+<ul>
+<li>يمكنك الآن البحث عن مصادر البيانات في تصور المخطط الزمني للقطاع - في السابق كان عليك العثور عليها يدويًا <a href="https://github.com/apache/druid/pull/16371">#16371</a></li>
+<li>عرض قيم JSON (في نتائج الاستعلام) يعرض الآن JSON الخام والمنسق، مما يجعل البيانات أسهل في القراءة واستكشاف الأخطاء وإصلاحها <a href="https://github.com/apache/druid/pull/16632">#16632</a></li>
+<li>تمت إضافة إمكانية إرسال مشرف معلق من محمل البيانات <a href="https://github.com/apache/druid/pull/16696">#16696</a></li>
+<li>تمت إضافة معلومات تعيين الأعمدة إلى خطة الشرح <a href="https://github.com/apache/druid/pull/16598">#16598</a></li>
+<li>تم تحديث وحدة تحكم الويب لاستخدام وضع المصفوفة بشكل افتراضي لاكتشاف المخطط <a href="https://github.com/apache/druid/pull/17133">#17133</a></li>
+<li>تم إصلاح NPE بسبب القيم الخالية في الأعمدة الرقمية <a href="https://github.com/apache/druid/pull/16760">#16760</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion&quot;&gt;#&lt;/a&gt; الابتلاع</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion-optimized-the-loading-of-broadcast-data-sources&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion-optimized-the-loading-of-broadcast-data-sources&quot;&gt;#&lt;/a&gt; تحسين تحميل مصادر بيانات البث</h4>
+<p>في السابق، قامت جميع الخدمات والمهام بتنزيل كافة مصادر بيانات البث.
+لتوفير مساحة تخزين المهام وتقليل وقت بدء تشغيل المهمة، يمنع هذا التعديل مهام التوقف ومهام وحدة تحكم MSQ من تنزيل مصادر بيانات البث غير الضرورية. ستستمر جميع المهام الأخرى في تحميل كافة مصادر بيانات البث.
+تم إهمال خيار سطر الأوامر <code>CLIPeon</code> <code>--loadBroadcastSegments</code> لصالح <code>--loadBroadcastDatasourceMode</code>.
+<a href="https://github.com/apache/druid/pull/17027">#17027</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion-general-ingestion-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion-general-ingestion-improvements&quot;&gt;#&lt;/a&gt; تحسينات عامة في الاستيعاب</h4>
+<ul>
+<li>القيمة الافتراضية لـ <code>druid.indexer.tasklock.batchAllocationWaitTime</code> هي الآن 0 <a href="https://github.com/apache/druid/pull/16578">#16578</a></li>
+<li>يعمل الاستيعاب المستند إلى Hadoop الآن على عمليات نشر Kubernetes <a href="https://github.com/apache/druid/pull/16726">#16726</a></li>
+<li>يشتمل العرض المستند إلى Hadoop الآن على معلمة التكوين المنطقي <code>useMaxMemoryEstimates</code>، والتي تتحكم في كيفية تقدير مساحة الذاكرة. الإعداد الافتراضي هو خطأ، بحيث يتطابق السلوك مع العرض الدفعي الأصلي المستند إلى JSON <a href="https://github.com/apache/druid/pull/16280">#16280</a></li>
+<li>تمت إضافة <code>druid-parquet-extensions</code> إلى جميع أمثلة تكوينات التشغيل السريع <a href="https://github.com/apache/druid/pull/16664">#16664</a></li>
+<li>تمت إضافة دعم لاستيعاب بيانات تنسيق CSV في سجلات كافكا عند تمكين استيعاب كافكا باستخدام <code>ioConfig.type = kafka</code> <a href="https://github.com/apache/druid/pull/16630">#16630</a></li>
+<li>تمت إضافة تسجيل للرسومات على العمال <a href="https://github.com/apache/druid/pull/16697">#16697</a></li>
+<li>تمت إزالة المهام القديمة <code>index_realtime</code> و<code>index_realtime_appenderator</code> - لم يعد بإمكانك استخدام هذه المهام لاستيعاب البيانات <a href="https://github.com/apache/druid/pull/16602">#16602</a></li>
+<li>تمت إعادة تسمية <code>TaskStorageQueryAdapter</code> إلى <code>TaskQueryTool</code> وإزالة طريقة <code>isAudited</code> <a href="https://github.com/apache/druid/pull/16750">#16750</a></li>
+<li>تحسين أداء Overlord عن طريق تقليل الاستدعاءات المتكررة في عبارات SQL <a href="https://github.com/apache/druid/pull/16839">#16839</a></li>
+<li>تحسين <code>CustomExceptionMapper</code> بحيث يعرض رسالة فشل صحيحة <a href="https://github.com/apache/druid/pull/17016">#17016</a></li>
+<li>تحسين تصفية الوقت في الاستعلامات الفرعية ومصادر البيانات غير الجدولية <a href="https://github.com/apache/druid/pull/17173">#17173</a></li>
+<li>تحسين <code>WindowOperatorQueryFrameProcessor</code> لتجنب عمليات إعادة التشغيل غير الضرورية <a href="https://github.com/apache/druid/pull/17211">#17211</a></li>
+<li>تحسين إدارة الذاكرة عن طريق قسمة مقدار <code>partitionStatsMemory</code> على اثنين لحساب اثنين من جامعي الإحصائيات المتزامنين <a href="https://github.com/apache/druid/pull/17216">#17216</a></li>
+<li>تم إصلاح NPE في <code>CompactSegments</code> <a href="https://github.com/apache/druid/pull/16713">#16713</a></li>
+<li>تم إصلاح قارئ الباركيه للتأكد من أن Druid يقرأ الأعمدة المطلوبة للمرشح من ملفات بيانات الباركيه <a href="https://github.com/apache/druid/pull/16874">#16874</a></li>
+<li>تم إصلاح مشكلة الرسومات المميزة حيث قام Druid باستدعاء <code>retainedKeys.firstKey()</code> مرتين عند إضافة رسم آخر <a href="https://github.com/apache/druid/pull/17184">#17184</a></li>
+<li>تم إصلاح مشكلة <code>WindowOperatorQueryFrameProcessor</code> حيث يمكن أن تصل الاستعلامات الكبيرة إلى قدرة كاتب الإطار مما يمنعه من إخراج جميع صفوف النتائج <a href="https://github.com/apache/druid/pull/17209">#17209</a></li>
+<li>تم إصلاح فشل مهمة الاستيعاب الأصلية أثناء الترقيات من إصدار سابق لـ Druid 30 <a href="https://github.com/apache/druid/pull/17219">#17219</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion-sql-based-ingestion&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion-sql-based-ingestion&quot;&gt;#&lt;/a&gt; الاستيعاب المستند إلى SQL</h4>
+<h5>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion-sql-based-ingestion-optimized-s3-storage-writing-for-msq-durable-storage&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion-sql-based-ingestion-optimized-s3-storage-writing-for-msq-durable-storage&quot;&gt;#&lt;/a&gt; كتابة تخزين S3 محسنة لتخزين MSQ الدائم</h5>
+<p>بالنسبة للاستعلامات التي تستخدم محرك مهام MSQ وتكتب مخرجاتها إلى S3 كتخزين دائم، أصبح تحميل أجزاء من البيانات أسرع الآن.
+<a href="https://github.com/apache/druid/pull/16481">#16481</a></p>
+<h5>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion-sql-based-ingestion-improved-lookup-performance&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion-sql-based-ingestion-improved-lookup-performance&quot;&gt;#&lt;/a&gt; تحسين أداء البحث</h5>
+<p>تحسين أداء البحث للاستعلامات التي تستخدم محرك مهام MSQ عن طريق تحميل عمليات البحث المطلوبة فقط. وهذا ينطبق على كل من الاستيعاب والاستعلام.
+<a href="https://github.com/apache/druid/pull/16358">#16358</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion-other-sql-based-ingestion-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion-other-sql-based-ingestion-improvements&quot;&gt;#&lt;/a&gt; تحسينات أخرى في العرض تعتمد على SQL</h4>
+<ul>
+<li>تمت إضافة القدرة على استخدام <code>useConcurrentLocks</code> في سياق المهمة لتحديد نوع قفل المهمة <a href="https://github.com/apache/druid/pull/17193">#17193</a></li>
+<li>تحسين معالجة الأخطاء عند استرداد مخططات Avro من التسجيل <a href="https://github.com/apache/druid/pull/16684">#16684</a></li>
+<li>تم إصلاح المشكلات المتعلقة بتقسيم الحدود في وظائف نافذة محرك المهام MSQ <a href="https://github.com/apache/druid/pull/16729">#16729</a></li>
+<li>تم إصلاح مشكلة عمود التعزيز التي كانت تتسبب في قيام المخططات الكمية بتقدير عدد أقسام الإخراج المراد إنشاؤها بشكل غير صحيح <a href="https://github.com/apache/druid/pull/17141">#17141</a></li>
+<li>تم إصلاح مشكلة عدم ضبط بنية المؤشر <code>ScanQueryFrameProcessor</code> للفواصل الزمنية <a href="https://github.com/apache/druid/pull/17168">#17168</a></li>
+<li>تحسين إلغاء العامل لمحرك المهام MSQ لمنع حالات السباق <a href="https://github.com/apache/druid/pull/17046">#17046</a></li>
+<li>تحسين إدارة الذاكرة لدعم العمال متعددي الخيوط بشكل أفضل <a href="https://github.com/apache/druid/pull/17057">#17057</a></li>
+<li>تمت إضافة تنسيق جديد لتسلسل الرسومات بين وحدة تحكم MSQ والعامل لتقليل استخدام الذاكرة <a href="https://github.com/apache/druid/pull/16269">#16269</a></li>
+<li>تحسين معالجة الأخطاء عند استرداد مخططات Avro من التسجيل <a href="https://github.com/apache/druid/pull/16684">#16684</a></li>
+<li>تم إصلاح المشكلات المتعلقة بتقسيم الحدود في وظائف نافذة محرك المهام MSQ <a href="https://github.com/apache/druid/pull/16729">#16729</a></li>
+<li>معالجة ثابتة للبايتات الفارغة التي أدت إلى استثناء وقت التشغيل لـ &quot;قيمة بداية البايت غير صالحة&quot; <a href="https://github.com/apache/druid/pull/17232">#17232</a></li>
+<li>تحديث المنطق لإصلاح نتائج الاستعلام غير الصحيحة للمقارنات التي تتضمن صفائف <a href="https://github.com/apache/druid/pull/16780">#16780</a></li>
+<li>يمكنك الآن تمرير خريطة <code>DimensionSchema</code> مخصصة إلى وجهة استعلام MSQ من النوع <code>DataSourceMSQDestination</code> بدلاً من استخدام القيم الافتراضية <a href="https://github.com/apache/druid/pull/16864">#16864</a></li>
+<li>تم إصلاح حساب الذاكرة المقترحة في <code>WorkerMemoryParameters</code> لحساب <code>maxConcurrentStages</code> مما يحسن دقة رسائل الخطأ <a href="https://github.com/apache/druid/pull/17108">#17108</a></li>
+<li>تحسين كاتب الإطار المبني على الصفوف لتقليل حالات الفشل عند كتابة صفوف مفردة أكبر في الإطارات <a href="https://github.com/apache/druid/pull/17094">#17094</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-streaming-ingestion&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-streaming-ingestion&quot;&gt;#&lt;/a&gt; استيعاب البث</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-streaming-ingestion-new-kinesis-input-format&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-streaming-ingestion-new-kinesis-input-format&quot;&gt;#&lt;/a&gt; تنسيق إدخال Kinesis الجديد</h4>
+<p>تمت إضافة تنسيق إدخال Kinesis وقارئ للطابع الزمني وتحليل الحمولة.
+يعتمد القارئ على نوع <code>ByteEntity</code> من <code>KinesisRecordEntity</code> والذي يتضمن سجل Kinesis الأساسي.
+<a href="https://github.com/apache/druid/pull/16813">#16813</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-streaming-ingestion-streaming-ingestion-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-streaming-ingestion-streaming-ingestion-improvements&quot;&gt;#&lt;/a&gt; تحسينات في استيعاب البث</h4>
+<ul>
+<li>تمت إضافة فحص لتسليم الأجزاء التي تمت ترقيتها في الوقت الفعلي. يؤدي هذا إلى منع عدم توفر البيانات مؤقتًا للاستعلامات أثناء تسليم المقطع <a href="https://github.com/apache/druid/pull/16162">#16162</a></li>
+<li>تحسين تجربة المستخدم للتحجيم التلقائي للحركة. يتم الآن التحكم في التبديل إلى القياس التلقائي استنادًا إلى الحد الأقصى للتأخر لكل جزء من إجمالي التأخير للجزء من خلال تكوين <code>lagAggregate</code>، حيث يكون الإعداد الافتراضي هو المجموع <a href="https://github.com/apache/druid/pull/16334">#16334</a></li>
+<li>تحسين المشرف بحيث لا يتغير إلى حالة التشغيل من الخمول إذا تم إعادة تشغيل Overlord <a href="https://github.com/apache/druid/pull/16844">#16844</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying&quot;&gt;#&lt;/a&gt; الاستعلام</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-dart&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-dart&quot;&gt;#&lt;/a&gt; دارت</h4>
+<p>Dart هو محرك استعلام مزود بعاملين متعددي الخيوط يقومون بإجراء عمليات تبديل في الذاكرة لتوفير تكاليف التزامن والبنية التحتية القابلة للضبط للاستعلامات عالية التعقيد ذات زمن الوصول المنخفض.
+لتجربة Dart، قم بتعيين <code>druid.msq.dart.enabled</code> على <code>true</code> في خصائص وقت التشغيل الشائعة لديك. بعد ذلك، يمكنك تحديد Dart كمحرك استعلام في وحدة تحكم الويب أو من خلال API <code>/druid/v2/sql/dart</code>، الذي يقبل نفس حمولة JSON مثل <code>/druid/v2/sql</code>. Dart متوافق تمامًا مع أشكال استعلام Druid الحالية وتنسيق تخزين Druid. وهذا يعني أنه يمكنك تجربة Dart مع الاستعلامات ومصادر البيانات الموجودة لديك.</p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-projections&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-projections&quot;&gt;#&lt;/a&gt; التوقعات</h4>
+<p>كميزة تجريبية، لم يتم توثيق التوقعات جيدًا حتى الآن، ولكن يمكن تعريفها لاستيعاب البث المباشر واستيعاب الدُفعات &quot;الكلاسيكية&quot; كجزء من <code>dataSchema</code>. للحصول على مثال لمواصفات العرض، راجع <a href="https://github.com/apache/druid/pull/17214">وصف طلب السحب لـ #17214</a>.
+يحدد الحقل <code>groupingColumns</code> في المواصفات ترتيب فرز البيانات في العرض. بدلاً من تحديد التفاصيل بشكل صريح كما هو الحال في الجدول الأساسي، يمكنك تعريفها باستخدام عمود افتراضي. أثناء الاستيعاب، يبحث منطق المعالجة عن العمود الظاهري التفصيلي &quot;الأفضل&quot; وهو تعبير <code>timestamp_floor</code> ويستخدمه كعمود <code>__time</code> للإسقاط. لا تحتاج التوقعات إلى تحديد عمود زمني. وفي هذه الحالات، لا يزال بإمكانهم مطابقة الاستعلامات التي لم يتم تجميعها في الوقت المحدد.
+هناك علامات سياق استعلام جديدة تمت إضافتها للمساعدة في تجربة الإسقاطات:</p>
+<ul>
+<li>يقبل <code>useProjection</code> اسمًا محددًا للإسقاط ويوجه محرك الاستعلام بأنه يجب عليه استخدام هذا الإسقاط، وسيفشل الاستعلام إذا لم يتطابق الإسقاط مع الاستعلام</li>
+<li>يقبل <code>forceProjections</code> صواب أو خطأ ويوجه محرك الاستعلام بأنه يجب عليه استخدام إسقاط، وسيفشل الاستعلام إذا لم يتمكن من العثور على إسقاط مطابق</li>
+<li>يقبل <code>noProjections</code> صواب أو خطأ ويوجه محركات الاستعلام بعدم استخدام أي إسقاطات
+<a href="https://github.com/apache/druid/pull/17214">#17214</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-enabled-querying-cold-datasources&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-enabled-querying-cold-datasources&quot;&gt;#&lt;/a&gt; تمكين الاستعلام عن مصادر البيانات الباردة</h4>
+<p>يمكنك الآن الاستعلام عن مصادر البيانات الباردة تمامًا بعد تمكين ميزة <code>CentralizedDatasourceSchema</code>. للحصول على معلومات حول كيفية استخدام مخطط مصدر بيانات مركزي، راجع <a href="https://druid.apache.org/docs/latest/configuration/#centralized-datasource-schema">مخطط مصدر البيانات المركزي</a>.
+<a href="https://github.com/apache/druid/pull/16676">#16676</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-sql-div-function&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-sql-div-function&quot;&gt;#&lt;/a&gt; دالة SQL DIV</h4>
+<p>يمكنك الآن استخدام الدالة SQL DIV.
+<a href="https://github.com/apache/druid/pull/16464">#16464</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-modified-equality-and-typed-in-filter-behavior&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-modified-equality-and-typed-in-filter-behavior&quot;&gt;#&lt;/a&gt; تم تعديل المساواة وكتابتها في سلوك الفلتر</h4>
+<p>تم تعديل سلوك استخدام <code>EqualityFilter</code> و<code>TypedInFilter</code> لمطابقة القيم الرقمية (خاصة المزدوجة) مقابل أعمدة السلسلة عن طريق صب السلاسل للمقارنة الرقمية. وهذا يضمن سلوك Druid أكثر اتساقًا عند تعيين إشارة السياق <code>sqlUseBoundAndSelectors</code>.
+<a href="https://github.com/apache/druid/pull/16593">#16593</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-window-query-guardrails&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-window-query-guardrails&quot;&gt;#&lt;/a&gt; حواجز حماية الاستعلام عن النوافذ</h4>
+<p>يحظر Druid استعلامات النافذة التي تتضمن وظائف التجميع داخل جملة النافذة عندما يتم تضمين النافذة في SELECT.
+توفر رسالة الخطأ تفاصيل حول تحديث صيغة الاستعلام.
+<a href="https://github.com/apache/druid/pull/16801">#16801</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-updated-query-from-deep-storage-api-response&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-updated-query-from-deep-storage-api-response&quot;&gt;#&lt;/a&gt; استعلام محدث من استجابة التخزين العميق API</h4>
+<p>تمت إضافة الحقول التالية من تقرير مهمة الاستيعاب المستند إلى الاستعلام إلى الاستجابة لطلب API <code>GET</code> <code>/v2/sql/statements/query-id?detail=true</code>:</p>
+<ul>
+<li><code>stages</code>: مراحل الاستعلام</li>
+<li><code>counters</code>: عدادات المسرح</li>
+<li><code>warnings</code>: تقارير التحذير
+<a href="https://github.com/apache/druid/pull/16808">#16808</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying-other-querying-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying-other-querying-improvements&quot;&gt;#&lt;/a&gt; تحسينات أخرى للاستعلام</h4>
+<ul>
+<li>استعلامات نافذة محسّنة بحيث لا تُرجع استعلامات النوافذ بدون مجموعة باستخدام المحرك الأصلي استجابة فارغة <a href="https://github.com/apache/druid/pull/16658">#16658</a></li>
+<li>تدعم استعلامات النافذة الآن حاجز الحماية <code>maxSubqueryBytes</code> <a href="https://github.com/apache/druid/pull/16800">#16800</a></li>
+<li>وظائف النافذة التي تستخدم محرك المهام MSQ ترفض الآن MVDs عند استخدامها كعمود PARTITION BY. في السابق، حدث استثناء <a href="https://github.com/apache/druid/pull/17036">#17036</a></li>
+<li>يفشل الآن الاستعلام الذي يشير إلى المجمعات التي تم استدعاؤها بقيم مميزة غير مدعومة <a href="https://github.com/apache/druid/pull/16770">#16770</a></li>
+<li>يتحقق Druid الآن من محاذاة النوع المعقد مع الأنواع المدعومة عند استخدامه مع المجمّع <a href="https://github.com/apache/druid/pull/16682">#16682</a></li>
+<li>يمنعك Druid من استخدام المجموعات المميزة أو غير المدعومة مع وظائف النافذة <a href="https://github.com/apache/druid/pull/16738">#16738</a></li>
+<li>يستنتج Druid الآن النوع من المجمعات عند تحقيق نتائج الاستعلام الفرعي <a href="https://github.com/apache/druid/pull/16703">#16703</a></li>
+<li>تمت إضافة القدرة على تحديد تفاصيل المقطع للجدول في الكتالوج <a href="https://github.com/apache/druid/pull/16680">#16680</a></li>
+<li>تمت إضافة طريقة للأعمدة لتوفير <code>GroupByVectorColumnSelectors</code>، والتي تتحكم في كيفية عمل محرك groupBy عليها <a href="https://github.com/apache/druid/pull/16338">#16338</a></li>
+<li>تمت إضافة معلمة سياق الاستعلام <code>sqlPlannerBloat</code> للتحكم فيما إذا كان سيتم دمج مشغلي المشروع عند تضمين التعبيرات <a href="https://github.com/apache/druid/pull/16248">#16248</a></li>
+<li>تحسين إزاحات وظيفة النافذة لـ <code>ArrayListRowsAndColumns</code> <a href="https://github.com/apache/druid/pull/16718">#16718</a></li>
+<li>تم تحسين الإستراتيجية الاحتياطية عندما يكون الوسيط غير قادر على تجسيد نتائج الاستعلام الفرعي كإطارات لتقدير البايتات <a href="https://github.com/apache/druid/pull/16679">#16679</a></li>
+<li>تم تحسين كيفية تنفيذ Druid للاستعلامات التي تحتوي على جملة LIMIT <a href="https://github.com/apache/druid/pull/16643">#16643</a></li>
+<li>تم تحسين نمط الكود الخاص بـ <code>NestedDataOperatorConversions</code> ليكون متسقًا مع كل <code>SqlOperatorConversion</code> <a href="https://github.com/apache/druid/pull/16695">#16695</a></li>
+<li>تحسين وظائف النافذة بحيث ترفض الأبعاد متعددة القيم أثناء المعالجة بدلاً من الفشل في معالجتها <a href="https://github.com/apache/druid/pull/17002">#17002</a></li>
+<li>تحسين الاستعلام غير المتزامن عن طريق زيادة المهلة إلى 5 ثواني <a href="https://github.com/apache/druid/pull/16656">#16656</a></li>
+<li>تحسين رسالة الخطأ عندما يتجاوز عدد الصفوف المطلوب في النافذة الحد الأقصى <a href="https://github.com/apache/druid/pull/16906">#16906</a></li>
+<li>تحسين التجميعات الرقمية بحيث يقوم Druid الآن بإجبار الأنواع المعقدة على الترقيم عندما يكون ذلك ممكنًا، مثل <code>SpectatorHistogram</code> <a href="https://github.com/apache/druid/pull/16564">#16564</a></li>
+<li>تحسين تصفية الاستعلام لمعالجة الحالات بشكل صحيح حيث يتم تطبيق كل من تعبير IN ومرشح المساواة (<code>=</code>) على نفس قيمة السلسلة <a href="https://github.com/apache/druid/pull/16597">#16597</a></li>
+<li>تحسين سرعة استعلامات SQL IN التي تستخدم الدالة SCALAR_IN_ARRAY <a href="https://github.com/apache/druid/pull/16388">#16388</a></li>
+<li>تم تحسين وظيفة ARRAY_TO_MV للتعامل مع الحالات التي يواجه فيها محدد الكائن سلسلة متعددة القيم <a href="https://github.com/apache/druid/pull/17162">#17162</a></li>
+<li>تحسين تصفية الاستعلام بحيث يحاول Druid ترتيب عوامل تصفية الاستعلام استنادًا إلى التكلفة الحسابية لفهارس الصور النقطية، مع إعطاء الأولوية لمرشحات أقل تكلفة للحساب أولاً. قد يتم حذف عوامل التصفية ذات تكاليف الحوسبة العالية بالنسبة لعدد الصفوف التي يمكنها تصفيتها. <a href="https://github.com/apache/druid/pull/17055">#17055</a> <a href="https://github.com/apache/druid/pull/17125">#17125</a></li>
+<li>تم تحديث إلغاء تسلسل الأبعاد في استعلامات GROUP BY للعمل على جميع الأبعاد مرة واحدة بدلاً من إلغاء تسلسل الأبعاد الفردية <a href="https://github.com/apache/druid/pull/16740">#16740</a></li>
+<li>تم إصلاح المشكلة التي تسببت في فشل <code>maxSubqueryBytes</code> عندما كانت المقاطع تحتوي على أعمدة مفقودة <a href="https://github.com/apache/druid/pull/16619">#16619</a></li>
+<li>تم إصلاح مشكلة في محدد نوع المصفوفة التي تسببت في فشل تجميع المصفوفة على إطار النافذة <a href="https://github.com/apache/druid/pull/16653">#16653</a></li>
+<li>دعم ثابت لاستعلامات النافذة الأصلية بدون مجموعة حسب العبارة <a href="https://github.com/apache/druid/pull/16753">#16753</a></li>
+<li>وظائف النافذة تدعم الآن <code>maxSubqueryBytes</code> <a href="https://github.com/apache/druid/pull/16800">#16800</a></li>
+<li>تم إصلاح مشكلة وظائف النافذة والتقسيم <a href="https://github.com/apache/druid/pull/17141">#17141</a></li>
+<li>وظائف النافذة المحدثة لعدم السماح للأبعاد متعددة القيم للتقسيم <a href="https://github.com/apache/druid/pull/17036">#17036</a></li>
+<li>تم إصلاح مشكلة تحويل الكائنات إلى تعبيرات متجهة <a href="https://github.com/apache/druid/pull/17148">#17148</a></li>
+<li>تمت إضافة العديد من الإصلاحات والتحسينات على الاتجاه الاحتياطي <a href="https://github.com/apache/druid/pull/17098">#17098</a>, <a href="https://github.com/apache/druid/pull/17162">#17162</a></li>
+<li>يمكنك الآن تكوين طريقة التشفير للرسومات في وقت الاستعلام <a href="https://github.com/apache/druid/pull/17086">#17086</a></li>
+<li>تم إصلاح مشكلة فشل عمليات الانضمام في انتهاء المهلة الزمنية للسجلات <a href="https://github.com/apache/druid/pull/17099">#17099</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management&quot;&gt;#&lt;/a&gt; إدارة المجموعة</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management-added-cluster-configuration-for-multivalue-handling&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management-added-cluster-configuration-for-multivalue-handling&quot;&gt;#&lt;/a&gt; تمت إضافة تكوين المجموعة لمعالجة القيم المتعددة</h4>
+<p>تمت إضافة خاصية تكوين المجموعة الاختيارية <code>druid.indexing.formats.stringMultiValueHandlingMode</code> والتي تتجاوز الوضع الافتراضي <code>SORTED_SET</code> المستخدم لأبعاد السلسلة. القيم المحتملة هي <code>SORTED_SET</code> (افتراضي)، <code>SORTED_ARRAY</code>، <code>ARRAY</code>.
+لاحظ أننا نوصي باستخدام أنواع المصفوفات بدلاً من MVDs حيثما أمكن ذلك. لمزيد من المعلومات، راجع <a href="https://druid.apache.org/docs/latest/release-info/migr-mvd-array">دليل الترحيل: MVD إلى المصفوفات</a>.
+<a href="https://github.com/apache/druid/pull/16822">#16822</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management-api-for-cluster-level-compaction-configuration&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management-api-for-cluster-level-compaction-configuration&quot;&gt;#&lt;/a&gt; API لتكوين الضغط على مستوى المجموعة</h4>
+<p>يقدم Druid الآن API لتحديث التكوين الديناميكي للضغط على مستوى المجموعة:</p>
+<pre><code>POST /druid/coordinator/v1/config/compaction/cluster
+</code></pre>
+<p>مثال الحمولة:</p>
+<pre><code class="language-json">{
+     &quot;compactionTaskSlotRatio&quot;: 0.5,
+     &quot;maxCompactionTaskSlots&quot;: 10,
+     &quot;engine&quot;: &quot;msq&quot;
+}
+</code></pre>
+<p>يتجاهل API API <code>/druid/coordinator/v1/config/compaction/taskslots</code> الأقدم.
+<a href="https://github.com/apache/druid/pull/16803">#16803</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management-guardrail-for-task-payload-size&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management-guardrail-for-task-payload-size&quot;&gt;#&lt;/a&gt; حاجز الحماية لحجم حمولة المهمة</h4>
+<p>يحدد تكوين <code>druid.indexer.queue.maxTaskPayloadSize</code> الحد الأقصى للحجم بالبايت لحمولة المهمة التي تقبلها خدمة Overlord. الافتراضي هو 60 ميغابايت.
+<a href="https://github.com/apache/druid/pull/16512">#16512</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management-improved-ux-for-coordinator-management&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management-improved-ux-for-coordinator-management&quot;&gt;#&lt;/a&gt; تجربة مستخدم محسنة لإدارة المنسق</h4>
+<p>تحسين تجربة المستخدم حول إدارة المنسق على النحو التالي:</p>
+<ul>
+<li>تمت إضافة API <code>GET /druid/coordinator/v1/duties</code> الذي يُرجع قائمة الحالة لجميع مجموعات المهام التي تعمل حاليًا على المنسق</li>
+<li>يصدر المنسق الآن المقاييس التالية: <code>segment/poll/time</code>، و<code>segment/pollWithSchema/time</code>، و<code>segment/buildSnapshot/time</code></li>
+<li>إزالة السجلات الزائدة التي تشير إلى التشغيل العادي لجوانب المنسق التي تم اختبارها جيدًا
+<a href="https://github.com/apache/druid/pull/16959">#16959</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management-other-cluster-management-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management-other-cluster-management-improvements&quot;&gt;#&lt;/a&gt; تحسينات أخرى لإدارة المجموعة</h4>
+<ul>
+<li>يحدد البرنامج النصي لبدء التشغيل لعمليات النشر المستندة إلى Docker الآن نوع العقدة <a href="https://github.com/apache/druid/pull/16282">#16282</a></li>
+<li>يستخدم البرنامج النصي <code>druid.sh</code> الآن اسم المضيف الأساسي لـ <code>druid.host</code> افتراضيًا. يمكنك الآن تعيين متغير البيئة التالي لاستخدام IP بدلاً من ذلك: <code>DRUID_SET_HOST_IP=1</code> <a href="https://github.com/apache/druid/pull/16386">#16386</a></li>
+<li>تم إصلاح مشكلة ظهور مقاطع علامة مميزة بشكل غير صحيح في وحدة تحكم الويب <a href="https://github.com/apache/druid/pull/17025">#17025</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-data-management&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; إدارة البيانات</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-data-management-compaction&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-data-management-compaction&quot;&gt;#&lt;/a&gt; الضغط</h4>
+<h5>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-data-management-compaction-compaction-supervisors&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-data-management-compaction-compaction-supervisors&quot;&gt;#&lt;/a&gt; مشرفو الضغط (تجريبي)</h5>
+<p>يمكنك الآن تكوين الضغط التلقائي ليعمل كمشرف وليس كواجب منسق. يوفر مشرفو الضغط المزايا التالية مقارنة بواجبات المنسق:</p>
+<ul>
+<li>يمكن استخدام إطار المشرف للحصول على معلومات حول الضغط التلقائي، مثل الحالة أو الحالة</li>
+<li>تعليق أو استئناف الضغط لمصدر البيانات بسهولة أكبر</li>
+<li>يمكن استخدام محرك الضغط الأصلي أو محرك مهام MSQ</li>
+<li>أكثر تفاعلاً ويقدم المهام بمجرد توفر فتحة الضغط</li>
+<li>تتبع حالة مهمة الضغط لتجنب إعادة ضغط الفاصل الزمني بشكل متكرر
+يمكنك إرسال تكوينات الضغط التلقائي الموجودة لديك كجزء من مواصفات المشرف؛ يشترك خيارا الضغط التلقائي في نفس البنية.
+لمزيد من المعلومات، راجع <a href="https://druid.apache.org/docs/latest/data-management/automatic-compaction">الضغط التلقائي</a>.
+<a href="https://github.com/apache/druid/pull/16291">#16291</a> <a href="https://github.com/apache/druid/pull/16768">#16768</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-data-management-kill-tasks&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-data-management-kill-tasks&quot;&gt;#&lt;/a&gt; إنهاء المهام</h4>
+<ul>
+<li>يقوم الآن منسق <code>KillUnusedSegments</code> باختيار مصادر البيانات بطريقة دائرية أثناء كل تشغيل، مما يضمن الاختيار المتنوع بدلاً من اختيار نفس مجموعة مصادر البيانات بشكل متكرر <a href="https://github.com/apache/druid/pull/16719">#16719</a></li>
+<li>يمكن الآن لمهام الإنهاء استخدام أنواع مختلفة من الأقفال، مثل APPEND أو REPLACE. هذا التغيير تجريبي ولا يوصى باستخدامه في الإنتاج <a href="https://github.com/apache/druid/pull/16362">#16362</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-data-management-other-data-management-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-data-management-other-data-management-improvements&quot;&gt;#&lt;/a&gt; تحسينات أخرى لإدارة البيانات</h4>
+<ul>
+<li>تم تحسين أداء استعلام بيانات التعريف لجلب الأجزاء غير المستخدمة لنتائج إرجاع مصدر البيانات، مما قد يسبب مشكلات في استقرار Overlord. استعلامات الاختبار التي كانت تستغرق أكثر من 30 ثانية تكتمل الآن في أقل من ثانية <a href="https://github.com/apache/druid/pull/16623">#16623</a></li>
+<li>تم إصلاح مشكلة في تمهيد المهام والتي كانت تمنع المهام من قبول أي تعيينات للقطاعات، بما في ذلك مقاطع البث <a href="https://github.com/apache/druid/pull/16475">#16475</a></li>
+<li>تحسين أداء كتابة المقاطع <a href="https://github.com/apache/druid/pull/16698">#16698</a></li>
+<li>تم تحسين المنطق بحيث لا يتم تحديث الأجزاء غير المستخدمة وشواهد القبور في ذاكرة التخزين المؤقت للبيانات التعريفية دون داع <a href="https://github.com/apache/druid/pull/16990">#16990</a> <a href="https://github.com/apache/druid/pull/17025">17025</a></li>
+<li>تحسين كيفية جلب المقاطع بحيث يمكن إعادة استخدامها <a href="https://github.com/apache/druid/pull/17021">#17021</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-storage-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-storage-improvements&quot;&gt;#&lt;/a&gt; تحسينات في مساحة التخزين</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-storage-improvements-compression-for-complex-columns&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-storage-improvements-compression-for-complex-columns&quot;&gt;#&lt;/a&gt; ضغط الأعمدة المعقدة</h4>
+<p>يتوفر الضغط الآن لجميع أعمدة المقاييس المعقدة التي لا تحتوي على تطبيقات متخصصة. يمكنك تكوين خيار <code>complexMetricCompression</code> IndexSpec لأي إستراتيجية ضغط (<code>lz4</code>، <code>zstd</code>، إلخ). الافتراضي غير مضغوط. يعمل هذا مع معظم الأعمدة المعقدة باستثناء <code>compressed-big-decimal</code> والأعمدة المخزنة بواسطة المجمعات الأولى/الأخيرة.
+لاحظ أن تمكين الضغط غير متوافق مع إصدارات Druid الأقدم من 31. قم بتمكينه فقط بعد إجراء اختبار شامل لضمان عدم الحاجة إلى التراجع.
+<a href="https://github.com/apache/druid/pull/16863">#16863</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-storage-improvements-flexible-segment-sorting&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-storage-improvements-flexible-segment-sorting&quot;&gt;#&lt;/a&gt; فرز مرن للقطاعات</h4>
+<p>تمت إضافة القدرة على فرز المقاطع حسب أبعاد أخرى غير <code>__time</code> - وهذا يوفر فائدة تخزينية كبيرة. التحكم في طريقة الفرز باستخدام معلمات سياق الاستعلام <code>segmentSortOrder</code> و<code>forceSegmentSortByTime</code>.
+هذه الميزة غير متوافقة مع الإصدارات السابقة. قم بتمكينه فقط بعد إجراء اختبار شامل لضمان عدم الحاجة إلى التراجع.
+لمزيد من المعلومات، راجع <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference/#context-parameters">معلمات السياق</a>.
+<a href="https://github.com/apache/druid/pull/16849">#16849</a>
+<a href="https://github.com/apache/druid/pull/16958">#16958</a></p>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-apis&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-apis&quot;&gt;#&lt;/a&gt; APIs</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-apis-new-api-for-exiting-streaming-task-groups-early&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-apis-new-api-for-exiting-streaming-task-groups-early&quot;&gt;#&lt;/a&gt; API الجديد للخروج مبكرًا من مجموعات مهام البث</h4>
+<p>يبذل API الجديد قصارى جهده لبدء عملية التسليم لمجموعات المهام المحددة للمشرف مبكرًا:
+<code>POST</code> <code>/druid/indexer/v1/supervisor/{supervisorId}/taskGroups/handoff</code>
+<a href="https://github.com/apache/druid/pull/16310">#16310</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-apis-api-to-fetch-conflicting-task-locks&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-apis-api-to-fetch-conflicting-task-locks&quot;&gt;#&lt;/a&gt; API لجلب أقفال المهام المتعارضة</h4>
+<p>يمكنك استخدام <code>/activeLocks</code> API الجديد لعرض أقفال المهام للسمات التالية:</p>
+<ul>
+<li>مصدر البيانات</li>
+<li>الأولوية</li>
+<li>قائمة الفواصل الزمنية
+استخدم API لتصحيح الأخطاء ولعرض تنافس القفل ومراقبة أي أقفال متزامنة.</li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; المقاييس والمراقبة</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-cgroup-usage&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-cgroup-usage&quot;&gt;#&lt;/a&gt; استخدام مجموعة التحكم</h4>
+<p>مقاييس Cgroup التالية متاحة الآن:
+|المقياس|الوصف|الأبعاد|القيمة العادية|
+|------|-----------|--------|------------|
+|<code>cgroup/cpu/usage/total/percentage</code>|إجمالي النسبة المئوية لوحدة المعالجة المركزية المستخدمة بواسطة مجموعة العمليات قيد التشغيل||0-100|
+|<code>cgroup/cpu/usage/user/percentage</code>|النسبة المئوية لوحدة المعالجة المركزية للمستخدم المستخدمة بواسطة مجموعة العمليات قيد التشغيل||0-100|
+|<code>cgroup/cpu/usage/sys/percentage</code>|النسبة المئوية لوحدة المعالجة المركزية للنظام المستخدمة بواسطة مجموعة العمليات قيد التشغيل||0-100|
+|<code>cgroup/disk/read/size</code>|يشير إلى عدد وحدات البايت المنقولة إلى أجهزة معينة بواسطة مجموعة من العمليات قيد التشغيل.|<code>diskName</code>|يختلف|
+|<code>cgroup/disk/write/size</code>|يشير إلى عدد وحدات البايت المنقولة من أجهزة معينة بواسطة مجموعة من العمليات قيد التشغيل.|<code>diskName</code>|يختلف|
+|<code>cgroup/disk/read/count</code>|يشير إلى عدد عمليات القراءة التي يتم إجراؤها على أجهزة معينة بواسطة مجموعة من العمليات قيد التشغيل.|<code>diskName</code>|يختلف|
+|<code>cgroup/disk/write/count</code>|يشير إلى عدد عمليات الكتابة التي يتم إجراؤها على أجهزة معينة بواسطة مجموعة من العمليات قيد التشغيل.|<code>diskName</code>|يختلف|
+<a href="https://github.com/apache/druid/pull/16472">#16472</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-default-prometheus-metrics&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-default-prometheus-metrics&quot;&gt;#&lt;/a&gt; مقاييس Prometheus الافتراضية</h4>
+<p>تم توسيع مقاييس Prometheus الافتراضية لتشمل المزيد من المقاييس المتاحة لـ Druid.
+<a href="https://github.com/apache/druid/pull/16340">#16340</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-configurable-connection-timeouts&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-configurable-connection-timeouts&quot;&gt;#&lt;/a&gt; مهلات الاتصال القابلة للتكوين</h4>
+<p>تمت إضافة خاصية HTTP client <code>clientConnectTimeout</code> لتمكين تكوين مهلات الاتصال لطلبات Druid HTTP client.
+<a href="https://github.com/apache/druid/pull/16831">#16831</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-added-indexer-metrics&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-added-indexer-metrics&quot;&gt;#&lt;/a&gt; تمت إضافة مقاييس المفهرس</h4>
+<p>تمت إضافة مقاييس <code>indexer/task/failed/count</code> و<code>indexer/task/failed/count</code>.
+<a href="https://github.com/apache/druid/pull/16829">#16829</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-added-subquery-metrics&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-added-subquery-metrics&quot;&gt;#&lt;/a&gt; تمت إضافة مقاييس الاستعلام الفرعي</h4>
+<p>تمت إضافة مقاييس <code>subquery/rows</code> و<code>subquery/bytes</code>، والتي تشير إلى حجم النتائج المتحققة في الكومة.
+<a href="https://github.com/apache/druid/pull/16835">#16835</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-added-segment-loading-rate-metrics&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring-added-segment-loading-rate-metrics&quot;&gt;#&lt;/a&gt; تمت إضافة مقاييس معدل تحميل المقطع</h4>
+<p>تم إجراء التغييرات التالية على مقاييس معدل تحميل المقطع:</p>
+<ul>
+<li>تمت إضافة <code>LoadingRateTracker</code> الذي يحسب متوسط معدل التحميل المتحرك بناءً على ذلك
+آخر عدد قليل من الجيجابايت من عمليات تحميل المقاطع الناجحة.</li>
+<li>تمت إضافة <code>expectedLoadTimeMillis</code> إلى استجابة <code>/druid/coordinator/v1/loadQueue?simple</code> API.</li>
+<li>تم تحديث المنسق ليصدر <code>segment/loading/rateKbps</code>.
+<a href="https://github.com/apache/druid/pull/16691">#16691</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; الامتدادات</h3>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-kubernetes-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-kubernetes-improvements&quot;&gt;#&lt;/a&gt; تحسينات Kubernetes</h4>
+<p>عندما يتعذر على النسيج client الاتصال بخادم Kubernetes، يستمر منطق إيقاف التشغيل الآن دون ملء موقع حالة المهمة، مما يضمن تنظيف جميع هياكل البيانات.
+<a href="https://github.com/apache/druid/pull/16711">#16711</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-%60pac4j%60-oidc-context&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-%60pac4j%60-oidc-context&quot;&gt;#&lt;/a&gt; سياق <code>pac4j</code> OIDC</h4>
+<p>يقوم ملحق <code>pac4j</code> الآن بإرجاع سياق OIDC لـ <code>AuthenticationResult</code>.
+<a href="https://github.com/apache/druid/pull/16109">#16109</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-middle-manager-less-druid-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-middle-manager-less-druid-improvements&quot;&gt;#&lt;/a&gt; تحسينات الكاهن بدون المدير الأوسط</h4>
+<p>تعمل ميزة اختيار قالب الكبسولة الديناميكية على تحسين امتداد K8s من خلال تمكين اختيار أكثر مرونة وديناميكية لقوالب الكبسولة بناءً على خصائص المهمة، والتي يمكنها تحسين استخدام الموارد وكفاءة تنفيذ المهام.
+<a href="https://github.com/apache/druid/pull/16510">#16510</a>
+في عملية العرض الأقل من MiddleManager، يضيف Druid اسم قالب الحجرة كتعليق توضيحي للمهمة أو الحجرة التي تم إنشاؤها.
+<a href="https://github.com/apache/druid/pull/16772">#16772</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-improved-iceberg-input-source-support&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-improved-iceberg-input-source-support&quot;&gt;#&lt;/a&gt; تحسين دعم مصدر إدخال Iceberg</h4>
+<ul>
+<li>يمكنك الآن اختياريًا استخدام التكوين Boolean <code>caseSensitive</code> لتكوين كيفية قراءة Druid لأسماء الأعمدة من Iceberg. تكون عمليات فحص جدول Iceberg حساسة لحالة الأحرف بشكل افتراضي <a href="https://github.com/apache/druid/pull/16496">#16496</a></li>
+<li>تمت إضافة دعم لمصدر الإدخال <code>iceberg</code> للقراءة من كتالوجات Iceberg REST <a href="https://github.com/apache/druid/pull/17124">#17124</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-delta-lake-complex-types&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-delta-lake-complex-types&quot;&gt;#&lt;/a&gt; أنواع مجمعات بحيرة الدلتا</h4>
+<p>تمت إضافة دعم لبنيات دلتا والمصفوفات والخرائط لمصدر الإدخال <code>delta</code>.
+<a href="https://github.com/apache/druid/pull/16884">#16884</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-delta-lake-snapshot-versions&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-delta-lake-snapshot-versions&quot;&gt;#&lt;/a&gt; إصدارات لقطة بحيرة دلتا</h4>
+<p>تمت إضافة القدرة على تحديد <code>snapshotVersion</code> اختياريًا في حمولة مصدر إدخال دلتا لاستيعاب اللقطات ذات الإصدار من جدول Delta Lake. عندما لا يتم تحديده، يستوعب Druid أحدث لقطة من الجدول.
+<a href="https://github.com/apache/druid/pull/17004">#17004</a></p>
+<h4>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions-other-extensions-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions-other-extensions-improvements&quot;&gt;#&lt;/a&gt; تحسينات أخرى على الإضافات</h4>
+<ul>
+<li>تمت إضافة إدخال معلومات إلى سجل المشرف على البث عندما يكون عدد المهام أكبر من عدد الأقسام <a href="https://github.com/apache/druid/pull/16948">#16948</a></li>
+<li>تقليل عملية التسجيل في امتداد دفق الإخراج S3 <a href="https://github.com/apache/druid/pull/16853">#16853</a></li>
+<li>تقليل تسجيل الدخول إلى ملحق الأمان الأساسي <a href="https://github.com/apache/druid/pull/16767">#16767</a></li>
+</ul>
+<h2>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; ترقية الملاحظات والتغييرات غير المتوافقة</h2>
+<h3>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; ملاحظات الترقية</h3>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-array-ingest-mode-now-defaults-to-array&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-array-ingest-mode-now-defaults-to-array&quot;&gt;#&lt;/a&gt; أصبح وضع استيعاب المصفوفة الآن هو الوضع الافتراضي للمصفوفة</h4>
+<p>أصبحت علامة سياق العرض المستندة إلى SQL <code>arrayIngestMode</code> الآن افتراضية على <code>array</code> بدلاً من <code>mvd</code>. وهذا يعني أن أنواع SQL <code>VARCHAR ARRAY</code> لم تعد تتم ترجمتها وتخزينها بشكل ضمني في أعمدة <code>VARCHAR</code>، ولكن يتم تخزينها كـ <code>VARCHAR ARRAY</code>. يسمح هذا التغيير بإدراج أنواع صفيف أخرى مثل <code>BIGINT ARRAY</code> و<code>DOUBLE ARRAY</code> مع MSQ في أنواع أعمدة الصفيف الخاصة بها بدلاً من الفشل كما يحدث في وضع <code>mvd</code>.
+للاستمرار في تخزين سلاسل متعددة القيم، قم بتعديل أي استعلامات إدراج/استبدال لتغليف أنواع المصفوفات باستخدام عامل التشغيل <code>ARRAY_TO_MV</code>.
+يتم التحقق من الصحة لمنع خلط العمودين <code>VARCHAR</code> و<code>VARCHAR ARRAY</code> في نفس الجدول، لذلك ستفشل أي عمليات عرض تتأثر بهذا التغيير وستقدم رسالة خطأ وصفية بدلاً من عرض سلوك غير متوقع.
+تمت إزالة خيار <code>arrayIngestMode</code> الخاص بـ <code>none</code>. تم تقديمه قبل منطق التحقق من صحة الجدول كوسيلة لمشغلي المجموعة لإجبار كاتبي الاستعلام على تعيين <code>array</code> أو <code>mvd</code> بشكل صريح في سياقات الاستعلام الخاصة بهم ولكنه يوفر فائدة قليلة في Druid 31.
+راجع المواضيع التالية لمزيد من المعلومات:</p>
+<ul>
+<li><a href="https://druid.apache.org/docs/latest/querying/multi-value-dimensions#sql-based-ingestion">إدراج أبعاد متعددة القيم</a> للتعرف على كيفية استيعاب سلاسل متعددة القيم.</li>
+<li><a href="https://druid.apache.org/docs/latest/querying/arrays#sql-based-ingestion">إدخال المصفوفات</a> لاستيعاب المصفوفات.
+<a href="https://github.com/apache/druid/pull/16789">#16789</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-removed-task-action-audit-logging&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-removed-task-action-audit-logging&quot;&gt;#&lt;/a&gt; تمت إزالة تسجيل تدقيق إجراء المهمة</h4>
+<p>تمت إزالة تسجيل تدقيق إجراء المهمة المهملة. يتضمن هذا التغيير التحديثات التالية:</p>
+<ul>
+<li>لم تعد نقطة النهاية <code>/indexer/v1/task/{taskId}/segments</code> مدعومة.</li>
+<li>لا يكتب Druid إلى جدول البيانات التعريفية <code>druid_taskLog</code> أو يقرأ منه.</li>
+<li>يتجاهل Druid الخاصية <code>druid.indexer.auditlog.enabled</code>.</li>
+<li>الكاهن لا ينبعث منه مقياس <code>task/action/log/time</code>.
+هذه التغييرات متوافقة مع الإصدارات السابقة مع جميع ملحقات تخزين بيانات التعريف الموجودة.
+<a href="https://github.com/apache/druid/pull/16309">#16309</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-removed-firehose-and-firehosefactory&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-removed-firehose-and-firehosefactory&quot;&gt;#&lt;/a&gt; تمت إزالة خرطوم الإطفاء وFirehoseFactory</h4>
+<p>تمت إزالة Firehose وFirehoseFactory والتطبيقات المتبقية.
+أوقف Apache دعم خراطيم الحريق Druid في الإصدار 0.17. تمت إزالة دعم استيعاب خرطوم الإطفاء في الإصدار 26.0.
+<a href="https://github.com/apache/druid/pull/16758">#16758</a></p>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-front-coded-dictionaries&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-front-coded-dictionaries&quot;&gt;#&lt;/a&gt; القواميس ذات الترميز الأمامي</h4>
+&lt;!--استمر في ذلك حتى 32. ثم انقله إلى التغييرات غير المتوافقة --&gt;
+<p>تعمل القواميس ذات الترميز الأمامي على تقليل مساحة التخزين وتحسين الأداء من خلال تحسين السلاسل حيث يبدو الجزء الأمامي متشابهًا.
+بمجرد تشغيل هذه الميزة، لا يمكنك الرجوع بسهولة إلى إصدار سابق لا يدعم الميزة.
+لمزيد من المعلومات، راجع <a href="https://druid.apache.org/docs/latest/release-info/migr-front-coded-dict">دليل الترحيل: القواميس ذات الترميز الأمامي</a>.
+إذا كنت تستخدم هذه الميزة بالفعل، فلن تحتاج إلى اتخاذ أي إجراء.</p>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-storage-improvement-features&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-storage-improvement-features&quot;&gt;#&lt;/a&gt; ميزات تحسين التخزين</h4>
+<p>يتضمن Druid 31.0.0 تحسينات في التخزين غير متوافقة مع الإصدارات السابقة. بمجرد تمكين [الفرز المرن للقطاعات](#فرز المقاطع المرنة) أو [ضغط الأعمدة المعقدة](#الضغط للأعمدة المعقدة)، لا يمكنك الرجوع إلى إصدار أقدم من 31.0.0. قم باختبار هذه الميزات بدقة قبل طرحها في مجموعة الإنتاج الخاصة بك.</p>
+<h3>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot;&gt;#&lt;/a&gt; تغييرات غير متوافقة</h3>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-the-scan-query-legacy-mode&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-the-scan-query-legacy-mode&quot;&gt;#&lt;/a&gt; تمت إزالة الوضع القديم لاستعلام المسح</h4>
+<p>تمت إزالة الوضع القديم لاستعلام الفحص الأصلي. تم تقديمه في Druid 0.11 للحفاظ على التوافق أثناء الترقية من الإصدارات الأقدم من Druid حيث كان استعلام المسح جزءًا من ملحق <code>contrib</code>.
+<a href="https://github.com/apache/druid/pull/16659">#16659</a>
+تم ترميز <code>&quot;legacy&quot;:false</code> بعد إزالة الوضع القديم لمنع حدوث خطأ أثناء الترقيات أو الرجوع إلى إصدار سابق.
+<a href="https://github.com/apache/druid/pull/16793">#16793</a></p>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-zk-based-segment-loading&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-zk-based-segment-loading&quot;&gt;#&lt;/a&gt; تحميل المقطع المستند إلى ZK</h4>
+<p>تم الآن تعطيل تحميل المقطع المستند إلى ZK. تم إهمال ZK <code>servedSegmentsPath</code> في Druid 0.7.1. تم استبدال هذا المسار القديم بـ <code>liveSegmentsPath</code>.
+لم تعد عمليات خدمة المقطع مثل Peons وHistoricals وIndexers تنشئ إدخالات ZK <code>loadQueuePath</code>. لم تعد الخصائص <code>druid.zk.paths.loadQueuePath</code> و<code>druid.zk.paths.servedSegmentsPath</code> مستخدمة.
+<strong>انتقل إلى تحميل المقطع المستند إلى HTTP أولاً ثم قم بإجراء ترقية الإصدار.</strong></p>
+<h3>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot;&gt;#&lt;/a&gt; ملاحظات المطورين</h3>
+<ul>
+<li>تم إصلاح تحذير <code>hibernate-validator</code> المعروض أثناء الإنشاء المخضرم <a href="https://github.com/apache/druid/pull/16746">#16746</a></li>
+<li>استبدال واجهة <code>StorageAdapter</code> بواجهة <code>CursorHolder</code> <a href="https://github.com/apache/druid/pull/17024">#17024</a></li>
+</ul>
+<h3>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-%60storageadapter%60-changes&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-%60storageadapter%60-changes&quot;&gt;#&lt;/a&gt; تغييرات <code>StorageAdapter</code></h3>
+<p>إذا كتبت ملحقات مخصصة، على وجه التحديد محركات الاستعلام أو أي شيء آخر يتضمن واجهة <code>StorageAdapter</code>، فإن 31.0.0 يتضمن تغييرات على API ذات المستوى المنخفض والتي قد تؤثر عليك. جميع الأساليب الموجودة على <code>StorageAdapter</code> ترمي الآن استثناء Druid.
+استعد لهذه التغييرات قبل الترقية إلى 31.0.0 أو الإصدار الأحدث. لمزيد من المعلومات، راجع طلبات السحب التالية:</p>
+<ul>
+<li><a href="https://github.com/apache/druid/pull/16985">#16985</a></li>
+<li><a href="https://github.com/apache/druid/pull/16849">#16849</a></li>
+<li><a href="https://github.com/apache/druid/pull/16533">#16533</a></li>
+</ul>
+<h4>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes-%60storageadapter%60-changes-dependency-updates&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes-%60storageadapter%60-changes-dependency-updates&quot;&gt;#&lt;/a&gt; تحديثات التبعية</h4>
+<p>صدم إصدارات التبعيات التالية:</p>
+<ul>
+<li>أباتشي أفرو إلى 1.11.4 <a href="https://github.com/apache/druid/pull/17230">#17230</a></li>
+<li>كالسيت أباتشي إلى 1.37.0 <a href="https://github.com/apache/druid/pull/16621">#16621</a></li>
+<li>Delta Kernel من 3.1.0 إلى 3.2.1 <a href="https://github.com/apache/druid/pull/16513">#16513</a> <a href="https://github.com/apache/druid/pull/17179">#17179</a></li>
+<li>موصل جافا MySQL إلى 8.2.0 <a href="https://github.com/apache/druid/pull/16024">#16024</a></li>
+<li>البرنامج المساعد OpenRewrite maven من 5.27.0 إلى 5.31.0 <a href="https://github.com/apache/druid/pull/16477">#16477</a></li>
+<li>مكتبة Scala من 2.13.11 إلى 2.13.14 <a href="https://github.com/apache/druid/pull/16364">#16364</a></li>
+<li>عاد Apache Curator إلى 5.3.0 من 5.5.0 <a href="https://github.com/apache/druid/pull/16688">#16688</a></li>
+<li>تحديث تبعيات Blueprint من الإصدار 4 إلى الإصدار 5 في وحدة تحكم الويب <a href="https://github.com/apache/druid/pull/16756">#16756</a></li>
+<li><code>io.grpc:grpc-netty-shaded</code> من 1.57.2 إلى 1.65.1 <a href="https://github.com/apache/druid/pull/16731">#16731</a></li>
+<li><code>jclouds.version</code> من 2.5.0 إلى 2.6.0 <a href="https://github.com/apache/druid/pull/16796">#16796</a></li>
+<li>أكسيوس إلى 1.7.4 <a href="https://github.com/apache/druid/pull/16898">#16898</a></li>
+</ul>
+<h1>&lt;a name=&quot;31.0.0-credits&quot; href=&quot;#31.0.0-credits&quot;&gt;#&lt;/a&gt; الاعتمادات</h1>
+<h2>@317بريان
+@a2l007
+@آرونم-بي
+@ابهيشيكاغاروال87
+@abhishekrb19
+@أدارشسانجيف
+@adithyachakilam
+@aho135
+@ أكشات-جاين
+@AlbericByte
+@amaechler
+@AmatyaAvadhanula
+@amit-git-account
+@arunramani
+@asdf2014
+@بنكروج
+@cecemei
+@clintropolis
+@كودغاس
+@cryptoe
+@ ديف ماكووان
+@dependabot[بوت]
+@edgar2020
+@ektravel
+@fectrain
+@findingrish
+@gargvishesh
+@georgew5656
+@جيانم
+@GWphua
+@hardikbajaj
+@hevansDev
+@ إيجور بيرمان
+@jakubmatyszewski
+@jgoz
+@ جون وي
+@kaisun2000
+@كفراز
+@kgyrtkirk
+@لاكشسينجلا
+@فرانكي
+@lorem--ipsum
+@maytasm
+@nozjkoitop
+@pagrawal10
+@pjain1
+@pranavbhole
+@rahulbansal3005
+@راش67
+@razinbouzar
+@rbankar7
+@rohangarg
+@shigarg1
+@sreemanamala
+@suneet-s
+@techdocsmith
+@ترومبا
+@TSFenwick
+@فوجيفيتسكي
+@vtlim
+@ الكاتب جيل
+@يونغ قانغ
+@zachjsh
+@ztzxt</h2>
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/apache/druid">Apache/druid</a> · <code>druid-31.0.0</code> · 22/10/2024 · <a href="https://github.com/apache/druid/releases/tag/druid-31.0.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/31.0.1"> <span class="k">← التالي</span> <span class="t">31.0.1</span> </a> <a href="/releases/druid/30.0.1"> <span class="k">سابق →</span> <span class="t">30.0.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/31.0.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>أبرز</a><a href="#" class>&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations&quot;&gt;#&lt;/a&gt; الميزات والتغييرات والإهمال المهمة</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-compaction-features&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-compaction-features&quot;&gt;#&lt;/a&gt; ميزات الضغط</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-window-functions-are-ga&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-window-functions-are-ga&quot;&gt;#&lt;/a&gt; وظائف النافذة هي GA</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-ga&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-concurrent-append-and-replace-ga&quot;&gt;#&lt;/a&gt; إلحاق واستبدال GA بشكل متزامن</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-delta-lake-improvements&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-delta-lake-improvements&quot;&gt;#&lt;/a&gt; تحسينات دلتا ليك</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-iceberg-improvements&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-iceberg-improvements&quot;&gt;#&lt;/a&gt; تحسينات Iceberg</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features-changes-and-deprecations-projections-experimental&quot; href=&quot;#31.0.0-important-features-changes-and-deprecations-projections-experimental&quot;&gt;#&lt;/a&gt; التوقعات (تجريبية)</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-low-latency-high-complexity-queries-using-dart-%28experimental%29&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-low-latency-high-complexity-queries-using-dart-%28experimental%29&quot;&gt;#&lt;/a&gt; استعلامات عالية التعقيد بزمن انتقال منخفض باستخدام Dart (تجريبي)</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-storage-improvements&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-storage-improvements&quot;&gt;#&lt;/a&gt; تحسينات التخزين</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-upgrade-dependent-changes&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-upgrade-dependent-changes&quot;&gt;#&lt;/a&gt; التغييرات المتعلقة بالترقية</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations&quot; href=&quot;#31.0.0-important-features%2C-changes%2C-and-deprecations-deprecations&quot;&gt;#&lt;/a&gt; الإهمال</a><a href="#" class>&lt;a name=&quot;31.0.0-functional-areas-and-related-changes&quot; href=&quot;#31.0.0-functional-areas-and-related-changes&quot;&gt;#&lt;/a&gt; المجالات الوظيفية والتغييرات ذات الصلة</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-web-console&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; وحدة تحكم الويب</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-ingestion&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-ingestion&quot;&gt;#&lt;/a&gt; الابتلاع</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-streaming-ingestion&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-streaming-ingestion&quot;&gt;#&lt;/a&gt; استيعاب البث</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-querying&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-querying&quot;&gt;#&lt;/a&gt; الاستعلام</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-cluster-management&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-cluster-management&quot;&gt;#&lt;/a&gt; إدارة المجموعة</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-data-management&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; إدارة البيانات</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-storage-improvements&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-storage-improvements&quot;&gt;#&lt;/a&gt; تحسينات في مساحة التخزين</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-apis&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-apis&quot;&gt;#&lt;/a&gt; APIs</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-metrics-and-monitoring&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; المقاييس والمراقبة</a><a href="#" class="lv3">&lt;a name=&quot;31.0.0-functional-areas-and-related-changes-extensions&quot; href=&quot;#31.0.0-functional-areas-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; الامتدادات</a><a href="#" class>&lt;a name=&quot;31.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#31.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; ترقية الملاحظات والتغييرات غير المتوافقة</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/ar/releases/druid" class="mono rail-all"> عرض الكل 71 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

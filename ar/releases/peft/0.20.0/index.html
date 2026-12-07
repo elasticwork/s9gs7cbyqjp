@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>peft v0.20.0 — STAGS NextStack</title><meta name="description" content="This release adds no less than nine new PEFT methods and puts a lot of work into the surrounding infrastructure, for example adding a new image generation benchmark for the method comparison suite and greatly improving…"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/peft/0.20.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="peft v0.20.0 — STAGS NextStack"><meta property="og:description" content="This release adds no less than nine new PEFT methods and puts a lot of work into the surrounding infrastructure, for example adding a new image generation benchmark for the method comparison suite and greatly improving…"><meta property="og:url" content="https://www.stags.cn/ar/releases/peft/0.20.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/peft/0.20.0/#article","headline":"peft v0.20.0 release notes","datePublished":"2026-07-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/peft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/peft/0.20.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/peft/peft_v0.20.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/peft/0.20.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/peft/0.20.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/peft/0.20.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/peft/0.20.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/peft/0.20.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/peft/0.20.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/peft/0.20.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/peft/0.20.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/peft/0.20.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/peft/0.20.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/peft/0.20.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/peft/0.20.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/peft/0.20.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/peft/0.20.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/peft/0.20.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/peft/0.20.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/peft/0.20.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/peft/0.20.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/peft/0.20.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/peft/0.20.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/peft/0.20.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/peft/0.20.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/peft/0.20.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/peft/0.20.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/peft/0.20.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/peft/0.20.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/peft/0.20.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/peft/0.20.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/peft/0.20.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/peft/0.20.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/peft/0.20.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/peft/0.20.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/peft/0.20.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/peft">peft</a> </nav> <h1 class="detail-title"> <span class="p">peft</span> v0.20.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>3698 كلمات · 17 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٢٨ يوليو ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener"> <span class="k">مصدر</span>huggingface/peft </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/peft/0.20.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/peft/0.20.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>بيفت v0.20.0</h1>
+<h1>أبرز</h1>
+&lt;img width=&quot;1250&quot; height=&quot;560&quot; alt=&quot;peft-v0 20 0&quot; src=&quot;https://github.com/user-attachments/assets/6194fae9-f3c3-48ca-b43b-40c774bfe6eb&quot; /&gt;
+يضيف هذا الإصدار ما لا يقل عن تسع طرق PEFT جديدة ويبذل الكثير من العمل في البنية التحتية المحيطة، على سبيل المثال إضافة معيار جديد لتوليد الصور لمجموعة مقارنة الأساليب وتحسين بنية التوثيق بشكل كبير.
+## طرق جديدة
+### هيرا
+أضاف @hqsiswiliam [&quot;HiRA: تكيف Hadamard عالي المستوى ذو كفاءة المعلمة لنماذج اللغات الكبيرة&quot;](https://openreview.net/forum?id=TwJrTz9cRS) إلى PEFT (#2668). بدلاً من إضافة المنتج ذو الرتبة المنخفضة `BA` إلى الوزن الأساسي، يقوم HiRA بضربه بالعنصر (منتج Hadamard) مع الوزن الأساسي المجمد. نظرًا لأن الوزن الأساسي نفسه هو رتبة كاملة، فإن التحديث الناتج لم يعد مقيدًا بأن يكون رتبة منخفضة، بينما يظل عدد المعلمات القابلة للتدريب كما هو في LoRA.
+### جلورا
+@not-lain ساهم في GLoRA: [&quot;واحد مقابل الكل: LoRA المعمم للضبط الدقيق لكفاءة المعلمات&quot;](https://arxiv.org/abs/2306.07967) في رقم 3098. إنها طريقة PEFT مرنة تعمل على توسيع LoRA بوزن قابل للتكوين، والتنشيط، والتكيف مع التحيز، مما يوفر ضبطًا أكثر ثراءً دون أي تكلفة استدلال إضافية. استخدمه عندما تحتاج إلى مرونة لكل طبقة أو تكيف أقوى من Vanilla LoRA. قم بتخطيه بالنسبة للطبقات غير الخطية (مثل التحويل/التضمين) أو عندما يكون LoRA القياسي كافيًا بالفعل وتكون البساطة مهمة.
+### بيفت
+@whubaichuan أضاف [&quot;BEFT: الضبط الدقيق الفعال لنماذج اللغة&quot;](https://arxiv.org/abs/2509.15974v2) في رقم 3195. يعتمد BEFT على ملاحظة مفادها أن ضبط شروط التحيز وحدها يمكن أن يكون تنافسيًا في الأنظمة منخفضة البيانات، ولكنه يذهب إلى أبعد من ذلك: فبدلاً من تدريب *جميع* التحيزات، فإنه يستهدف إسقاط القيمة بشكل افتراضي، حيث وجد المؤلفون أن هذا هو الأكثر كفاءة. يؤدي هذا إلى خفض عدد المعلمات القابلة للتدريب إلى 0.01% تقريبًا من إجمالي المعلمات.
+### مونتيكلورا
+@victor7246 متكامل MonteCLoRA، [&quot;ضبط دقيق وفعال لمدارس LLM مع إعادة المعلمة الافتراضية للتكيف منخفض الرتبة&quot;](https://openreview.net/forum?id=2HFmicB8kh) في رقم 2943. من المعروف أن LoRA حساس للمعلمات الفائقة مثل معدل التعلم وحجم الدفعة. يعالج متغير LoRA الجديد هذا الأمر من خلال التعامل مع المعلمات ذات الرتبة المنخفضة كتوزيع بدلاً من تقدير النقطة، وذلك باستخدام تقدير مونت كارلو للحصول على تقدير خلفي منخفض التباين. وهذا من شأنه أن يجعل التدريب أكثر قوة بشكل ملحوظ، على حساب _O(rank)_ فقط من المعلمات الإضافية.
+### فيلورا
+أضاف @roymiles VeLoRA: [&quot;تدريب فعال على الذاكرة باستخدام إسقاطات الرمز الفرعي من الرتبة 1&quot;](https://arxiv.org/abs/2405.17991) في رقم 3159. على عكس معظم أساليب PEFT، يستهدف متغير LoRA هذا ذاكرة التنشيط بدلاً من عدد المعلمات: يتم تقسيم عمليات التنشيط المتوسطة إلى رموز فرعية وضغطها بإسقاط ثابت من المرتبة 1 قبل تخزينها مؤقتًا للتمرير الخلفي، ثم إعادة بنائها أثناء الانتشار العكسي. من الناحية النظرية، فهو مشابه لنقاط التفتيش المتدرجة، مع توفير ذاكرة أقل ولكن تشغيله بشكل أسرع.
+### يوني-لورا
+ساهم @KaiyangLi1992 في Uni-LoRA: [&quot;ناقل واحد هو كل ما تحتاجه&quot;](https://arxiv.org/abs/2506.00799) في رقم 3257. توضح الورقة أن متغيرات LoRA ذات الكفاءة في المعلمات مثل VeRA وVB-LoRA يمكن وصفها جميعًا بأنها إسقاط مساحة معلمة LoRA الكاملة وصولاً إلى مساحة فرعية أصغر بكثير، وتختلف فقط في اختيار الإسقاط. يستخدم Uni-LoRA إسقاطًا عالميًا واحدًا عبر النموذج بأكمله بدلاً من إسقاطات الطبقة، مما يسمح بمشاركة المعلمات عبر الطبقات وبالتالي عدد المعلمات منخفض جدًا.
+### فرود
+أضاف @Bane-Elvin FRoD، [&quot;ضبط دقيق فعال ذو رتبة كاملة مع درجات دورانية للتقارب السريع&quot;](https://arxiv.org/abs/2512.23485)، في رقم 3270. بدلاً من إضافة دلتا منخفضة الرتبة مثل LoRA، فإنه يعيد بناء الأوزان المحددة بمساحات فرعية دوارة مشتركة ومعاملات متفرقة قابلة للتدريب. وهو مفيد بشكل خاص عندما يكون التقارب السريع وسقف السعة الكاملة الأعلى أمرًا مهمًا، وقد تكون المساحة الفرعية الدورانية الكبيرة المتناثرة أيضًا واعدة لدمج النماذج. تتمثل المقايضات الرئيسية في تهيئة التحلل المشترك المكلفة والتمرير إلى الأمام/الخلف بشكل أبطأ قليلاً من LoRA، لذلك قد يكون أقل جاذبية لضبط مهمة واحدة لمرة واحدة.
+### ميكا
+ساهمت @sr-networks بـ MiCA، [&quot;MiCA تتعلم المزيد من المعرفة من LoRA والضبط الدقيق الكامل&quot;](https://arxiv.org/abs/2604.01694)، في رقم 3260. MiCA هو متغير LoRA يقوم بتهيئة `B` من SVD للوزن الأساسي، مع أخذ المتجهات المفردة اليسرى التي تنتمي إلى * أصغر * القيم المفردة، ثم تدريب `A` فقط. والفكرة هي أن تكييف هذه الاتجاهات غير المستغلة بشكل كافٍ يؤدي إلى دمج المعرفة الجديدة بشكل أكثر فعالية من تكييف الفضاء الفرعي المهيمن، مع تدخل أقل في القدرات الحالية.
+### ديفت
+@MAXNORM8650 تمت إضافة DEFT، [&quot;الضبط الدقيق الفعال للتحليل لنماذج تحويل النص إلى صورة&quot;](https://arxiv.org/abs/2509.22793)، في رقم 3342. تقسم طريقة PEFT تحديث الوزن إلى جزأين متعلمين منخفضي الرتبة: إسقاط يزيل مساحة فرعية من الوزن المجمد، وتحديث منخفض الرتبة يضخ محتوى جديدًا في مكانه. استخدم DEFT لتخصيص نموذج تحويل النص إلى صورة من بعض الصور مع الحفاظ على متابعة/قابلية تحرير النموذج الأساسي مع الحد الأدنى من النسيان. إنه أقل ملاءمة إذا لم تكن بحاجة إلى الحفاظ على الإمكانات الأخرى للنموذج الأساسي (المحول الإضافي العادي أبسط) أو للطبقات التي تتجاوز Linear/Conv1D. يتم أيضًا دعم [طريقة PaRa] (https://arxiv.org/abs/2406.05641) كحالة خاصة من DEFT.
+## التحسينات
+### التحديد التلقائي لهدف LoRA
+أضاف @oswaldoludwig `KappaTuneSelector` في رقم 3106 بناءً على [&quot;رقم الشرط كوكيل غير متغير لترميز المعلومات في الوحدات العصبية&quot;](https://arxiv.org/abs/2506.16289). يضيف PR وظيفة جديدة، `find_kappa_target_modules`، والتي تحدد تلقائيًا الوحدات الأفضل لاستهدافها بناءً على رقم الحالة لمصفوفات الوزن الأساسي. يؤدي هذا إلى إزالة بعض التخمين عند اختيار `target_modules` عند تكوين LoRA أو طرق PEFT الأخرى.
+### دعم أوسع للتكميم
+يضيف #3117 دعمًا عامًا للتكميم إلى BOFT، وMiSS، وVeRA، ويفعل #3321 نفس الشيء بالنسبة إلى SHIRA. في السابق، كان لا بد من تنفيذ دعم التكميم لكل طريقة ولكل واجهة خلفية؛ تعمل المزيد من الأساليب الآن مع الواجهات الخلفية للتكميم الشائعة خارج الصندوق. لاحظ أنه نتيجة لذلك، يستخدم VeRA الآن الواجهة الخلفية العامة للتكميم بدلاً من الواجهة الخلفية السابقة للتكميم بالبت ساندبايت. إذا واجهت مشاكل بسبب ذلك، يرجى إعلامنا بذلك.
+### محولات متعددة مع `target_parameters`
+`target_parameters`، الذي يسمح باستهداف `nn.Parameter` مباشرة (مفيد لنماذج وزارة التعليم التي تجمع الخبراء في معلمة واحدة)، يدعم الآن إضافة وتحميل محولات متعددة (#3350).
+### AdaLoRA لـ Conv2d
+أضاف @Anai-Guo `SVDConv2d` في رقم 3196، لذلك يمكن لـ AdaLoRA الآن استهداف طبقات `torch.nn.Conv2d`.
+### إعادة هيكلة التوثيق
+تمت إعادة تنظيم [وثائق PEFT] (https://huggingface.co/docs/peft/index) في #3300 و#3325، الأمر الذي من شأنه أن يجعل التنقل أسهل إلى حد كبير الآن بعد أن أصبح PEFT يدعم العديد من الأساليب. توفر كل طريقة PEFT أيضًا نظرة عامة على مدى نجاحها في معايير PEFT. هناك أيضًا ذيل طويل من تحسينات التوثيق من العديد من المساهمين في هذا الإصدار، وذلك بفضل كل من عمل عليها.
+## التغييرات
+### إهمال AutoGPTQ
+بعد التبديل إلى [GPT-QModel](https://github.com/ModelCloud/GPTQModel) كواجهة خلفية في الإصدار السابق، تم الآن إهمال AutoGPTQ رسميًا (#3190) بفضل @Qubitium.
+## المعايير
+### معيار توليد الصور
+تحتوي مجموعة مقارنة الطرق الآن على معيار لتوليد الصور (#3082). وهذا يكمل معيار MetaMathQA الحالي ويسمح بمقارنة طرق PEFT في مهمة مختلفة تمامًا. وهذا يعطينا صورة أكثر اكتمالاً لقدرات أساليب PEFT المختلفة. للتحقق من النتائج، قم بزيارة [Gradio Space](https://huggingface.co/spaces/peft-internal-testing/PEFT-method-comparison) وفي الجزء العلوي الأيسر، حدد المهمة &quot;image-gen&quot;.
+&lt;img width=&quot;925&quot; height=&quot;631&quot; alt=&quot;لقطة شاشة من 28-07-2026 إلى 53-48-15&quot; src=&quot;https://github.com/user-attachments/assets/e6260b44-9b83-45b7-bd6c-d15bd429e006&quot; /&gt;
+_نظرة على النتائج من معيار توليد الصور_
+### ميتا ماث كيو ايه
+منذ الإصدار الأخير، قمنا أيضًا بإجراء العديد من التحسينات على [معيار MetaMathQA] (https://github.com/huggingface/peft/method_comparison/MetaMathQA). يجب عليك التحقق من النتائج المحدثة في [Gradio Space](https://huggingface.co/spaces/peft-internal-testing/PEFT-method-comparison). وبمساعدة المجتمع، نغطي الآن نطاقًا أوسع بكثير من التجارب. علاوة على ذلك، اكتشفنا خطأً في مقياس النسيان - فالأرقام الجديدة تعكس الآن بدقة مقدار الضبط الدقيق الذي يحتفظ بالمعرفة الأصلية للنموذج الأساسي.
+### متجر بيفت
+#3317 يضيف [Gradio Space](https://huggingface.co/spaces/peft-internal-testing/PEFT-shop) بهدف تسهيل مقارنة طرق PEFT المختلفة ليس فقط فيما يتعلق بالأداء ولكن أيضًا بالإمكانات (على سبيل المثال، إذا كان التكميم مدعومًا). قم بزيارة هذه المساحة لمعرفة طريقة PEFT الأكثر ملائمة لحالة الاستخدام الخاصة بك.
+&lt;img width=&quot;1013&quot; height=&quot;697&quot; alt=&quot;لقطة شاشة من 28-07-2026 إلى 21-30-15&quot; src=&quot;https://github.com/user-attachments/assets/bd9ad132-a44f-4a2f-b28d-e499c9a5eaea&quot; /&gt;
+_تصفح متجر PEFT للحصول على أفضل طريقة PEFT لحالة الاستخدام الخاصة بك_
+## جميع التغييرات
+* العمل الرتيب: Bump doc-builder SHA لسير عمل تحميل العلاقات العامة بواسطة @rtrompier في https://github.com/huggingface/peft/pull/3162
+* النتائج المعيارية للأساليب الجديدة بواسطة @ githubnemo في https://github.com/huggingface/peft/pull/3160
+* الإصلاح: حماية بحث UPCAST_DTYPES باستخدام hasattr لدعم PyTorch الأقدم بواسطة @Anai-Guo في https://github.com/huggingface/peft/pull/3161
+* نسخة مرفوعة إلى 0.19.1.dev0 بعد إصدار @BenjaminBossan في https://github.com/huggingface/peft/pull/3156
+* ENH: خيار فحص التدرج في MetaMath بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3157
+* MetaMathQA: قم بتحميل نقطة التحقق إلى المجموعة بعد التدريب بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3163
+* إصلاح كيفية تبديل الميزات للداخل/الخارج للنقل بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3165
+* تنفيذ القائمة المسموح بها للاستيراد في AutoPeftModel، وتقييد الوصول إلى ميجاترون بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3090
+* تهيئة طبقة Refactor: PR 2960 تابع بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3047
+* إصلاح SVDQuantLinear __repr__ المتداخل في الداخل للأمام بدلاً من الفصل بواسطة @Chessing234 في https://github.com/huggingface/peft/pull/3174
+* الحل رقم 2944: التأكد من أن الوزن يحترم التكوين + الاختبارات المحسنة بواسطة @Adya-Prasad في https://github.com/huggingface/peft/pull/3171
+* إصلاح هيكل الوحدة النمطية Clip منذ المحولات &gt; 5.5 بواسطة @BenjaminBossan في https://github.com/huggingface/peft/pull/3179
+* نسخة مرفوعة إلى 0.19.2.dev0 بعد إصدار @BenjaminBossan في https://github.com/huggingface/peft/pull/3178
+* إصلاح عدم الحتمية في TinyLoRA بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3180
+* إصلاح خطأ VeRA وOFT بعد إعادة بناء الطبقة بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3187
+* إصلاح حالة test_hotswapping_compiled_model_xxx الخاصة بفشل الناشرين... بواسطة @sywangyi في https://github.com/huggingface/peft/pull/3183
+* تثبيت CI Fix GPTQmodel في Docker من تصميم @BenjaminBossan في https://github.com/huggingface/peft/pull/3188
+* إصلاح وحدات aux4 kwargs فقط في Modules_to_save بواسطة @ved1beta في https://github.com/huggingface/peft/pull/3199
+* العمل الرتيب: Bump doc-builder SHA لسير عمل إنشاء المستند الرئيسي بواسطة @rtrompier في https://github.com/huggingface/peft/pull/3198
+* إصلاح التنفيذ الأمامي لـ PVeRA لـ bitsandbytes بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3189
+* تحديث مراجع GPT-QModel وإهمال AutoGPTQ بواسطة @Qubitium في https://github.com/huggingface/peft/pull/3190
+* إصلاح انحدار تحويل وزن المحولات بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3197
+* إضافة مولد إلى وظيفة إعادة قياس PVeRA. بواسطةleofillioux في https://github.com/huggingface/peft/pull/3200
+* أضف BEFT كطريقة PEFT جديدة بواسطةwhubaichuan في https://github.com/huggingface/peft/pull/3195
+* الفذ (adalora): أضف SVDConv2d لدعم الوحدات المستهدفة torch.nn.Conv2d بواسطة @Anai-Guo في https://github.com/huggingface/peft/pull/3196
+* تحديث MiSS بواسطة @Joluck في https://github.com/huggingface/peft/pull/3194
+* إجراءات الارتطام/ذاكرة التخزين المؤقت من 5.0.4 إلى 5.0.5 في مجموعة ci-actions بواسطة @dependabot[bot] في https://github.com/huggingface/peft/pull/3206
+* عزز مجموعة إجراءات الطرف الثالث بـ 7 تحديثات بواسطة @dependabot[bot] في https://github.com/huggingface/peft/pull/3207
+* إصلاح الخطأ عند ضبط البادئة Gemma 4 بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3205
+* إصلاح استخدام نموذج Gemma 4 الصغير لإجراء اختبارات أسرع بواسطة @BenjaminBossan في https://github.com/huggingface/peft/pull/3215
+* إصلاح حقن الحالة مع تحويل الوزن بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3212
+* الإصلاح: استخدم torch.div في _ConvNd.unmerge للتحيز (كان torch.mul) بواسطة @Chessing234 في https://github.com/huggingface/peft/pull/3216
+* طلب السحب: إضافة تكامل HiRA إلى مكتبة PEFT بواسطة @hqsiswiliam في https://github.com/huggingface/peft/pull/2668
+* إضافة KappaTuneSelector: التحديد التلقائي لهدف LoRA استنادًا إلى رقم الحالة بواسطة @oswaldoludwig في https://github.com/huggingface/peft/pull/3106
+* تنفيذ VeLoRA وإضافة الاختبارات. بواسطةroymiles في https://github.com/huggingface/peft/pull/3159
+* أضف تلميحات الكتابة إلى وظائف الأداة المساعدة في merge_utils والوحدات النمطية الأخرى بواسطةRudrenduPaul في https://github.com/huggingface/peft/pull/3144
+* إصلاح المشكلة المتوافقة مع إصدار مجموعات البيانات على سبيل المثال بواسطة @kaixuanliu في https://github.com/huggingface/peft/pull/3218
+* تحسين حالة الاختبار لـ `test_lora_seq2seq_lm_multi_gpu_inference` بواسطة @ kaixuanliu في https://github.com/huggingface/peft/pull/3226
+* إصلاح خطأ CI في المشهد متعدد الأجهزة بواسطة @kaixuanliu في https://github.com/huggingface/peft/pull/3228
+* تحسين حالة اختبار test_causal_lm_training_multi_accelerator بواسطة @ kaixuanliu في https://github.com/huggingface/peft/pull/3225
+* العمل الروتيني: قم بترقية 0.15.12 بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3202
+* DOC قم بتحسين مستندات LoHa من خلال النظرة العامة ووقت الاستخدام وتجربة البدء السريع... بواسطة @ Dhruv-1710 في https://github.com/huggingface/peft/pull/3224
+* الإصلاح (xlora): تكرار &quot;for&quot; في رسالة تحذير المحولات بواسطة @vip892766gma في https://github.com/huggingface/peft/pull/3235
+* المستندات: تحسين وثائق MiSS من خلال التوجيه العملي ومثال LLM بواسطة @vedantnavle13 في https://github.com/huggingface/peft/pull/3231
+* CI قم بإزالة محرك المحول من Dockerfile بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3248
+* دمج MonteCLoRA (تم قبول TMLR 2025) في PEFT بواسطة @victor7246 في https://github.com/huggingface/peft/pull/2943
+* ناشرات الصدمات من 0.34.0 إلى 0.38.0 في /examples/hra_dreambooth بواسطة @dependabot[bot] في https://github.com/huggingface/peft/pull/3250
+* العمل الرتيب: إضافة التعليقات التوضيحية المفقودة لنوع الإرجاع في import_utils وغيرها بواسطة @lphuc2250gma في https://github.com/huggingface/peft/pull/3245
+* TST قم بإزالة الاستخدام غير الضروري لـ trust_remote_code بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3242
+* إصلاح نموذج إعداد hotswap المترجم يتطلب التخرج بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3241
+* إصلاح DOC لعمليات الاستيراد غير الصحيحة في أمثلة docstring helpers.py بواسطةblipbyte في https://github.com/huggingface/peft/pull/3249
+* إصلاح تحويل وزن المحولات التراجع عن إعادة تسمية المفتاح غير الصحيحة بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3262
+* [إصلاح الأخطاء] الموالفات/lora/eva: إصلاح حماية قناع الملصق باستخدام &quot;in&quot; بدلاً من hasattr للإملاء بواسطة @Dev-X25874 في https://github.com/huggingface/peft/pull/3247
+* العمل الرتيب: إضافة التعليقات التوضيحية المفقودة لنوع الإرجاع بواسطة @lphuc2250gma في https://github.com/huggingface/peft/pull/3272
+* TST حل مجموعة بيانات GLUE بشكل صحيح بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3263
+* هيئة الأوراق المالية والبورصة تضيف فترة تباطؤ مدتها 7 أيام إلى Dependabot بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3273
+* إصلاح DOC أمثلة docstring المعطلة في ملفات موالف model.py بواسطةblipbyte في https://github.com/huggingface/peft/pull/3254
+* عزز مجموعة إجراءات الطرف الثالث بأربعة تحديثات بواسطة @dependabot[bot] في https://github.com/huggingface/peft/pull/3276
+* الإصلاح (الموالفون/lora/torchao): جعل get_apply_tensor_subclass اختياريًا (#3223) بواسطةAnai-Guo في https://github.com/huggingface/peft/pull/3234
+* إصلاح بادئة نموذج PEFT لتحويل وزن المحولات بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3230
+* إصلاح اسم وسيطة المحولات في rename_source_key بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3284
+* DOC إصلاح مراجع الفئة غير الصحيحة في مستندات تكوين الموالف بواسطةjavierdejesusda في https://github.com/huggingface/peft/pull/3286
+* تجنب عمليات استيراد مساعد TP لأحمال LoRA الموزعة غير TP بواسطة @jiqing-feng في https://github.com/huggingface/peft/pull/3261
+* إضافة نتائج BEFT وHiRA بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3277
+* أضف التجارب المعيارية لاستئصال رتبة PVeRA بواسطة @anrohanro في https://github.com/huggingface/peft/pull/3256
+* مقارنة طريقة التجربة رقم 2310: مطالبة التكيف بواسطة @Adya-Prasad في https://github.com/huggingface/peft/pull/3301
+* إضافة اختبار التحديث بخطوة واحدة لتحلل الوزن المنفصل بواسطة @eSVeeF في https://github.com/huggingface/peft/pull/3296
+* معيار إنشاء الصور بواسطة @BenjaminBossan في https://github.com/huggingface/peft/pull/3082
+* دعم التكميم العام لـ BOFT، MiSS، VeRA بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3117
+* تشغيل وحدة معالجة الرسومات CI: قم بإزالة gptmodel من Dockerfile بسبب pcre بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3253
+* إصلاح DOC اسم الوظيفة الخاطئ في docstring بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3281
+* إصلاح حفظ المحول عندما تتطابق المحولات الأخرى جزئيًا مع الاسم بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3282
+* اختبارات انحدار TST تقوم بتنزيل عناصر الانحدار بتكاسل بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3285
+* CHORE أضف تعليمات لوكلاء الترميز بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3288
+* إصلاح TST فشل اختبارات HiRA وEETQ GPU. بواسطة @ BenjaminBossan في https://github.com/huggingface/peft/pull/3287
+* مساحة مقارنة طريقة منفصلة وقابلة للتضمين بواسطة @ githubnemo في https://github.com/huggingface/peft/pull/3303
+* إصلاح مجموعة البيانات القياسية للصورة بترتيب سريع خاطئ بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3308
+* إصلاح مشكلة CI لنشر التطبيق بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3312
+* مقارنة الأساليب: نتائج إنشاء الصور بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3313
+* مقارنة الأساليب: برنامج نصي للتقييم لمقياس جنرال الصورة بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3314
+* إصلاح مشكلة CI لنشر التطبيق بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3316
+* مقارنة الأساليب: يُظهر مقياس الصور نماذج من الصور بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3309
+* إصلاح مطابقة Layers_to_transform للفهرس الخاطئ في نماذج MoE بواسطةMichalMraz في https://github.com/huggingface/peft/pull/3318
+* إعادة هيكلة التوثيق بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3300
+* المستندات: إصلاح الأخطاء المطبعية في OFTConfig docstring (المعلمات، speficy) بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3326
+* إصلاح إعادة إنتاج حفظ/تحميل AdaMSS عن طريق جعل شريحة_pca SVD حتمية بواسطة @AshNicolus في https://github.com/huggingface/peft/pull/3310
+* المستندات: اجعل مرجع API مصنفًا ومطويًا بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3325
+* إضافة مساحة Gradio لمتجر PEFT بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3317
+* إصلاح خطأ سير عمل نشر متجر PEFT بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3332
+* إصلاح خطأ سير عمل نشر متجر PEFT 2 بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3334
+* إصلاح استخراج وصف تطبيق متجر PEFT بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3335
+* المستندات: قم بمزامنة مستندات تكوين PEFT مع حقولها بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3319
+* MetaMathQA: تكوينات محسنة لـ IA3 بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3337
+* إصلاح الأخطاء المطبعية في المستندات والتعليقات والمستندات بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3328
+* ميزة/إضافة frod بواسطة @ Bane-Elvin في https://github.com/huggingface/peft/pull/3270
+* إعادة البناء: إزالة تعديلات kwarg للتعلم السريع في peft_model بواسطة @eSVeeF في https://github.com/huggingface/peft/pull/3336
+* المستندات: توضيح subtract_mutated_init بواسطة @ githubnemo في https://github.com/huggingface/peft/pull/3343
+* إصلاح DOC لمراجع LoRA غير الصحيحة في مستندات نموذج hira وln_tuning بواسطةjavierdejesusda في https://github.com/huggingface/peft/pull/3291
+* إصلاح الخلل عند استهداف nn.Parameter على الوحدة الجذرية بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3302
+* DOC: إصلاح اسم معلمة اسم المحول في مستندات set_requires_grad بواسطة @kratos0718 في https://github.com/huggingface/peft/pull/3271
+* TST إضافة اختبارات لمعلمات LoRA المستهدفة للتبديل السريع بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3304
+* ميكا بواسطة @sr-networks في https://github.com/huggingface/peft/pull/3260
+* TST قم بتوسيع اختبارات المحولات النشطة المتعددة بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3361
+* الإصلاح: زيادة FRoD init_weights=خطأ قياسي لمنع الاختبار غير المستقر بواسطةpeft-jambot في https://github.com/huggingface/peft/pull/3353
+* اختبارات CI: تمديد المسارات التي تم تجاهلها بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3339
+* CI تخطي اختبار EETQ إذا لم يتم العثور على kernel بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3351
+* أضف تجربة DoRA لمقياس توليد الصور بواسطةspideyashith في https://github.com/huggingface/peft/pull/3341
+* إصلاح محولات Upcast bf16 إلى fp32 على وحدة المعالجة المركزية في MultiheadAttention ووزن دلتا VBLoRA بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3364
+* إصلاح مختلط: تحيز الشرف='&lt;prefix&gt;_only' لجميع الموالفات المتوافقة (وليس فقط lora_only) بواسطة @DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3366
+* مزامنة مستندات وظيفة مع توقيعاتها بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3329
+* TST أضف مجموعة اختبار صحة الرياضيات BD-LoRA المخصصة (متابعة حتى # 2895) بواسطة @eSVeeF في https://github.com/huggingface/peft/pull/3362
+* إصلاح الاتصال بـ super().__post_init__() في CPTConfig وRandLoraConfig بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3365
+* أضف glora بواسطة @not-lain في https://github.com/huggingface/peft/pull/3098
+* أضف موالف UniLora إلى PEFT بواسطة @ KaiyangLi1992 في https://github.com/huggingface/peft/pull/3257
+* إصلاح إزالة إدخال VBLoRAConfig المكرر من peft.__all__ بواسطة @SHAI-Akshay-Tripathi في https://github.com/huggingface/peft/pull/3279
+* عزز مجموعة ci-actions بأربعة تحديثات بواسطة @dependabot[bot] في https://github.com/huggingface/peft/pull/3374
+* DOC Fix القسم الفرعي &quot;نصائح الاستخدام&quot; لـ LoRA-GA بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3331
+* ميزة إضافة DEFT (الضبط الدقيق الفعال للتحلل (NeurIPS'25) بواسطة @MAXNORM8650 في https://github.com/huggingface/peft/pull/3342
+* ENH السماح بمحولات متعددة عند استخدام target_parameters بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3350
+* المستندات: تحسين التفسير المفاهيمي لـ VeRA وقياس المعلمات بواسطةSanjayMuthuswamy في https://github.com/huggingface/peft/pull/3386
+* المستندات: إصلاح استيراد الشعلة المفقود واسم المتغير في أمثلة README بواسطة @lxcxjxhx في https://github.com/huggingface/peft/pull/3392
+* إصدار CI Pin kernels بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3377
+* إصلاح حل regex target_modules في تحويل تكوين MoE بواسطة @1fanwang في https://github.com/huggingface/peft/pull/3232
+* اجعل إنشاء المستندات أسرع بواسطة @mishig25 في https://github.com/huggingface/peft/pull/3393
+* TST تخطي اختبارات الناشرين الفاشلة حتى v0.40.0 بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3394
+* الإصلاح (الأدوات): اتصل بـempty_cache() بعد إرسال fp16 → fp32 في إعداد_نموذج_for_kbit_training بواسطة @umutonuryasar في https://github.com/huggingface/peft/pull/3293
+* إضافة وحدات الهدف الافتراضية لنماذج Mamba-MoE الهجينة nemotron_h بواسطة @A1c0r-Z في https://github.com/huggingface/peft/pull/3289
+* خطأ في إصلاح CI أثناء تحميل Windows لنماذج الانتشار المستقرة بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3399
+* العمل الفذ: الإرسال المستند إلى التسجيل لـ Resolve_lora_variant في الطبقة الخطية بواسطة @isha822 في https://github.com/huggingface/peft/pull/3219
+* الإصلاح: إزالة الكود الميت في LoRA get_delta_weight وإصلاح عدم تناسق دمج dtype غير الآمن بواسطة @lxcxjxhx في https://github.com/huggingface/peft/pull/3396
+* إصلاح الأخطاء المطبعية في الأمثلة والاختبارات والمستندات بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3398
+* توسيع DOC دليل التثبيت المساهم مع خطوات الشوكة والإعداد بواسطة @Strongich في https://github.com/huggingface/peft/pull/3406
+* إصلاح تسجيل الحاويات لكل محول بحيث يقوم حذف_المحول بإزالتها (unilora، fourierft، psoft) بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3376
+* إصلاح الأعطال في تقليل_intruder_dimension على محولات fp16/bf16 باستخدام autocast_adapter_dtype=False بواسطة @DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3410
+* إصلاح GLoRA Safe_merge مع تغيير الطبقة الأساسية قبل التحقق غير المحدود بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3411
+* إصلاح عدم تطابق الجهاز مع استنزاف bnb بواسطةkaixuanliu في https://github.com/huggingface/peft/pull/3418
+* يتضمن التطبيق البسيط تحسينات بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3322
+* تحسين وثائق IA3: إضافة إرشادات الاستخدام ونصائح اختيار الوحدة ومقارنة LoRA بواسطة @DresdenGman في https://github.com/huggingface/peft/pull/3417
+* إصلاح الخلل في نسيان المقياس في MetaMathQA بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3419
+* إنشاء SECURITY.md بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3432
+* تحديث نتائج MetaMAthQA بواسطة @ githubnemo في https://github.com/huggingface/peft/pull/3445
+* الإصلاح: ترقية http:// إلى https:// في README بواسطة @hanu-14 في https://github.com/huggingface/peft/pull/3454
+* CI: قم بنقل مجموعة إجراءات الطرف الثالث عبر دليل واحد مع 7 تحديثات بواسطة @dependabot[bot] في https://github.com/huggingface/peft/pull/3375
+* إرجاع خطأ من is_gptqmodel_available عندما لا يتم تثبيت gptqmodel بواسطة @c-tonneslan في https://github.com/huggingface/peft/pull/3255
+* مقارنة الطرق: إصلاح تجربة التكيف السريعة بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3463
+* الإصلاح: استبدال العارية باستثناء الاستثناء بواسطة @lxcxjxhx في https://github.com/huggingface/peft/pull/3462
+* إصلاح الوضع الافتراضي لـ BdLoraConfig.nblocks كونه صفًا بدلاً من int بواسطة @Osamaali313 في https://github.com/huggingface/peft/pull/3456
+* ENH: تحذير في get_peft_model عندما تكون معلمات النموذج الأساسي موجودة على جهاز التعريف بواسطة @immu4989 في https://github.com/huggingface/peft/pull/3415
+* تتبع الحالة القذرة لـ git في نتائج قياس مقارنة الأسلوب (#3384) بواسطة @eduanmoldeep في https://github.com/huggingface/peft/pull/3464
+* إصلاح تعطل DeLoRA مع UnboundLocalError على الطبقات غير المدعومة بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3434
+* إصلاح طبقات HiRA ConvNd مع المجموعات&gt; تعطل واحد للأمام، وليس فقط الدمج بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3430
+* إصلاح تلف TinyLoRA في الوزن عند إضافة محولات متداخلة بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3422
+* إصلاح عامل الدمج المخزن مؤقتًا لـ DEFT: فقدان الدقة وتعطل الجهاز بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3412
+* إصلاح MiSS مع خطأ الخفافيش مع بعض الواجهات الخلفية للتكميم بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3381
+* أطلق سراح 0.20.0 بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3388
+* تحديث نتائج AdaptionPrompt بواسطة @ githubnemo في https://github.com/huggingface/peft/pull/3466
+* إضافة دعم الكمي لـ SHIRA بواسطة @ githubnemo في https://github.com/huggingface/peft/pull/3321
+* إصلاح التلافيف المجمعة في LoHa وLoKr بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3440
+* الإصلاح: احترام قياس LoRA-FA الخاص بالطبقة في المُحسِّن بواسطة @eSVeeF في https://github.com/huggingface/peft/pull/3315
+* إصلاح حشوة تصنيف Conv2d LoRA المجمعة للتبديل السريع (#3416) بواسطة @eSVeeF في https://github.com/huggingface/peft/pull/3427
+* إصلاح ضبط بادئة Gemma4 باستخدام per_layer_config بواسطة @peft-jambot في https://github.com/huggingface/peft/pull/3471
+* الذكاء الاصطناعي: تحديث دليل المساهمة استنادًا إلى التجربة الأخيرة التي أجراها @BenjaminBossan في https://github.com/huggingface/peft/pull/3459
+* CI قم بتمكين تغطية الاختبار فقط على إحدى عمليات التشغيل بواسطةBenjaminBossan في https://github.com/huggingface/peft/pull/3469
+* التحقق من صحة تكوينات GraLoRA وAdaLoRA وWaveFT وAdaMSS بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3438
+* المراجعة الأمامية والرمز المميز في تحميل AutoPeftModel بواسطة @ DaoyuanLi2816 في https://github.com/huggingface/peft/pull/3442
+* أضف الحصول على إملاء حالة النموذج الأساسي بواسطة @ Isalia20 في https://github.com/huggingface/peft/pull/3000
+* نتائج Imagegen لطرق PEFT الجديدة بواسطة @githubnemo في https://github.com/huggingface/peft/pull/3483
+## المساهمون الجدد
+* @rtrompier قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3162
+* قدمت @Anai-Guo أول مساهمة لها في https://github.com/huggingface/peft/pull/3161
+* @Adya-Prasad قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3171
+* @whubaichuan قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3195
+* قدمت @hqsiswiliam أول مساهمة لها في https://github.com/huggingface/peft/pull/2668
+* قام @oswaldoludwig بأول مساهمة له في https://github.com/huggingface/peft/pull/3106
+* @roymiles قدمت أول مساهمة لها في https://github.com/huggingface/peft/pull/3159
+* @RudrenduPaul قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3144
+* @Dhruv-1710 قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3224
+* @vip892766gma قدمت أول مساهمة لها في https://github.com/huggingface/peft/pull/3235
+* قدم @vedantnavle13 أول مساهمة له في https://github.com/huggingface/peft/pull/3231
+* @victor7246 قدم أول مساهمة له في https://github.com/huggingface/peft/pull/2943
+* @lphuc2250gma قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3245
+* قدمت @blipbyte أول مساهمة لها في https://github.com/huggingface/peft/pull/3249
+* قدم @Dev-X25874 أول مساهمة له في https://github.com/huggingface/peft/pull/3247
+* @javierdejesusda قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3286
+* @anrohanro قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3256
+* قدمت @eSVeeF أول مساهمة لها في https://github.com/huggingface/peft/pull/3296
+* @MichalMraz قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3318
+* @DaoyuanLi2816 قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3326
+* @AshNicolus قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3310
+* قدمت @Bane-Elvin أول مساهمة لها في https://github.com/huggingface/peft/pull/3270
+* @kratos0718 قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3271
+* قدمت @sr-networks أول مساهمة لها في https://github.com/huggingface/peft/pull/3260
+* @peft-jambot قدمت أول مساهمة لها في https://github.com/huggingface/peft/pull/3353
+* @spideyashith قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3341
+* @not-lain قدمت أول مساهمة لها في https://github.com/huggingface/peft/pull/3098
+* @KaiyangLi1992 قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3257
+* @SHAI-Akshay-Tripathi قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3279
+* @MAXNORM8650 قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3342
+* @SanjayMuthuswamy قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3386
+* @lxcxjxhx قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3392
+* قام @1fanwang بأول مساهمة له في https://github.com/huggingface/peft/pull/3232
+* @umutonuryasar قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3293
+* @A1c0r-Z قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3289
+* قدمت @isha822 أول مساهمة لها في https://github.com/huggingface/peft/pull/3219
+* قدمت @Strongich أول مساهمة لها في https://github.com/huggingface/peft/pull/3406
+* @DresdenGman قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3417
+* @hanu-14 قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3454
+* @c-tonneslan قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3255
+* @Osamaali313 قدم أول مساهمة له في https://github.com/huggingface/peft/pull/3456
+* قام @immu4989 بأول مساهمة له في https://github.com/huggingface/peft/pull/3415
+* @eduanmoldeep قدموا أول مساهمة لهم في https://github.com/huggingface/peft/pull/3464
+** Changelog الكامل **: https://github.com/huggingface/peft/compare/v0.19.0...v0.20.0
+---
+&gt; **المصدر** [huggingface/peft](https://github.com/huggingface/peft) · `v0.20.0` · 28/07/2026 · [الإصدار الأولي](https://github.com/huggingface/peft/releases/tag/v0.20.0)
+* معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/peft/0.21.0"> <span class="k">← التالي</span> <span class="t">v0.21.0</span> </a> <a href="/releases/peft/0.19.1"> <span class="k">سابق →</span> <span class="t">v0.19.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/peft/releases/tag/v0.20.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener"> <span>huggingface/peft</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>طرق جديدة</a><a href="#" class="lv3">هيرا</a><a href="#" class="lv3">جلورا</a><a href="#" class="lv3">بيفت</a><a href="#" class="lv3">مونتيكلورا</a><a href="#" class="lv3">فيلورا</a><a href="#" class="lv3">يوني-لورا</a><a href="#" class="lv3">فرود</a><a href="#" class="lv3">ميكا</a><a href="#" class="lv3">ديفت</a><a href="#" class>التحسينات</a><a href="#" class="lv3">التحديد التلقائي لهدف LoRA</a><a href="#" class="lv3">دعم أوسع للتكميم</a><a href="#" class="lv3">محولات متعددة مع targetparameters</a><a href="#" class="lv3">AdaLoRA لـ Conv2d</a><a href="#" class="lv3">إعادة هيكلة التوثيق</a><a href="#" class>التغييرات</a><a href="#" class="lv3">إهمال AutoGPTQ</a><a href="#" class>المعايير</a><a href="#" class="lv3">معيار توليد الصور</a><a href="#" class="lv3">ميتا ماث كيو ايه</a><a href="#" class="lv3">متجر بيفت</a><a href="#" class>جميع التغييرات</a><a href="#" class>المساهمون الجدد</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/peft/0.21.3"> <span class="v">v0.21.3</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/peft/0.21.2"> <span class="v">v0.21.2</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/peft/0.21.1"> <span class="v">v0.21.1</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/peft/0.21.0"> <span class="v">v0.21.0</span> <span class="d">26-09-15</span> </a> </li><li> <a href="/releases/peft/0.20.0" aria-current="true"> <span class="v">v0.20.0</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/peft/0.19.1"> <span class="v">v0.19.1</span> <span class="d">26-04-16</span> </a> </li><li> <a href="/releases/peft/0.19.0"> <span class="v">v0.19.0</span> <span class="d">26-04-14</span> </a> </li><li> <a href="/releases/peft/0.18.1"> <span class="v">v0.18.1</span> <span class="d">26-01-09</span> </a> </li> </ul> <a href="/ar/releases/peft" class="mono rail-all"> عرض الكل 11 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

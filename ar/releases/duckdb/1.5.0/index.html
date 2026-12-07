@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v1.5.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Variegata' after the paradise shelduck Tadorna Variegata, also known as the paradise duck, a species of Shelduck (a group of goose-like ducks), endemic to New Zealand."><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/duckdb/1.5.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v1.5.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Variegata' after the paradise shelduck Tadorna Variegata, also known as the paradise duck, a species of Shelduck (a group of goose-like ducks), endemic to New Zealand."><meta property="og:url" content="https://www.stags.cn/ar/releases/duckdb/1.5.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/duckdb/1.5.0/#article","headline":"duckdb v1.5.0 release notes","datePublished":"2026-03-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/duckdb/1.5.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v1.5.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/1.5.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/1.5.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/1.5.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/1.5.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/1.5.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/1.5.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/1.5.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/1.5.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/1.5.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/1.5.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/1.5.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/1.5.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/1.5.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/1.5.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/1.5.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/1.5.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/1.5.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/1.5.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/1.5.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/1.5.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/1.5.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/1.5.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/1.5.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/1.5.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/1.5.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/1.5.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/1.5.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/1.5.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/1.5.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/1.5.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/1.5.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/1.5.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/1.5.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/duckdb">duckdb</a> </nav> <h1 class="detail-title"> <span class="p">duckdb</span> v1.5.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>5677 كلمات · 26 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٩ مارس ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span class="k">مصدر</span>duckdb/duckdb </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/duckdb/1.5.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/duckdb/1.5.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>داكدب v1.5.0</h1>
+<p>تم تسمية هذا الإصدار من DuckDB باسم &quot;Variegata&quot; على اسم بطة الجنة Tadorna Variegata، المعروفة أيضًا باسم بطة الجنة، وهي نوع من Shelduck (مجموعة من البط الشبيه بالأوز)، مستوطنة في نيوزيلندا.
+يرجى أيضًا الرجوع إلى منشور مدونة الإعلان: https://duckdb.org/2026/03/09/announcing-duckdb-150.html</p>
+<h2>ما الذي تغير</h2>
+<ul>
+<li>قم بتحسين التجميع الأخير للتكرار للخلف ضمن الدفعات بواسطة @xe-nvdk</li>
+<li>السماح بنوع المستخدم مع المخطط المحدد ليكون له حدود صفيف بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/18342</li>
+<li>إزالة الأحرف غير الحساسة لحالة الأحرف من الملفات النحوية بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/18948</li>
+<li>إصلاح رسالة الخطأ الخاصة بوظيفة query() لعبارات PIVOT بدون عبارات IN صريحة بواسطة @shivampr في https://github.com/duckdb/duckdb/pull/18900</li>
+<li>دمج v1.4-andium في الملف الرئيسي بواسطة @c-herrewijn في https://github.com/duckdb/duckdb/pull/18952</li>
+<li>[Dev] بعض عمليات تنظيف التعليمات البرمجية الخفيفة في <code>RemoveUnusedColumns::VisitOperator</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/18964</li>
+<li>دعم إعادة تسمية قاعدة البيانات - تغيير قاعدة البيانات &lt;&gt; إعادة التسمية إلى &lt;&gt; بواسطةabramk في https://github.com/duckdb/duckdb/pull/18970</li>
+<li>V1.4 أنديوم بواسطةMytherin في https://github.com/duckdb/duckdb/pull/18982</li>
+<li>إصلاح تفرد معرف الحقل لتغيير قاعدة البيانات بواسطةabramk في https://github.com/duckdb/duckdb/pull/18988</li>
+<li>إصلاح التحذيرات المتغيرة غير المستخدمة بواسطةmlafeldt في https://github.com/duckdb/duckdb/pull/18913</li>
+<li>تجنب إضافة TupleDataChunkPart بصف واحد فقط. بواسطة @ lance5401 في https://github.com/duckdb/duckdb/pull/18904</li>
+<li>إصلاح صغير لـ ColumnDataAllocator::ColumnDataAllocator بواسطةbaolinhuang في https://github.com/duckdb/duckdb/pull/18990</li>
+<li>إصلاحات لـ ALTER DATABASE - استخدم إطار عمل التسلسل، وأصلح تسلسل المعرفات بواسطةMytherin في https://github.com/duckdb/duckdb/pull/18994</li>
+<li>الأخطاء المتوقعة 2053 بواسطة @hmeriann في https://github.com/duckdb/duckdb/pull/18960</li>
+<li>إصلاح دلالات الاتحاد في CTEs العودية بواسطةcryoEncryp في https://github.com/duckdb/duckdb/pull/19017</li>
+<li>توازي ملفات <code>parquet_metadata</code> المتعددة والأصدقاء بواسطة @ J-Meyers في https://github.com/duckdb/duckdb/pull/18854</li>
+<li>[تحسين] استخدم StorageLock لوظيفة الضغط بواسطةbaolinhuang في https://github.com/duckdb/duckdb/pull/19028</li>
+<li>تحديثات قواعد PEG بواسطة @Dtenwolde في https://github.com/duckdb/duckdb/pull/19031</li>
+<li>إعادة صياغة تسجيل وظيفة الضغط لتجنب الاستيلاء على الأقفال بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19045</li>
+<li>دمج v1.4 في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19048</li>
+<li>[C-API] الافتراضي لإضافة التحميل الزائد عند التعارض عند تسجيل الوظائف بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19036</li>
+<li>تدمير مجموعات الصفوف بالتوازي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19053</li>
+<li>تحويل تحميل الامتداد الأساسي إلى بيانات الاعتماد المخصصة بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19060</li>
+<li>CI: زيادة مهلة الروبوت القديم إلى عام واحد بواسطة @szarnyasg في https://github.com/duckdb/duckdb/pull/19000</li>
+<li>إرجاع &quot;تعيين القيمة الافتراضية لـ MAIN_BRANCH_VERSIONING إلى false&quot; بواسطة @c-herrewijn في https://github.com/duckdb/duckdb/pull/19057</li>
+<li>إصلاح تحميل التمديد بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19079</li>
+<li>قم بتغيير اسم مجموعة الإضافات الأساسية بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19082</li>
+<li>دمج v1.4 في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19098</li>
+<li>السماح بتجاوز الدليل لبناء الامتداد بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19110</li>
+<li>تخطي تسلسل Row_start في DataPointer عند استهداف أحدث وحدة تخزين بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19111</li>
+<li>[C-API] الدعم الأولي للوصول إلى نظام الملفات بواسطة @Maxxen في https://github.com/duckdb/duckdb/pull/19086</li>
+<li>إعادة صياغة مشغلي <code>UNION (ALL)</code> (<code>SetOperationNode</code>/<code>LogicalSetOperation</code>/<code>PhysicalUnion</code>) ليكون لديهم عدة أطفال بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19109</li>
+<li>مرشح الضغط لأسفل عند القيام بالانضمام المتقاطع أو الجانبي مع unnest بواسطةDinosL في https://github.com/duckdb/duckdb/pull/19085</li>
+<li>إصلاح التفاعل غير المقدس بين تعريفات <code>CREATE VIEW</code> و<code>CTE</code> بواسطةkryonix في https://github.com/duckdb/duckdb/pull/19116</li>
+<li>إضافة دعم لـ <code>read_duckdb</code> - وظيفة تسمح بقراءة / التقاط ملفات قاعدة بيانات DuckDB بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19108</li>
+<li>إصلاح الخطأ المطبعي بواسطة @szarnyasg في https://github.com/duckdb/duckdb/pull/19130</li>
+<li>الإصلاح: التحقق من عمق الشجرة وتسوية الانضمام إلى ملحق المشغل المخصص بواسطة @Wal8800 في https://github.com/duckdb/duckdb/pull/19094</li>
+<li>أثناء الكتابة المتفائلة، اجمع مجموعات الصفوف N واكتبها في نفس الوقت عمودًا في كل مرة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19118</li>
+<li>قم بإزالة الكود غير المستخدم بواسطةszarnyasg في https://github.com/duckdb/duckdb/pull/19134</li>
+<li>إضافة دعم للتجسيد المتأخر وتصفية الضغط لأسفل إلى read_duckdb بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19145</li>
+<li>انقل الجلب المسبق لكتلة التخزين إلى خيار بدلاً من الخبز في الاختبار أثناء ALTERNATIVE_VERIFY + أضف تكوين اختبار لهذا الخيار بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19146</li>
+<li>قم بتقديم <code>parser_override_function_t</code> بواسطة @Dtenwolde في https://github.com/duckdb/duckdb/pull/19126</li>
+<li>إجراء إلغاء البيانات المكررة استنادًا إلى join_keys عند إنشاء ht بواسطة @tianjq16 في https://github.com/duckdb/duckdb/pull/19097</li>
+<li>طباعة تعليمات stdout بواسطة @staticlibs في https://github.com/duckdb/duckdb/pull/19170</li>
+<li>التحقق من صحة تسجيل نظام الملفات بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19168</li>
+<li>إصلاح رمز المسح البديل المفقود لـ CTEs بواسطة @kryonix في https://github.com/duckdb/duckdb/pull/19159</li>
+<li>قم بتعيين بداية الصف بشكل صحيح في إعادة تشغيل WAL بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19192</li>
+<li>استخدم <code>PartialBlockManager</code> لكل عمود، بدلاً من مشاركة واحد عبر مجموعة الصفوف بأكملها بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19194</li>
+<li>داخلي #5380: اعتبارًا من الانضمام إلى خط الأنابيب بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19169</li>
+<li>الضغط المتقاطع والجانبي للانضمام إلى الأسفل باستخدام unnest أو json - التحديث بواسطةDinosL في https://github.com/duckdb/duckdb/pull/19152</li>
+<li>رسائل خطأ مفقودة لحالات الاختبار بواسطةhmeriann في https://github.com/duckdb/duckdb/pull/19129</li>
+<li>[التوصيف] انقل <code>EXTRA_INFO</code> إلى خريطة المقاييس بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19124</li>
+<li>إزالة المخطط الفرعي المشترك بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19080</li>
+<li>إعادة صياغة <code>GEOMETRY</code>: الجزء الأول - النوع المنطقي بواسطة @Maxxen في https://github.com/duckdb/duckdb/pull/19136</li>
+<li>[الباركيه] تنفيذ (غير ممزق) دعم <code>VARIANT</code> للباركيه <code>COPY TO</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19125</li>
+<li>أضف المزيد من رسائل الخطأ المفقودة إلى حالات الاختبار بواسطة @hmeriann في https://github.com/duckdb/duckdb/pull/19210</li>
+<li>[CI] - إصلاح مهمة <code>Extension updating test</code> NightlyTests الفاشلة عن طريق تنظيف بعض المساحة على العداء بواسطةhmeriann في https://github.com/duckdb/duckdb/pull/19214</li>
+<li>التعامل مع الفاصلة المنقوطة غير متناسقة بواسطة @Dtenwolde في https://github.com/duckdb/duckdb/pull/19199</li>
+<li>داخلي #5383: تصنيف نطاق الانضمام بواسطةhawkfish في https://github.com/duckdb/duckdb/pull/19174</li>
+<li>[التنميط] أضف QueryContext إلى المزيد من الوظائف، للقراءات بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/18726</li>
+<li>دمج v1.4-andium في الملف الرئيسي بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19225</li>
+<li>[Shell] إصلاح تحليل التلدة لبيان .once بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19254</li>
+<li>قم بإزالة BoundQueryNode جزئيًا - اطلب من Bind إصدار BoundStatement مباشرة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19289</li>
+<li>تنظيف المجلد بواسطة @Mytherin في https://github.com/duckdb/duckdb/pull/19293</li>
+<li>الاختبار: إضافة اختبار لإنشاء جدول باستخدام <code>my_schema.my_enum[]</code> بواسطةNickCrews في https://github.com/duckdb/duckdb/pull/19296</li>
+<li>إصلاح الاستثناء الذي لم يتم اكتشافه في test_empty_profiling_settings.test بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19286</li>
+<li>إعادة صياغة <code>GEOMETRY</code>: الجزء 2 - إحصائيات @Maxxen في https://github.com/duckdb/duckdb/pull/19203</li>
+<li>داخلي #5380: تحويل الفرز بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19278</li>
+<li>إضافة خيار للاشتراك في تجاوز المحلل اللغوي بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19181</li>
+<li>قم بإزالة BoundTableRef وقم بربط TableRef مباشرةً بإرجاع BoundStatement بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19294</li>
+<li>إعادة كتابة وظائف نافذة Top-N المجمعة إلى التجميعات بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19280</li>
+<li>إجراء قراءات متفائلة أثناء سد الفجوات في CachingFileSystem بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/19122</li>
+<li>المشكلة رقم 19027: اعتبارًا من الانضمام إلى المسندات بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19316</li>
+<li>تمكين إعادة استخدام البيانات الوصفية التجريبية افتراضيًا بواسطة @Mytherin في https://github.com/duckdb/duckdb/pull/19317</li>
+<li>Binder: تنظيف BoundQueryNode بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19322</li>
+<li>قم بإزالة رمز الفرز القديم بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19321</li>
+<li>[الباركيه] تنفيذ دعم <code>VARIANT</code> الممزق للنسخ إلى الباركيه بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19219</li>
+<li>دمج andium في main بواسطةTishj في https://github.com/duckdb/duckdb/pull/19325</li>
+<li>[C API] كشف عدد الأعمدة ونوعها لوصف الجدول بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19334</li>
+<li>انقل كود python sqllogic إلى المستودع المخصص بواسطةTishj في https://github.com/duckdb/duckdb/pull/19340</li>
+<li>Binder: إعادة صياغة طريقة عمل العمليات المحددة حتى نتمكن من استخدام تدفق الربط القياسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19342</li>
+<li>إعادة صياغة ربط CTE: قم بإزالة CTENode، وربط CommonTableExpressionMap مباشرة بدلاً من ذلك بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19351</li>
+<li>تجنب الاحتفاظ بـ ptr المشترك في ClientContext في QueryContext بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19353</li>
+<li>داخلي #6190: اعتبارًا من الترابط بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19328</li>
+<li>[الفهارس] الفهارس المُدارة للمخزن المؤقت الجزء 4: مقابض المقاطع للورقة الأساسية بواسطة @artjomPlaunov في https://github.com/duckdb/duckdb/pull/19303</li>
+<li>توفير وحدات ماكرو لتأكيد القوة بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19212</li>
+<li>نتيجة التحليل لمحول PEG بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19229</li>
+<li>السماح * ليس مشابهًا لـ &quot;النمط&quot; بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19232</li>
+<li>[C API] تحسين التوثيق في متجهات القائمة بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19349</li>
+<li>اجعل Binding CTEs كسولة، وغيرها من عوامل إعادة ربط CTE بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19372</li>
+<li>داخلي #6210: IEJoin Threading بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19361</li>
+<li>[CI] انقل حالتي اختبار من duckdb-httpfs repo بواسطةhmeriann في https://github.com/duckdb/duckdb/pull/19368</li>
+<li>[C API] قم بتحديث &quot;الاستخدام بدلاً من ذلك&quot; المضلل بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19371</li>
+<li>تمكين -Wtype-limits تحذير وإصلاح التحذيرات بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19382</li>
+<li>[التوصيف] أضف مقاييس لإعادة تشغيل ATTACH / CHECKPOINT / WAL بواسطةtaniabogatsch في https://github.com/duckdb/duckdb/pull/19367</li>
+<li>تحديث قالب المشكلة بواسطة @szarnyasg في https://github.com/duckdb/duckdb/pull/19384</li>
+<li>عدم إنشاء imdb طوال الوقت بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19388</li>
+<li>قارئ CSV: قم بإجراء صفقة إعادة بناء الخط مع buffer_pos == buffer_size بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19390</li>
+<li>[Dev] إصلاح نسخة <code>variant_extract</code> BindData بواسطةTishj في https://github.com/duckdb/duckdb/pull/19394</li>
+<li>[Dev] أضف فئة زائر <code>VARIANT</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19387</li>
+<li>قم بتبديل RowVersionManager لاستخدام FixedSizeAllocator بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19392</li>
+<li>[التوصيف] [CAPI] أضف اختبار ملفات تعريف المُلحق بواسطة @maiadegraaf في https://github.com/duckdb/duckdb/pull/19383</li>
+<li>بيان الاستخدام لمحول PEG Parser بواسطة @Dtenwolde في https://github.com/duckdb/duckdb/pull/19302</li>
+<li>لم يعد <code>old_transactions</code> ضروريًا بواسطة @ Captain32 في https://github.com/duckdb/duckdb/pull/19381</li>
+<li>إضافة دعم Null لقاعدة TopNWindowElivation بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19370</li>
+<li>استخدم مراجع ثابتة في الاستثناءات varargs بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/18723</li>
+<li>دمج v1.4-andium في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19402</li>
+<li>[المتغير] تنفيذ منطق عملية المقارنة للأعمدة المتغيرة بواسطةTishj في https://github.com/duckdb/duckdb/pull/19337</li>
+<li>تنفيذ <code>std::allocator</code> الذي يستخدم <code>ArenaAllocator</code> بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/19412</li>
+<li>[CI] تصحيح مسار الملف في حالة الاختبار بواسطة @hmeriann في https://github.com/duckdb/duckdb/pull/19429</li>
+<li>[C API] وثائق تقدم الاستعلام عن تصحيح C API بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19430</li>
+<li>يعمل على إصلاح فشل أمر <code>.dump</code> مع <code>ROLLBACK</code> عند تفريغ الجداول في المخططات غير الافتراضية. بواسطة @shivampr في https://github.com/duckdb/duckdb/pull/19363</li>
+<li>[C API] قم بتوسيع التوثيق حول إنشاء الرأس بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19433</li>
+<li>داخلي #6270: إصلاح القيم الاحتياطية الثنائية الصغيرة لـ arg_min/max_nulls_last بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19434</li>
+<li>دمج v1.4 في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19438</li>
+<li>بيان SET لمحول PEG بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19320</li>
+<li>أضف DuckDB::String إلى المشغلين بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19423</li>
+<li>جعل التجزئات المخزنة مؤقتًا آمنة وإصدار متجهات القاموس من Perfect Hash Join بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19332</li>
+<li>الإصلاح: جعل مؤشر ترابط <code>GetCachedHashes</code> آمنًا بواسطة @0ax1 في https://github.com/duckdb/duckdb/pull/19274</li>
+<li>[التوصيف] تمكين مقاييس إعادة التشغيل ATTACH / CHECKPOINT / WAL افتراضيًا بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19436</li>
+<li>تحديث / تبسيط قالب المشكلة بواسطة @szarnyasg في https://github.com/duckdb/duckdb/pull/19442</li>
+<li>انقل FORCE_ASYNC_SINK_SOURCE من Nightly إلى Main بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19452</li>
+<li>إصلاح مع الأعمدة الافتراضية ORDINALITY بواسطة @niykko في https://github.com/duckdb/duckdb/pull/19315</li>
+<li>داخلي رقم 6196: مقارنات البادئات بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19456</li>
+<li>أضف قائمة انتظار آمنة و deque بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19273</li>
+<li>:gift_heart: <code>duckdb</code> لديها الآن صفحة <code>endoflife.date</code> الخاصة بها :hourglass_flowing_sand: بواسطة @adriens في https://github.com/duckdb/duckdb/pull/19450</li>
+<li>إصلاح الصياغة في README بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19462</li>
+<li>[C-API] إضافة دعم لتحديد خيارات التكوين (الإعدادات) بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19473</li>
+<li>داخلي #6196: مقارنات البادئات بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19466</li>
+<li>داخلي #6196: مقارنات البادئات بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19484</li>
+<li>[TPCH] أصلح <code>load.sql</code> لإنتاج بيانات اختبار صالحة بواسطةhmeriann في https://github.com/duckdb/duckdb/pull/19441</li>
+<li>[ثانوي] أضف نوع الكتالوج إلى الاستثناء بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19488</li>
+<li>إعادة صياغة <code>GEOMETRY</code>: الجزء 3 - الضغط لأسفل للمرشح بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19439</li>
+<li>[ثانوي] تحذيرات تجميع اختبار العناوين بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19492</li>
+<li>إصلاح المشكلة رقم 17941: ظهور رسالة خطأ غامضة عند إسقاط جزء عمود من قيد فريد.  بواسطة @arjanssuri في https://github.com/duckdb/duckdb/pull/19465</li>
+<li>[المُحسِّن] دعم تسوية الطلب المستمر بواسطة @doublefish5106 في https://github.com/duckdb/duckdb/pull/19494</li>
+<li>استخدم التجسيد المتأخر في TopNWindowElivation Optimizer بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19463</li>
+<li>داخلي #6326: اعتبارًا من نسخ الانضمام بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19505</li>
+<li>[سريع] إصلاح تحويل الميكروثانية إلى ثواني بواسطةkokluch في https://github.com/duckdb/duckdb/pull/19486</li>
+<li>إصلاح الخلل في تهيئة std::vector لأسماء الأعمدة في ADBC API بواسطة @CurtHagenlocher في https://github.com/duckdb/duckdb/pull/19444</li>
+<li>قم بإزالة الأسطر الفارغة في بداية كتل التعليمات البرمجية بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19519</li>
+<li>دمج v1.4 في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19528</li>
+<li>إصلاح فشل فحص استبدال python بواسطةevertlammerts في https://github.com/duckdb/duckdb/pull/19509</li>
+<li>يضيف وظيفة <code>parquet_full_metadata</code> بواسطةJ-Meyers في https://github.com/duckdb/duckdb/pull/19148</li>
+<li>[التوصيف] أضف مقاييس WAL_REPLAY_ENTRY_COUNT وCOMMIT_WRITE_WAL_LATENCY بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19524</li>
+<li>تحويل CLI لاستخدام C++ API، وإزالة أغلفة sqlite API بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19536</li>
+<li>إضافة اسم الإصدار لـ 1.5 بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19540</li>
+<li>CLI: إنشاء قائمة &quot;.help&quot; من قائمة الأوامر، وإضافة تمييز بناء الجملة إلى .help بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19542</li>
+<li>CLI: إعادة معالجة معلمات سطر الأوامر في بنية مشابهة لـ MetadataCommands، وإضافة أخطاء أفضل + تمييز بناء الجملة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19544</li>
+<li>حذف ترابط البيان والتعبير لـ PEG Transformer بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19507</li>
+<li>قم بإرفاق بيان لمحول PEG بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19460</li>
+<li>زيادة الجدول API <code>function</code> عبر السياق المخزن في كائن <code>AsyncResult</code> بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/19422</li>
+<li>إضافة دعم توسيع COLUMNS() إلى DISTINCT ON بواسطة @shivampr في https://github.com/duckdb/duckdb/pull/19550</li>
+<li>احتفظ بأسماء الأعمدة غير المتداخلة المتكررة بواسطةDinosL في https://github.com/duckdb/duckdb/pull/19310</li>
+<li>يضيف متغير البنية إلى <code>regexp_extract_all</code> بواسطة @J-Meyers في https://github.com/duckdb/duckdb/pull/19078</li>
+<li>CLI: اجعل نتيجة الاستعلام الأخيرة قابلة للاستعلام من خلال الرمز المميز <code>_</code> بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19553</li>
+<li>CLI: إعادة العمل. الاستيراد لاستخدام أجهزة القراءة المضمنة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19563</li>
+<li>حساب الوقت المحظور أيضًا في انتظار القفل في BLOCKED_THREADS_TIME بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/19547</li>
+<li>قم بتغيير <code>format_version</code> إلى <code>2</code> عند تحديد <code>V2</code> لـ <code>PARQUET_VERSION</code> بواسطة @koron في https://github.com/duckdb/duckdb/pull/18855</li>
+<li>إصلاح: list_concat(NULL) يُرجع NULL بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19565</li>
+<li>CLI: المزيد من إعادة بناء كود shell وإزالة المتغيرات العامة وتقسيم الأوامر إلى ملفات منفصلة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19568</li>
+<li>إزاحة Consdier في مُحسِّن topn بواسطةZENOTME في https://github.com/duckdb/duckdb/pull/19561</li>
+<li>إصلاح المشكلة رقم 19487: array_to_string في القائمة الفارغة تُرجع NULL بدلاً من السلسلة الفارغة بواسطة @arjanssuri في https://github.com/duckdb/duckdb/pull/19548</li>
+<li>CLI: إضافة دعم للمطالبات الديناميكية بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19579</li>
+<li>عمليات فحص مجموعة صفوف الطلب المخصصة بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19537</li>
+<li>تمت إضافة عمليات فحص رمز الإرجاع المفقودة لحالات اختبار ADBC بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19576</li>
+<li>CLI: جعل عرض نص بدء التشغيل قابلاً للتكوين باستخدام .startup_text بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19584</li>
+<li>CLI: توحيد كافة رموز الألوان المميزة، وإضافة دعم للألوان الممتدة (8 بت) وإضافة أمر <code>.display_colors</code> بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19587</li>
+<li>استبدل رأس &lt;ctgmath&gt; المهمل بـ @krlmlr في https://github.com/duckdb/duckdb/pull/19602</li>
+<li>const-safe: أضف معالجة const لـ list_entry_t بواسطةkrlmlr في https://github.com/duckdb/duckdb/pull/19603</li>
+<li>إصلاح النوع المادي غير المهيأ في مُنشئ الحركة بواسطة @krlmlr في https://github.com/duckdb/duckdb/pull/19604</li>
+<li>إصلاح المتغير غير المهيأ في تتبع تقدم الملفات المتعددة بواسطة @krlmlr في https://github.com/duckdb/duckdb/pull/19597</li>
+<li>إصلاح الأعضاء غير المهيأين في مُنشئ CachedFile بواسطةkrlmlr في https://github.com/duckdb/duckdb/pull/19598</li>
+<li>إصلاح الأعضاء غير المؤهلين في HashJoinGlobalSourceState بواسطةkrlmlr في https://github.com/duckdb/duckdb/pull/19599</li>
+<li>[C API] قم بإنشاء وصف وإهمال واستخدام بدلاً من ذلك لمجموعات الوظائف بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19586</li>
+<li>دمج <code>v1.4-andium</code> في الملف الرئيسي بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19589</li>
+<li>CLI: فرز <code>.display_colors</code> حسب المجموعة / اللون / اللمعان بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19610</li>
+<li>استخدم std::remove_cv لجلب معرف النوع الفعلي بواسطةdentiny في https://github.com/duckdb/duckdb/pull/19614</li>
+<li>[C-API] الدعم الأولي لتعريف وظائف <code>COPY</code> بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19186</li>
+<li>قم بتطبيق <code>RemoveUnusedColumns</code> الجدول أدناه في الوظائف الخارجية بواسطة @geoffxy في https://github.com/duckdb/duckdb/pull/19474</li>
+<li>إصلاح العضو الذي تم فرزه بواسطةkrlmlr في https://github.com/duckdb/duckdb/pull/19593</li>
+<li>تحسين مقارنة المصفوفات بواسطة @EslamAHmed171 في https://github.com/duckdb/duckdb/pull/19591</li>
+<li>Python SQLLogicTest - عرض النتائج بترتيب ثابت بواسطةDinosL في https://github.com/duckdb/duckdb/pull/19562</li>
+<li>أضف الوصف المفقود لنسخ CAPI بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/19617</li>
+<li>تسريع ضغط القاموس وDICT_FSST عن طريق استبدال std::unordered_map بـ PrimitiveDictionary بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/19577</li>
+<li>CLI: عرض اقتراحات الإكمال التلقائي عند التنقل بينها بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19626</li>
+<li>السماح للجدول <code>function</code> بالاشتراك في إرجاع مجموعات عشوائية من [0،output.size()] x [HAVE_MORE_OUTPUT, FINISHED] بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19566</li>
+<li>أضف محول مخطط حورية البحر لشرح الإخراج بواسطةtobilg في https://github.com/duckdb/duckdb/pull/19581</li>
+<li>إضافة وضع الاسترداد إلى خيارات <code>ATTACH</code> وتمكين وضع <code>NO_WAL</code> بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19612</li>
+<li>العمل الفذ: إضافة خيار --sql إلى <code>.open</code> في cli client بواسطة @hello-world-bfree في https://github.com/duckdb/duckdb/pull/19445</li>
+<li>[ART] طابعة جميلة + التحقق بواسطةartjomPlaunov في https://github.com/duckdb/duckdb/pull/19558</li>
+<li>داخلي رقم 6341: التوازي بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19605</li>
+<li>إضافة وظائف النافذة إلى <code>duckdb_functions</code> بواسطةTishj في https://github.com/duckdb/duckdb/pull/19532</li>
+<li>CLI: إصلاح عرض المؤشر في وضع التحرير متعدد الأسطر بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19649</li>
+<li>CLI: افتح قاعدة البيانات بفارغ الصبر أيضًا إذا لم تكن موجودة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19627</li>
+<li>CLI: اجعل شريط التقدم قابلاً للتكوين بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19650</li>
+<li>تغليف خصائص <code>BaseScalarFunction</code> بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19632</li>
+<li>نتائج الاستعلام المُدارة بواسطة المخزن المؤقت بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19437</li>
+<li>[ART] التكرار التكراري بواسطةartjomPlaunov في https://github.com/duckdb/duckdb/pull/19521</li>
+<li>خطأ في وقت تشغيل CI Fuzzer بواسطةDinosL في https://github.com/duckdb/duckdb/pull/19630</li>
+<li>طباعة حماية للبيجنوم بواسطة @krlmlr في https://github.com/duckdb/duckdb/pull/19600</li>
+<li>لا تقم باقتطاع أسماء الاختبار إلى 80 حرفًا بواسطةJelteF في https://github.com/duckdb/duckdb/pull/19642</li>
+<li>[الباركيه] ينبعث <code>VARIANT</code> من أعمدة الباركيه VARIANT، بدلاً من JSON بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/18996</li>
+<li>CLI: جعل Linenoise يعمل على Windows بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19659</li>
+<li>المشكلة رقم 19499: فرز ذاكرة HashedSort بواسطةhawkfish في https://github.com/duckdb/duckdb/pull/19664</li>
+<li>إصلاح حساب القسم غير الصحيح بسبب فقدان Vector_type بواسطة @tianjq16 في https://github.com/duckdb/duckdb/pull/19638</li>
+<li>CLI - إجراء المتجر مجرد حرف لتجنب شكاوى المطهر بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19679</li>
+<li>دمج v1.4 في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19670</li>
+<li>المزيد من التكامل مع <code>arena_stl_allocator</code> بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19677</li>
+<li>إصلاح المشكلات الخاصة بـ z/OS بواسطة @DNikolaevAtRocket في https://github.com/duckdb/duckdb/pull/19641</li>
+<li>CLI - إضافة دعم الترحيل للإخراج بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19676</li>
+<li>إعادة صياغة <code>GEOMETRY</code>: الجزء 4 - إصلاح ملحق الباركيه + إضافة دعم السهم بواسطة @Maxxen في https://github.com/duckdb/duckdb/pull/19476</li>
+<li>SegmentTree: انقل <code>next</code> و<code>index</code> من SegmentBase إلى SegmentNode بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19686</li>
+<li>إضافة طريقة <code>Clear</code> إلى <code>BaseAppender</code> بواسطةEtgarDev في https://github.com/duckdb/duckdb/pull/19623</li>
+<li>التعامل مع حالة الحافة لتحسين date_trunc بواسطة @rcurtin في https://github.com/duckdb/duckdb/pull/19628</li>
+<li>إصلاح عملية التحقق من الملفات غير الموجودة بواسطة @dioptre في https://github.com/duckdb/duckdb/pull/19344</li>
+<li>الإصلاح: تصحيح الأخطاء المطبعية في التعليقات ورسائل الخطأ بواسطة @feichai0017 في https://github.com/duckdb/duckdb/pull/19257</li>
+<li>إصلاح تحذيرات المترجم على <code>main</code> بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/19690</li>
+<li>المشكلة رقم 19499: فرز الذاكرة بواسطة HashedSort @hawkfish في https://github.com/duckdb/duckdb/pull/19687</li>
+<li>داخلي #6519: بصمة ذاكرة HashedSort بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19702</li>
+<li>إصلاح LENGTH (NULL) مع مشكلة الربط GROUP BY NULL بواسطةshivampr في https://github.com/duckdb/duckdb/pull/19269</li>
+<li>نوع EXTENSION_RELATION جديد بواسطةkrlmlr في https://github.com/duckdb/duckdb/pull/19596</li>
+<li>تتقاطع المصفوفة بواسطةkrleonid في https://github.com/duckdb/duckdb/pull/19667</li>
+<li>داخلي #6341: حالة من الجمود بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19705</li>
+<li>إضافة خيارات لكيفية التعامل مع utf-8 غير الصالح في <code>decode()</code> بواسطةcasperhart في https://github.com/duckdb/duckdb/pull/18168</li>
+<li>تحسينات <code>CommonSubplan</code> بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/19710</li>
+<li>إصلاح رقم 18653: إزالة delim_join غير الضرورية بواسطة @flashmouse في https://github.com/duckdb/duckdb/pull/19235</li>
+<li>داخلي رقم 6523: التعامل مع الاستثناءات بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19703</li>
+<li>CLI: Refactor BoxRenderer، إضافة دعم التفاف للقيم الكبيرة، وإضافة طباعة/تمييز جميل للأنواع المتداخلة، JSON ومتغير بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19721</li>
+<li>إصلاح سحب النتائج الفارغة لانضمامات ANTI بواسطة @ feichai0017 في https://github.com/duckdb/duckdb/pull/19701</li>
+<li>ابحث عن مجلدات النشاط في رابط وظيفة الجدول أثناء عمود الربط ... بواسطة @ Damon07 في https://github.com/duckdb/duckdb/pull/14486</li>
+<li>نقل منطق التنسيق للاختبارات والمعايير إلى برنامج نصي مستقل بواسطة @adsharma في https://github.com/duckdb/duckdb/pull/17350</li>
+<li>استبعاد مجموعات الصفوف في استعلامات Top-N بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19655</li>
+<li>إصلاح الخلل في البرنامج النصي generator_grammar بواسطةOrangieLou في https://github.com/duckdb/duckdb/pull/19751</li>
+<li>داخلي #4490: أداء DENSE_RANK بواسطةhawkfish في https://github.com/duckdb/duckdb/pull/19757</li>
+<li>داخلي #6521: قفل المسح الضوئي HashedSort بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19758</li>
+<li>المشكلة رقم 19647: أدوات تخصيص النوافذ الثابتة بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19752</li>
+<li>BoxRenderer: إصلاح عرض النتائج الفارغة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19746</li>
+<li>Bump ducklake main بواسطة @J-Meyers في https://github.com/duckdb/duckdb/pull/19756</li>
+<li>إصلاح التهيئة عندما تكون كافة القيم <code>NULL</code> في تجميع <code>SMALLER_BINARY</code> بواسطةDinosL في https://github.com/duckdb/duckdb/pull/19755</li>
+<li>تنظيف الرؤوس غير المستخدمة في <code>parser/</code> والمجلدات الفرعية بواسطةSchwarf في https://github.com/duckdb/duckdb/pull/18422</li>
+<li>إصلاح #17251: إزالة التكرارات بعد عملية محددة باستخدام مجموعة سيما... بواسطة @tianjq16 في https://github.com/duckdb/duckdb/pull/17267</li>
+<li>تنفيذ إزالة الصلة الخارجية بواسطة @flashmouse في https://github.com/duckdb/duckdb/pull/18043</li>
+<li>[C-API] إضافة دعم للبحث عن إدخال الكتالوج بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19684</li>
+<li>أضف <code>Stats</code> API إلى واجهات نظام الملفات بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19743</li>
+<li>إضافة وظيفة العددية النوم بواسطةkrleonid في https://github.com/duckdb/duckdb/pull/19736</li>
+<li>إضافة عتبة ذاكرة التدفق للمُلحق لمنع OOM بواسطة @p1p1bear في https://github.com/duckdb/duckdb/pull/19007</li>
+<li>إضافة بيان التصحيح وdebug_skip بواسطةsamansmink في https://github.com/duckdb/duckdb/pull/18472</li>
+<li>التخزين: قم بإزالة <code>start</code> من RowGroup وColumnData وColumnSegment، وأعد صياغة الطريقة التي تم بها تعريف <code>start</code> في <code>ColumnSegmentTree</code> بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19761</li>
+<li>أضف Seek() إلى TupleDataCollection لتحسين IEJoin بواسطة @Eslamahmed171 في https://github.com/duckdb/duckdb/pull/19753</li>
+<li>إصلاح اختبار التقليم TopN بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19768</li>
+<li>دعم أنابيب القراءة مع <code>read_text</code> بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/19765</li>
+<li>دعم المرشح الديناميكي TopN لـ NULLS FIRST بواسطة @ feichai0017 في https://github.com/duckdb/duckdb/pull/19744</li>
+<li>الإصلاح (#18481): تجنب الكتابة فوق تكوين Secret_directory بالقيمة الافتراضية بواسطة @quentingodeau في https://github.com/duckdb/duckdb/pull/19448</li>
+<li>تغيير الإستراتيجية الافتراضية مرة أخرى لـ debug_physical_table_scan_execution_strategy بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/19778</li>
+<li>إصلاح المشكلات الكبرى التي يواجهها @DNikolaevAtRocket في https://github.com/duckdb/duckdb/pull/19748</li>
+<li>قم بتعطيل وظيفة <code>sleep()</code> إذا لم يتم تجميع DuckDB مع سلاسل الرسائل بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/19783</li>
+<li>قم بإزالة المعلمة غير المستخدمة من السهم بواسطةpdet في https://github.com/duckdb/duckdb/pull/19784</li>
+<li>مُخصص الكتلة بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19678</li>
+<li>دمج v1.4-andium في الملف الرئيسي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19771</li>
+<li>CLI: إضافة عرض البيانات التعريفية للجدول، واستخدام هذا العرض لاستعلامات <code>.tables</code> و<code>DESCRIBE</code> بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19792</li>
+<li>CLI: تحسين عرض المصفوفة من خلال عدم إضافة أسطر جديدة بعد كل إدخال للمصفوفة ما لم تكن هناك كائنات معقدة في المصفوفة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19795</li>
+<li>CLI: بالنسبة إلى <code>.tables</code> - قم بتجميع الجداول حسب قاعدة البيانات/المخطط، وقم بتقديم اسم قاعدة البيانات ومخطط الجداول كرأس أعلى الجداول بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19798</li>
+<li>تخطي اختبار block_allocator_memory.test على منصات 32 بت بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19794</li>
+<li>[ADBC] إصلاح الخلل في بيان GetParameterSchema عندما لا يتم تعيين أي معلمات بواسطةamoeba في https://github.com/duckdb/duckdb/pull/19790</li>
+<li>حدد خيار الحذف المشترك على النوافذ بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19782</li>
+<li>إصلاح اختبار النوم غير المستقر بواسطةkrleonid في https://github.com/duckdb/duckdb/pull/19803</li>
+<li>داخلي #6541: استخدام Window ArenaAllocator بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19770</li>
+<li>CLI: العديد من تحسينات الإكمال التلقائي، تجعل الإكمال التلقائي يتصرف مثل <code>zsh</code> بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19805</li>
+<li>[التوصيف] قم بتقسيم COMMIT_WRITE_WAL_LATENCY إلى COMMIT_LOCAL_STORAGE_LATENCY وWRITE_TO_WAL_LATENCY بواسطة @maiadegraaf في https://github.com/duckdb/duckdb/pull/19808</li>
+<li>انقل GetData كـ GetDataInternal، واحصل على GetData كغلاف بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/19791</li>
+<li>[سريع] إصلاح تحذيرات المترجم الخاصة بـ @_implementationOnly بواسطةkokluch في https://github.com/duckdb/duckdb/pull/19800</li>
+<li>CLI: إسكات حالات فشل الإكمال التلقائي بدلاً من الخروج بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19813</li>
+<li>القمل الصغيرة العشوائية بواسطةtaniabogatsch في https://github.com/duckdb/duckdb/pull/19828</li>
+<li>أضف اختبارًا إلى قائمة الاستبعاد بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19827</li>
+<li>إنشاء بيان لمحول PEG بواسطةDtenwolde في https://github.com/duckdb/duckdb/pull/19807</li>
+<li>إضافة طريقة <code>struct_keys</code> إلى StructVector بواسطةEtgarDev في https://github.com/duckdb/duckdb/pull/19673</li>
+<li>[Dev] عدم السماح بالتجميعات المستخدمة في تعبير TRY الفرعي بواسطةTishj في https://github.com/duckdb/duckdb/pull/16285</li>
+<li>تنظيف CI بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19840</li>
+<li>إصلاح المسح الموضعي واستعادة منفذ المهمة بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19825</li>
+<li>[CLI] إصلاح تسلسل escaping لاختصارات مفتاح السهم ctrl/alt بواسطةtobwen في https://github.com/duckdb/duckdb/pull/19261</li>
+<li>تمكين وحدات الماكرو في DuckLake بواسطةpdet في https://github.com/duckdb/duckdb/pull/19836</li>
+<li>اجعل RowGroup::Checkpoint and ColumnData::Checkpoint تنشئ مجموعة RowGroup/ColumnData جديدة - بدلاً من تحديدها في مكانها بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19843</li>
+<li>إصلاح النتائج غير الصحيحة مع NOT EXISTS وIS DISTINCT FROM المشغل (#19680) بواسطة @henry8128 في https://github.com/duckdb/duckdb/pull/19811</li>
+<li>#6429 هدير منطقية بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/19785</li>
+<li>إعادة صياغة <code>GEOMETRY</code>: الجزء 4 - الخطوة 2 - ضبط وظائف تحويل WKB بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19848</li>
+<li>داخلي #6607: IEJoin Task Locking بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19852</li>
+<li>أضف TOTAL_MEMORY_ALLOCATED مقياس ملفات التعريف بواسطةkrleonid في https://github.com/duckdb/duckdb/pull/19834</li>
+<li>حذف حجم رأس الكتلة غير المستخدم بواسطة @ccfelius في https://github.com/duckdb/duckdb/pull/19855</li>
+<li>[CAPI] كشف تخزين السجل المخصص الأساسي لـ CAPI بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19810</li>
+<li>تمكين عمليات القراءة للتشغيل بشكل متزامن بينما يتم فحص اتصال آخر بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19867</li>
+<li>CLI: تمكين دعم الماوس clicks في Linenoise - الضغط على Ctrl + Q يسمح باستهلاك ماوس واحد-click لتغيير موضع المؤشر بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19869</li>
+<li>إضافة دعم مرجعي للاسم المستعار (<code>alias.&lt;name&gt;</code>) بواسطةEtgarDev في https://github.com/duckdb/duckdb/pull/19747</li>
+<li>[الضغط] إصلاح خطأ موجود وجديد في ضغط Roaring بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19878</li>
+<li>البرنامج النصي لقالب PEG Transformer بواسطة @Dtenwolde في https://github.com/duckdb/duckdb/pull/19812</li>
+<li>[اختبار] [Dev] توسيع الاختبارات التي يغطيها تكوين اختبار <code>storage_compatibility</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19860</li>
+<li>[سريع] فك تشفير النوع البدائي المنطقي بواسطةkokluch في https://github.com/duckdb/duckdb/pull/19890</li>
+<li>[الباركيه] تنفيذ التقطيع التلقائي لأعمدة <code>VARIANT</code> في COPY TO الباركيه بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19336</li>
+<li>تشذيب الإزاحة لاستعلامات ترقيم الصفحات بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19806</li>
+<li>داخلي رقم 6568: إعادة هيكلة استراتيجية الفرز بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19814</li>
+<li>تجزئة Refactor انضم إلى مساعد فحص المرشح بواسطة @ feichai0017 في https://github.com/duckdb/duckdb/pull/19802</li>
+<li>[المُحسِّن] إصلاح فقدان تقديرات العلاقة الأساسية من خلال تعبيرات <code>struct_extract</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19829</li>
+<li>[Dev] إصلاح فشل التأكيد في <code>AlterType</code> بواسطةTishj في https://github.com/duckdb/duckdb/pull/19850</li>
+<li>داخلي #6653: إنشاء WindowExpression بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/19885</li>
+<li>إصلاح مكالمات Sleep_ms المتداخلة وإضافة اختبارات بواسطةkrleonid في https://github.com/duckdb/duckdb/pull/19837</li>
+<li>الإصلاح: جعلrow_start اختياريًا_idx في <code>PartitionStatistics</code> بواسطة @rustyconover في https://github.com/duckdb/duckdb/pull/19903</li>
+<li>CLI: كود عرض Shell Refactor، وانقل كل شيء إلى <code>ShellRenderer</code>، وقم بإجراء إصلاحات متنوعة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19897</li>
+<li>[التخزين] تنفيذ التخزين لأعمدة VARIANT بواسطةTishj في https://github.com/duckdb/duckdb/pull/19674</li>
+<li>تغليف عمليات الاسترجاعات العددية/المجمعة بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19707</li>
+<li>دمج الإصدار 1.4 -&gt; الرئيسي بواسطةpdet في https://github.com/duckdb/duckdb/pull/19876</li>
+<li>نقطة التفتيش: منع إضافة الكتل إلى <code>free_list</code> التي لا تزال قيد الاستخدام من قبل القراء المتزامنين بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19928</li>
+<li>دمج الإصدار 1.4 -&gt; الرئيسي بواسطةpdet في https://github.com/duckdb/duckdb/pull/19935</li>
+<li>تجنب الإمساك بقفل نقطة التفتيش بفارغ الصبر عند إجراء عمليات الإدخال، وبدلاً من ذلك احصل على قفل جدول مشترك بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19937</li>
+<li>[نقطة تفتيش] أعد كتابة الإحصائيات بالكامل على نقطة التفتيش بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19932</li>
+<li>الإصلاح: تحديث المستندات المجمعة فيما يتعلق بالدمج، وإضافة حراس حول رد الاتصال المدمج. بواسطة @ rustyconover في https://github.com/duckdb/duckdb/pull/19938</li>
+<li>[Wal] ReplayDelete على دفعات بدلاً من الصفوف بواسطةartjomPlaunov في https://github.com/duckdb/duckdb/pull/19904</li>
+<li>CheckZonemapSegments: قم بالتكرار على المرشحات، ثم انتقل إلى أبعد من ذلك بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19865</li>
+<li>تعديل العلاقة::Query() بواسطةkrlmlr في https://github.com/duckdb/duckdb/pull/19594</li>
+<li>المزيد من الاشتراك في TASK_EXECUTOR بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/19940</li>
+<li>[الإحصائيات] لم تعد تتم تهيئة <code>has_no_null</code> لتصبح صحيحة في <code>BaseStatistics::CreateEmpty</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19948</li>
+<li>[الإحصائيات] تحسين فئة <code>VariantStats</code> لدعم الدمج والتصور الأفضل بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/19950</li>
+<li>التعامل مع اسم الجدول الفارغ على CREATE بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/19955</li>
+<li>إصلاح ColumnAliasBinder بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19956</li>
+<li>CLI: إضافة دعم للوضع الداكن / الفاتح الذي يتم اكتشافه تلقائيًا بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19985</li>
+<li>CLI: قم بتغيير القيمة المرجعة من <code>-1</code> إلى <code>false</code> في <code>TryGetBackgroundColor</code> بواسطة @c8ef في https://github.com/duckdb/duckdb/pull/19992</li>
+<li>CLI: توحيد عرض النتائج بالكامل وإصلاح وضع النداء التلقائي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19988</li>
+<li>إضافة بحث عن الاسم المستعار للامتداد في GetDatabaseType بواسطة @tomas-karnagel في https://github.com/duckdb/duckdb/pull/19980</li>
+<li>CLI: العديد من إصلاحات الإكمال التلقائي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/19995</li>
+<li>وضع ALP غير المضغوط بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/19902</li>
+<li>تعطيل اختبار مخصص الكتلة على نظام غير 64 بت بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/19999</li>
+<li>أضف تعليقات إلى رمز مُقدِّر العدد الأساسي بواسطةTmonster في https://github.com/duckdb/duckdb/pull/19973</li>
+<li>[تم الإصلاح] ClientBufferManager::Pin لنشر السياق أيضًا عندما يكون متاحًا بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/19986</li>
+<li>تمرير المعلومات الجانبية لعمليات الانضمام باستخدام مرشحات Bloom بواسطة @gropaul في https://github.com/duckdb/duckdb/pull/19502</li>
+<li>لا تحتاج إلى icu إلا إذا تم تمكين الامتداد بواسطة @dg0yt في https://github.com/duckdb/duckdb/pull/19963</li>
+<li>إضافة دعم z/OS لمخصص الكتلة بواسطة @DNikolaevAtRocket في https://github.com/duckdb/duckdb/pull/19977</li>
+<li>أضف دليل ملحق ثانوي لمديري الحزم بواسطة @xhochy في https://github.com/duckdb/duckdb/pull/17499</li>
+<li>#15867 - اجعل من الممكن إخفاء الاستعلام في مخرجات ملف التعريف عن طريق ضبط مقياس <code>query_name</code> على خطأ.  بواسطةormandi في https://github.com/duckdb/duckdb/pull/15870</li>
+<li>داخلي #6607: IEJoin Task Locking بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20028</li>
+<li>إصلاح #19984: لا ينبغي استخدام معلومات مميزة للجدول الخارجي لإزالة الانضمام بواسطة @flashmouse في https://github.com/duckdb/duckdb/pull/20023</li>
+<li>الإصلاح: السماح لوظائف الإدخال/الإخراج في الجدول بالإشارة إلى ما إذا كانت تدعم التوازي بواسطة @rustyconover في https://github.com/duckdb/duckdb/pull/19951</li>
+<li>إصلاح #20029: قبول &quot;\e\&quot; كتسلسل إنهاء، وإضافة مهلة إلى TryGetBackgroundColor بواسطة @Mytherin في https://github.com/duckdb/duckdb/pull/20042</li>
+<li>إصلاح #20034: نقل الأعمدة المرتبطة بشكل صحيح لـ CTEs البطيئة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20038</li>
+<li>تخطي مجموعة صفوف مرشح Bloom بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/20035</li>
+<li>CLI: تحسين وتنظيف كود عرض النتائج بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20021</li>
+<li>إصلاح تغيير إعادة تسمية الجدول / التغيير على الجدول المؤقت الذي يفقد العلامة المؤقتة بواسطة @diwu-sf في https://github.com/duckdb/duckdb/pull/20011</li>
+<li>تحسين رسالة خطأ الكتالوج للمخططات المفقودة بواسطةkrleonid في https://github.com/duckdb/duckdb/pull/19922</li>
+<li>العمل الفذ (adbc): دعم جزئي لـ ADBC 1.1.0 بواسطة @eitsupi في https://github.com/duckdb/duckdb/pull/19833</li>
+<li>[التنميط] قم بإنشاء المزيد من التعليمات البرمجية المترية وإضافة مجموعات فرعية مترية بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19483</li>
+<li>غلاف متوافق مع نظام الملفات لـ <code>CachingFileSystem</code> بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19972</li>
+<li>#Fix 18158: تسليم معلومات العمود الفرعي بواسطة @flashmouse في https://github.com/duckdb/duckdb/pull/18327</li>
+<li>السماح بحدوث الالتزامات المتزامنة أثناء تشغيل نقطة تفتيش بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20052</li>
+<li>CLI: تحسين عرض القيم الواسعة وتحسين الإكمال التلقائي بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20074</li>
+<li>نقطة التفتيش: السماح بتفريغ الصفوف للجداول التي تحتوي على فهارس إذا لم يغير الفراغ الصفوف بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20073</li>
+<li>تنفيذ مجاميع Min/Max بفارغ الصبر على الإحصائيات بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/19906</li>
+<li>ربط التمديد المتأخر بواسطة @hannes في https://github.com/duckdb/duckdb/pull/19369</li>
+<li>ADBC: قم بتعيين خطأ بيانات الإلحاق في Ingest() بواسطة @kou في https://github.com/duckdb/duckdb/pull/19991</li>
+<li>لا ترمي خطأ الإذن أثناء الموثق عندما يتم تعطيل LocalFileSystem بواسطةJelteF في https://github.com/duckdb/duckdb/pull/20077</li>
+<li>أضف وظيفة <code>struct_values</code> لإرجاع قيم حقل STRUCT بواسطةEtgarDev في https://github.com/duckdb/duckdb/pull/19968</li>
+<li>إصلاح <code>TupleDataCollection</code> + <code>MemoryTag</code> بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20089</li>
+<li>تمكين دعم قارئ الباركيه لملفات الباركيه المشفرة بشكل موحد المكتوبة بواسطة Arrow C++ API بواسطةccfelius في https://github.com/duckdb/duckdb/pull/20046</li>
+<li>إصلاح المصدر وbin dirs إلى جذر duckdb بواسطةevertlammerts في https://github.com/duckdb/duckdb/pull/20088</li>
+<li>السماح لـ CTEs بإصدار أنواع NULL بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20097</li>
+<li>تغيير ألوان التمييز CLI وعرض رسالة الخطأ بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20099</li>
+<li>إصلاح FetchRow المنطقي بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/20101</li>
+<li>إصلاح حالة السباق في عملية الدمج الجزئية بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/20059</li>
+<li>تحسين ضغط مرشح الانضمام لشروط جملة ON بواسطة @ Eslamahmed171 في https://github.com/duckdb/duckdb/pull/19888</li>
+<li>دمج الإصدار 1.4 -&gt; الرئيسي بواسطةpdet في https://github.com/duckdb/duckdb/pull/20111</li>
+<li>إصلاح تحليل السلاسل المقتبسة بالدولار في أماكن مختلفة بواسطةJelteF في https://github.com/duckdb/duckdb/pull/20121</li>
+<li>لا تقم بالإكمال التلقائي ضمن السلاسل المقتبسة بالدولار بواسطةJelteF في https://github.com/duckdb/duckdb/pull/20122</li>
+<li>إصلاح فشل الاختبار المتزامن بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20129</li>
+<li>إصلاح التحقق من القيود المفرطة في وجود المفاتيح الأساسية/القيود الفريدة بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20119</li>
+<li>عند تقصير الأعمدة في BoxRenderer، تجنب تطبيق الحد الأدنى لعرض العمود مرتين بواسطة @Mytherin في https://github.com/duckdb/duckdb/pull/20126</li>
+<li>توحيد سلوك إعادة تسمية الأعمدة لـ CTEs مع أماكن أخرى في النظام بواسطةkryonix في https://github.com/duckdb/duckdb/pull/20116</li>
+<li>إصلاح أحجام المتجهات CI بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/20130</li>
+<li>[تسجيل] أضف تأكيدات لنوع LogType بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/20064</li>
+<li>[التوصيف] تأكد من أن نوع الملف الذي تم تعيينه بواسطة <code>profiling_output</code> يطابق نوع الإخراج بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19946</li>
+<li>أضف علامة لاستخدام المكتبة الثابتة المعدة مسبقًا بواسطة @hannes في https://github.com/duckdb/duckdb/pull/20092</li>
+<li>إنشاء مخزن سجل Shell لطباعة التحذيرات في CLI بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/19974</li>
+<li>[Doc] أضف ccache إلى قسم إنشاء المستندات المساهمة بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20139</li>
+<li>إصلاح عمر العمود للتمييز بواسطة @ feichai0017 في https://github.com/duckdb/duckdb/pull/19786</li>
+<li>وثائق سير عمل تصحيح الامتداد بواسطةartjomPlaunov في https://github.com/duckdb/duckdb/pull/19905</li>
+<li>خيارات الطابعة الفنية الجميلة بواسطة @artjomPlaunov في https://github.com/duckdb/duckdb/pull/20079</li>
+<li>العمل الفذ: أضف <code>OperatorOrder()</code> إلى وظائف الجدول للإشارة إلى احتياجات الطلب. بواسطة @ rustyconover في https://github.com/duckdb/duckdb/pull/19954</li>
+<li>داخلي #6777: IEJoin Unified L1/2 بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20083</li>
+<li>الإصلاح: خطأ في الارتباط على Linux مع تعريف متعدد لـ LogicalType::VARCHAR في <code>shell_renderer.cpp</code> بواسطة @rustyconover في https://github.com/duckdb/duckdb/pull/20096</li>
+<li>إزالة الاتجاه غير المباشر للمؤشر في ExtensionAccess بواسطة @staticlibs في https://github.com/duckdb/duckdb/pull/19529</li>
+<li>[Dev] إصلاح الفشل في <code>extension_entries.hpp</code> على الرئيسي بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/20138</li>
+<li>[Dev] إصلاح فشل الاختبار المتزامن (المتابعة) بواسطةTishj في https://github.com/duckdb/duckdb/pull/20140</li>
+<li>HashCSVStateMachineConfig لإرجاع hash_t بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/20137</li>
+<li>توفير خيار تعطيل التحقق من صحة ذاكرة التخزين المؤقت بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/19886</li>
+<li>مدمر <code>TupleDataCollection</code> الموازي بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20159</li>
+<li>داخلي #6778: IEJoin Parallel L1/L2 بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20152</li>
+<li>السماح بالإدراج المتزامن في الجداول ذات الفهارس أثناء التحقق من @Mytherin في https://github.com/duckdb/duckdb/pull/20160</li>
+<li>الرجوع إلى إصدار أقدم من سلسلة أدوات Linux بواسطة @hannes في https://github.com/duckdb/duckdb/pull/20170</li>
+<li>لا تخرج من الصدفة على Ctrl+C بواسطة @staticlibs في https://github.com/duckdb/duckdb/pull/20155</li>
+<li>CLI: العديد من إصلاحات / تحسينات العرض بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20175</li>
+<li>الإصلاح: إزالة المساحة الإضافية في GetName() لـ PhysicalTableScan في إخراج ملف التعريف بواسطة @rustyconover في https://github.com/duckdb/duckdb/pull/20179</li>
+<li>داخلي #6779: نطاق 64 بت ينضم بواسطةhawkfish في https://github.com/duckdb/duckdb/pull/20176</li>
+<li>المزيد من التحسينات على <code>CommonSubplanOptimizer</code> بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/20168</li>
+<li>التوصيف: إصلاح الصفوف_الممسوحة ضوئيًا بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/20161</li>
+<li>[المُحسِّن] قم بتنظيف نقطة التقاطع من <code>ColumnIndex</code> -&gt; <code>StorageIndex</code> بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/20087</li>
+<li>المشكلة رقم 19629: نوع الإرجاع DATE_TRUNC بواسطةhawkfish في https://github.com/duckdb/duckdb/pull/20120</li>
+<li>انتقل إلى أحدث إصدار من نظام macos للحصول على مترجم أحدث بواسطة @hannes في https://github.com/duckdb/duckdb/pull/20169</li>
+<li>[ثانوي] تجنب القسمة على 0 لتقرير تقدم json بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20196</li>
+<li>السماح بالتجسيد المتأخر للباركيه في TopNWindowElivation بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/20066</li>
+<li>ربط مكتبة وقت تشغيل MSVC بشكل ثابت بواسطة @staticlibs في https://github.com/duckdb/duckdb/pull/19415</li>
+<li>إصلاح تشغيل ci - &quot;لا توجد مساحة متبقية على الجهاز&quot; بواسطة @c-herrewijn في https://github.com/duckdb/duckdb/pull/20203</li>
+<li>الإصلاح: تبسيط المنطق عن طريق إزالة فرع آخر فارغ بواسطة @ darion-yaphet في https://github.com/duckdb/duckdb/pull/20184</li>
+<li>الإصلاح: تبسيط اكتشاف النظام الأساسي في CMakeLists.txt بواسطة @darion-yaphet في https://github.com/duckdb/duckdb/pull/20183</li>
+<li>أضف ماكرو داخلي من أيام_في_الشهر لاستعادة عدد الأيام في الشهر بواسطة @ArNine في https://github.com/duckdb/duckdb/pull/20180</li>
+<li>إصلاح محاولة الإرسال لأنواع البنية غير المتوافقة بواسطة @wmTJc9IK0Q في https://github.com/duckdb/duckdb/pull/20211</li>
+<li>الإصلاح: إضافة المخطط والكتالوج إلى مسح الجدول وشرح الإخراج بواسطة @ rustyconover في https://github.com/duckdb/duckdb/pull/20181</li>
+<li>العمل الفذ: إضافة أسماء الملفات إلى MultiFileDynamicToString بواسطة @ rustyconover في https://github.com/duckdb/duckdb/pull/20182</li>
+<li>[C-API] أضف دعمًا للحالات المحلية للدالة العددية بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/20109</li>
+<li>CLI: أضف <code>.last</code> لإعادة عرض نتيجة الاستعلام الأخيرة، وقم بإجراء العديد من التحسينات (الأداء) على <code>.mode duckbox</code> بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20223</li>
+<li>رمي استثناء إذا كان هناك عدم تطابق ARTKey بواسطةartjomPlaunov في https://github.com/duckdb/duckdb/pull/20225</li>
+<li>إصلاح إدخال Windows Shell: تصحيح التخزين المؤقت المتغير وترتيب الأحرف بواسطة @Eslamahmed171 في https://github.com/duckdb/duckdb/pull/20217</li>
+<li>[ثانوي] تحذيرات تجميع العناوين بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20213</li>
+<li>إعادة هيكلة PhysicalCreateIndex وإدخال تجريد بناء الفهرس بواسطةccfelius في https://github.com/duckdb/duckdb/pull/20158</li>
+<li>إعادة بناء <code>PhysicalCreateIndex</code> وإدخال تجريد بناء الفهرس بواسطةMaxxen في https://github.com/duckdb/duckdb/pull/19461</li>
+<li>داخلي رقم 6837: بث تجاهل القيم الخالية بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20226</li>
+<li>[المُحسِّن] ادفع تعبير <code>struct_extract</code> لأسفل إلى وحدة التخزين. بواسطةTishj في https://github.com/duckdb/duckdb/pull/20063</li>
+<li>حافظة SWITCH ودية من @Dtenwolde في https://github.com/duckdb/duckdb/pull/20001</li>
+<li>مدمر <code>SortedRunMerger</code> الموازي بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20200</li>
+<li>داخلي #6462: تنفيذ AGO Macro بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20228</li>
+<li>لا تتصل بـ UnregisterBlock من المدمر بواسطة @staticlibs في https://github.com/duckdb/duckdb/pull/20242</li>
+<li>[ثانوي] معالجة المزيد من تحذيرات التجميع بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20232</li>
+<li>إعادة تمكين اختبارات aws بواسطةTmonster في https://github.com/duckdb/duckdb/pull/20249</li>
+<li>إصلاح رسالة الخطأ الخاطئة عند إضافة المفتاح الأساسي إلى طريقة العرض (#20239) بواسطةArNine في https://github.com/duckdb/duckdb/pull/20253</li>
+<li>إصلاح آخر حالة سباق مدمر متوازي (نأمل) بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20251</li>
+<li>[المُحسِّن] الضغط لأسفل على تعبير CAST أعلى struct_extract بواسطةTishj في https://github.com/duckdb/duckdb/pull/20250</li>
+<li>[ART] مقابض البادئات بواسطةartjomPlaunov في https://github.com/duckdb/duckdb/pull/19658</li>
+<li>الإصلاح: التحقق من الخطأ الداخلي للقيد في التحديث مع الأعمدة المفقودة (#20199) بواسطةAestheticAkhmad في https://github.com/duckdb/duckdb/pull/20243</li>
+<li>داخلي #6462: تنفيذ AGO Macro بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20257</li>
+<li>العمل الفذ: الحفاظ على خيارات ATTACH والعودة عبر duckdb_databases() بواسطة @rustyconover في https://github.com/duckdb/duckdb/pull/20186</li>
+<li>دعم قراءة ملفات الباركيه ذات المجموعات الفارغة بواسطة @achille-roussel في https://github.com/duckdb/duckdb/pull/20135</li>
+<li>نقل نقاط التفتيش خارج قاعدة البيانات المرفقة بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/19930</li>
+<li>المشكلة رقم 20076: تنفيذ منطق CountWindowElivation بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20273</li>
+<li>إصلاحات طفيفة لـ python بواسطة @c-herrewijn في https://github.com/duckdb/duckdb/pull/20269</li>
+<li>إصلاح خطأ concat(null) بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/20266</li>
+<li>التصحيحات الكبيرة (FSST، السهم، الأنواع، md5) بواسطة @DNikolaevAtRocket في https://github.com/duckdb/duckdb/pull/20237</li>
+<li>دمج <code>v1.4-andium</code> في <code>main</code> بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/20231</li>
+<li>السماح بالحذف المتزامن أثناء التحقق بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20286</li>
+<li>التعامل بشكل صحيح مع التعبيرات الافتراضية في WAL عند القيام بـ <code>ALTER TABLE ... ADD COLUMN ... DEFAULT ... </code> بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/20224</li>
+<li>[تم] استخدام المخطط والكتالوج الحالي أثناء إنشاء البيانات لـ TPCH وTPCDS بواسطة @taniabogatsch في https://github.com/duckdb/duckdb/pull/20290</li>
+<li>قواعد الربط: ابدأ القاعدة أولاً بواسطة @jraymakers في https://github.com/duckdb/duckdb/pull/20275</li>
+<li>return_stats للقيمة المنطقية والرقمية (128 بت) أثناء النسخ بواسطةaykut-bozkurt في https://github.com/duckdb/duckdb/pull/20222</li>
+<li>تم رفع الإصلاحات بواسطة cppcheck بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/20323</li>
+<li>إصلاح QueryProfiler::GetBytesRead وكتابته بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/20318</li>
+<li>داخلي #6974: ملفات الانضمام الذاتي للنافذة بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20317</li>
+<li>داخلي #6999: مقارنات Window TopN بواسطةhawkfish في https://github.com/duckdb/duckdb/pull/20316</li>
+<li>داخلي #6943: تنظيف كود IEJoin بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20315</li>
+<li>استخدم تجميع الحد الأدنى/الحد الأقصى في إحصائيات الباركيه بواسطة @d-justen في https://github.com/duckdb/duckdb/pull/20301</li>
+<li>c-api: إضافة ملف out_file مقابل فحص NULL بواسطةProjectMutilation في https://github.com/duckdb/duckdb/pull/20303</li>
+<li>قم بتطبيق ذاكرة التخزين المؤقت LRU على البيانات التعريفية للباركيه بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20157</li>
+<li>[التوصيف] أضف ماكرو duckdb_profiling_settings() بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/20234</li>
+<li>إصلاح بعض تحذيرات المترجم على apple clang 17 بواسطة @hannes في https://github.com/duckdb/duckdb/pull/20337</li>
+<li>الفذ (adbc): دعم خيار uri لـ ADBC 1.1.0 بواسطة @eitsupi في https://github.com/duckdb/duckdb/pull/20312</li>
+<li>العمل الفذ (adbc): دعم <code>ADBC_INFO_DRIVER_ADBC_VERSION</code> (الجديد في ADBC 1.1.0) بواسطة @eitsupi في https://github.com/duckdb/duckdb/pull/20344</li>
+<li>إعادة صياغة <code>GEOMETRY</code>: الجزء 5 - دعم النظام المرجعي الإحداثي بواسطة @Maxxen في https://github.com/duckdb/duckdb/pull/20143</li>
+<li>قم بإزالة اثنين من الاستثناءات غير الضرورية للاختبار بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/20347</li>
+<li>الحفاظ على الأحرف الكبيرة في اسم ملف قاعدة البيانات على نظام التشغيل Windows بواسطة @staticlibs في https://github.com/duckdb/duckdb/pull/20298</li>
+<li>مرشح دعم إجمالي حريص بواسطة flashmouse في https://github.com/duckdb/duckdb/pull/20198</li>
+<li>[التوصيف] قم بإضافة وظيفة جدول Enable_profiling () بواسطةmaiadegraaf في https://github.com/duckdb/duckdb/pull/20151</li>
+<li>الإصلاح: النتيجة غير المتوقعة المحتملة عند استخدام تعبير TRY #20006 بواسطة @AestheticAkhmad في https://github.com/duckdb/duckdb/pull/20238</li>
+<li>إصلاح #20308: تمت إضافة ربط الترتيب لشروط الانضمام بواسطة @gemy26 في https://github.com/duckdb/duckdb/pull/20349</li>
+<li>التقط PR 19271 التي لا معنى لها بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20359</li>
+<li>دعم قراءة حقول <code>FIXED_LEN_BYTE_ARRAY</code> مع تشفير <code>DELTA_BYTE_ARRAY</code> بواسطةarouel في https://github.com/duckdb/duckdb/pull/20270</li>
+<li>الباركيه: قم بملء حقل column_orders واعرضه في parquet_file_metadata بواسطة @lasanaka-jumptrading في https://github.com/duckdb/duckdb/pull/20241</li>
+<li>أضف RemoveFiles إلى FileSystem بواسطة @utay في https://github.com/duckdb/duckdb/pull/20333</li>
+<li>إجراء عملية التنظيف عندما تلقي الدالة <code>COPY</code> خطأ بواسطة @yan-alex في https://github.com/duckdb/duckdb/pull/20345</li>
+<li>التقط PR 19268 التي لا معنى لها بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20358</li>
+<li>CachingOperator: التعامل مع الطلب أيضًا، والنظر في تبديل القطع بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/20259</li>
+<li>إصلاح الموثق: التعامل مع الأخطاء الموجودة في الاستعلام الفرعي الداخلي بواسطة @ Pranav2612000 في https://github.com/duckdb/duckdb/pull/20310</li>
+<li>أضف فحص الانقطاع إلى تنفيذ المحسن بواسطةEtgarDev في https://github.com/duckdb/duckdb/pull/20377</li>
+<li>خارج الاختبارات الأساسية بواسطة @lnkuiper في https://github.com/duckdb/duckdb/pull/20383</li>
+<li>استخدم std::shuffle المتوافق مع الأمام بواسطة @philippmd في https://github.com/duckdb/duckdb/pull/20395</li>
+<li>إصلاح التجميع باستخدام FORCE_QUERY_LOG=1 بواسطة @zhanglei1949 في https://github.com/duckdb/duckdb/pull/20387</li>
+<li>[ثانوي] أصلح بعض تحذيرات التجميع بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20385</li>
+<li>أضف وظيفة <code>parse_formatted_bytes</code> لتحليل حجم البايت الذي يمكن قراءته بواسطةEtgarDev في https://github.com/duckdb/duckdb/pull/20107</li>
+<li>إصلاح المشكلة رقم 20187: إصلاح عدم تطابق إجمالي PIVOT للنطاقات &gt;=21 بواسطة @gemy26 في https://github.com/duckdb/duckdb/pull/20272</li>
+<li>إصلاح نظام ملفات التخزين المؤقت <code>CanSeek</code> بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20330</li>
+<li>تحسين توافق البرنامج النصي للتنسيق على نظام التشغيل Windows بواسطة @xuboying في https://github.com/duckdb/duckdb/pull/20398</li>
+<li>إضافة طريقة لتخطي عمليات التحقق من الإصدار في scripts/format.py بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/20388</li>
+<li>إصلاح سلسلة الوظائف في التأهل (#20233) بواسطةArNine في https://github.com/duckdb/duckdb/pull/20262</li>
+<li>إصلاح إرجاع <code>concat(null) is null</code> إلى خطأ، يجب أن يكون صحيحًا (المشكلة: #20306) بواسطة @ArNine في https://github.com/duckdb/duckdb/pull/20320</li>
+<li>إصلاحات الاختبارات الليلية بواسطةlnkuiper في https://github.com/duckdb/duckdb/pull/20408</li>
+<li>تنظيف وحدة التخزين: إزالة الرؤوس غير المستخدمة وإصلاح التضمينات المتعدية بواسطة @Schwarf في https://github.com/duckdb/duckdb/pull/20407</li>
+<li>تجنب نقاط التفتيش المتكررة الناتجة عن الإدخالات المتفائلة بواسطة @Captain32 في https://github.com/duckdb/duckdb/pull/20336</li>
+<li>لم يتم العثور على كتالوج لإصلاح الاختبار الليلي بواسطةccfelius في https://github.com/duckdb/duckdb/pull/20409</li>
+<li>دعم TIME_NS + سهم بواسطةpdet في https://github.com/duckdb/duckdb/pull/20361</li>
+<li>الفذ (adbc): دعم خيار <code>adbc.ingest.target_catalog</code> التجريبي وتحسين دقة استيعاب الاسم بواسطةeitsupi في https://github.com/duckdb/duckdb/pull/20369</li>
+<li>إصلاح انتشار فتاحة الملفات بواسطة @dentiny في https://github.com/duckdb/duckdb/pull/20414</li>
+<li>مسح رمز تنظيف RowGroup، وجعل BoundIndex::Delete يلقي خطأ إذا كانت الصفوف غير موجودة في الفهرس بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20430</li>
+<li>[المحسن] دعم عدم الإزالة بواسطة @doublefish5106 في https://github.com/duckdb/duckdb/pull/20394</li>
+<li>قارئ JSON: اخرج من حلقة المسح إذا وجدنا خطأ لا يمكننا طرحه بعد بواسطةMytherin في https://github.com/duckdb/duckdb/pull/20434</li>
+<li>دمج الإصدار 1.4 -&gt; الرئيسي بواسطةpdet في https://github.com/duckdb/duckdb/pull/20350</li>
+<li>داخلي رقم 6975: الانضمام الذاتي للنافذة بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20459</li>
+<li>العدد رقم 20413: المسندات التعسفية ASOF بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20456</li>
+<li>[C API] فضح وظيفة تعيين السلسلة الآمنة بواسطةtaniabogatsch في https://github.com/duckdb/duckdb/pull/20467</li>
+<li>داخلي #6976: مسند الانضمام الذاتي للنافذة بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20473</li>
+<li>CMake: قم بالتصدير أيضًا duckdb_generated_extension_loader بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/20449</li>
+<li>العمل الرتيب: الدمج مرة أخرى في v1.5-variegata بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/20469</li>
+<li>add_third_party(skiplist) إلى المستوى الأعلى من CMake بواسطةcarlopi في https://github.com/duckdb/duckdb/pull/20494</li>
+<li>أضف مخططات العرض بواسطة @c-herrewijn في https://github.com/duckdb/duckdb/pull/20492</li>
+<li>[SQLLogicTest] أضف عبارة <code>CONTINUE</code> بواسطةTishj في https://github.com/duckdb/duckdb/pull/20489</li>
+<li>إزالة قيود fs: الكتابة الفوقية غير مدعومة لأنظمة الملفات البعيدة بواسطة @carlopi في https://github.com/duckdb/duckdb/pull/20487</li>
+<li>[التشفير] إضافة IV عشوائي وعلامة لتشفير الكناري بواسطةccfelius في https://github.com/duckdb/duckdb/pull/20208</li>
+<li>[المُحسِّن] اضغط على <code>variant_extract</code> + الإلقاء في طبقة التخزين بواسطة @Tishj في https://github.com/duckdb/duckdb/pull/20268</li>
+<li>داخلي #6977: تجميع ذاتي للنافذة بواسطة @hawkfish في https://github.com/duckdb/duckdb/pull/20497
+** Changelog الكامل **: https://github.com/duckdb/duckdb/compare/v1.4.4...v1.5.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a> · <code>v1.5.0</code> · 09/03/2026 · <a href="https://github.com/duckdb/duckdb/releases/tag/v1.5.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/duckdb/1.5.1"> <span class="k">← التالي</span> <span class="t">v1.5.1</span> </a> <a href="/releases/duckdb/1.4.4"> <span class="k">سابق →</span> <span class="t">v1.4.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/duckdb/duckdb/releases/tag/v1.5.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span>duckdb/duckdb</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/duckdb/2.0.1"> <span class="v">v2.0.1</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/duckdb/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/duckdb/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-09-28</span> </a> </li><li> <a href="/releases/duckdb/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/duckdb/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.4.5"> <span class="v">v1.4.5</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.5.3"> <span class="v">v1.5.3</span> <span class="d">26-05-20</span> </a> </li><li> <a href="/releases/duckdb/1.5.2"> <span class="v">v1.5.2</span> <span class="d">26-04-13</span> </a> </li> </ul> <a href="/ar/releases/duckdb" class="mono rail-all"> عرض الكل 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

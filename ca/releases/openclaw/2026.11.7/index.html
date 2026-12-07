@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>openclaw v2026.11.7 — STAGS NextStack</title><meta name="description" content="Conversation recovery: Recover interrupted replies and child results across Gateway restarts without losing pending work. (#198905, #201544, #200924, #200967) Authored Thanks @RomneyDa, @galiniliev, and @vincentkoc."><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/openclaw/2026.11.7/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="openclaw v2026.11.7 — STAGS NextStack"><meta property="og:description" content="Conversation recovery: Recover interrupted replies and child results across Gateway restarts without losing pending work. (#198905, #201544, #200924, #200967) Authored Thanks @RomneyDa, @galiniliev, and @vincentkoc."><meta property="og:url" content="https://www.stags.cn/ca/releases/openclaw/2026.11.7/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/openclaw/2026.11.7/#article","headline":"openclaw v2026.11.7 release notes","datePublished":"2026-11-23","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openclaw/openclaw"},"opinion":"重视更新连续性与多浏览器配对的可升；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/openclaw/2026.11.7/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/openclaw/openclaw_v2026.11.7" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/openclaw/2026.11.7/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/openclaw/2026.11.7/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/openclaw/2026.11.7/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/openclaw/2026.11.7/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/openclaw/2026.11.7/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/openclaw/2026.11.7/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/openclaw/2026.11.7/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/openclaw/2026.11.7/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/openclaw/2026.11.7/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/openclaw/2026.11.7/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/openclaw/2026.11.7/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/openclaw/2026.11.7/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/openclaw/2026.11.7/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/openclaw/2026.11.7/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/openclaw/2026.11.7/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/openclaw/2026.11.7/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/openclaw/2026.11.7/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/openclaw/2026.11.7/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/openclaw/2026.11.7/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/openclaw/2026.11.7/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/openclaw/2026.11.7/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/openclaw/2026.11.7/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/openclaw/2026.11.7/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/openclaw/2026.11.7/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/openclaw/2026.11.7/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/openclaw/2026.11.7/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/openclaw/2026.11.7/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/openclaw/2026.11.7/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/openclaw/2026.11.7/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/openclaw/2026.11.7/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/openclaw/2026.11.7/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/openclaw/2026.11.7/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/openclaw/2026.11.7/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/openclaw">openclaw</a> </nav> <h1 class="detail-title"> <span class="p">openclaw</span> v2026.11.7 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>3887 paraules · 18 lectura mínima</span>  <span class="by-mode mode-analysis">Anàlisi STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--patch">pe</span> <span><span class="k">Publicat</span>Nov 23, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"> <span class="k">Font</span>openclaw/openclaw </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/openclaw/2026.11.7/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/openclaw/2026.11.7/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANÀLISI DE ETAPAS</p> <div class="verdict-hd"> <h2 id="verdict-h">Veredicte d&#39;actualització</h2> <span class="verdict-level level-upgrade">Actualització recomanada</span> </div> <p class="verdict-text">重视更新连续性与多浏览器配对的可升；其余可等</p> <div class="verdict-row"> <span class="verdict-k">A qui li hauria de preocupar</span> <span class="verdict-tags"> <span class="tag">对话恢复</span><span class="tag">网关响应</span><span class="tag">浏览器配对</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Nota de risc</span> <span>无破坏性变更</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>openclaw v2026.11.7</h1>
+<h2>2026.11.7</h2>
+<h3>Destacats</h3>
+<ul>
+<li><strong>Recuperació de converses:</strong> recupera les respostes interrompudes i els resultats secundaris a través dels reinicis de Gateway sense perdre la feina pendent. (#198905, #201544, #200924, #200967) Escrit per @steipete. Gràcies @RomneyDa, @galiniliev i @vincentkoc.</li>
+<li><strong>Automatitzacions fiables:</strong> Permet que la conversa del propietari d'una automatització repari els errors i distingeix les execucions recuperades o omeses intencionadament de les fallades genuïnes. (#161007, #201638, #152165, #194276) Relacionat #194261 Gràcies @RomneyDa, @vyctorbrzezowski, @vincentkoc, @obviyus, @pash-openai, @wr-web i @slatem.</li>
+<li><strong>Actualitzacions més suaus:</strong> Acabeu les actualitzacions de Git i de paquets mitjançant canvis d'esquema, bases de dades ocupades i estat de recuperació conservat en lloc d'aturar-se abans o després de l'inici de la nova versió. (#201600, #201463, #201545, #201330) Escrit per @steipete. Gràcies @RomneyDa, @vincentkoc i @fuller-stack-dev.</li>
+<li><strong>Porta d'enllaç sensible:</strong> Mantingueu els xats, les comprovacions de preparació i les sessions no relacionades amb resposta durant les operacions lentes del sistema de fitxers, els paquets de recuperació grans i l'extracció de pàgines. (#191236, #201248, #200623, #200925) Escrit per @steipete. Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>Emparellament del navegador:</strong> vincula un altre navegador amb un codi curt aprovat a l'amfitrió de la passarel·la, amb instruccions més clares mentre l'aprovació estigui pendent. (#191513, #200905) Gràcies @vincentkoc, @RomneyDa, @daniel-lxs, @jalehman i @etzelm.</li>
+<li><strong>Catàlegs actuals de ChatGPT:</strong> Descobriu els nous models de subscripció disponibles sense esperar una altra versió d'OpenClaw i mantingueu la descoberta d'inici de sessió independent de npm. (#201130, #201493) Relacionat #201480 Gràcies @RomneyDa, @obviyus i @daniel-lxs.</li>
+</ul>
+<h3>Canvis</h3>
+<ul>
+<li><strong>Cerca de coneixements:</strong> Trobeu registres actuals utilitzant una redacció substituïda i coincideixi amb l'ortografia de paraules clau Unicode equivalents canònicament. (#193742, #195092) Relacionat #193054, #195031 Gràcies @RomneyDa, @daniel-lxs, @Linux2010, @jalehman i @saariuslystoned.</li>
+<li><strong>Transcripció de conversa:</strong> utilitzeu una clau desada de Deepgram, ElevenLabs o Mistral API per a la transcripció en directe. (#199858) Relacionat #199684 Gràcies @daniel-lxs.</li>
+<li><strong>Control de sessió: trencar el canvi SDK:</strong> Mou els registres setActiveEmbeddedRun(...) amb clau de sessió a la devolució de trucada runAttempt proporcionada per l'amfitrió i conserva la seva funció de neteja exacta; el registre no admès ara informa de SESSION_CONTROLLER_ADMISSION_REQUIRED. (#175837) Escrit per @steipete. Gràcies @RomneyDa i @jalehman.</li>
+<li><strong>Mètodes de passarel·la: trencar el canvi SDK:</strong> Substituïu els chatAbortControllers mutables i l'accés chatQueuedTurns per dispatchGatewayMethod des d'openclaw/plugin-sdk/gateway-method-runtime, declarant contracts.gatewayMethodDispatch: [&quot;authentica del plugin-request&quot;; els permisos de trucada existents encara s'apliquen. (#175837) Escrit per @steipete. Gràcies @RomneyDa, @vincentkoc, @johan-eilertsen i @jalehman.</li>
+<li><strong>Comença l'observació — trencament del canvi SDK:</strong> Actualitza els consumidors AgentTurnStartOwner.observe() de expiresAtMs a startDeadlineAtMs; aquesta és la data límit d'inici de l'execució, no el temps d'espera d'execució, i no té un àlies de compatibilitat. Consulteu docs/plugins/sdk-migration.md per obtenir orientació sobre la migració. (#175837) Escrit per @steipete. Gràcies @jalehman.</li>
+</ul>
+<h3>Correccions</h3>
+<ul>
+<li><strong>Límits de resposta i ordres:</strong> evita que les ordres de barra inclinada en prosa normal s'executin i aviseu abans de tornar a intentar una acció d'eina la resposta de la qual s'ha perdut. (#200458, #201523) Gràcies @Patrick-Erichsen i @VACInc.</li>
+<li><strong>Aturar i dirigir:</strong> Respon els missatges enviats després d'Aturar, conserva la direcció mitjançant eines de llarga durada i permet als usuaris dirigir mentre s'executa una ordre de l'intèrpret d'ordres del mode de codi. (#195612, #199878, #200998) Relacionat #194303 Escrit per @steipete. Gràcies @RomneyDa, @amittell, @obviyus i @VACInc.</li>
+<li><strong>Resultats del subagent:</strong> Mantingueu els resultats units al seu torn de sol·licitud i eviteu que el fracàs d'entrega d'un nen deixi els resultats dels germans. (#200873, #201563, #195275) Escrit per @steipete. Gràcies @RomneyDa, @VACInc i @jalehman.</li>
+<li><strong>Treball programat:</strong> Preserveu la propietat de l'automatització mitjançant canvis de compte, compartició i grup, i mantingueu el treball global programat a la seva conversa existent. (#201008, #201434, #188173) Gràcies @RomneyDa, @obviyus, @vincentkoc, @jalehman i @shakkernerd.</li>
+<li><strong>Claude CLI:</strong> Retenir les respostes finals després dels missatges de progrés, incloure resultats secundaris llargs en torns de finalització i mostrar l'historial d'eines amb un directori de configuració personalitzat de Claude. (#200470, #200226, #198337) Relacionat #199633 Escrit per @steipete. Gràcies @RomneyDa, @gouyu-hou, @chaeyn, @obviyus, @etzelm, @VACInc, @mulderp82, @xiaoguomeiyitian i @Szqub.</li>
+<li><strong>Codex:</strong> Manteniu les converses reprèn el mateix escriptor natiu, distingeix la quota API de l'esgotament de la subscripció i conserva els salts de línia a les respostes en temps real. (#201474, #192165, #201102) Gràcies @RomneyDa, @jalehman, @vincentkoc, @TheRealUnknownSoldier, @VACInc i @freeqaz.</li>
+<li><strong>Recuperació de models i credencials:</strong> Mantingueu l'actualització d'OAuth compartida amb la passarel·la en execució, utilitzeu les credencials d'AWS ambientals per a Bedrock Mantle i informeu per què un model de la llista rebutja una sol·licitud. (#198214, #190988, #200073) Relacionat #163006 Gràcies @RomneyDa, @obviyus i @netcrazed.</li>
+<li><strong>Compactació:</strong> Utilitzeu alternatives configurades després d'errors de quota, eviteu falses avortaments posteriors a la compactació i preserveu les habilitats seleccionades a les sessions amb zona de proves. (#194813, #194722, #198029) Relacionat #194803, #194715 Escrit per @steipete. Gràcies @RomneyDa, @VACInc, @saariuslystoned, @vyctorbrzezowski, @jason-allen-oneal i @obviyus.</li>
+<li><strong>Telegram:</strong> Acabeu les càrregues multimèdia grans, conserveu els controls de devolució de trucades quan falla l'entrega de substitucions i responeu els missatges fins i tot quan el fitxer adjunt no es pugui descarregar. (#151923, #193948, #200682) Relacionat #193947 Gràcies @RomneyDa, @amittell, @obviyus i @AmelioMansour.</li>
+<li><strong>Discord i Slack:</strong> Torneu a connectar tots els comptes de Discord després de les interrupcions, eviteu que les sol·licituds independents substitueixin les tasques actives i mantingueu les finalitzacions de Slack de primer nivell al nivell superior. (#201415, #201518, #187065) Relacionat #162189 Gràcies @RomneyDa, @obviyus, @mattreyes0824, @vincentkoc i @wr-web.</li>
+<li><strong>Matrix i Feishu:</strong> Conserveu els subtítols d'imatge i la ubicació de les respostes, mostreu les enquestes i els vots de Matrix a l'Element X i finalitzeu les respostes llargues de Feishu a la mateixa targeta de transmissió. (#188018, #191700, #161777) Relacionat #188038, #191678, #139443 Gràcies @seriouslysean, @thatsrue, @obviyus, @chelsealong, @geekforlife, @ArthurNie i @Simon225692825.</li>
+<li><strong>Trucades de veu:</strong> Eviteu les respostes llargues i truncades de JSON en brut, ignoreu les transcripcions de trucades que fan ressò i responeu quan el soroll de fons impedeix la connexió. (#151367, #191537, #191498) Gràcies @Weiming-Hu, @weiming, @obviyus i @mnowrot.</li>
+<li><strong>Mòbil i macOS:</strong> inicieu un xat d'Android nou mentre s'executa una resposta, accepta les configuracions natives de Talk i deixa que l'aplicació de macOS respongui al seu primer xat sense una falsa negativa amb poca memòria. (#191372, #191194, #200373) Relacionat #191339, #200340 Gràcies @RomneyDa, @gouyu-hou, @saariuslystoned, @vyctorbrzezowski, @obviyus i @jalehman.</li>
+<li><strong>Eines del navegador:</strong> Manteniu la pestanya de Chrome de l'usuari centrada, llegiu el text de la pàgina correcta després de la navegació i captureu pestanyes de fons en mode sense cap. (#134400, #196659, #201626) Relacionat #196658 Escrit per @steipete. Gràcies @RomneyDa, @scotthuang, @martins-oss i @obviyus.</li>
+<li><strong>Interfície d'usuari de control:</strong> conserva el dictat mentre el permís del micròfon està pendent, mostra el progrés de la transcripció i recupera les connexions ràpidament després de tornar a l'aplicació. (#199069, #200235, #199887) Relacionat #199065, #199875 Escrit per @steipete. Gràcies @RomneyDa i @daniel-lxs.</li>
+<li><strong>Navegació ràpida:</strong> obriu canals i dispositius sense esperar a un xat o treball de configuració no relacionat, i obriu la navegació de coneixement sense escanejar botigues no relacionades. (#194393, #194795, #194792) Escrit per @steipete. Gràcies @RomneyDa i @vyctorbrzezowski.</li>
+<li><strong>Configuració i Doctor:</strong> Preserveu les escriptures protegides mitjançant arrels d'estat enllaçats simbòlics, restaureu la configuració truncada informada i eviteu que les passarel·les del sistema no relacionades bloquegin les migracions. (#155538, #201501, #190194) Relacionat #190177 Escrit per @steipete. Gràcies @RomneyDa, @mfurkanakinci, @vincentkoc i @Satoshi-Kusumoto.</li>
+<li><strong>Còpies de seguretat i PostgreSQL:</strong> Permet còpies de seguretat programades més enllà de deu minuts, protegeix la verificació de la neteja simultània, restaura mitjançant objectius enllaçats i acaba els ports de la base de dades de xarxa sense hores d'espera evitables. (#191346, #198659, #197795, #201374) Relacionat #197779, #201249 Gràcies @RomneyDa, @wangmiao0668000666, @vincentkoc, @chelsealong, @etzelm, i @deepumorjagen.</li>
+<li><strong>Actualització d'informes i recuperació:</strong> Preserveu els avisos i el temps transcorregut precís, eviteu demanar als propietaris que tornin a intentar una actualització que ja s'està executant i recupereu l'estat de la conversa interrompuda. (#194242, #194289, #188159) Relacionat #188149 Escrit per @steipete. Gràcies @RomneyDa, @vincentkoc i @shakkernerd.</li>
+<li><strong>Instal·lació i connectors:</strong> instal·leu els URL de fitxers locals a Windows, poseu en escena les dependències natives quan es denegui l'execució i mantingueu les instal·lacions de Git funcionant mentre s'està subministrant Node. (#190734, #193801, #195382) Relacionat #195366 Escrit per @steipete. Gràcies @RomneyDa, @AmelioMansour, @wr-web i @okbilinmeyen7komut-alt.</li>
+<li><strong>Memòria i coneixement:</strong> recupera la indexació després d'incrustar temps d'espera, admet noms d'amfitrió Ollama locals configurats i recupera les escriptures de coneixement interrompudes sense duplicar el treball de reparació. (#191556, #191479, #193116, #198146) Escrit per @steipete. Gràcies @RomneyDa, @galiniliev, @Finn763, @triciah73, @jalehman i @vincentkoc.</li>
+<li><strong>Sandbox i plantilles:</strong> Mantingueu els torns treballant després dels canvis d'imatge del sandbox predeterminat, eviteu conflictes no relacionats amb l'espai de treball i permeteu els reintents després de la creació de plantilles parcialment escrites. (#193986, #197561, #199447) Relacionat #193964 Escrit per @steipete. Gràcies @RomneyDa, @karam2022, @zhangguiping-xydt i @obviyus.</li>
+<li><strong>Fitxers i camins:</strong> Gestioneu els finals de línia de retorn de carro Markdown, els fitxers de punts i els punts consecutius i la primera línia de múltiples línies sense perdre text. (#200783, #197398, #199739, #198439) Relacionat #200757 Gràcies @RomneyDa, @LinzeShi i @obviyus.</li>
+<li><strong>Treball retingut:</strong> Restaureu les descàrregues retingudes després de la recuperació del treballador, manteniu els arbres de treball utilitzats recentment fora de la neteja inactiva i preserveu els fitxers conciliats durant l'avançament ràpid. (#198102, #201333, #137942) Escrit per @steipete. Gràcies @RomneyDa, @jalehman, @joshavant i @zhangguiping-xydt.</li>
+<li><strong>Enganxa de text llarg:</strong> conserva el text enganxat llargament al compositor com a text de l'usuari en lloc de convertir-lo automàticament en un fitxer adjunt. Gràcies @RomneyDa.</li>
+<li><strong>Informes d'ús:</strong> distingeix l'ús històric del cost d'inferència real en lloc de presentar el cost històric que falta com a zero mesurat. Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>Alineació del Còdex agrupat:</strong> alineeu l'anul·lació del Còdex ACP amb el temps d'execució 0.170.0 inclòs mantenint l'ACP 2.2.2. Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>Hooks del proveïdor:</strong> conserva els ganxos de transport d'agent i connector instal·lats quan el SDK es carregui més tard, en lloc de substituir-los per valors predeterminats inactius. Gràcies @RomneyDa i @vincentkoc.</li>
+</ul>
+<h3>Registre complet de contribucions</h3>
+<p>Aquest registre auditat cobreix l'historial complet de v2026.11.6..3f05d1ac58c19a4bc5417e4685af2ffff56f7b22: 390 PR dins de l'abast + 0 PR retinguts només de llavors = 390 PR únics. El manifest de generació també proporciona commits directes com a entrada editorial; les notes agrupades anteriorment prioritzen l'impacte de l'usuari.</p>
+<h4>Sol·licituds d'extracció</h4>
+<ul>
+<li><strong>PR #190194</strong> Relacionat #190177. Escrit per @steipete. Gràcies @Satoshi-Kusumoto.</li>
+<li><strong>PR #190191</strong> Gràcies @KhanCold.</li>
+<li><strong>PR #190560</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #151367</strong> Gràcies @Weiming-Hu, @weiming i @obviyus.</li>
+<li><strong>PR #190698</strong> Gràcies @dmsrg399.</li>
+<li><strong>PR #190466</strong> Gràcies @JamesY023.</li>
+<li><strong>PR #190734</strong> Gràcies @AmelioMansour.</li>
+<li><strong>PR #188770</strong> Gràcies @vyctorbrzezowski i @vincentkoc.</li>
+<li><strong>PR #190988</strong> Relacionat #163006. Gràcies @netcrazed.</li>
+<li><strong>PR #190436</strong> Escrit per @steipete. Gràcies @Subseaking.</li>
+<li><strong>PR #190667</strong> Gràcies @Bartok9.</li>
+<li><strong>PR #191024</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #191090</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #190324</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #191370</strong> Gràcies @VACInc.</li>
+<li><strong>PR #191404</strong> Gràcies @VACInc.</li>
+<li><strong>PR #191251</strong> Relacionat #191119. Escrit per @steipete. Gràcies @davesanvil.</li>
+<li><strong>PR #191155</strong> Gràcies @Alix-007 i @obviyus.</li>
+<li><strong>PR #191126</strong> Relacionat #191123. Gràcies @vincentkoc.</li>
+<li><strong>PR #191284</strong> Escrit per @steipete.</li>
+<li><strong>PR #191667</strong> Escrit per @steipete.</li>
+<li><strong>PR #191498</strong> Gràcies @Weiming-Hu i @weiming.</li>
+<li><strong>PR #191537</strong> Gràcies @mnowrot.</li>
+<li><strong>PR #191556</strong> Gràcies @Finn763.</li>
+<li><strong>PR #191346</strong> Gràcies @wangmiao0668000666.</li>
+<li><strong>PR #191530</strong> Escrit per @steipete.</li>
+<li><strong>PR #191671</strong> Gràcies @kvnloo.</li>
+<li><strong>PR #191721</strong> Gràcies @nocodet888-arch.</li>
+<li><strong>PR #191755</strong> Gràcies @hannesrudolph.</li>
+<li><strong>PR #191479</strong> Gràcies @triciah73.</li>
+<li><strong>PR #191782</strong> Escrit per @steipete.</li>
+<li><strong>PR #191770</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #191660</strong> Gràcies @sla55er.</li>
+<li><strong>PR #192275</strong> Escrit per @steipete.</li>
+<li><strong>PR #191236</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #192197</strong> Escrit per @steipete.</li>
+<li><strong>PR #191692</strong> Gràcies @madmada.</li>
+<li><strong>PR #191733</strong> Relacionat #182176. Gràcies @RomneyDa i @goslingmanagment.</li>
+<li><strong>PR #193436</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #193452</strong> Escrit per @steipete.</li>
+<li><strong>PR #193625</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #193546</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #193742</strong> Relacionat #193054. Gràcies @daniel-lxs.</li>
+<li><strong>PR #193116</strong> Escrit per @steipete. Gràcies @jalehman.</li>
+<li><strong>PR #191508</strong> Relacionat #191507. Gràcies @daniel-lxs.</li>
+<li><strong>PR #194289</strong> Escrit per @steipete.</li>
+<li><strong>PR #194106</strong> Relacionat #194082. Gràcies @Wang-Zephyr i @kimjinsuhh.</li>
+<li><strong>PR #195005</strong> Gràcies @saariuslystoned i @obviyus.</li>
+<li><strong>PR #195283</strong> Escrit per @steipete.</li>
+<li><strong>PR #194242</strong> Escrit per @steipete.</li>
+<li><strong>PR #193801</strong> Escrit per @steipete.</li>
+<li><strong>PR #194423</strong> Gràcies @jason-allen-oneal.</li>
+<li><strong>PR #194527</strong> Escrit per @steipete.</li>
+<li><strong>PR #194393</strong> Escrit per @steipete.</li>
+<li><strong>PR #194795</strong> Escrit per @steipete.</li>
+<li><strong>PR #194792</strong> Gràcies @vyctorbrzezowski.</li>
+<li><strong>PR #194871</strong> Gràcies @vyctorbrzezowski.</li>
+<li><strong>PR #194475</strong> Escrit per @steipete.</li>
+<li><strong>PR #193682</strong> Escrit per @steipete.</li>
+<li><strong>PR #195251</strong> Escrit per @steipete.</li>
+<li><strong>PR #195286</strong> Escrit per @steipete.</li>
+<li><strong>PR #194722</strong> Relacionat #194715. Gràcies @VACInc.</li>
+<li><strong>PR #194813</strong> Relacionat #194803. Gràcies @saariuslystoned i @vyctorbrzezowski.</li>
+<li><strong>PR #195138</strong> Escrit per @steipete.</li>
+<li><strong>PR #195290</strong> Escrit per @steipete.</li>
+<li><strong>PR #194989</strong> Escrit per @steipete.</li>
+<li><strong>PR #194660</strong> Escrit per @steipete.</li>
+<li><strong>PR #194567</strong> Escrit per @steipete.</li>
+<li><strong>PR #194541</strong> Escrit per @steipete.</li>
+<li><strong>PR #194325</strong> Escrit per @steipete.</li>
+<li><strong>PR #193109</strong> Relacionat #193108. Escrit per @steipete. Gràcies @ooiuuii.</li>
+<li><strong>PR #194964</strong> Escrit per @steipete.</li>
+<li><strong>PR #194088</strong> Gràcies @wangmiao0668000666 i @obviyus.</li>
+<li><strong>PR #193775</strong> Gràcies @VACInc.</li>
+<li><strong>PR #191372</strong> Relacionat #191339. Gràcies @saariuslystoned i @vyctorbrzezowski.</li>
+<li><strong>PR #194872</strong> Escrit per @steipete.</li>
+<li><strong>PR #193986</strong> Relacionat #193964. Escrit per @steipete. Gràcies @karam2022.</li>
+<li><strong>PR #194399</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #194772</strong> Escrit per @steipete.</li>
+<li><strong>PR #195308</strong> Relacionat #195284. Gràcies @saariuslystoned i @obviyus.</li>
+<li><strong>PR #195382</strong> Relacionat #195366. Gràcies @wr-web i @okbilinmeyen7komut-alt.</li>
+<li><strong>PR #196077</strong> Gràcies @jalehman.</li>
+<li><strong>PR #196619</strong> Gràcies @Mahdi-Hasan i @obviyus.</li>
+<li><strong>PR #197038</strong> Gràcies @Alix-007 i @obviyus.</li>
+<li><strong>PR #197667</strong> Gràcies @jalehman.</li>
+<li><strong>PR #196421</strong> Gràcies @SunnyShu0925 i @Patrick-Erichsen.</li>
+<li><strong>PR #196197</strong> Relacionat #196195. Gràcies @Chr0mium24 i @obviyus.</li>
+<li><strong>PR #193948</strong> Relacionat #193947. Gràcies @AmelioMansour i @obviyus.</li>
+<li><strong>PR #198457</strong> Gràcies @hannesrudolph.</li>
+<li><strong>PR #198337</strong> Gràcies @obviyus, @xiaoguomeiyitian i @Szqub.</li>
+<li><strong>PR #151923</strong> Gràcies @amittell i @obviyus.</li>
+<li><strong>PR #199044</strong> Escrit per @steipete.</li>
+<li><strong>PR #198954</strong> Relacionat #198953. Gràcies @llbohacll i @obviyus.</li>
+<li><strong>PR #199020</strong> Relacionat #199010. Gràcies @ericcaiwx-star i @d-enk.</li>
+<li><strong>PR #199646</strong> Gràcies @Anurag-5ingh i @obviyus.</li>
+<li><strong>PR #199396</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #197598</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #188024</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #188269</strong> Gràcies @ooiuuii i @obviyus.</li>
+<li><strong>PR #188037</strong> Relacionat #188004. Gràcies @LiuwqGit i @enzo110.</li>
+<li><strong>PR #188387</strong> Relacionat #188360. Gràcies @shakkernerd.</li>
+<li><strong>PR #188499</strong> Relacionat #188485. Gràcies @shakkernerd.</li>
+<li><strong>PR #187899</strong> Relacionat #187857. Gràcies @yousan, @obviyus i @hannesrudolph.</li>
+<li><strong>PR #200079</strong> Relacionat #200078. Gràcies @vincentkoc.</li>
+<li><strong>PR #137942</strong> Gràcies @zhangguiping-xydt.</li>
+<li><strong>PR #187959</strong> Relacionat #187947. Gràcies @sunlit-deng, @obviyus i @hannesrudolph.</li>
+<li><strong>PR #188173</strong> Gràcies @shakkernerd.</li>
+<li><strong>PR #185238</strong> Gràcies @etzelm.</li>
+<li><strong>PR #188341</strong> Escrit per @steipete.</li>
+<li><strong>PR #187965</strong> Relacionat #187964. Gràcies @masatohoshino i @obviyus.</li>
+<li><strong>PR #187065</strong> Gràcies @wr-web i @obviyus.</li>
+<li><strong>PR #188159</strong> Relacionat #188149. Gràcies @shakkernerd.</li>
+<li><strong>PR #188420</strong> Escrit per @steipete.</li>
+<li><strong>PR #200128</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #188148</strong> Relacionat #188133. Gràcies @shakkernerd.</li>
+<li><strong>PR #187907</strong> Relacionat #184254. Escrit per @steipete. Gràcies @pawelbbdrozd.</li>
+<li><strong>PR #188257</strong> Relacionat #188220. Gràcies @shakkernerd.</li>
+<li><strong>PR #188018</strong> Relacionat #188038. Gràcies @seriouslysean, @thatsrue i @obviyus.</li>
+<li><strong>PR #187896</strong> Relacionat #187879. Gràcies @shakkernerd.</li>
+<li><strong>PR #188021</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #188044</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #188709</strong> Escrit per @steipete.</li>
+<li><strong>PR #155538</strong> Gràcies @mfurkanakinci.</li>
+<li><strong>PR #188146</strong> Relacionat #188131. Gràcies @shakkernerd.</li>
+<li><strong>PR #187938</strong> Relacionat #187919. Escrit per @steipete. Gràcies @najef1979-code.</li>
+<li><strong>PR #188203</strong> Relacionat #188181. Gràcies @shakkernerd.</li>
+<li><strong>PR #188177</strong> Relacionat #188160. Gràcies @shakkernerd.</li>
+<li><strong>PR #187980</strong> Relacionat #187973. Gràcies @shakkernerd.</li>
+<li><strong>PR #188105</strong> Gràcies @obviyus.</li>
+<li><strong>PR #161007</strong> Gràcies @obviyus.</li>
+<li><strong>PR #180304</strong> Gràcies @VACInc.</li>
+<li><strong>PR #187346</strong> Escrit per @steipete.</li>
+<li><strong>PR #162772</strong> Gràcies @obviyus.</li>
+<li><strong>PR #200190</strong> Escrit per @steipete.</li>
+<li><strong>PR #200566</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201147</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201197</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #201200</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200520</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #201196</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200386</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200402</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #200518</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200954</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201201</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200519</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200527</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #201202</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200379</strong> Gràcies @RomneyDa i @vincentkoc.</li>
+<li><strong>PR #200419</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #200428</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #200450</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #200466</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #200373</strong> Relacionat #200340. Gràcies @jalehman.</li>
+<li><strong>PR #193164</strong> Escrit per @steipete.</li>
+<li><strong>PR #187711</strong> Relacionat #187677. Gràcies @yy19971996, @obviyus i @ngbigfield-collab01.</li>
+<li><strong>PR #194579</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #194640</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #195126</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #198597</strong> Escrit per @steipete.</li>
+<li><strong>PR #198886</strong> Gràcies @wangmiao0668000666 i @obviyus.</li>
+<li><strong>PR #197398</strong> Gràcies @LinzeShi i @obviyus.</li>
+<li><strong>PR #195233</strong></li>
+<li><strong>PR #193538</strong> Gràcies @wangmiao0668000666 i @obviyus.</li>
+<li><strong>PR #197483</strong> Relacionat #197473. Gràcies @wr-web, @obviyus i @liugedragon.</li>
+<li><strong>PR #199878</strong> Escrit per @steipete.</li>
+<li><strong>PR #197877</strong> Gràcies @jaxonparrott i @vyctorbrzezowski.</li>
+<li><strong>PR #194331</strong> Escrit per @steipete. Gràcies @faisalcredologi.</li>
+<li><strong>PR #195171</strong> Relacionat #143390. Gràcies @obviyus i @ruel225.</li>
+<li><strong>PR #194593</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #194687</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #199447</strong> Gràcies @zhangguiping-xydt i @obviyus.</li>
+<li><strong>PR #200562</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #194364</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #199085</strong> Gràcies @obviyus.</li>
+<li><strong>PR #197500</strong> Relacionat #197166. Gràcies @obviyus i @zijunl.</li>
+<li><strong>PR #194924</strong> Relacionat #194922. Gràcies @saariuslystoned i @obviyus.</li>
+<li><strong>PR #197695</strong> Gràcies @obviyus.</li>
+<li><strong>PR #175837</strong> Escrit per @steipete. Gràcies @jalehman.</li>
+<li><strong>PR #197561</strong> Escrit per @steipete.</li>
+<li><strong>PR #199995</strong> Escrit per @steipete.</li>
+<li><strong>PR #196383</strong> Gràcies @Patrick-Erichsen.</li>
+<li><strong>PR #200140</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #198563</strong> Relacionat #198536. Gràcies @anmol0b.</li>
+<li><strong>PR #199563</strong> Escrit per @steipete.</li>
+<li><strong>PR #198659</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #199739</strong> Gràcies @LinzeShi i @obviyus.</li>
+<li><strong>PR #198439</strong> Gràcies @LinzeShi i @obviyus.</li>
+<li><strong>PR #199889</strong> Relacionat #199888. Gràcies @daniel-lxs.</li>
+<li><strong>PR #196141</strong> Gràcies @joshawant.</li>
+<li><strong>PR #198007</strong> Relacionat #197952. Gràcies @obviyus i @jorge-monalee.</li>
+<li><strong>PR #198146</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #199374</strong> Escrit per @steipete.</li>
+<li><strong>PR #195341</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #199414</strong> Gràcies @vyctorbrzezowski.</li>
+<li><strong>PR #199069</strong> Relacionat #199065. Gràcies @daniel-lxs.</li>
+<li><strong>PR #199372</strong> Gràcies @vyctorbrzezowski.</li>
+<li><strong>PR #199858</strong> Relacionat #199684. Gràcies @daniel-lxs.</li>
+<li><strong>PR #177886</strong> Relacionat #177854. Gràcies @HootRock, @obviyus i @DonnieFi.</li>
+<li><strong>PR #198875</strong> Relacionat #198848. Gràcies @anmol0b.</li>
+<li><strong>PR #198820</strong> Relacionat #198819. Gràcies @ooiuuii i @obviyus.</li>
+<li><strong>PR #195092</strong> Relacionat #195031. Gràcies @Linux2010, @jalehman i @saariuslystoned.</li>
+<li><strong>PR #198102</strong> Gràcies @joshawant.</li>
+<li><strong>PR #197457</strong> Escrit per @steipete.</li>
+<li><strong>PR #194492</strong> Escrit per @steipete.</li>
+<li><strong>PR #197809</strong> Escrit per @steipete.</li>
+<li><strong>PR #201130</strong> Gràcies @obviyus.</li>
+<li><strong>PR #193098</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #198905</strong> Escrit per @steipete.</li>
+<li><strong>PR #195216</strong> Relacionat #195208. Gràcies @chriscaffey.</li>
+<li><strong>PR #198303</strong> Escrit per @steipete.</li>
+<li><strong>PR #197315</strong> Gràcies @Alix-007 i @obviyus.</li>
+<li><strong>PR #193703</strong> Relacionat #193659. Gràcies @LiuwqGit i @ryyst8nbfd-debug.</li>
+<li><strong>PR #197751</strong> Relacionat #197674. Gràcies @obviyus i @Didier275.</li>
+<li><strong>PR #198029</strong> Gràcies @jason-allen-oneal i @obviyus.</li>
+<li><strong>PR #197705</strong> Escrit per @steipete.</li>
+<li><strong>PR #196206</strong> Escrit per @steipete.</li>
+<li><strong>PR #200073</strong> Gràcies @obviyus.</li>
+<li><strong>PR #199137</strong> Relacionat #199115. Gràcies @hannesrudolph.</li>
+<li><strong>PR #191513</strong> Gràcies @daniel-lxs i @jalehman.</li>
+<li><strong>PR #187942</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #195331</strong> Escrit per @steipete.</li>
+<li><strong>PR #198214</strong> Gràcies @obviyus.</li>
+<li><strong>PR #196064</strong> Escrit per @steipete.</li>
+<li><strong>PR #194591</strong> Relacionat #194517. Gràcies @ylcn91, @obviyus i @reisball.</li>
+<li><strong>PR #191194</strong> Gràcies @saariuslystoned i @obviyus.</li>
+<li><strong>PR #194830</strong> Gràcies @vyctorbrzezowski.</li>
+<li><strong>PR #195661</strong> Escrit per @steipete.</li>
+<li><strong>PR #195387</strong> Escrit per @steipete.</li>
+<li><strong>PR #200492</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #200632</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #200856</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #200807</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #200708</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201600</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #201496</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #200613</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #200658</strong> Escrit per @steipete.</li>
+<li><strong>PR #200762</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #200721</strong> Escrit per @steipete.</li>
+<li><strong>PR #200769</strong> Relacionat #200695. Gràcies @DonnieFi i @VACInc.</li>
+<li><strong>PR #199666</strong> Gràcies @etzelm i @VACInc.</li>
+<li><strong>PR #197795</strong> Relacionat #197779. Gràcies @chelsealong i @etzelm.</li>
+<li><strong>PR #190124</strong> Gràcies @etzelm i @VACInc.</li>
+<li><strong>PR #201463</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #201678</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201545</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #201501</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201535</strong> Gràcies @vishnusenthil-16.</li>
+<li><strong>PR #201331</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #200687</strong> Escrit per @steipete.</li>
+<li><strong>PR #201330</strong> Escrit per @steipete.</li>
+<li><strong>PR #201309</strong> Escrit per @steipete.</li>
+<li><strong>PR #200927</strong> Escrit per @steipete.</li>
+<li><strong>PR #199343</strong> Relacionat #199278. Gràcies @etzelm i @VACInc.</li>
+<li><strong>PR #181363</strong> Escrit per @steipete.</li>
+<li><strong>PR #191037</strong> Relacionat #190640. Gràcies @ericcurtin, @obviyus i @sercada.</li>
+<li><strong>PR #189494</strong> Relacionat #189440. Gràcies @wr-web, @obviyus i @Pkieffaber-dotcom.</li>
+<li><strong>PR #200470</strong> Gràcies @chaeyn i @obviyus.</li>
+<li><strong>PR #177417</strong> Gràcies @akshitkhokhani i @obviyus.</li>
+<li><strong>PR #201112</strong> Gràcies @freeqaz.</li>
+<li><strong>PR #200918</strong> Escrit per @steipete.</li>
+<li><strong>PR #201117</strong> Relacionat #201104. Gràcies @ericcurtin, @obviyus i @jaxonparrott.</li>
+<li><strong>PR #201373</strong> Escrit per @steipete.</li>
+<li><strong>PR #201301</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #195612</strong> Relacionat #194303. Gràcies @amittell i @obviyus.</li>
+<li><strong>PR #200458</strong> Gràcies @Patrick-Erichsen.</li>
+<li><strong>PR #195275</strong> Gràcies @jalehman.</li>
+<li><strong>PR #201123</strong></li>
+<li><strong>PR #201487</strong> Relacionat #194857. Gràcies @vincentkoc i @lyrakat.</li>
+<li><strong>PR #201636</strong> Relacionat #201605. Gràcies @obviyus i @mike1122real-hub.</li>
+<li><strong>PR #201434</strong> Gràcies @obviyus.</li>
+<li><strong>PR #201103</strong> Gràcies @VACInc.</li>
+<li><strong>PR #201510</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201557</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201445</strong> Escrit per @steipete.</li>
+<li><strong>PR #193596</strong> Gràcies @ceckert.</li>
+<li><strong>PR #201248</strong> Escrit per @steipete.</li>
+<li><strong>PR #201374</strong> Relacionat #201249. Gràcies @deepujain i @evemorgen.</li>
+<li><strong>PR #197595</strong> Gràcies @clawSean.</li>
+<li><strong>PR #201299</strong> Relacionat #201250. Gràcies @chelsealong i @evemorgen.</li>
+<li><strong>PR #200793</strong> Gràcies @VACInc.</li>
+<li><strong>PR #189036</strong> Gràcies @ceckert.</li>
+<li><strong>PR #189999</strong> Gràcies @etzelm.</li>
+<li><strong>PR #189977</strong> Gràcies @etzelm.</li>
+<li><strong>PR #201272</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201022</strong> Gràcies @VACInc.</li>
+<li><strong>PR #201566</strong> Escrit per @steipete.</li>
+<li><strong>PR #193875</strong> Gràcies @ceckert.</li>
+<li><strong>PR #200628</strong> Relacionat #198475. Gràcies @DonnieFi, @vincentkoc i @Patrick-Erichsen.</li>
+<li><strong>PR #200623</strong> Escrit per @steipete.</li>
+<li><strong>PR #201371</strong> Relacionat #201348. Gràcies @obviyus i @shannon0430.</li>
+<li><strong>PR #200783</strong> Relacionat #200757. Gràcies @LinzeShi i @obviyus.</li>
+<li><strong>PR #200890</strong> Relacionat #200804. Gràcies @deepujain, @obviyus i @potterdigital.</li>
+<li><strong>PR #200032</strong> Relacionat #200030. Gràcies @daniel-lxs.</li>
+<li><strong>PR #201352</strong> Gràcies @davelutztx, @xena68 i @obviyus.</li>
+<li><strong>PR #200682</strong> Gràcies @obviyus.</li>
+<li><strong>PR #201626</strong> Gràcies @obviyus.</li>
+<li><strong>PR #134400</strong> Escrit per @steipete. Gràcies @scotthuang.</li>
+<li><strong>PR #135315</strong> Escrit per @steipete.</li>
+<li><strong>PR #197091</strong> Relacionat #197065. Gràcies @Jo2234 i @obviyus.</li>
+<li><strong>PR #191700</strong> Relacionat #191678. Gràcies @chelsealong, @obviyus i @geekforlife.</li>
+<li><strong>PR #196659</strong> Relacionat #196658. Gràcies @martins-oss i @obviyus.</li>
+<li><strong>PR #194276</strong> Relacionat #194261. Gràcies @wr-web, @obviyus i @slatem.</li>
+<li><strong>PR #161777</strong> Relacionat #139443. Gràcies @ArthurNie, @obviyus i @Simon2256928.</li>
+<li><strong>PR #200846</strong> Relacionat #200646. Gràcies @obviyus i @alexph-dev.</li>
+<li><strong>PR #183803</strong> Escrit per @steipete. Gràcies @ensignwesley.</li>
+<li><strong>PR #195004</strong> Gràcies @saariuslystoned i @VACInc.</li>
+<li><strong>PR #201415</strong> Relacionat #162189. Gràcies @obviyus i @mattreyes0824.</li>
+<li><strong>PR #201102</strong> Gràcies @freeqaz.</li>
+<li><strong>PR #200766</strong> Gràcies @fuller-stack-dev.</li>
+<li><strong>PR #201306</strong> Escrit per @steipete.</li>
+<li><strong>PR #197588</strong> Relacionat #197532. Gràcies @sukhdeepjohar i @aatreya.</li>
+<li><strong>PR #200864</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #186942</strong> Relacionat #186842. Gràcies @wr-web, @obviyus i @bluet.</li>
+<li><strong>PR #119783</strong> Relacionat #119591. Gràcies @metaforismo, @Patrick-Erichsen i @wenyonglim.</li>
+<li><strong>PR #200835</strong> Gràcies @freeqaz.</li>
+<li><strong>PR #201491</strong> Gràcies @freeqaz.</li>
+<li><strong>PR #201667</strong> Gràcies @freeqaz.</li>
+<li><strong>PR #200226</strong> Relacionat #199633. Gràcies @etzelm, @VACInc i @mulderp82.</li>
+<li><strong>PR #201638</strong> Gràcies @obviyus.</li>
+<li><strong>PR #126542</strong> Escrit per @steipete.</li>
+<li><strong>PR #107735</strong> Relacionat #102206. Gràcies @joshawant i @solavrc.</li>
+<li><strong>PR #139037</strong> Gràcies @hartmark i @obviyus.</li>
+<li><strong>PR #120056</strong> Relacionat #116731. Gràcies @NarahariRaghava i @warren2008-2020-spec.</li>
+<li><strong>PR #152165</strong> Gràcies @pash-openai.</li>
+<li><strong>PR #186652</strong> Escrit per @steipete.</li>
+<li><strong>PR #151042</strong> Gràcies @pash-openai.</li>
+<li><strong>PR #200983</strong></li>
+<li><strong>PR #192165</strong> Gràcies @TheRealUnknownSoldier i @VACInc.</li>
+<li><strong>PR #201474</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201254</strong> Gràcies @VACInc.</li>
+<li><strong>PR #201493</strong> Relacionat #201480. Gràcies @daniel-lxs.</li>
+<li><strong>PR #199299</strong> Gràcies @etzelm i @VACInc.</li>
+<li><strong>PR #200878</strong> Gràcies @whoisaldo.</li>
+<li><strong>PR #200966</strong> Escrit per @steipete.</li>
+<li><strong>PR #200329</strong> Relacionat #200323, #200325. Gràcies @daniel-lxs.</li>
+<li><strong>PR #201692</strong> Gràcies @LolPanda2004 i @obviyus.</li>
+<li><strong>PR #200905</strong> Gràcies @etzelm.</li>
+<li><strong>PR #201569</strong> Escrit per @steipete.</li>
+<li><strong>PR #195679</strong> Relacionat #195649. Gràcies @ElNeMeR70, @obviyus i @609NFT.</li>
+<li><strong>PR #201523</strong> Gràcies @VACInc.</li>
+<li><strong>PR #199377</strong> Relacionat #165731. Gràcies @etzelm, @VACInc i @geekforlife.</li>
+<li><strong>PR #201106</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #199887</strong> Relacionat #199875. Gràcies @daniel-lxs.</li>
+<li><strong>PR #201683</strong> Gràcies @freeqaz.</li>
+<li><strong>PR #201584</strong> Gràcies @jalehman.</li>
+<li><strong>PR #200262</strong> Gràcies @PollyBot13 i @sallyom.</li>
+<li><strong>PR #196367</strong> Relacionat #196312. Gràcies @indra622, @obviyus i @judeKim.</li>
+<li><strong>PR #201698</strong> Gràcies @obviyus.</li>
+<li><strong>PR #201533</strong> Escrit per @steipete.</li>
+<li><strong>PR #200857</strong> Gràcies @sallyom.</li>
+<li><strong>PR #200940</strong> Gràcies @etzelm.</li>
+<li><strong>PR #200853</strong> Gràcies @jjjhenriksen.</li>
+<li><strong>PR #201207</strong> Gràcies @vyctorbrzezowski.</li>
+<li><strong>PR #198729</strong> Escrit per @steipete.</li>
+<li><strong>PR #201333</strong> Escrit per @steipete.</li>
+<li><strong>PR #201518</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201037</strong> Escrit per @steipete.</li>
+<li><strong>PR #201477</strong> Escrit per @steipete.</li>
+<li><strong>PR #200989</strong> Escrit per @steipete.</li>
+<li><strong>PR #201363</strong> Escrit per @steipete.</li>
+<li><strong>PR #199530</strong> Escrit per @steipete. Gràcies @obviyus.</li>
+<li><strong>PR #201356</strong> Gràcies @VACInc.</li>
+<li><strong>PR #201271</strong> Relacionat #194451. Gràcies @VACInc i @alexph-dev.</li>
+<li><strong>PR #201008</strong> Gràcies @vincentkoc.</li>
+<li><strong>PR #201159</strong> Gràcies @obviyus.</li>
+<li><strong>PR #200655</strong> Relacionat #199731. Gràcies @vincentkoc i @JxnLexn.</li>
+<li><strong>PR #200669</strong> Escrit per @steipete.</li>
+<li><strong>PR #200925</strong> Escrit per @steipete.</li>
+<li><strong>PR #200873</strong> Escrit per @steipete.</li>
+<li><strong>PR #200967</strong> Escrit per @steipete.</li>
+<li><strong>PR #201563</strong> Escrit per @steipete.</li>
+<li><strong>PR #200998</strong> Gràcies @VACInc.</li>
+<li><strong>PR #200743</strong> Escrit per @steipete.</li>
+<li><strong>PR #200924</strong> Escrit per @steipete.</li>
+<li><strong>PR #201544</strong> Escrit per @steipete.</li>
+<li><strong>PR #200714</strong> Gràcies @obviyus i @fuller-stack-dev.</li>
+<li><strong>PR #196797</strong> Gràcies @PollyBot13.</li>
+<li><strong>PR #200235</strong> Gràcies @daniel-lxs.</li>
+<li><strong>PR #201185</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201265</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201181</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201168</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201769</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201205</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #190329</strong> Gràcies @vincentkoc i @RomneyDa.</li>
+<li><strong>PR #201343</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201840</strong> Gràcies @RomneyDa.</li>
+<li><strong>PR #201505</strong> Gràcies @jjjhenriksen.</li>
+</ul>
+<h3>Verificació de llançament</h3>
+<ul>
+<li>Paquet npm: https://www.npmjs.com/package/openclaw/v/2026.11.7</li>
+<li>Tarball del registre: https://registry.npmjs.org/openclaw/-/openclaw-2026.11.7.tgz</li>
+<li>integritat: <code>sha512-6x49d02jEj8jjQAEkSZpyX8BCNnJLLCV3IHUTxQuN+OEJepo7RODk8JHURivefy+WZMqzvsyp+p8DlZUQnub6w==</code></li>
+<li>llançament SHA: <code>e31bbf056de321127988ec5c1a36ff1b59297de0</code></li>
+<li>Informe CI de llançament complet: https://github.com/openclaw/releases/blob/main/evidence/2026.11.7/release-evidence.md</li>
+<li>Publicació de publicació: https://github.com/openclaw/openclaw/actions/runs/45085670158</li>
+<li>npm preflight: https://github.com/openclaw/openclaw/actions/runs/45071714438</li>
+<li>validació completa del llançament: https://github.com/openclaw/openclaw/actions/runs/45082144820</li>
+<li>connector npm publish: https://github.com/openclaw/openclaw/actions/runs/45086975960</li>
+<li>Actualització del registre ClawHub: publicació independent; consulteu el resum de l'execució de publicació de la versió per conèixer el seu estat.</li>
+<li>Publicació d'OpenClaw npm: https://github.com/openclaw/openclaw/actions/runs/45089562852</li>
+<li>npm Telegram beta E2E: no es subministra</li>
+<li>Android APK: omès: les versions d'Android són independents de les versions de Gateway.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a> · <code>v2026.11.7</code> · 23/11/2026 · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.7">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/openclaw/2026.11.6"> <span class="k">Anterior →</span> <span class="t">v2026.11.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.7" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"> <span>openclaw/openclaw</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>2026.11.7</a><a href="#" class="lv3">Destacats</a><a href="#" class="lv3">Canvis</a><a href="#" class="lv3">Correccions</a><a href="#" class="lv3">Registre complet de contribucions</a><a href="#" class="lv3">Verificació de llançament</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/openclaw/2026.11.7" aria-current="true"> <span class="v">v2026.11.7</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/openclaw/2026.11.6"> <span class="v">v2026.11.6</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/openclaw/2026.10.33"> <span class="v">v2026.10.33</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/openclaw/2026.11.5"> <span class="v">v2026.11.5</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/openclaw/2026.11.4"> <span class="v">v2026.11.4</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/openclaw/2026.9.37"> <span class="v">v2026.9.37</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/openclaw/2026.11.3"> <span class="v">v2026.11.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/openclaw/2026.11.2"> <span class="v">v2026.11.2</span> <span class="d">26-11-08</span> </a> </li> </ul> <a href="/ca/releases/openclaw" class="mono rail-all"> Veure-ho tot 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

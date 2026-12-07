@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>whisper.cpp v1.7.6 — STAGS NextStack</title><meta name="description" content="Add initial VAD support - feedback welcome and appreciated · Metal FA improvements"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/whisper.cpp/1.7.6/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="whisper.cpp v1.7.6 — STAGS NextStack"><meta property="og:description" content="Add initial VAD support - feedback welcome and appreciated · Metal FA improvements"><meta property="og:url" content="https://www.stags.cn/ca/releases/whisper.cpp/1.7.6/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/whisper.cpp/1.7.6/#article","headline":"whisper.cpp v1.7.6 release notes","datePublished":"2025-06-25","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ggml-org/whisper.cpp"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/whisper.cpp/1.7.6/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/whisper.cpp/whisper.cpp_v1.7.6" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/whisper.cpp/1.7.6/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/whisper.cpp/1.7.6/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/whisper.cpp/1.7.6/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/whisper.cpp/1.7.6/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/whisper.cpp/1.7.6/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/whisper.cpp/1.7.6/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/whisper.cpp/1.7.6/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/whisper.cpp/1.7.6/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/whisper.cpp/1.7.6/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/whisper.cpp/1.7.6/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/whisper.cpp/1.7.6/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/whisper.cpp/1.7.6/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/whisper.cpp/1.7.6/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/whisper.cpp/1.7.6/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/whisper.cpp/1.7.6/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/whisper.cpp/1.7.6/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/whisper.cpp/1.7.6/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/whisper.cpp/1.7.6/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/whisper.cpp/1.7.6/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/whisper.cpp/1.7.6/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/whisper.cpp/1.7.6/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/whisper.cpp/1.7.6/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/whisper.cpp/1.7.6/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/whisper.cpp/1.7.6/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/whisper.cpp/1.7.6/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/whisper.cpp/1.7.6/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/whisper.cpp/1.7.6/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/whisper.cpp/1.7.6/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/whisper.cpp/1.7.6/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/whisper.cpp/1.7.6/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/whisper.cpp/1.7.6/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/whisper.cpp/1.7.6/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/whisper.cpp/1.7.6/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/whisper.cpp">whisper.cpp</a> </nav> <h1 class="detail-title"> <span class="p">whisper.cpp</span> v1.7.6 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>3019 paraules · 14 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--patch">pe</span> <span><span class="k">Publicat</span>Jun 25, 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span class="k">Font</span>ggml-org/whisper.cpp </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/whisper.cpp/1.7.6/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/whisper.cpp/1.7.6/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>whisper.cpp v1.7.6</h1>
+<h2>Visió general</h2>
+<ul>
+<li>Afegiu suport VAD inicial: els comentaris són benvinguts i apreciats</li>
+<li>Millores de metall FA</li>
+</ul>
+<h2>M2 Ultra</h2>
+<p><strong>Atenció del flaix activat:</strong>
+|      CPU | Configuració |         Model |  Th |  FA |    Enc. |    desembre |    Bch5 |      PP |  Compromís |
+|      --- |    --- |           --- | --- | --- |     --- |     --- |     --- |     --- |     --- |
+| M2 ULTRA |  METALL |          petit |   1 |   1 |    7.72 |    1.05 |    0.32 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |     petit-q5_0 |   1 |   1 |    8.20 |    0.98 |    0.31 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |     petit-q5_1 |   1 |   1 |    8.13 |    0.99 |    0.31 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |     petit-q8_0 |   1 |   1 |    7.96 |    0.93 |    0.30 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |          base |   1 |   1 |   13.52 |    1.39 |    0.35 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |     base-q5_0 |   1 |   1 |   14.88 |    1.31 |    0.34 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |     base-q5_1 |   1 |   1 |   14.76 |    1.33 |    0.34 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |     base-q8_0 |   1 |   1 |   14.04 |    1.28 |    0.34 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |         petit |   1 |   1 |   38.78 |    2.72 |    0.67 |    0.04 | dc8dda60 |
+| M2 ULTRA |  METALL |    petit-q5_0 |   1 |   1 |   44.01 |    2.64 |    0.69 |    0.05 | dc8dda60 |
+| M2 ULTRA |  METALL |    petit-q5_1 |   1 |   1 |   44.02 |    2.66 |    0.69 |    0.05 | dc8dda60 |
+| M2 ULTRA |  METALL |    petit-q8_0 |   1 |   1 |   40.79 |    2.49 |    0.67 |    0.05 | dc8dda60 |
+| M2 ULTRA |  METALL |        mitjà |   1 |   1 |  104.48 |    5.57 |    1.61 |    0.10 | dc8dda60 |
+| M2 ULTRA |  METALL |   mitjà-q5_0 |   1 |   1 |  122.24 |    5.00 |    1.58 |    0.12 | dc8dda60 |
+| M2 ULTRA |  METALL |   mitjà-q5_1 |   1 |   1 |  121.99 |    5.02 |    1.59 |    0.12 | dc8dda60 |
+| M2 ULTRA |  METALL |   mitjà-q8_0 |   1 |   1 |  111.68 |    4.99 |    1.52 |    0.11 | dc8dda60 |
+| M2 ULTRA |  METALL |    mitjà-dis |   1 |   1 |   93.23 |    0.87 |    0.21 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |      gran-v2 |   1 |   1 |  189.82 |    8.36 |    2.35 |    0.19 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v2-q5_0 |   1 |   1 |  225.73 |    7.34 |    2.40 |    0.22 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v2-q5_1 |   1 |   1 |  225.88 |    7.60 |    2.40 |    0.22 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v2-q8_0 |   1 |   1 |  203.55 |    7.32 |    2.26 |    0.20 | dc8dda60 |
+| M2 ULTRA |  METALL |  gran-v2-dis |   1 |   1 |  168.20 |    0.98 |    0.24 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v3-turbo |   1 |   1 |  170.22 |    1.46 |    0.37 |    0.03 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v3-turbo-q5_0 |   1 |   1 |  201.88 |    1.27 |    0.38 |    0.04 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v3-turbo-q8_0 |   1 |   1 |  182.37 |    1.24 |    0.36 |    0.03 | dc8dda60 |
+<strong>Atenció del flaix desactivat:</strong>
+|      CPU | Configuració |         Model |  Th|  FA |    Enc. |    desembre |    Bch5 |      PP|  Compromís |
+|      --- |    --- |           --- | --- | --- |     --- |     --- |     --- |     --- |     --- |
+| M2 ULTRA |  METALL |          petit |   1 |   0 |   10.15 |    1.20 |    0.36 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |     petit-q5_0 |   1 |   0 |   10.21 |    1.15 |    0.39 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |     petit-q5_1 |   1 |   0 |    9.26 |    1.15 |    0.38 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |     petit-q8_0 |   1 |   0 |    9.00 |    1.12 |    0.37 |    0.01 | dc8dda60 |
+| M2 ULTRA |  METALL |          base |   1 |   0 |   15.77 |    1.73 |    0.45 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |     base-q5_0 |   1 |   0 |   16.90 |    1.63 |    0.44 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |     base-q5_1 |   1 |   0 |   16.93 |    1.64 |    0.44 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |     base-q8_0 |   1 |   0 |   16.13 |    1.63 |    0.43 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |         petit |   1 |   0 |   45.15 |    3.45 |    0.92 |    0.05 | dc8dda60 |
+| M2 ULTRA |  METALL |    petit-q5_0 |   1 |   0 |   50.63 |    3.36 |    0.94 |    0.06 | dc8dda60 |
+| M2 ULTRA |  METALL |    petit-q5_1 |   1 |   0 |   50.56 |    3.36 |    0.94 |    0.06 | dc8dda60 |
+| M2 ULTRA |  METALL |    petit-q8_0 |   1 |   0 |   47.52 |    3.20 |    0.92 |    0.05 | dc8dda60 |
+| M2 ULTRA |  METALL |        mitjà |   1 |   0 |  122.55 |    7.38 |    1.95 |    0.12 | dc8dda60 |
+| M2 ULTRA |  METALL |   mitjà-q5_0 |   1 |   0 |  140.61 |    6.73 |    2.02 |    0.14 | dc8dda60 |
+| M2 ULTRA |  METALL |   mitjà-q5_1 |   1 |   0 |  140.48 |    6.76 |    2.04 |    0.14 | dc8dda60 |
+| M2 ULTRA |  METALL |   mitjà-q8_0 |   1 |   0 |  131.00 |    6.57 |    1.96 |    0.13 | dc8dda60 |
+| M2 ULTRA |  METALL |    mitjà-dis |   1 |   0 |  110.85 |    1.00 |    0.24 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL |      gran-v2 |   1 |   0 |  222.28 |   10.96 |    3.03 |    0.21 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v2-q5_0 |   1 |   0 |  258.64 |    9.79 |    3.04 |    0.25 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v2-q5_1 |   1 |   0 |  258.32 |    9.87 |    3.05 |    0.24 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v2-q8_0 |   1 |   0 |  236.55 |    9.61 |    2.87 |    0.23 | dc8dda60 |
+| M2 ULTRA |  METALL |  gran-v2-dis |   1 |   0 |  199.84 |    1.14 |    0.27 |    0.02 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v3-turbo |   1 |   0 |  201.52 |    1.77 |    0.45 |    0.03 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v3-turbo-q5_0 |   1 |   0 |  233.14 |    1.56 |    0.47 |    0.04 | dc8dda60 |
+| M2 ULTRA |  METALL | gran-v3-turbo-q8_0 |   1 |   0 |  214.23 |    1.53 |    0.44 |    0.04 | dc8dda60 |</p>
+<h2>Què ha canviat</h2>
+<ul>
+<li>docs: afegiu la secció xcframework a README.md [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/2997</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/2992</li>
+<li>whisper.wasm: soluciona el problema d'idioma desconegut per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3000</li>
+<li>exemples: actualitzeu server.py perquè coincideixi amb l'aplicació de pàgines github [no ci] de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3004</li>
+<li>canviar el nom: ggerganov -&gt; ggml-org per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3005</li>
+<li>xiuxiueig: arregla &quot;bench-all surt un resultat no vàlid en models més grans&quot; per @fujimotos a https://github.com/ggml-org/whisper.cpp/pull/3002</li>
+<li>proves: afegiu script a whisper.cpp de referència al corpus LibriSpeech de @fujimotos a https://github.com/ggml-org/whisper.cpp/pull/2999</li>
+<li>ruby: canvia l'URI de la pàgina d'inici a Ruby gemspec per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3007</li>
+<li>Corregiu l'enllaç mort als models a readme per @gregsadetsky a https://github.com/ggml-org/whisper.cpp/pull/3006</li>
+<li>Actualitzar uri.rb per @Olli a https://github.com/ggml-org/whisper.cpp/pull/3016</li>
+<li>Actualitza ruby_whisper_params.c per @Olli a https://github.com/ggml-org/whisper.cpp/pull/3022</li>
+<li>xcf: utilitzeu la comprovació de la versió de compilació de visionos per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3021</li>
+<li>Arregla README.md per @ekaitz-zarraga a https://github.com/ggml-org/whisper.cpp/pull/3024</li>
+<li>docs: documenteu com utilitzar l'opció de compilació 'WHISPER_FFMPEG' de @fujimotos a https://github.com/ggml-org/whisper.cpp/pull/3029</li>
+<li>xiuxiueig: redueix delta_min de 1000 ms a 100 ms per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3028</li>
+<li>suport max_context api per addon.node per @buxuku a https://github.com/ggml-org/whisper.cpp/pull/3025</li>
+<li>Actualitzeu README.md per tenir en compte les GPU NVIDIA més noves de @jeffklassen a https://github.com/ggml-org/whisper.cpp/pull/3031</li>
+<li>ruby: utilitzeu CMake en el procés de creació de @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3043</li>
+<li>exemples: afegiu suport FFmpeg v7.0 a ffmpeg-transcode.cpp per @fujimotos a https://github.com/ggml-org/whisper.cpp/pull/3038</li>
+<li>proesa: afegiu l'opció sense context al servidor de @sachaarbonel a https://github.com/ggml-org/whisper.cpp/pull/3045</li>
+<li>ruby: instal·leu els enllaços Ruby amb opcions de compilació per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3056</li>
+<li>exemples: afegiu HEAPU8 als mètodes d'execució exportats per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3062</li>
+<li>ci : desactiveu el treball freeBSD a build.yml per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3064</li>
+<li>coreml: establiu convert_to=&quot;mlprogram&quot; en la conversió de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3060</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3071</li>
+<li>ci : habiliteu el treball java d'enllaços per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3070</li>
+<li>ruby: afegiu el codificador per començar mètodes relacionats amb la devolució de trucada per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3076</li>
+<li>Corregiu les funcions FFmpeg obsoletes de @Podre-Henrique a https://github.com/ggml-org/whisper.cpp/pull/3073</li>
+<li>Afegiu el suport de la GPU de Moore Threads i actualitzeu el flux de treball GitHub per a MUSA construït per @yeahdongcn a https://github.com/ggml-org/whisper.cpp/pull/3069</li>
+<li>ci : desactiva la publicació de l'enllaç java [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3086</li>
+<li>talk-llama: sync llama.cpp per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3084</li>
+<li>xiuxiueig: elimina el fitxer .gitmodules buit [no ci] de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3085</li>
+<li>proesa: exposar les probabilitats de detecció d'idiomes a l'exemple del servidor de @sachaarbonel a https://github.com/ggml-org/whisper.cpp/pull/3044</li>
+<li>xiuxiueig: corregeix l'avís de pila avançada de gramàtica de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3087</li>
+<li>ggml: suprimeix els avisos del compilador de Windows de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3075</li>
+<li>make : corregeix el patró global de mostres de @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3100</li>
+<li>ruby: ignora la sortida &quot;Descàrrega&quot; a test_log_suppress per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3106</li>
+<li>servidor: afegiu l'opció --no-gpu per imprimir la sortida d'ús per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3098</li>
+<li>xiuxiueig: afegir comprova que el nom de destinació existeix per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3103</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3108</li>
+<li>ruby: perfecciona la funció de memòria cau HTTP per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3109</li>
+<li>fet (servidor): pujar httplib.h a la versió 0.20.0 de @sachaarbonel a https://github.com/ggml-org/whisper.cpp/pull/3101</li>
+<li>va eliminar stdc++fs per @JaredTweed a https://github.com/ggml-org/whisper.cpp/pull/3097</li>
+<li>docs: actualitzeu la documentació de cli per @antimatter96 a https://github.com/ggml-org/whisper.cpp/pull/3102</li>
+<li>cli: suport &quot;-&quot; per a stdout com stdin per @danielzgtg a https://github.com/ggml-org/whisper.cpp/pull/3050</li>
+<li>fet (servidor): millora la gestió de l'avortament de la connexió HTTP per part de @sachaarbonel a https://github.com/ggml-org/whisper.cpp/pull/3112</li>
+<li>xiuxiueig: elimineu els pragmas d'advertiments MSVC de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3090</li>
+<li>ci : afegeix una extensió zip al nom de l'artefacte xcframework per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3120</li>
+<li>ci : artefactes de Windows zip per a la càrrega del llançament per part de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3124</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3125</li>
+<li>ci : afegeix l'artefacte bindings-java jar per alliberar @danbev a https://github.com/ggml-org/whisper.cpp/pull/3126</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3127</li>
+<li>stream.wasm: afegiu HEAPU8 als mètodes d'execució exportats per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3130</li>
+<li>xiuxiueig: obsoleta l'opció WHISPER_CCACHE CMake de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3131</li>
+<li>wasm: afegeix una nota sobre la generació de fitxers worker.js [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3133</li>
+<li>exemples: afegiu HEAPU8 a tots els mètodes d'execució exportats per @enesgrahovac a https://github.com/ggml-org/whisper.cpp/pull/3134</li>
+<li>ruby : omet test_build_options localment per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3132</li>
+<li>ruby: prova les opcions de compilació addicionals només quan env var especificada per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3136</li>
+<li>exemples: actualitzar l'enllaç a l'esquema de colors de Paul Tol [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3140</li>
+<li>Actualitzeu Readme per recomanar les mateixes eines Openvino que Python de @peardox a https://github.com/ggml-org/whisper.cpp/pull/3138</li>
+<li>cli: imprimeix informació sobre l'esquema de colors per a --print-colors de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3141</li>
+<li>docs: fix -owts flag secció de karaoke d'ortografia [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3142</li>
+<li>xiuxiueig: elimina el comentari de confirmació simulat [no ci] de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3143</li>
+<li>vad: afegeix el suport inicial de detecció d'activitat de veu (VAD) de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3065</li>
+<li>docs: actualitzeu README.md per a l'aplicació whisper.objc de @tomer-schles a https://github.com/ggml-org/whisper.cpp/pull/2569</li>
+<li>vad: elimina el formulari curt per a l'opció --vad a cli.cpp per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3145</li>
+<li>exemples: afegiu segments de veu VAD per exemple de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3147</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3148</li>
+<li>servidor: afegiu la sortida d'ús --flash-attn per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3152</li>
+<li>vad : afegiu scripts de baixada-vad-model de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3149</li>
+<li>exemples: afegiu l'opció --print-confidence a cli per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3150</li>
+<li>xiuxiueig: afegiu build_*/ a .gitignore [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3157</li>
+<li>vad : emmagatzema el context VAD a whisper_state per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3156</li>
+<li>vad : torna aviat si @danbev no detecta cap segment de vad a https://github.com/ggml-org/whisper.cpp/pull/3158</li>
+<li>exemples: afegiu segments de parla vad per guanyar avisos [no ci] de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3170</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3171</li>
+<li>ruby: afegiu l'opció GGML_SYCL_DNN a les unions de rubí per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3172</li>
+<li>Corregiu CMakeLists.txt per gestionar els avisos de gpu obsolets de @jugal-sheth a https://github.com/ggml-org/whisper.cpp/pull/3163</li>
+<li>xiuxiueig: elimina les assignacions redundants de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3178</li>
+<li>docs: corregeix un error ortogràfic molt petit a README per @alpaim a https://github.com/ggml-org/whisper.cpp/pull/3179</li>
+<li>docs: afegiu instruccions de descàrrega del model VAD [no ci] de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3180</li>
+<li>fet (servidor): Afegeix un script de prova de càrrega k6 de @sachaarbonel a https://github.com/ggml-org/whisper.cpp/pull/3175</li>
+<li>ci : utilitzeu libopenblas.dll dinàmic per a window-blas de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3177</li>
+<li>docs: corregiu els nivells d'encapçalament de la secció VAD a README per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3186</li>
+<li>Quickfix per a dièresi suecs + exposa la configuració d'inferència del model a talk-llama.cpp per @mateng1 a https://github.com/ggml-org/whisper.cpp/pull/3187</li>
+<li>node: habiliteu no_prints per suprimir tota la sortida de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3189</li>
+<li>docs: converteix README_sycl.md al format utf8 [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3191</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3193</li>
+<li>ci : actualitza els passos de càrrega d'artefactes de Windows per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3192</li>
+<li>proves: afegiu una nova prova de referència per a l'àudio llarg de @fujimotos a https://github.com/ggml-org/whisper.cpp/pull/3185</li>
+<li>Instal·leu biblioteques compartides quan feu servir GGML_BACKEND_DL de @peardox a https://github.com/ggml-org/whisper.cpp/pull/3195</li>
+<li>ruby: afegiu suport VAD, migració al nou API de Ruby per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3197</li>
+<li>xiuxiueig: elimina la funció whisper_load_backends de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3196</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3202</li>
+<li>ggml: corregeix el traçat enrere que trencava la construcció de Windows per @danielzgtg a https://github.com/ggml-org/whisper.cpp/pull/3203</li>
+<li>ruby: gestiona les opcions de compilació en la instal·lació per part de @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3206</li>
+<li>vad : reviseu l'alineació/mapa de marca de temps per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3173</li>
+<li>ruby: afegiu suport Core ML per @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3214</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3215</li>
+<li>node: afegiu suport de detecció d'idioma per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3190</li>
+<li>ci : utilitzeu mirrors.kernel.org per als paquets Ubuntu de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3220</li>
+<li>musa: URL de descàrrega correcte de MUSA SDK rc4.0.1 per @yeahdongcn a https://github.com/ggml-org/whisper.cpp/pull/3217</li>
+<li>Correcció: apliqueu whisperParams a fullTranscribeWithTime per @Jo4sDev a https://github.com/ggml-org/whisper.cpp/pull/3201</li>
+<li>ci : afegeix mirall per a ports.ubuntu.com (paquets ARM) per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3221</li>
+<li>ruby : afegiu suport de transcripció paral·lel de @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3222</li>
+<li>devops: afegiu el fitxer main-intel docker de @kwaa a https://github.com/ggml-org/whisper.cpp/pull/3229</li>
+<li>ci(docker): crea i publica la imatge principal de la intel·ligència per @kwaa a https://github.com/ggml-org/whisper.cpp/pull/3231</li>
+<li>ruby : format de sortida de @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3237</li>
+<li>sincronització: whisper.cpp per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3239</li>
+<li>ruby: afegiu la neteja de noms de biblioteques a les dependències per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3241</li>
+<li>ci : actualitza Windows Runner a Windows-2022 per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3242</li>
+<li>ruby: afegiu entrades .gitignore per al directori ext per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3245</li>
+<li>cli: corregeix el conflicte de nom curt per a les opcions vad [no ci] per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3247</li>
+<li>servidor: afegiu suport de detecció d'activitat de veu (VAD) per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3246</li>
+<li>xiuxiueig: corregeix el processament de VAD per als segments d'àudio omès per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3230</li>
+<li>fet (servidor): tancament elegant, estat del servidor atòmic i millores del punt final de salut per @sachaarbonel a https://github.com/ggml-org/whisper.cpp/pull/3243</li>
+<li>permet que la gent seleccioni el model que vulgui utilitzar amb yt-wsp.sh utilitzant un segon argument de @w1redch4d a https://github.com/ggml-org/whisper.cpp/pull/3251</li>
+<li>exemples: establiu l'estàndard C++ a C++17 per al servidor per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3261</li>
+<li>xiuxiueig: esborra resultat_all si vad_samples està buit per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3262</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3264</li>
+<li>exemples: afegir conversió estèreo a mono a read_audio_data per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3266</li>
+<li>cmake: arregla la compilació d'Android per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3265</li>
+<li>Android: actualitzeu CMakeLists.txt per utilitzar FetchContent per a ggml de @danbev a https://github.com/ggml-org/whisper.cpp/pull/3268</li>
+<li>sincronització: ggml per @ggerganov a https://github.com/ggml-org/whisper.cpp/pull/3272</li>
+<li>ruby: especifiqueu els frameworks d'Apple de manera explícita en la construcció de @KitaitiMakoto a https://github.com/ggml-org/whisper.cpp/pull/3270</li>
+<li>ci : afegiu apt-get clean al fitxer musa Docker per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3275</li>
+<li><code>whisper-command</code>: escriviu ordres al fitxer de text per @aaron-ang a https://github.com/ggml-org/whisper.cpp/pull/3273</li>
+<li>tasca: afegiu entrades .gitignore per al suport d'OpenVINO per @mochiya98 a https://github.com/ggml-org/whisper.cpp/pull/3276</li>
+<li>ci : redueix la mida de la imatge de musa per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3277</li>
+<li>backport de les funcions CoreML a macos &lt; 14 per @glaszig a https://github.com/ggml-org/whisper.cpp/pull/3255</li>
+<li>proesa: actualitzar l'exemple de Java per @Jo4sDev a https://github.com/ggml-org/whisper.cpp/pull/3281</li>
+<li>ci : habiliteu la compilació main-cuda per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3282</li>
+<li>stream: afegiu la comprovació nullptr de whisper_context per @danbev a https://github.com/ggml-org/whisper.cpp/pull/3283</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@fujimotos va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3002</li>
+<li>@gregsadetsky va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3006</li>
+<li>@Olli va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3016</li>
+<li>@ekaitz-zarraga va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3024</li>
+<li>@jeffklassen va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3031</li>
+<li>@Podre-Henrique va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3073</li>
+<li>@yeahdongcn va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3069</li>
+<li>@JaredTweed va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3097</li>
+<li>@antimatter96 va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3102</li>
+<li>@danielzgtg va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3050</li>
+<li>@enesgrahovac va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3134</li>
+<li>@peardox va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3138</li>
+<li>@tomer-schles va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/2569</li>
+<li>@jugal-sheth va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3163</li>
+<li>@alpaim va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3179</li>
+<li>@mateng1 va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3187</li>
+<li>@Jo4sDev va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3201</li>
+<li>@kwaa va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3229</li>
+<li>@w1redch4d va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3251</li>
+<li>@aaron-ang va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3273</li>
+<li>@mochiya98 va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3276</li>
+<li>@glaszig va fer la seva primera contribució a https://github.com/ggml-org/whisper.cpp/pull/3255
+** Changelog complet**: https://github.com/ggml-org/whisper.cpp/compare/v1.7.5...v1.7.6</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/ggml-org/whisper.cpp">ggml-org/whisper.cpp</a> · <code>v1.7.6</code> · 2025-06-25 · <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.7.6">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/whisper.cpp/1.8.0"> <span class="k">← A continuació</span> <span class="t">v1.8.0</span> </a> <a href="/releases/whisper.cpp/1.7.5"> <span class="k">Anterior →</span> <span class="t">v1.7.5</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.7.6" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span>ggml-org/whisper.cpp</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Visió general</a><a href="#" class>M2 Ultra</a><a href="#" class>Què ha canviat</a><a href="#" class>Col·laboradors nous</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/whisper.cpp/1.9.5"> <span class="v">v1.9.5</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.4"> <span class="v">v1.9.4</span> <span class="d">26-09-11</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.2"> <span class="v">v1.9.2</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.1"> <span class="v">v1.9.1</span> <span class="d">26-06-19</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.0"> <span class="v">v1.9.0</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.7"> <span class="v">v1.8.7</span> <span class="d">26-06-16</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.6"> <span class="v">v1.8.6</span> <span class="d">26-06-02</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.5"> <span class="v">v1.8.5</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/ca/releases/whisper.cpp" class="mono rail-all"> Veure-ho tot 15 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

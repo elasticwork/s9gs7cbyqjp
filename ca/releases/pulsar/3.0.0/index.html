@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v3.0.0 — STAGS NextStack</title><meta name="description" content="Upgrade the RocksDB version to 7.9.2 to keep sync with BookKeeper's RocksDB dependency in #20072 · Introduce consistent hash ring to distribute the load of multiple topics subscription in #19502"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/pulsar/3.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v3.0.0 — STAGS NextStack"><meta property="og:description" content="Upgrade the RocksDB version to 7.9.2 to keep sync with BookKeeper's RocksDB dependency in #20072 · Introduce consistent hash ring to distribute the load of multiple topics subscription in #19502"><meta property="og:url" content="https://www.stags.cn/ca/releases/pulsar/3.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/pulsar/3.0.0/#article","headline":"pulsar v3.0.0 release notes","datePublished":"2023-05-03","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/pulsar/3.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v3.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/3.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/3.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/3.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/3.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/3.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/3.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/3.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/3.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/3.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/3.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/3.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/3.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/3.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/3.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/3.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/3.0.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/3.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/3.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/3.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/3.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/3.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/3.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/3.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/3.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/3.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/3.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/3.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/3.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/3.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/3.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/3.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/3.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/3.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v3.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>5577 paraules · 26 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--major">major</span> <span><span class="k">Publicat</span>May 3, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Font</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/3.0.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/pulsar/3.0.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>pulsar v3.0.0</h1>
+<h3>Avís important</h3>
+<ul>
+<li>Actualitzeu la versió de RocksDB a 7.9.2 per mantenir la sincronització amb la dependència de RocksDB de BookKeeper a <a href="https://github.com/apache/pulsar/pull/20072">#20072</a></li>
+<li>Introduïu un anell hash coherent per distribuir la càrrega de la subscripció a diversos temes a <a href="https://github.com/apache/pulsar/pull/19502">#19502</a></li>
+<li>Elimineu ackTimeout predeterminat de 30 segons quan s'estableix la política DLQ al consumidor de Java a <a href="https://github.com/apache/pulsar/pull/19486">#19486</a></li>
+<li>Cal que authRole sigui proxyRole per establir originalPrincipal a <a href="https://github.com/apache/pulsar/pull/19455">#19455</a></li>
+<li>Actualitzeu el temps d'espera de cnx inactiu del lavabo Elasticsearch a 30 segons a <a href="https://github.com/apache/pulsar/pull/19377">#19377</a></li>
+<li>Moveu l'excepció marcada al constructor quan hi ha una transacció nova. a <a href="https://github.com/apache/pulsar/pull/19356">#19356</a></li>
+<li>TokenAuthenticationState: autentica el testimoni només una vegada a <a href="https://github.com/apache/pulsar/pull/19314">#19314</a></li>
+<li>OneStageAuth State: mou l'autenticació fora del constructor a <a href="https://github.com/apache/pulsar/pull/19295">#19295</a></li>
+<li>Actualitzeu AuthenticationProvider per simplificar l'autenticació HTTP a <a href="https://github.com/apache/pulsar/pull/19197">#19197</a></li>
+<li>Elimina els mètodes AuthorizationProvider obsolets a 2.7 i 2.9 a <a href="https://github.com/apache/pulsar/pull/19182">#19182</a></li>
+<li>Obsoleu els mètodes de bloqueig AuthorizationService i AuthorizationProvider a <a href="https://github.com/apache/pulsar/pull/19180">#19180</a></li>
+<li>Rebutjar crear particions persistents inexistents. a <a href="https://github.com/apache/pulsar/pull/19086">#19086</a></li>
+<li>Omet fer una còpia de CommandAck quan no hi hagi cap interceptor de corredor a <a href="https://github.com/apache/pulsar/pull/18997">#18997</a></li>
+<li>Utilitzeu la ruta de fitxer correcta per als certificats tls trust a <a href="https://github.com/apache/pulsar/pull/18712">#18712</a></li>
+<li>Activa l'actualització de certificats per als servidors Quorum i Netty a <a href="https://github.com/apache/pulsar/pull/18097">#18097</a></li>
+<li>Traieu la marca de temps de les mètriques Prometheus a <a href="https://github.com/apache/pulsar/pull/17419">#17419</a></li>
+<li>Revertir 5895: corregeix el reentrega Count a <a href="https://github.com/apache/pulsar/pull/17060">#17060</a></li>
+<li>Arreglar el permís de productor/consumidor no pot obtenir v1/esquema a <a href="https://github.com/apache/pulsar/pull/16018">#16018</a></li>
+<li>La recuperació automàtica predeterminada reppDnsResolverClass a ZkBookieRackAffinityMapping a <a href="https://github.com/apache/pulsar/pull/15640">#15640</a></li>
+<li>Permet crear i empènyer imatges Docker de diversos arcs a <a href="https://github.com/apache/pulsar/pull/19432">#19432</a></li>
+</ul>
+<h3>PIPs</h3>
+<ul>
+<li>Estadístiques de mètriques PIP-160 de l'escriptor amb memòria intermèdia de transaccions <a href="https://github.com/apache/pulsar/issues/15370">#15370</a></li>
+<li>PIP-167 Feu que sigui configurable per requerir permís de subscripció <a href="https://github.com/apache/pulsar/pull/15576">#15576</a></li>
+<li>PIP-169 Admet el paquet dividit per flux o qps <a href="https://github.com/apache/pulsar/pull/16782">#16782</a></li>
+<li>PIP-188: suport per a la migració de clúster o el desplegament de clúster blau-verd a Pulsar <a href="https://github.com/apache/pulsar/pull/16551">#16551</a></li>
+<li>PIP-192: nou equilibrador de càrrega Pulsar Broker <a href="https://github.com/apache/pulsar/pull/16691">#16691</a></li>
+<li>PIP-214: afegiu estadístiques de mètriques a nivell de corredor i exposeu a prometheus <a href="https://github.com/apache/pulsar/pull/18056">#18056</a></li>
+<li>PIP-218: partició individual batchReceive() del consumidor cada recepció <a href="https://github.com/apache/pulsar/pull/18182">#18182</a></li>
+<li>PIP-229: Afegiu una interfície comuna per obtenir camps de MessageIdData #18950(https://github.com/apache/pulsar/pull/18950)</li>
+<li>PIP-250: afegiu proxyVersion a CommandConnect #19623(https://github.com/apache/pulsar/pull/19623)</li>
+<li>PIP-257: Afegiu suport de connexió d'Open ID als components del servidor <a href="https://github.com/apache/pulsar/pull/19771">#19771</a></li>
+</ul>
+<h3>Corredor</h3>
+<ul>
+<li>[Broker] PIP-97 incomplet: proveïdor d'autenticació asíncrona <a href="https://github.com/apache/pulsar/pull/12105">#12105</a>
+<ul>
+<li>Implementació per a ServerCnx per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19409">#19409</a></li>
+<li>Implementació de ProxyConnection per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19292">#19292</a></li>
+</ul>
+</li>
+<li>[Broker] PIP-180 incomplet: Shadow Topic, una forma alternativa de donar suport a la propietat del tema només de lectura. <a href="https://github.com/apache/pulsar/pull/16153">#16153</a>
+<ul>
+<li>Afegeix ShadowManagedLedgerImpl de @Jason918 a <a href="https://github.com/apache/pulsar/pull/18265">#18265</a></li>
+<li>Donar suport a la creació de temes d'ombra. de @Jason918 a <a href="https://github.com/apache/pulsar/pull/17711">#17711</a></li>
+<li>Afegeix Shadow Replicator de @Jason918 a <a href="https://github.com/apache/pulsar/pull/17371">#17371</a></li>
+</ul>
+</li>
+<li>[Broker] PIP-192: nou equilibrador de càrrega de Pulsar Broker <a href="https://github.com/apache/pulsar/pull/16691">#16691</a>
+<ul>
+<li>Corregiu getLastMessageId per a la càrrega útil comprimida (i afegiu compressió i maxBatchSize per al tema del sistema d'equilibri de càrrega) per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/20087">#20087</a></li>
+</ul>
+</li>
+<li>Millora TransferSheder per a valors atípics de sobrecàrrega per a clústers grans de @heesung-sn a <a href="https://github.com/apache/pulsar/pull/20059">#20059</a>
+<ul>
+<li>Actualitzeu la ruta de les dades de cerca per admetre el desplegament i la retroalimentació de @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/19999">#19999</a></li>
+<li>Filtra l'agent de transferència per @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/19958">#19958</a></li>
+<li>Mètriques actualitzades i selector de corredor de neteja per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19945">#19945</a></li>
+<li>Admet la supressió del paquet d'espais de noms API per @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/19851">#19851</a></li>
+<li>Lògica de descàrrega automàtica millorada per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19813">#19813</a></li>
+<li>Admet la política d'aïllament del corredor de @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/19592">#19592</a></li>
+<li>Afegiu un filtre de recompte de temes gran per @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/19613">#19613</a></li>
+<li>S'ha afegit VersionId a ServiceUnitStateData per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19620">#19620</a></li>
+<li>S'han afegit estats suprimits i d'inici a ServiceUnitState per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19546">#19546</a></li>
+<li>S'ha afegit broker i reporters de càrrega de paquets superiors per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19471">#19471</a></li>
+<li>S'ha afegit TransferShedder per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/18865">#18865</a></li>
+<li>S'ha afegit ServiceUnitStateCompactionStrategy per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19045">#19045</a></li>
+<li>S'ha afegit TopicCompactionStrategy per a StrategicTwoPhaseCompactor i TableView. de @heesung-sn a <a href="https://github.com/apache/pulsar/pull/18195">#18195</a></li>
+<li>Implementeu el magatzem de dades de càrrega per @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/18777">#18777</a></li>
+<li>Implementeu el registre d'agents per al nou gestor de càrrega per @Demogorgon314 a <a href="https://github.com/apache/pulsar/pull/18810">#18810</a></li>
+<li>S'ha afegit ServiceUnitStateChannelImpl per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/18489">#18489</a></li>
+</ul>
+</li>
+<li>[Broker] Pip-257: afegiu AuthenticationProviderOpenID per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19849">#19849</a></li>
+<li>[Broker] Fes que el fil <code>LeastResourceUsageWithWeight</code> sigui segur per @lifepuzzlefun a <a href="https://github.com/apache/pulsar/pull/20159">#20159</a></li>
+<li>[Broker] Admet la desactivació de la fusió de cubs retardada. de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/20155">#20155</a></li>
+<li>[Broker] Subministreu els paràmetres d'autenticació de descàrrega quan @michaeljmarshall proporcioni el temps d'execució de k8s a <a href="https://github.com/apache/pulsar/pull/20144">#20144</a></li>
+<li>[Broker] AuthenticationProviderOpenID k8s registres d'errors de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20135">#20135</a></li>
+<li>[Broker] Implementeu authenticateAsync per a AuthenticationProviderList per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20132">#20132</a></li>
+<li>[Broker] Corregiu la lògica de reinici del corredor per @wolfstudy a <a href="https://github.com/apache/pulsar/pull/20113">#20113</a></li>
+<li>[Broker] Assegureu-vos que l'índex retardat anterior s'elimini de la snapshotSegmentLastIndexTable i feu que la càrrega funcioni de manera asíncrona per @coderzc a <a href="https://github.com/apache/pulsar/pull/20086">#20086</a></li>
+<li>[Broker] S'ha solucionat que @coderzc no pugui completar un missatge amb retard en el futur a <a href="https://github.com/apache/pulsar/pull/20075">#20075</a></li>
+<li>[Broker] Actualitza les dades d'autenticació si ProxyLookupRequests de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20067">#20067</a></li>
+<li>[Broker] Arregla la prova escamosaCreateTopicWithZombieReplicatorCursor de @BewareMyPower a <a href="https://github.com/apache/pulsar/pull/20037">#20037</a></li>
+<li>[Broker] Evita conflictes d'interval amb consumidors enganxosos de clau compartida quan @lhotari deixa òrfenes les connexions TCP/IP a <a href="https://github.com/apache/pulsar/pull/20026">#20026</a></li>
+<li>[Broker] Arregla el registre del corredor líder per @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/19987">#19987</a></li>
+<li>[Broker] Feu que LedgerOffloaderFactory pugui carregar el nar antic. de @horizonzy a <a href="https://github.com/apache/pulsar/pull/19913">#19913</a></li>
+<li>[Broker] Ignoreu i suprimiu el cursor replicador quan @BewareMyPower no hi hagi el clúster remot a <a href="https://github.com/apache/pulsar/pull/19972">#19972</a></li>
+<li>[Broker] Arreglar la devolució de trucada de creació de DeadLetterProducer que bloquejava el fil io client. de @lifepuzzlefun a <a href="https://github.com/apache/pulsar/pull/19930">#19930</a></li>
+<li>[Broker] Combina diversos compartiments alhora per @coderzc a <a href="https://github.com/apache/pulsar/pull/19927">#19927</a></li>
+<li>[Broker] Corregiu la pèrdua de dades d'estadístiques del paquet informades a zookeeper, quan @lordcheng10 executa el mètode updateStats a <a href="https://github.com/apache/pulsar/pull/19887">#19887</a></li>
+<li>[Broker] Esborra el missatge retardat en cancel·lar la subscripció i deixa clara l'operació asíncrona per @coderzc a <a href="https://github.com/apache/pulsar/pull/19901">#19901</a></li>
+<li>[Broker] La correcció no pot enviar ErrorCommand quan el missatge té un valor nul per @coderzc a <a href="https://github.com/apache/pulsar/pull/19899">#19899</a></li>
+<li>[Broker] PIP-240: nou mètode públic descàrregaSubscripció a PersistentTopic per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19737">#19737</a></li>
+<li>[Broker] PIP-250: afegiu proxyVersion a CommandConnect per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19618">#19618</a></li>
+<li>[Broker] Fes que l'operació de combinació de cubs sigui asíncrona per @coderzc a <a href="https://github.com/apache/pulsar/pull/19873">#19873</a></li>
+<li>[Broker] Suprimeix el registre d'errors quan el missatge falla per @massakam a <a href="https://github.com/apache/pulsar/pull/19778">#19778</a></li>
+<li>[Broker] Permet que el proxy passi el mateix rol per a authRole i originalRole de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19557">#19557</a></li>
+<li>[Broker] Fes que l'actualització de l'autenticació sigui segura per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19506">#19506</a></li>
+<li>[Broker] Corregiu el constructor de RetentionPolicies per @nodece a <a href="https://github.com/apache/pulsar/pull/19777">#19777</a></li>
+<li>[Broker] Afegeix mètriques per al rastrejador de missatges retardats de la cubeta de @coderzc a <a href="https://github.com/apache/pulsar/pull/19716">#19716</a></li>
+<li>[Broker] Afegeix topicName i cursorName per a les metadades del llibre major de la instantània del cub per @coderzc a <a href="https://github.com/apache/pulsar/pull/19802">#19802</a></li>
+<li>[Broker] No netegis BucketDelayedDeliveryTracker quan tots els consumidors es desconnectin per @coderzc a <a href="https://github.com/apache/pulsar/pull/19801">#19801</a></li>
+<li>[Broker] S'ha solucionat la creació d'un clúster amb l'URL buit per @nodece a <a href="https://github.com/apache/pulsar/pull/19762">#19762</a></li>
+<li>[Broker] Solucioneu una possible excepció perquè falla l'inici del servei de polítiques. de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/19746">#19746</a></li>
+<li>[Broker] Valideu originalPrincipal abans a ServerCnx per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19270">#19270</a></li>
+<li>[Broker] Solucioneu el problema en què @massakam pot ser que msgRateExpired no s'actualitzés per sempre a <a href="https://github.com/apache/pulsar/pull/19759">#19759</a></li>
+<li>[Broker] El generador d'índexs de correcció no es retrocedeix després que les entrades no s'han afegit. de @gaozhangmin a <a href="https://github.com/apache/pulsar/pull/19727">#19727</a></li>
+<li>[Broker] Retalla el segment de la instantània segons maxIndexesPerBucketSnapshotSegment de @coderzc a <a href="https://github.com/apache/pulsar/pull/19706">#19706</a></li>
+<li>[Broker] Canvia el tipus de <code>allowAutoTopicCreationType</code> a TopicType per @yuruguo a <a href="https://github.com/apache/pulsar/pull/18814">#18814</a></li>
+<li>[Broker] Emmagatzema les dades d'autenticació originals de @nodece a <a href="https://github.com/apache/pulsar/pull/19519">#19519</a></li>
+<li>[Broker] GetLastMessageId retorna un índex de lots incorrecte de l'últim missatge si s'habilita la lectura compactada per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/18877">#18877</a></li>
+<li>[Broker] PIP-188 admet la migració de clúster blau-verd [part-1] de @rdhabalia a <a href="https://github.com/apache/pulsar/pull/17962">#17962</a></li>
+<li>[Broker] Insereix l'excepció encadenada al marcador de posició del missatge de registre de @massakam a <a href="https://github.com/apache/pulsar/pull/19633">#19633</a></li>
+<li>[Broker] Solucioneu problemes de combinació de BucketDelayedDeliveryTracker per @coderzc a <a href="https://github.com/apache/pulsar/pull/19615">#19615</a></li>
+<li>[Broker] Feu que BucketDelayedDeliveryTracker pugui tornar a provar l'operació de la instantània i millorar els registres de @coderzc a <a href="https://github.com/apache/pulsar/pull/19577">#19577</a></li>
+<li>[Broker] Recuperació de la memòria intermèdia de transaccions bloquejada per readNext per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/18833">#18833</a></li>
+<li>[Broker] Corregiu l'administrador de replicació geogràfica per @nodece a <a href="https://github.com/apache/pulsar/pull/19548">#19548</a></li>
+<li>[Broker] El comptador de missatges d'enviament pendents al Replicator és incorrecte si @poorbarcode no completa l'esquema futur a <a href="https://github.com/apache/pulsar/pull/19242">#19242</a></li>
+<li>[Broker] Exporta <code>pulsar_delayed_message_index_size_bytes</code> al nivell de subscripció per @coderzc a <a href="https://github.com/apache/pulsar/pull/19595">#19595</a></li>
+<li>[Broker] Emmagatzema les versions no en blanc de client que tenen espais de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19616">#19616</a></li>
+<li>[Broker] Requereix que authRole sigui proxyRole per establir originalPrincipal per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19455">#19455</a></li>
+<li>[Broker] Imprimeix el rastre de la pila quan s'obté una excepció a ServerCnx per @wangjialing218 a <a href="https://github.com/apache/pulsar/pull/19593">#19593</a></li>
+<li>[Broker] Feu que la memòria cau de resolució de noms de servei de PulsarWebResource caduqui després de l'accés de @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19532">#19532</a></li>
+<li>[Broker] OneStageAuth State: treu l'authn fora del constructor per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19295">#19295</a></li>
+<li>[Broker] Prohibeix pujar l'esquema BYTES amb l'administrador API de @labuladong a <a href="https://github.com/apache/pulsar/pull/18995">#18995</a></li>
+<li>[Broker] Afegeix una prova per verificar que authRole no pot canviar per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19430">#19430</a></li>
+<li>[Broker] Error de càrrega del tema pel registre perdut per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19444">#19444</a></li>
+<li>[Broker] Termina la cadena de trucades asíncrona quan no es compleix la condició per resetCursor per @lhotari a <a href="https://github.com/apache/pulsar/pull/19541">#19541</a></li>
+<li>[Broker] Fes que ServerCnx#originalAuthData sigui volàtil per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19507">#19507</a></li>
+<li>[Broker] Neteja finalPosition null-check a asyncFindPosition per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/19497">#19497</a></li>
+<li>[Broker] ServerCnx: aneu a l'estat Error quan l'autenticació falla per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19312">#19312</a></li>
+<li>[Broker] Refactor d'actualització del punt final de les particions del tema. de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/19166">#19166</a></li>
+<li>[Broker] Corregiu el mutex que no s'alliberava mai quan es retalla per @315157973 a <a href="https://github.com/apache/pulsar/pull/17911">#17911</a></li>
+<li>[Broker] PIP-214 Afegeix estadístiques de mètriques de nivell d'agent i exposa a prometheus de @yyj8 a <a href="https://github.com/apache/pulsar/pull/19047">#19047</a></li>
+<li>[Broker] S'ha solucionat la política d'eliminació del tema del sistema de tema net de @liangyepianzhou a <a href="https://github.com/apache/pulsar/pull/18823">#18823</a></li>
+<li>[Broker] Admet la configuració de només lectura zookeeper. de @horizonzy a <a href="https://github.com/apache/pulsar/pull/19156">#19156</a></li>
+<li>[Broker] Modifica la comprovació waitingForPingResponse amb volàtil (#12615)&quot; de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19439">#19439</a></li>
+<li>[Broker] Espereu missatges després que el servidor iniciï CloseProducer per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19446">#19446</a></li>
+<li>[Broker] Tanca transactionBuffer després de MessageDeduplication#checkStatus fallada per @tjiuming a <a href="https://github.com/apache/pulsar/pull/19157">#19157</a></li>
+<li>[Broker] El tema podria estar en estat tancat per sempre si @nicoloboschi falla en la supressió a <a href="https://github.com/apache/pulsar/pull/19129">#19129</a></li>
+<li>[Broker] Implementeu BucketDelayedDeliveryTrackerFactory i carregueu BucketDelayedDeliveryTracker - part6 de @coderzc a <a href="https://github.com/apache/pulsar/pull/17756">#17756</a></li>
+<li>[Broker] Corregiu la mida total incorrecta si utilitzeu l'interceptor ML per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19404">#19404</a></li>
+<li>[Broker] Corregiu l'error de moneda a BucketDelayedDeliveryTracker#recoverBucketSnapshot de @lhotari a <a href="https://github.com/apache/pulsar/pull/19394">#19394</a></li>
+<li>[Broker] S'ha afegit isActive a ManagedCursorImpl per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/19341">#19341</a></li>
+<li>[Broker] Substitueix el mètode de sincronització a la cadena de trucades asíncrona de internalSetBacklogQuota per @lhotari a <a href="https://github.com/apache/pulsar/pull/19398">#19398</a></li>
+<li>[Broker] Substitueix la trucada de sincronització a la cadena de trucades asíncrona de AdminResource#internalCreatePartitionedTopic per @lhotari a <a href="https://github.com/apache/pulsar/pull/19399">#19399</a></li>
+<li>[Broker] Redueix les trucades al magatzem de metadades / fil d'esdeveniment ZK i fils Netty a PersistentTopic de @lhotari a <a href="https://github.com/apache/pulsar/pull/19388">#19388</a></li>
+<li>[Broker] Allibera la memòria intermèdia Netty al bloqueig final a ServerCnx#handleLastMessageIdFromCompactedLedger de @lhotari a <a href="https://github.com/apache/pulsar/pull/19395">#19395</a></li>
+<li>[Broker] Substitueix el mètode de sincronització a NamespacesBase#internalDeleteNamespaceBundleAsync per @lhotari a <a href="https://github.com/apache/pulsar/pull/19391">#19391</a></li>
+<li>[Broker] Corregiu l'error de concurrència a PersistentTopicsBase#internalGetReplicatedSubscriptionStatus per @lhotari a <a href="https://github.com/apache/pulsar/pull/19389">#19389</a></li>
+<li>[Broker] Elimina la trucada de mètode síncron a la cadena de trucades asíncrona a PersistentTopicsBase per @lhotari a <a href="https://github.com/apache/pulsar/pull/19387">#19387</a></li>
+<li>[Broker] Actualitza l'excepció del gestor de l'interceptor per @tuteng a <a href="https://github.com/apache/pulsar/pull/18940">#18940</a></li>
+<li>[Broker] Afegeix la configuració de lowerBoundarySheddingEnabled per @crossoverJie a <a href="https://github.com/apache/pulsar/pull/19351">#19351</a></li>
+<li>[Broker] Arregleu el futur no completat en obtenir les polítiques de tema d'un tema suprimit per @liangyepianzhou a <a href="https://github.com/apache/pulsar/pull/18824">#18824</a></li>
+<li>[Broker] Simplifica l'entrada d'extracció del codi de metadades a filterEntriesForConsumer per @lifepuzzlefun a <a href="https://github.com/apache/pulsar/pull/18729">#18729</a></li>
+<li>[Broker] Captura l'excepció per a brokerInterceptor de @aloyszhang a <a href="https://github.com/apache/pulsar/pull/19147">#19147</a></li>
+<li>[Broker] Corregiu la discrepància entre els tipus de polítiques de retenció. de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/18114">#18114</a></li>
+<li>[Broker] Fes que Consumer#equals sigui més efectiu per @Shawyeok a <a href="https://github.com/apache/pulsar/pull/18662">#18662</a></li>
+<li>[Broker] TokenAuthenticationState: autentiqueu el testimoni només una vegada per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19314">#19314</a></li>
+<li>[Broker] Corregiu la supressió de l'espai de noms si @nicoloboschi encara no ha creat el tema __change_events a <a href="https://github.com/apache/pulsar/pull/18804">#18804</a></li>
+<li>[Broker] La correcció no pot suprimir l'espai de noms per força per @liangyepianzhou a <a href="https://github.com/apache/pulsar/pull/18307">#18307</a></li>
+<li>[Broker] Substitueix la solució espia PulsarService Mockito per anul·lar captadors a les proves per @lhotari a <a href="https://github.com/apache/pulsar/pull/19323">#19323</a></li>
+<li>[Broker] Solucioneu el problema en què la informació de l'agent líder no està disponible després de 10 minuts per @lhotari a <a href="https://github.com/apache/pulsar/pull/17401">#17401</a></li>
+<li>[Broker] Afegeix UncaughtExceptionHandler per a cada grup de fils per @315157973 a <a href="https://github.com/apache/pulsar/pull/18211">#18211</a></li>
+<li>[Broker] Substitueix authenticate per authenticateAsync per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19313">#19313</a></li>
+<li>[Broker] Les estadístiques dels temes mostren msgBacklog, però la realitat no hi ha cap retard per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19275">#19275</a></li>
+<li>[Broker] Creeu només particions esteses quan actualitzeu el número de partició per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/17349">#17349</a></li>
+<li>[Broker] Permet que TokenAuthState actualitzi authenticationDataSource per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19282">#19282</a></li>
+<li>[Broker] Suprimeix amb ganes els segments descarregats sobre la supressió del tema per @dlg99 a <a href="https://github.com/apache/pulsar/pull/17915">#17915</a></li>
+<li>[Broker] Documentació per al contracte AuthenticationState de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19283">#19283</a></li>
+<li>[Broker] Permet utilitzar io_uring en lloc d'epoll per @coderzc a <a href="https://github.com/apache/pulsar/pull/18385">#18385</a></li>
+<li>[Broker] S'utilitza TopicName en lloc de String com a paràmetre per a <code>getTopic</code>. de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/17416">#17416</a></li>
+<li>[Broker] Omet la creació d'una instantània de rèplica de la subscripció si no s'ha publicat cap missatge després que @lhotari hagi activat el tema en un corredor a <a href="https://github.com/apache/pulsar/pull/16618">#16618</a></li>
+<li>[Broker] Eviteu que l'agent de destinació de descàrrega de paquets s'estableixi com a agent inactiu. de @Nicklee007 a <a href="https://github.com/apache/pulsar/pull/19244">#19244</a></li>
+<li>[Broker] Actualitzeu AuthenticationProvider per simplificar l'autenticació HTTP de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19197">#19197</a></li>
+<li>[Broker] Redueix la trucada REST local GetReplicatedSubscriptionStatus de @AnonHxy a <a href="https://github.com/apache/pulsar/pull/16946">#16946</a></li>
+<li>[Broker] Milloreu la configuració de tls a la replicació client i el clúster cli de @nodece a <a href="https://github.com/apache/pulsar/pull/17295">#17295</a></li>
+<li>[Broker] Mantingueu la marca correctaDeletePosition per evitar la pèrdua de missatges de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/18237">#18237</a></li>
+<li>[Broker] Implementeu una instantània del cub d'índex de missatges retardats (fusionar/suprimir) - part8 de @coderzc a <a href="https://github.com/apache/pulsar/pull/19138">#19138</a></li>
+<li>[Broker] Obsoleta el bloqueig dels mètodes AuthorizationService, AuthorizationProvider de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19180">#19180</a></li>
+<li>[Broker] Permet que l'usuari cerqui el nom del tema amb <code>-partition-</code> però sense metadades de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/19171">#19171</a></li>
+<li>[Broker] Afegeix un recompte de referències per al hash adhesiu per optimitzar el rendiment de la subscripció Key_Shared de @codelipenghui a <a href="https://github.com/apache/pulsar/pull/19167">#19167</a></li>
+<li>[Broker] Copieu els camps d'ordres proto a les variables finals a ServerCnx per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/18987">#18987</a></li>
+<li>[Broker] Afegeix la comprovació de paràmetres per crear/actualitzar el clúster. de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/19151">#19151</a></li>
+<li>[Broker] Al mètode trimDeletedEntries, allibereu l'entrada eliminada per @lordcheng10 a <a href="https://github.com/apache/pulsar/pull/18305">#18305</a></li>
+<li>[Broker] Traieu locallyAcquiredLock quan elimineu la propietat de @leizhiyuan a <a href="https://github.com/apache/pulsar/pull/18197">#18197</a></li>
+<li>[Broker] Admet la configuració de <code>forceDeleteTenantAllowed</code> de manera dinàmica per @Technoboy- a <a href="https://github.com/apache/pulsar/pull/18192">#18192</a></li>
+<li>[Broker] Utilitzeu ChannelVoidPromise per evitar la creació d'objectes de promeses inútils per part de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/19141">#19141</a></li>
+<li>[Broker] Arregleu ClusterDataImpl#clone i afegiu la prova de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19126">#19126</a></li>
+<li>[Broker] Arregla el tipus de mètrica &quot;gauge&quot; no vàlid de @coderzc a <a href="https://github.com/apache/pulsar/pull/18129">#18129</a></li>
+<li>[Broker] Arregla el bloqueig de caducitat de ttl a causa d'una excepció no recuperable, fins i tot si autoSkipNonRecoverableData=true per @aloyszhang a <a href="https://github.com/apache/pulsar/pull/19132">#19132</a></li>
+<li>[Broker] Actualitzeu el contingut d'impressió del registre de createSubscriptions per @Pomelongan a <a href="https://github.com/apache/pulsar/pull/18024">#18024</a></li>
+<li>[Broker] Corregiu l'ordre de tancament dels recursos a InMemoryDelayedDeliveryTracker per @coderzc a <a href="https://github.com/apache/pulsar/pull/18000">#18000</a></li>
+<li>[Broker] Corregiu la mètrica incorrecta del recompte de divisió del paquet de @Shawyeok a <a href="https://github.com/apache/pulsar/pull/17970">#17970</a></li>
+<li>[Broker] Actualitzeu l'informe de mètriques fallides d'autenticació de @tuteng a <a href="https://github.com/apache/pulsar/pull/17787">#17787</a></li>
+<li>[Broker] ManagedLedger: passa a l'estat FENCED en cas de BadVersionException per @eolivelli a <a href="https://github.com/apache/pulsar/pull/17736">#17736</a></li>
+<li>[Broker] No imprimiu el registre d'errors amb stacktrace per a 404 de @codelipenghui a <a href="https://github.com/apache/pulsar/pull/19130">#19130</a></li>
+<li>[Broker] Arreglar el resultat executeWithRetry és nul per @coderzc a <a href="https://github.com/apache/pulsar/pull/17694">#17694</a></li>
+<li>[Broker] Corregiu l'omissió del cursor llegit per @coderzc a <a href="https://github.com/apache/pulsar/pull/19124">#19124</a></li>
+<li>[Broker] La correcció no pot revocar el permís després d'actualitzar la partició del tema per @TakaHiR07 a <a href="https://github.com/apache/pulsar/pull/17393">#17393</a></li>
+<li>[Broker] Afegeix la biblioteca oshi per ajudar a controlar els recursos del sistema operatiu. de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/18990">#18990</a></li>
+<li>[Broker] Implementeu el filtratge de tots els missatges retardats i ometeu-los quan llegiu missatges de les cases d'apostes - part7 de @coderzc a <a href="https://github.com/apache/pulsar/pull/19035">#19035</a></li>
+<li>[Broker] Corregiu el retorn que faltava quan internalGetReplicatedSubscriptionStatus per @HQebupt a <a href="https://github.com/apache/pulsar/pull/19054">#19054</a></li>
+<li>[Broker] Llenceu AlreadyClosedException mentre la sol·licitud a una botiga de metadades tancada per @codelipenghui a <a href="https://github.com/apache/pulsar/pull/19055">#19055</a></li>
+<li>[Broker] Solucioneu el problema de seguretat del fil a l'administració interna d'informació api per a temes particionats per @lhotari a <a href="https://github.com/apache/pulsar/pull/19021">#19021</a></li>
+<li>[Broker] Només obteniu el futur del consumidor quan l'interceptor no és nul per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19022">#19022</a></li>
+<li>[Broker] Utilitzeu els mètodes validateTopicOperationAsync en tots els casos per @lhotari a <a href="https://github.com/apache/pulsar/pull/19016">#19016</a></li>
+<li>[Broker] Arregla el bloqueig a PendingAckHandleImpl de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18989">#18989</a></li>
+<li>[Broker] Afegeix javadoc per al cicle de vida del paràmetre del mètode PulsarDecoder handle* per @lhotari a <a href="https://github.com/apache/pulsar/pull/18998">#18998</a></li>
+<li>[Broker] Solucioneu la fuga de memòria directa a RawReaderImpl de @lhotari a <a href="https://github.com/apache/pulsar/pull/18928">#18928</a></li>
+<li>[Broker] Feu que sigui configurable per requerir permís de subscripció per part de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/15576">#15576</a></li>
+<li>[Broker] Afegeix la configuració <code>fsyncEnable</code> per a <code>RocksdbMetadataStore</code> per @coderzc a <a href="https://github.com/apache/pulsar/pull/18801">#18801</a></li>
+<li>[Broker] Implementeu la recuperació de la instantània del cub de missatges amb retard - part5 de @coderzc a <a href="https://github.com/apache/pulsar/pull/18420">#18420</a></li>
+<li>[Broker] Traieu el mètode no utilitzat internalGetList de PersistentTopicsBase per @codelipenghui a <a href="https://github.com/apache/pulsar/pull/18775">#18775</a></li>
+<li>[Broker] Corregiu la creació d'esquemes duplicats per @codelipenghui a <a href="https://github.com/apache/pulsar/pull/18701">#18701</a></li>
+<li>[Broker] Utilitzeu la ruta de fitxer correcta per als certificats tls trust de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/18712">#18712</a></li>
+<li>[Broker] L'interval de la tasca programada hauria de ser superior a 0 per @yuruguo a <a href="https://github.com/apache/pulsar/pull/18728">#18728</a></li>
+<li>[Broker] Millora el missatge d'error del tema ombra de @labuladong a <a href="https://github.com/apache/pulsar/pull/18709">#18709</a></li>
+<li>[Broker] La combinació de creació automàtica + supressió forçada del tema particionat amb el consumidor actiu deixa les metadades del tema inconsistents. de @dlg99 a <a href="https://github.com/apache/pulsar/pull/18193">#18193</a></li>
+<li>[Broker] La connexió de l'escriptor/lector de temes del sistema no comptada per @yuruguo a <a href="https://github.com/apache/pulsar/pull/18603">#18603</a></li>
+<li>[Broker] Primer jutja si la configuració és nul·la quan l'inici autònom de @yuruguo a <a href="https://github.com/apache/pulsar/pull/18681">#18681</a></li>
+<li>[Broker] Solucioneu el problema de seguretat del fil amb els camps currentLedgerEntries i currentLedgerSize de @lhotari a <a href="https://github.com/apache/pulsar/pull/17868">#17868</a></li>
+<li>[Broker] La correcció de l'espai de noms que no s'ha trobat provocarà el temps d'espera de la sol·licitud per part de @labuladong a <a href="https://github.com/apache/pulsar/pull/18512">#18512</a></li>
+<li>[Broker] Eviteu compartir el mateix aleatori en diversos fils a causa d'un problema de rendiment de @Shawyeok a <a href="https://github.com/apache/pulsar/pull/18660">#18660</a></li>
+<li>[Broker] No es compta la connexió de l'escriptor/lector del tema del sistema. de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/18369">#18369</a></li>
+<li>[Broker] Implementar BookkeeperBucketSnapshotStorage - part3 de @coderzc a <a href="https://github.com/apache/pulsar/pull/17677">#17677</a></li>
+<li>[Broker] Admet propietats internes del cursor - part4 de @coderzc a <a href="https://github.com/apache/pulsar/pull/17712">#17712</a></li>
+<li>[Broker] Eviteu la creació innecessària d'objectes BitSetRecyclable per part de @lordcheng10 a <a href="https://github.com/apache/pulsar/pull/17998">#17998</a></li>
+<li>[Broker] Corregiu el desallotjament de la memòria cau del corredor de les entrades llegides pels cursors actius per @lhotari a <a href="https://github.com/apache/pulsar/pull/17273">#17273</a></li>
+<li>[Broker] Afegeix retorn per PersistentMessageExpiryMonitor#findEntryFailed per @Pomelongan a <a href="https://github.com/apache/pulsar/pull/17816">#17816</a></li>
+<li>[Broker] S'ha solucionat la creació de ns per @nodece a <a href="https://github.com/apache/pulsar/pull/17864">#17864</a></li>
+<li>[Broker] DnsResolverUtil.TTL hauria de ser més gran que zero per @Technoboy- a <a href="https://github.com/apache/pulsar/pull/18565">#18565</a></li>
+<li>[Broker] Fes que managedLedgerOffloadedReadPriority sigui compatible amb la propietat del corredor de @ethqunzhong a <a href="https://github.com/apache/pulsar/pull/17803">#17803</a></li>
+<li>[Broker] Elimina el codi heretat de @aloyszhang a <a href="https://github.com/apache/pulsar/pull/18330">#18330</a></li>
+<li>[Broker] Elimina el codi duplicat per millorar la supressió de la subscripció de @nodece a <a href="https://github.com/apache/pulsar/pull/15347">#15347</a></li>
+<li>[Broker] Solucioneu el problema en què els registres es trunquen quan s'utilitza Runtime.halt per finalitzar el procés per @lhotari a <a href="https://github.com/apache/pulsar/pull/17589">#17589</a></li>
+<li>[Broker] Afegeix l'anotació @Test que falta de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/18528">#18528</a></li>
+<li>[Broker] Referència d'excepció d'autenticació no raonable de @zzccctv a <a href="https://github.com/apache/pulsar/pull/18502">#18502</a></li>
+<li>[Broker] Elimina l'argument inútil per a PersistentTopicBase.internalSkipAllMessagesForNonPartitionedTopicAsync per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/18473">#18473</a></li>
+<li>[Broker] S'utilitza <code>handle</code> en lloc de <code>handleAsync</code> per evitar l'ús del fil comú del grup de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/17403">#17403</a></li>
+<li>[Broker] A OverloadShedder, filtreu repetidament paquets locals per @lordcheng10 a <a href="https://github.com/apache/pulsar/pull/18463">#18463</a></li>
+<li>[Broker] Corregiu OutOfDirectMemoryError de manera independent amb zk de @labuladong a <a href="https://github.com/apache/pulsar/pull/18337">#18337</a></li>
+<li>[Broker] ENABLE_IO_URING nom de propietat per @coderzc a <a href="https://github.com/apache/pulsar/pull/18402">#18402</a></li>
+<li>[Broker] Proporcioneu un temps llegible d'estadístiques de consumidors per @rdhabalia a <a href="https://github.com/apache/pulsar/pull/14251">#14251</a></li>
+<li>[Broker] La solució delete_when_subscriptions_caught_up no funciona mentre hi ha consumidors actius per @codelipenghui a <a href="https://github.com/apache/pulsar/pull/18283">#18283</a></li>
+<li>[Broker] Admet <code>autoSubscriptionCreation</code> a nivell de tema per @yuruguo a <a href="https://github.com/apache/pulsar/pull/17720">#17720</a></li>
+<li>[Broker] Eviteu la creació d'objectes a <code>RedeliveryTracker.getRedeliveryCount</code> per @lifepuzzlefun a <a href="https://github.com/apache/pulsar/pull/18352">#18352</a></li>
+<li>[Broker] Elimina la comprovació ack.getMessageIdsCount() == 1 per a la confirmació acumulada de @AnonHxy a <a href="https://github.com/apache/pulsar/pull/18333">#18333</a></li>
+<li>[Broker] Corregiu els missatges repetits del distribuïdor de transmissió compartida per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/18289">#18289</a></li>
+<li>[Broker] Mètode de neteja no utilitzat: isSlowestReader de @lordcheng10 a <a href="https://github.com/apache/pulsar/pull/18306">#18306</a></li>
+<li>[Broker] Obteniu PositionImpl més baix de NavigableSet de @lifepuzzlefun a <a href="https://github.com/apache/pulsar/pull/18278">#18278</a></li>
+<li>[Broker] Elimina els duplicats sendSuccess i sendError a PulsarCommandSender per @lifepuzzlefun a <a href="https://github.com/apache/pulsar/pull/18250">#18250</a></li>
+<li>[Broker] Neteja localStore de NamespaceResources per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/18258">#18258</a></li>
+<li>[Broker] Cleanup NamespaceService per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/18259">#18259</a></li>
+<li>[Broker] Feu que CompactedTopicImpl.findStartPointLoop funcioni de manera més eficient amb @poorbarcode a <a href="https://github.com/apache/pulsar/pull/17976">#17976</a></li>
+<li>[Broker] No serialitzeu el camp bundleStats de @thetumbled a <a href="https://github.com/apache/pulsar/pull/18150">#18150</a></li>
+<li>[Broker] Implementeu una instantània del grup d'índex de missatges retardats (crear/carregar) - part2 de @coderzc a <a href="https://github.com/apache/pulsar/pull/17611">#17611</a></li>
+<li>[Broker] Corregiu la prova escamosa: PrometheusMetricsTest.testDuplicateMetricTypeDefinitions de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18077">#18077</a></li>
+<li>[Broker] Eviteu la comprovació del temps d'execució hasFilter a EntryFilterSupport per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/18066">#18066</a></li>
+<li>[Broker] Elimina els mètodes que ja no s'utilitzen al recurs d'administració núm. 7 de @Pomelongan a <a href="https://github.com/apache/pulsar/pull/17969">#17969</a></li>
+<li>[Broker] Suprimeix les mètriques no utilitzades de zk_write_latency i zk_read_latency de @liangyuanpeng a <a href="https://github.com/apache/pulsar/pull/17505">#17505</a></li>
+<li>[Broker] ServerCnx: registre al nivell d'avís quan @michaeljmarshall no troba el tema a <a href="https://github.com/apache/pulsar/pull/16225">#16225</a></li>
+<li>[Broker] Estableix el nivell de registre a <code>warn</code> quan es produeixi el lector de polítiques de tema AlreadyClosedException de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/17841">#17841</a></li>
+<li>[Broker] Afegeix la configuració per comptar les entrades filtrades cap als límits de tarifa per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/17686">#17686</a></li>
+<li>[Broker] Corregiu l'eliminació inesperada de la subscripció causada per l'última hora activa del cursor que @dragonls no s'ha actualitzat a temps a <a href="https://github.com/apache/pulsar/pull/17573">#17573</a></li>
+<li>[Broker] Elimina la variable innecessària a PersistentTopic per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/17511">#17511</a></li>
+<li>[Broker] Feu que les propietats del cursor admetin modificar un valor únic simultàniament. de @coderzc a <a href="https://github.com/apache/pulsar/pull/17164">#17164</a></li>
+<li>[Broker] No registreu el seguiment de la pila per al cas &quot;No s'ha pogut esborrar la posició de marcar-eliminar&quot; per @eolivelli a <a href="https://github.com/apache/pulsar/pull/17432">#17432</a></li>
+<li>[Broker] Nou rastrejador de missatges retardats basat en cubs - interface&amp;config&amp;proto -part 1 de @coderzc a <a href="https://github.com/apache/pulsar/pull/17344">#17344</a></li>
+<li>[Broker] Mètode de reflexió de refactor al mòdul retardat i de servei de @HQebupt a <a href="https://github.com/apache/pulsar/pull/17347">#17347</a></li>
+<li>[Broker] Elimina els paràmetres innecessaris (reusefuture) i la lògica relacionada de @Pomelongan a <a href="https://github.com/apache/pulsar/pull/17378">#17378</a></li>
+<li>[Broker] Corregiu NPE quan actualitzeu les propietats del tema per @Flowermin a <a href="https://github.com/apache/pulsar/pull/17352">#17352</a></li>
+<li>[Broker] Mètode de reflexió de refactor al mòdul d'equilibri de càrrega de @HQebupt a <a href="https://github.com/apache/pulsar/pull/17313">#17313</a></li>
+<li>[Broker] Fes que el mètode deletePersistence sincronitzi als espais de noms per @Pomelongan a <a href="https://github.com/apache/pulsar/pull/17206">#17206</a></li>
+<li>[Broker] PIP-169: admet el paquet dividit per flux o qps per @lordcheng10 a <a href="https://github.com/apache/pulsar/pull/16557">#16557</a></li>
+<li>[Broker] Afegeix el connector Maven Modernizer a pulsar-broker i corregeix la infracció a <code>test: broker/admin</code> de @youzipi a <a href="https://github.com/apache/pulsar/pull/16993">#16993</a></li>
+<li>[Broker] Elimina el codi no utilitzat per @lordcheng10 a <a href="https://github.com/apache/pulsar/pull/17036">#17036</a></li>
+</ul>
+<h3>Pulsar IO i Funcions Pulsar</h3>
+<ul>
+<li>[Funcions] Subministreu els paràmetres d'autenticació de descàrrega quan @michaeljmarshall proporcioni el temps d'execució de k8s a <a href="https://github.com/apache/pulsar/pull/20144">#20144</a></li>
+<li>[Funcions] Fes que /version torni la versió correcta per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20047">#20047</a></li>
+<li>[Funcions] Utilitzeu més AuthorizationServer a Function Worker API de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19975">#19975</a></li>
+<li>[Funcions] Permet l'enllaç de descàrrega amb autenticació bàsica de @vanhtuan0409 a <a href="https://github.com/apache/pulsar/pull/19750">#19750</a></li>
+<li>[Funcions] S'ha corregit l'error d'opció d'execució de k8s merge de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19481">#19481</a></li>
+<li>[Funcions] Admet fitxers .nar sense entrades de directoris explícites de @lhotari a <a href="https://github.com/apache/pulsar/pull/19304">#19304</a></li>
+<li>[Funcions] Corregiu la configuració de TLS per al treballador fn per a l'agent si @nicoloboschi l'ha desactivat l'autenticació a <a href="https://github.com/apache/pulsar/pull/19290">#19290</a></li>
+<li>[Funcions] Admet la lectura d'opcions de configuració del fitxer a la funció Python Runner de @tpiperatgod a <a href="https://github.com/apache/pulsar/pull/18951">#18951</a></li>
+<li>[Funcions] El processament de suportGaranteix &quot;EFECTIVEMENT_UNCE&quot; a la funció python de @tpiperatgod a <a href="https://github.com/apache/pulsar/pull/18929">#18929</a></li>
+<li>[Funcions] Error ortogràfic en el nom del mètode per @tisonkun a <a href="https://github.com/apache/pulsar/pull/18844">#18844</a></li>
+<li>[Funcions] Admet el xifrat e2e a la instància python de @jiangpengcheng a <a href="https://github.com/apache/pulsar/pull/18738">#18738</a></li>
+<li>[Funcions] Esquema de suport a la instància python de @jiangpengcheng a <a href="https://github.com/apache/pulsar/pull/18432">#18432</a></li>
+<li>[Funcions] Admet SubscriptionPosition a la instància python de @jiangpengcheng a <a href="https://github.com/apache/pulsar/pull/18431">#18431</a></li>
+<li>[Funcions] Connectors KCA: corregir les dependències d'execució que falten per @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18370">#18370</a></li>
+<li>[Funcions] La funció de correcció no s'ha pogut iniciar si no s'ha proporcionat cap <code>typeClassName</code> a <code>FunctionDetails</code> per @freeznet a <a href="https://github.com/apache/pulsar/pull/18111">#18111</a></li>
+<li>[Funcions] No suprimiu el paquet gestionat quan suprimiu la funció de @jiangpengcheng a <a href="https://github.com/apache/pulsar/pull/18030">#18030</a></li>
+<li>[Funcions] Corregiu la transformació integrada de la pica a k8s per @cbornet a <a href="https://github.com/apache/pulsar/pull/18019">#18019</a></li>
+<li>[Funcions] JDBC Sink: afegiu una marca per excloure camps no declarats per @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18008">#18008</a></li>
+<li>[Funcions] Corregiu la descàrrega de les funcions integrades per @cbornet a <a href="https://github.com/apache/pulsar/pull/17877">#17877</a></li>
+<li>[Funcions] Corregiu el mètode de funció de descàrrega de K8S amb l'autenticació activada per @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/17597">#17597</a></li>
+<li>[Funcions] Afegiu l'ordre d'administrador CLI per obtenir les funcions integrades disponibles per @cbornet a <a href="https://github.com/apache/pulsar/pull/16822">#16822</a></li>
+<li>[Funcions] Elimina el codi no utilitzat per @cbornet a <a href="https://github.com/apache/pulsar/pull/16472">#16472</a></li>
+<li>[Connectors] Elimina kafka-connect-avro-converter-shaded per @tisonkun a <a href="https://github.com/apache/pulsar/pull/19468">#19468</a></li>
+<li>[Connectors] Mantingueu les noves especificacions d'entrada quan actualitzeu les configuracions del lavabo per @aymkhalil a <a href="https://github.com/apache/pulsar/pull/19082">#19082</a></li>
+<li>[Connectors] Actualitzeu Kafka client, connecteu el temps d'execució a 2.8.2 i la versió Confluent a 6.2.8 de @lhotari a <a href="https://github.com/apache/pulsar/pull/19010">#19010</a></li>
+<li>[Connectors] Redueix les dependències del mòdul pulsar-io-comú de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/19000">#19000</a></li>
+<li>[Connectors] pica Elasticsearch: admet la càrrega de configuració des de secrets de @alpreu a <a href="https://github.com/apache/pulsar/pull/18986">#18986</a></li>
+<li>[Connectors] Connectors KCA: corregeix les dependències d'execució que falten per @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18370">#18370</a></li>
+<li>[Connectors] Embornals JDBC: implementeu JDBC Batch API de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18017">#18017</a></li>
+<li>[Connectors] Afegeix una opció per copiar les capçaleres de Kafka a les propietats de Pulsar per @aymkhalil a <a href="https://github.com/apache/pulsar/pull/17829">#17829</a></li>
+<li>[Connectors] Actualitza hadoop client a 3.3.3 i 2.10.2 de @codelipenghui a <a href="https://github.com/apache/pulsar/pull/17727">#17727</a></li>
+<li>[Connectors] Admet la funció de transformació amb LocalRunner de @cbornet a <a href="https://github.com/apache/pulsar/pull/17445">#17445</a></li>
+<li>[Connectors] Corregiu OutputRecordSinkRecord getValue i getSchema per @cbornet a <a href="https://github.com/apache/pulsar/pull/17434">#17434</a></li>
+<li>[Connectors] ElasticSearch Sink: afegiu una opció per copiar camps clau al valor de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/17117">#17117</a></li>
+<li>[Connectors] Afegiu suport per a una funció de transformació a Sinks de @cbornet a <a href="https://github.com/apache/pulsar/pull/16740">#16740</a></li>
+<li>[Connectors] KCA: gestiona els esquemes lògics de kafka per @dlg99 a <a href="https://github.com/apache/pulsar/pull/16485">#16485</a></li>
+<li>[Connectors] Afegiu suport per a la sincronització completa de missatges per part de @shink a <a href="https://github.com/apache/pulsar/pull/16003">#16003</a></li>
+</ul>
+<h3>Observabilitat</h3>
+<ul>
+<li>[Mètriques] Corregiu l'error d'agregació d'estadístiques del tema de l'editor particionat per @heesung-sn a <a href="https://github.com/apache/pulsar/pull/18807">#18807</a></li>
+<li>[Mètriques] S'ha solucionat la mètrica dels informes pulsar_subscription_blocked_on_unacked_messages de @aymkhalil a <a href="https://github.com/apache/pulsar/pull/18621">#18621</a></li>
+<li>[Mètriques] Definiu correctament els totals de bytes i missatges per subscripció per @pgier a <a href="https://github.com/apache/pulsar/pull/18451">#18451</a></li>
+<li>[Mètriques] S'ha generat un text de mètrica incorrecte quan label_cluster especificat per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/17704">#17704</a></li>
+<li>[Mètriques] Traieu la marca de temps de les mètriques Prometheus de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/17419">#17419</a></li>
+<li>[Mètriques] Afegiu mètriques per a BatchMetadataStore per @tjiuming a <a href="https://github.com/apache/pulsar/pull/17072">#17072</a></li>
+<li>[Mètriques] Afegeix mètriques del magatzem de metadades de @tjiuming a <a href="https://github.com/apache/pulsar/pull/17041">#17041</a></li>
+<li>[Mètriques] PIP-160 Estadístiques de mètriques de l'escriptor amb memòria intermèdia de transaccions per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/16758">#16758</a></li>
+<li>[Mètriques] Afegeix la configuració de limitStatsLogging quan s'habilita el comptadorClientExposeStatsToPrometheus de @TakaHiR07 a <a href="https://github.com/apache/pulsar/pull/16734">#16734</a></li>
+<li>[Mètriques] Assegureu-vos que les mètriques prometheus s'agrupin per tipus (#8407, #13865) per @marksilcox a <a href="https://github.com/apache/pulsar/pull/15558">#15558</a></li>
+<li>[Mètriques] Afegiu mètriques per a la transacció de @tjiuming a <a href="https://github.com/apache/pulsar/pull/15140">#15140</a></li>
+</ul>
+<h3>CLI</h3>
+<ul>
+<li>[Administrador de Pulsar] Utilitzeu AuthenticationParameters per al producte de descans de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20046">#20046</a></li>
+<li>[Pulsar Admin] Utilitzeu més AuthorizationServer a Function Worker API de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19975">#19975</a></li>
+<li>[Pulsar Admin] Corregiu la replicació d'estat incorrecta. connectada a l'estadística de tema particionat API per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19942">#19942</a></li>
+<li>[Pulsar Admin] S'ha solucionat la supressió de l'arrendatari per @nodece a <a href="https://github.com/apache/pulsar/pull/19925">#19925</a></li>
+<li>[Pulsar Admin] Filtreu el tema pendent de confirmació mentre suprimiu l'espai de noms de @gaoran10 a <a href="https://github.com/apache/pulsar/pull/19719">#19719</a></li>
+<li>[Pulsar Admin] Corregiu l'ordre create-subscription --subscription description per @yangl a <a href="https://github.com/apache/pulsar/pull/19591">#19591</a></li>
+<li>[Pulsar Admin] Permet que el servidor intermediari passi el mateix rol per a authRole i originalRole de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19557">#19557</a></li>
+<li>[Pulsar Admin] Corregiu la composició del mètode asíncron a l'administrador client's NamespacesImpl per @lhotari a <a href="https://github.com/apache/pulsar/pull/19397">#19397</a></li>
+<li>[Pulsar Admin] Fes que el valor predeterminat de param --get-subscription-backlog-size of admin API topics stats true per @poorbarcode a <a href="https://github.com/apache/pulsar/pull/19302">#19302</a></li>
+<li>[Pulsar Admin] Corregiu la condició de la cursa mentre actualitzeu el número de partició per @mattisonchao a <a href="https://github.com/apache/pulsar/pull/19199">#19199</a></li>
+<li>[Pulsar Admin] Millora l'avaluació de la condició del tema particionat per @gaozhangmin a <a href="https://github.com/apache/pulsar/pull/19015">#19015</a></li>
+<li>[Pulsar Admin] InternalGetMessageById no s'ha de permetre en el tema particionat per @gaozhangmin a <a href="https://github.com/apache/pulsar/pull/19013">#19013</a></li>
+<li>[Pulsar Admin] Optimitza la lògica de internalCreatePartitionedTopic per @Pomelongan a <a href="https://github.com/apache/pulsar/pull/18666">#18666</a></li>
+<li>[Pulsar Admin] Estableix l'autenticació quan s'utilitza loadConf a client i l'administrador client per @onobc a <a href="https://github.com/apache/pulsar/pull/18358">#18358</a></li>
+<li>[Administrador de Pulsar] Afegeix les eines de descàrrega gestionada LedgerOffload Threshold RestAPI i CLI de @tjiuming a <a href="https://github.com/apache/pulsar/pull/18218">#18218</a></li>
+<li>[Pulsar Admin] S'està passant el paràmetre <code>force</code> a <code>deleteNamespaceBundle</code> en suprimir espais de noms per @coderzc a <a href="https://github.com/apache/pulsar/pull/18153">#18153</a></li>
+<li>[Pulsar Admin] Retorna un error 4xx quan el servei pulsar-worker-service està desactivat i @heesung-sn intenta accedir-hi a <a href="https://github.com/apache/pulsar/pull/17901">#17901</a></li>
+<li>[Pulsar Admin] Afegeix una ordre a la llista de coordinadors de transaccions de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/17522">#17522</a></li>
+<li>[Pulsar Admin] L'espai de noms CLI set-offload-policy's thresholdBytes admet negatiu i 0 per @ethqunzhong a <a href="https://github.com/apache/pulsar/pull/17502">#17502</a></li>
+<li>[Administrador de Pulsar] Fes que el mètode setPersistence sincronitzi als espais de noms per @Pomelongan a <a href="https://github.com/apache/pulsar/pull/17421">#17421</a></li>
+<li>[Pulsar Admin] Fes que <code>getBundleRange</code> sincronitzi amb @Technoboy- a <a href="https://github.com/apache/pulsar/pull/17402">#17402</a></li>
+<li>[Pulsar Admin] Milloreu el punt final de <code>backlogQuota</code> a pura asíncronització. de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/17383">#17383</a></li>
+<li>[Pulsar Admin] Milloreu el punt final de <code>replicatorDispacherRate</code> a pura asíncronització. de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/17377">#17377</a></li>
+<li>[Pulsar Admin] PulsarAdminBuilderImpl anul·la les propietats de temps d'espera passats pel mapa de configuració per @Technoboy- a <a href="https://github.com/apache/pulsar/pull/17375">#17375</a></li>
+<li>[Pulsar Admin] Corregiu el Npe llançat per splitBundle per @gaozhangmin a <a href="https://github.com/apache/pulsar/pull/17370">#17370</a></li>
+<li>[Pulsar Admin] Afegeix cmd per eliminar les propietats del tema de @yuruguo a <a href="https://github.com/apache/pulsar/pull/17337">#17337</a></li>
+<li>[Administrador de Pulsar] Afegeix api per actualitzar les propietats del tema per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/17238">#17238</a></li>
+<li>[Pulsar Admin] Fes que deleteNamesapce api sincronitzi @gaozhangmin a <a href="https://github.com/apache/pulsar/pull/17230">#17230</a></li>
+<li>[Administrador de Pulsar] Neteja el paràmetre no utilitzat a provisionPartitionedTopicPath per @AnonHxy a <a href="https://github.com/apache/pulsar/pull/17156">#17156</a></li>
+<li>[Pulsar Admin] Redueix la duplicació de codi a l'administració client de @andrasbeni a <a href="https://github.com/apache/pulsar/pull/16377">#16377</a></li>
+<li>[Pulsar Admin] Pulsar Admin: redueix la duplicació de codi - part 4 de @eolivelli a <a href="https://github.com/apache/pulsar/pull/13086">#13086</a></li>
+<li>[Pulsar CLI] Arreglar l'eina d'administració de Pulsar ignora tls-trust-cert path arg de @rdhabalia a <a href="https://github.com/apache/pulsar/pull/19696">#19696</a></li>
+<li>[Pulsar CLI] Afegeix l'ordre de lectura a pulsar-client-tools de @massakam a <a href="https://github.com/apache/pulsar/pull/19298">#19298</a></li>
+<li>[Pulsar CLI] Pulsar cli: utilitzeu el codi de retorn 1 per a l'error general de @pgier a <a href="https://github.com/apache/pulsar/pull/18946">#18946</a></li>
+<li>[Pulsar CLI] Pulsar-perf falla a jdk17 de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18806">#18806</a></li>
+<li>[Pulsar CLI] Corregiu el comportament del temps d'espera del lector perf per @labuladong a <a href="https://github.com/apache/pulsar/pull/17882">#17882</a></li>
+<li>[Pulsar CLI] Utilitzant una configuració TLS independent al compactador per @nodece a <a href="https://github.com/apache/pulsar/pull/17426">#17426</a></li>
+<li>[Client Tool] Pulsar shell: assegureu-vos que l'administrador client sigui reciclat o eliminat per @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/17619">#17619</a></li>
+<li>[Client Tool] Pulsar-perf produeix la possibilitat d'afegir la possibilitat d'establir eventTime als missatges de @eolivelli a <a href="https://github.com/apache/pulsar/pull/17189">#17189</a></li>
+<li>[Client Tool] Pulsar-perf consum, no falleu en cas de llegir dades de més de 10 dies per @eolivelli a <a href="https://github.com/apache/pulsar/pull/17160">#17160</a></li>
+</ul>
+<h3>Altres</h3>
+<ul>
+<li>[Proxy] Actualitzeu les dades d'autenticació si ProxyLookupRequests de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20067">#20067</a></li>
+<li>[Proxy] Creeu ConnectionPool només quan ho necessiti @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/20062">#20062</a></li>
+<li>[Proxy] Corregiu el maneig del temps d'espera de lectura de la connexió a Pulsar Proxy per @lhotari a <a href="https://github.com/apache/pulsar/pull/20014">#20014</a></li>
+<li>[Proxy] ProxyConnection no hauria de cridar a super.exceptionCaught per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19990">#19990</a></li>
+<li>[Proxy] Elimina la devolució de trucada de l'executor innecessari; utilitza l'assert de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19670">#19670</a></li>
+<li>[Proxy] PIP-250: afegiu proxyVersion a CommandConnect per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19618">#19618</a></li>
+<li>[Proxy] ProxyWithAuthorizationTest elimina la SAN dels certificats de prova de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19594">#19594</a></li>
+<li>[Proxy] Permet que el servidor intermediari passi el mateix rol per a authRole i originalRole de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19557">#19557</a></li>
+<li>[Proxy] Solucioneu l'ús d'una versió incorrecta de client al proxy pulsar de @RobertIndie a <a href="https://github.com/apache/pulsar/pull/19540">#19540</a></li>
+<li>[Proxy] Solucioneu el transport JKS TLS per @nodece a <a href="https://github.com/apache/pulsar/pull/19485">#19485</a></li>
+<li>[Proxy] Modifica la comprovació waitingForPingResponse amb volàtil (#12615)&quot; de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19439">#19439</a></li>
+<li>[Proxy] Només aneu a l'estat de connexió una vegada per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19331">#19331</a></li>
+<li>[Proxy] PIP 97: implementació de ProxyConnection per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19292">#19292</a></li>
+<li>[Proxy] Elimina la variable AuthenticationDataSource no utilitzada per @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/19278">#19278</a></li>
+<li>[Proxy] Utilitzeu ChannelVoidPromise per evitar la creació d'objectes de promesa inútils per part de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/19141">#19141</a></li>
+<li>[Proxy] Impedeix la cerca inversa de DNS quan l'adreça física és una adreça IP de @lhotari a <a href="https://github.com/apache/pulsar/pull/19028">#19028</a></li>
+<li>[Proxy] Arregla l'inici de sessió quan s'apaga el servidor intermediari per @coderzc a <a href="https://github.com/apache/pulsar/pull/18622">#18622</a></li>
+<li>[Proxy] Corregiu l'actualització de l'autenticació client per @nodece a <a href="https://github.com/apache/pulsar/pull/17831">#17831</a></li>
+<li>[Proxy] Actualitza el tipus d'excepció de cerca de servidor intermediari per @tuteng a <a href="https://github.com/apache/pulsar/pull/17600">#17600</a></li>
+<li>[Proxy] Corregiu el registre d'informació del productor quan proxyLogLevel &gt; 0 per @zengguan a <a href="https://github.com/apache/pulsar/pull/17175">#17175</a></li>
+<li>[Proxy] Admet el límit màxim de connexions per IP de @mattisonchao a <a href="https://github.com/apache/pulsar/pull/17167">#17167</a></li>
+<li>[Proxy] Traieu el bloc de codi else buit quan inicialitzeu setMetadataStoreUrl per @aloyszhang a <a href="https://github.com/apache/pulsar/pull/17122">#17122</a></li>
+<li>[Proxy] Utilitzeu l'adreça correcta per a la destinació HAProxyMessage de @michaeljmarshall a <a href="https://github.com/apache/pulsar/pull/16045">#16045</a></li>
+<li>[Esquema] Corregiu el document de l'ordre de supressió d'esquema de @congbobo184 a <a href="https://github.com/apache/pulsar/pull/19411">#19411</a></li>
+<li>[Esquema] Solucioneu el problema d'obtenció del valor de l'esquema per @congbobo184 a <a href="https://github.com/apache/pulsar/pull/17740">#17740</a></li>
+<li>[Esquema] Arreglar el permís de productor/consumidor no pot obtenir v1/esquema de @yuruguo a <a href="https://github.com/apache/pulsar/pull/16018">#16018</a></li>
+</ul>
+<h3>Actualitzacions de la biblioteca</h3>
+<ul>
+<li>Actualitzeu la dependència de BookKeeper a 4.16.1 per @hangc0276 a <a href="https://github.com/apache/pulsar/pull/20127">#20127</a></li>
+<li>Actualitza la versió snakeyaml a 2.0 de @Technoboy- a <a href="https://github.com/apache/pulsar/pull/20085">#20085</a></li>
+<li>Actualitzeu la versió de RocksDB a 7.9.2 per mantenir la sincronització amb la dependència de RocksDB de BookKeeper per @hangc0276 a <a href="https://github.com/apache/pulsar/pull/20072">#20072</a></li>
+<li>Actualitza Vertx perquè coincideixi amb la versió de BK (en cas contrari, BK no funciona) per @dlg99 a <a href="https://github.com/apache/pulsar/pull/20070">#20070</a></li>
+<li>Actualitzeu la dependència de Spring a 5.3.26 per arreglar la comprovació de dependència OWASP per @lhotari a <a href="https://github.com/apache/pulsar/pull/20029">#20029</a></li>
+<li>Actualitza lombok a 1.8.26 de @merlimat a <a href="https://github.com/apache/pulsar/pull/19426">#19426</a></li>
+<li>Actualitza a zk 3.8.1 per @dlg99 a <a href="https://github.com/apache/pulsar/pull/19425">#19425</a></li>
+<li>Actualitzeu wildfly-elytron (utilitzat per debezium) per solucionar CVE-2022-3143 de @dlg99 a <a href="https://github.com/apache/pulsar/pull/19333">#19333</a></li>
+<li>Actualitza Netty a 4.1.87.Final per @lhotari a <a href="https://github.com/apache/pulsar/pull/19417">#19417</a></li>
+<li>Actualitzeu Spotbugs a una versió amb compatibilitat amb JDK 17 de @lhotari a <a href="https://github.com/apache/pulsar/pull/19315">#19315</a></li>
+<li>Actualitza kafka client a 3.4.0 per corregir CVE-2023-25194 de @massakam a <a href="https://github.com/apache/pulsar/pull/19527">#19527</a></li>
+<li>Actualitzeu el connector dependency-check-maven per arreglar la comprovació OWASP trencada per @lhotari a <a href="https://github.com/apache/pulsar/pull/19170">#19170</a></li>
+<li>Actualitza HBase a 2.4.15 de @sekikn a <a href="https://github.com/apache/pulsar/pull/19249">#19249</a></li>
+<li>Actualitzeu la versió principal d'ASF Maven a la 29 de @lhotari a <a href="https://github.com/apache/pulsar/pull/19165">#19165</a></li>
+<li>Actualitza woodstox a 5.4.0 de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/19041">#19041</a></li>
+<li>Actualitzeu scala-library per desfer-se de CVE-2022-36944 de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18021">#18021</a></li>
+<li>Actualitzeu el llançament a 1.5.3 de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/19038">#19038</a></li>
+<li>Actualitza Debezium a 1.9.7 per @dlg99 a <a href="https://github.com/apache/pulsar/pull/18465">#18465</a></li>
+<li>Actualitza la versió Confluent a 6.2.8 de @lhotari a <a href="https://github.com/apache/pulsar/pull/19010">#19010</a></li>
+<li>Actualitza JacksonXML a 2.13.4 de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18020">#18020</a></li>
+<li>Actualitzeu el text comuns a 1.10.0 al kinesis-sink de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/18093">#18093</a></li>
+<li>Actualitzeu reload4j al descarregador del sistema de fitxers de @nicoloboschi a <a href="https://github.com/apache/pulsar/pull/17716">#17716</a></li>
+<li>Actualitzeu OpenSSL a la versió 1.1.1n de @RobertIndie a <a href="https://github.com/apache/pulsar/pull/17538">#17538</a></li>
+<li>Actualitza a la darrera acció de docbot de @maxsxu a <a href="https://github.com/apache/pulsar/pull/17266">#17266</a></li>
+<li>Actualitza hadoop client a 3.3.3 i 2.10.2 de @codelipenghui a <a href="https://github.com/apache/pulsar/pull/17727">#17727</a></li>
+<li>Actualitzeu PrestoSQL a la primera versió de Trino de @tisonkun a <a href="https://github.com/apache/pulsar/pull/16683">#16683</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v3.0.0</code> · 2023-05-03 · <a href="https://github.com/apache/pulsar/releases/tag/v3.0.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.11.2"> <span class="k">← A continuació</span> <span class="t">v2.11.2</span> </a> <a href="/releases/pulsar/2.9.5"> <span class="k">Anterior →</span> <span class="t">v2.9.5</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v3.0.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class="lv3">Avís important</a><a href="#" class="lv3">PIPs</a><a href="#" class="lv3">Corredor</a><a href="#" class="lv3">Pulsar IO i Funcions Pulsar</a><a href="#" class="lv3">Observabilitat</a><a href="#" class="lv3">CLI</a><a href="#" class="lv3">Altres</a><a href="#" class="lv3">Actualitzacions de la biblioteca</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/ca/releases/pulsar" class="mono rail-all"> Veure-ho tot 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,697 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vault v2.2.0 — STAGS NextStack</title><meta name="description" content="containers: Remove cap_ipc_lock capability on vault at build time to allow running Vault in common container runtimes. Vault in containers will no longer be able to call mlock() to lock memory."><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/vault/2.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vault v2.2.0 — STAGS NextStack"><meta property="og:description" content="containers: Remove cap_ipc_lock capability on vault at build time to allow running Vault in common container runtimes. Vault in containers will no longer be able to call mlock() to lock memory."><meta property="og:url" content="https://www.stags.cn/ar/releases/vault/2.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/vault/2.2.0/#article","headline":"vault v2.2.0 release notes","datePublished":"2026-10-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/hashicorp/vault"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/vault/2.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vault/vault_v2.2.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vault/2.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vault/2.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vault/2.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vault/2.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vault/2.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vault/2.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vault/2.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vault/2.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vault/2.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vault/2.2.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vault/2.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vault/2.2.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vault/2.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vault/2.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vault/2.2.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vault/2.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vault/2.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vault/2.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vault/2.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vault/2.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vault/2.2.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vault/2.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vault/2.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vault/2.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vault/2.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vault/2.2.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vault/2.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vault/2.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vault/2.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vault/2.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vault/2.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vault/2.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vault/2.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/vault">vault</a> </nav> <h1 class="detail-title"> <span class="p">vault</span> v2.2.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>13573 كلمات · 62 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>١٥ أكتوبر ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span class="k">مصدر</span>hashicorp/vault </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vault/2.2.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/vault/2.2.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>قبو v2.2.0</h1>
+<h3>15 أكتوبر 2026</h3>
+<p>التغييرات العاجلة:</p>
+<ul>
+<li>الحاويات: قم بإزالة إمكانية <code>cap_ipc_lock</code> على <code>vault</code> في وقت الإنشاء للسماح بتشغيل Vault في أوقات تشغيل الحاوية الشائعة. لن يتمكن المخزن الموجود في الحاويات بعد الآن من الاتصال بـ <code>mlock()</code> لقفل الذاكرة. يجب على المشغلين تعيين <code>disable_mlock = true</code> في تكوين Vault. يُنصح مشغلو وقت التشغيل بتعطيل التبديل لضمان سلامة البيانات.</li>
+<li>الحاويات: تمت إزالة الحزم التالية من صور الحاويات المستندة إلى UBI: gnupg، openssl، procps.</li>
+<li>الحاويات: قم بتعيين إمكانية cap_ipc_lock على المخزن في وقت الإنشاء. ستحتاج أوقات تشغيل الحاوية إلى إضافة إمكانيات <code>IPC_LOCK</code> عند تشغيل حاوية الخزنة.</li>
+<li>فعلي/postgresql: تغيير جذري - مصادقة الواجهة الخلفية للتخزين PostgreSQL تفضل الآن Azure Workload Identity على Managed Identity. قم بتحديث <code>go-pgmultiauth</code> إلى v1.1.0. قد تتوقف تكوينات PostgreSQL القائمة على الهوية المُدارة عن العمل إذا تم تكوين هوية حمل العمل.  يجب على المستخدمين المتأثرين ترحيل مصادقة PostgreSQL إلى Workload Identity.</li>
+<li>pki: إنهاء ACME باستخدام سياسة الدليل الافتراضية <code>sign-verbatim</code> يرفض الآن CSRs التي تحتوي على URI SANs أو شبكات SAN للبريد الإلكتروني أو شبكات SAN الأخرى. تتحقق تحديات ACME فقط من أسماء DNS وعناوين IP؛ لا يتم التحقق من صحة أنواع SAN هذه أبدًا ويجب ألا تظهر في الشهادات الصادرة. يمكن للمشغلين الذين يحتاجون إلى السلوك السابق تعيين <code>default_directory_policy = &quot;sign-verbatim-unsafe&quot;</code> في <code>config/acme</code>، مع قبول أن الشهادات الناتجة قد تحتوي على مطالبات هوية لم يتم التحقق منها.</li>
+<li>sdk/helpers/docker: ترحيل مساعدي docker من github.com/docker/docker إلى github.com/moby/moby. كان هذا ضروريًا حيث لم يعد يتم صيانة github.com/docker/docker. يحل GHSA-x744-4wpc-v9h2 وGHSA-pxq6-2prw-chj9.
+الأمان:</li>
+<li>ترقية <code>cloudflare/circl</code> إلى v1.6.3 لحل CVE-2026-1229</li>
+<li>قم بترقية <code>filippo.io/edwards25519</code> إلى v1.1.1 لحل GO-2026-4503</li>
+<li>ACL: إصلاح ثغرة تصعيد الامتيازات حيث يمكن تجاوز قيد <code>denied_parameters</code> في حقل طلب <code>policies</code> عن طريق إرسال اسم سياسة حالة مختلطة (على سبيل المثال، &quot;Super-Admin&quot; بدلاً من &quot;super-admin&quot;). يقوم Vault الآن بتسوية معلمة <code>policies</code> إلى أحرف صغيرة قبل تقييم قيود <code>allowed_parameters</code>/<code>denied_parameters</code>.</li>
+<li>api/auth/gcp: قم بتحديث go.opentelemetry.io/otel/sdk لإصلاح CVE-2026-39883.</li>
+<li>api/auth: قم بتحديث github.com/go-jose/go-jose لإصلاح الثغرة الأمنية CVE-2026-34986 وGHSA-78h2-9frx-2jm8.</li>
+<li>api: قم بتحديث golang.org/x/net لحل GO-2026-4918</li>
+<li>auth/aws: أصلح مشكلة حيث قد يتمكن المستخدم من تجاوز المصادقة إلى Vault بسبب التخزين المؤقت غير الصحيح لـ AWS client</li>
+<li>auth/cert: تأكد من أن الشهادة التي يتم تجديدها تطابق الشهادة المرفقة بالجلسة.</li>
+<li>المصادقة/نصف القطر: تمت إضافة تبديل أسماء_غير الحساسة لحالة الأحرف لمنع تضارب اسم المستخدم وتمكين معالجة المستخدم غير الحساسة لحالة الأحرف.</li>
+<li>الأساسية (المؤسسة): منع تجاوزات تحديد اسم السياسة في قيود معلمات ACL.</li>
+<li>core/acl: إصلاح تجاوز LIST ACL حيث يمكن لطلب الشرطة المائلة الزائدة تخطي قاعدة رفض أكثر تحديدًا.</li>
+<li>النواة/الهوية: رفض أحرف البدل في قوالب الهوية المقدمة.</li>
+<li>النواة/المكون الإضافي: إصلاح إدخالات كتالوج المكونات الإضافية التي تم استعادتها من لقطة مجموعة كبيرة، أو كتابتها من خلال <code>sys/raw</code>، أو تكرارها لتكون قادرًا على تشغيل ثنائي خارج <code>plugin_directory</code>.</li>
+<li>الأساسية/السياسة: إنشاء قائمة التحكم بالوصول (ACL) في وقت الطلب لتجاهل مراجع السياسة القديمة المشوهة التي تحتوي على مقاطع التنقل في المسار (<code>.</code> أو <code>..</code>) بحيث لا يتم حل أسماء نمط الاجتياز أو تطبيقها أبدًا.</li>
+<li>النواة: قم بإزالة أي رموز Vault مميزة بشكل صحيح من رأس التفويض عند إعادة توجيه هذا الرأس إلى الواجهات الخلفية للمكونات الإضافية. لن تتم إعادة توجيه الرأس إلا إذا تم تضمين &quot;التفويض&quot; بشكل صريح في قائمة رؤوس طلبات العبور.</li>
+<li>الأساسية: تم إصلاح تجاوز سياسات ACL للرفض الدقيق حيث يمكن لأسماء أدوار AppRole أو AWS أو Azure أو GCP أو Kubernetes أو SCEP أو TPM أو فريق GitHub أو مفاتيح تعيين سياسة المستخدم أو أسماء الشهادات أو CRL أو أسماء سياسات ACL/RGP/EGP أو أسماء مستخدمي مرور المستخدم أن تتجنب الرفض ويتم حلها من خلال الواجهة الخلفية لنفس المورد المحمي. أسماء مجموعات Okta، وأسماء LDAP وRADIUS الموجودة على عمليات التثبيت المتبقية في التكوين الافتراضي غير الحساس لحالة الأحرف، وأسماء Enterprise SCIM client (<code>identity/scim/client/&lt;name&gt;</code>، حيث تقوم الكتابة المتغيرة لحالة الأحرف بالكتابة فوق client الموجودة) لا يغطيها هذا الإصلاح وتظل خاضعة لنفس التجاوز؛ تجنب الجمع بين السماح بأحرف البدل والرفض الدقيق لتلك التركيبات والمسارات.</li>
+<li>الأساسية: حل GHSA-j88v-2chj-qfwx عن طريق إزالة اعتمادنا على github.com/jackc/pgx/v3 وgithub.com/jackc/pgx/v4</li>
+<li>الأساسية: حل GO-2026-4518 وGHSA-jqcq-xjh3-6g23 عن طريق الترقية إلى github.com/jackc/pgx/v5</li>
+<li>النواة: قم بتحديث github.com/Azure/go-ntlmssp لإصلاح الثغرة الأمنية v0.1.1.</li>
+<li>النواة: قم بتحديث github.com/apache/thrift لإصلاح الثغرة الأمنية GHSA-wf45-q9ch-q8gh</li>
+<li>النواة: قم بتحديث github.com/apache/thrift إلى v0.24.0 لإصلاح الثغرة الأمنية ghsa-8wv5-x4w7-5gww.</li>
+<li>النواة: قم بتحديث github.com/aws/aws-sdk-go-v2/ لإصلاح الثغرة الأمنية GHSA-xmrv-pmrh-hhx2.</li>
+<li>النواة: قم بتحديث github.com/go-jose/go-jose لإصلاح الثغرة الأمنية CVE-2026-34986 وGHSA-78h2-9frx-2jm8.</li>
+<li>الأساسية: قم بتحديث github.com/hashicorp/go-getter لإصلاح الثغرة الأمنية GHSA-92mm-2pjq-r785.</li>
+<li>الأساسية: قم بتحديث github.com/jackc/pgx/v5 لإصلاح الثغرة الأمنية GHSA-j88v-2chj-qfwx.</li>
+<li>النواة: قم بتحديث go.etcd.io/etcd/client/pkg/v3 إلى v3.7.1 لإصلاح الثغرة الأمنية GO-2026-6107.</li>
+<li>النواة: قم بتحديث go.opentelemetry.io/otel/sdk لإصلاح CVE-2026-39883.</li>
+<li>الأساسية: قم بتحديث golang.org/x/crypto إلى v0.56.0 لإصلاح الثغرات الأمنية GO-2026-6354 وGO-2026-6355.</li>
+<li>الأساسية: قم بتحديث golang.org/x/net لحل GO-2026-4918&quot;</li>
+<li>الأساسية: قم بتحديث google.golang.org/grpc إلى v1.83.2 لإصلاح الثغرة الأمنية GHSA-2v4p-qf9q-27wj.</li>
+<li>الأساسية: قم بتحديث Software.sslmate.com/src/go-pkcs12 إلى v0.7.2 لإصلاح الثغرة الأمنية GO-2026-5052.</li>
+<li>الأساسية: استخدم مقارنة رمزية الاسترداد في الوقت الثابت.</li>
+<li>الأساسية: التحقق من أن كلا من <code>path</code> و<code>file_path</code> لا يمكن أن يكونا فارغين للطلبات المقدمة إلى <code>sys/audit/{path}</code></li>
+<li>الأساسية: رفض المسارات المشفرة بعنوان URL التي لا تحدد مسارًا أساسيًا.</li>
+<li>http: أضف خيار مستمع <code>max_token_header_size</code> القابل للتكوين (افتراضي 8 كيلو بايت) لتحديد حجم رؤوس رمز المصادقة المميز (<code>X-Vault-Token</code> و<code>Authorization: Bearer</code>)، مما يمنع هجوم رفض الخدمة المحتمل عبر محتويات الرأس كبيرة الحجم. تم الآن أيضًا تعيين مساندة <code>MaxHeaderBytes</code> على مستوى stdlib على خادم HTTP. اضبط <code>max_token_header_size = -1</code> لتعطيل الحد.</li>
+<li>الهوية/scim (المؤسسة): ترفض نقطة نهاية <code>identity/entity/merge</code> الآن الطلبات التي تتضمن أي كيان يديره SCIM، مما يمنع المشغلين المميزين من تجاوز حواجز حماية ملكية SCIM لنقل الأسماء المستعارة أو عضويات المجموعة أو السياسات عبر حدود SCIM.</li>
+<li>الهوية: منع نقطة نهاية الحذف المجمع للكيان (الهوية/الكيان/حذف الدُفعة) من حذف التخزين الأساسي للكيانات التي تنتمي إلى مساحة اسم أخرى.</li>
+<li>الهوية: ترفض تحديثات اسم الكيان الآن المعرف غير المتطابق أو محددات External_id لمنع إعادة توجيه التحديثات إلى كيان مختلف.</li>
+<li>sdk: حل GHSA-j88v-2chj-qfwx عن طريق إزالة اعتمادنا على github.com/jackc/pgx/v3 وgithub.com/jackc/pgx/v4</li>
+<li>sdk: حل GO-2026-4518 وGHSA-jqcq-xjh3-6g23 عن طريق الترقية إلى github.com/jackc/pgx/v5</li>
+<li>sdk: قم بتحديث github.com/Azure/go-ntlmssp لإصلاح الثغرة الأمنية v0.1.1.</li>
+<li>sdk: قم بتحديث github.com/go-jose/go-jose لإصلاح الثغرة الأمنية CVE-2026-34986 وGHSA-78h2-9frx-2jm8.</li>
+<li>sdk: قم بتحديث github.com/jackc/pgx/v5 لإصلاح الثغرة الأمنية GHSA-j88v-2chj-qfwx.</li>
+<li>sdk: قم بتحديث golang.org/x/net لحل GO-2026-4918&quot;</li>
+<li>الأسرار/spiffe (المؤسسة): تأكد من هروب قيم القالب بشكل صحيح.</li>
+<li>التحويل (المؤسسة): أضف اقتباسًا محددًا مناسبًا لقاعدة البيانات وescaping.</li>
+<li>واجهة المستخدم: ترقية dompurify إلى 3.4.0</li>
+<li>واجهة المستخدم: تعطيل تحليلات الوشاح لبناء واجهة المستخدم.</li>
+<li>قبو/sdk: قم بترقية <code>cloudflare/circl</code> إلى v1.6.3 لحل CVE-2026-1229</li>
+<li>قبو / sdk: قم بترقية <code>go.opentelemetry.io/otel/sdk</code> إلى v1.40.0 لحل GO-2026-4394
+التغييرات:</li>
+<li>الترخيص: أضف شروط Agentic IAM إلى نموذج ترخيص client وقم بتحديث شروط نموذج ترخيص Vault Platform.</li>
+<li>api: تمت إزالة الحقلين <code>hcp_link_status</code> و<code>hcp_link_resource_ID</code> من استجابة <code>sys/seal-status</code>.</li>
+<li>التدقيق: يمكن الآن أن يظهر مفتاح جديد عالي المستوى يسمى <code>supplemental_audit_data</code> ضمن إدخالات التدقيق من النوع &quot;الاستجابة&quot; ضمن هياكل بيانات الطلب والاستجابة. يمكن أن تحتوي هذه الحقول الجديدة على بيانات تصف بشكل أكبر بيانات الطلب/الاستجابة وتستخدم بشكل أساسي للطلبات والاستجابات غير المستندة إلى JSON للمساعدة في التدقيق. ينطبق <code>audit-non-hmac-request-keys</code> و<code>audit-non-hmac-response-keys</code> على المفاتيح الموجودة داخل <code>supplemental_audit_data</code> لإزالة HMAC لقيم الحقل إذا رغبت في ذلك.</li>
+<li>auth/alicloud: تحديث البرنامج المساعد إلى [v0.24.0] (https://github.com/hashicorp/vault-plugin-auth-alicloud/releases/tag/v0.24.0)</li>
+<li>المصادقة/الأزرق: تحديث البرنامج المساعد إلى [v0.25.1] (https://github.com/hashicorp/vault-plugin-auth-azure/releases/tag/v0.25.1)</li>
+<li>auth/cf: تحديث البرنامج المساعد إلى [v0.24.0] (https://github.com/hashicorp/vault-plugin-auth-cf/releases/tag/v0.24.0)</li>
+<li>auth/gcp: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-auth-gcp/releases/tag/v0.24.1">v0.24.1</a></li>
+<li>auth/jwt: تحديث البرنامج المساعد إلى [v0.27.1] (https://github.com/hashicorp/vault-plugin-auth-jwt/releases/tag/v0.27.1)</li>
+<li>auth/kerberos: تحديث البرنامج المساعد إلى [v0.18.0] (https://github.com/hashicorp/vault-plugin-auth-kerberos/releases/tag/v0.18.0)</li>
+<li>auth/kubernetes: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-auth-kubernetes/releases/tag/v0.25.0">v0.25.0</a></li>
+<li>auth/oci: تحديث البرنامج المساعد إلى [v0.22.0] (https://github.com/hashicorp/vault-plugin-auth-oci/releases/tag/v0.22.0)</li>
+<li>auth/saml: تحديث البرنامج المساعد إلى [v0.9.0] (https://github.com/hashicorp/vault-plugin-auth-saml/releases/tag/v0.9.0)</li>
+<li>المصادقة/الرمز المميز: لم يعد إلغاء JWT عبر <code>auth/token/revoke-self</code> و<code>auth/token/revoke-accessor</code> مدعومًا. يتطلب <code>auth/token/revoke</code> و<code>auth/token/revoke-orphan</code> الآن JWT الكامل لإلغاء OAuth JWT ورفض نموذج معرف JWT الداخلي المخزن. لم يتغير سلوك الرمز المميز بخلاف JWT Vault.</li>
+<li>cli: لم يعد <code>vault operator diagnose</code> يقوم بتشغيل فحص اتصال HCP Link، ولم يعد <code>vault status</code> يعرض حالة HCP Link.</li>
+<li>cli/الحالة: لم يعد <code>vault status</code> يفرض مساحة الاسم الجذر عند الاستعلام عن حالة الختم. وهو الآن يحترم مساحة الاسم التي تم تعيينها عبر <code>VAULT_NAMESPACE</code> أو علامة <code>-namespace</code>، بما يتوافق مع أوامر CLI الأخرى.</li>
+<li>core/acl: طلبات القائمة التي تحتوي على شرطة مائلة لاحقة تحترم الآن بشكل صحيح سياسات الرفض الأكثر تحديدًا. في السابق، كان من الممكن تجاوز رفض <code>path &quot;kv/*&quot; { deny }</code> لـ <code>LIST kv/private/</code> في حالة وجود السماح الأوسع لـ <code>path &quot;kv/*&quot;</code> أيضًا. قد يتم الآن رفض السياسات التي تعتمد على السلوك السابق (غير الصحيح).</li>
+<li>المفاتيح الأساسية/المدارة (المؤسسة): الاستجابة لنقطة النهاية API GET sys/managed-keys/:type/:name now
+تقوم بإرجاع مصفوفة من قيم السلسلة لاستخدامات المفاتيح، بدلاً من مصفوفة من القيم الصحيحة. السلاسل المستخدمة هي &quot;تشفير&quot; (1)، و&quot;فك تشفير&quot; (2)، و&quot;توقيع&quot; (3)، و&quot;تحقق&quot; (4)، و&quot;التفاف&quot; (5)، و&quot;فك&quot; (6)، و&quot;إنشاء_عشوائي&quot; (7)، و&quot;mac&quot; (8).</li>
+<li>core/oauth-resource-server (enterprise): تقوم استجابة الكتابة لـ <code>sys/config/oauth-resource-server/:name</code> الآن بإرجاع HTTP 200 بكائن الملف الشخصي الكامل بدلاً من HTTP 204 بنص فارغ. يتم إرجاع تحذيرات التحقق من الصحة إلى جانب بيانات الملف الشخصي وليس بدلاً منها.</li>
+<li>النواة/المكون الإضافي: يتم الآن فحص إدخالات كتالوج المكونات الإضافية مقابل <code>plugin_directory</code> كلما تم استخدامها، وليس فقط عند التسجيل. يتم رفض الإدخال الذي يتم حل أمره خارج الدليل، بما في ذلك من خلال رابط رمزي، باستخدام <code>plugin command is outside of configured plugin directory</code>، ويتم تخطي عمليات التثبيت التي تستخدمه عند بدء التشغيل مع الاحتفاظ ببياناتها. يجب تسجيل هذه المكونات الإضافية مرة أخرى باستخدام ملفها الثنائي داخل <code>plugin_directory</code>.</li>
+<li>الأساسية/السياسة: يتحقق Vault الآن من صحة أسماء السياسات من خلال عمليات فحص مدركة للقطاعات. يتم رفض الأسماء الفارغة والأسماء التي تحتوي على مقاطع المسار <code>.</code> أو <code>..</code> لعمليات كتابة وتعيينات السياسة الجديدة، بينما تظل الأسماء التي تحتوي على <code>/</code> و<code>\</code> مدعومة. أثناء إنشاء قائمة التحكم بالوصول (ACL) في وقت الطلب، لا يتم تطبيق مراجع سياسة نمط الاجتياز القديمة (يتم التعامل معها على أنها غير صالحة ولم يتم حلها)، مما قد يقلل من أذونات الرمز المميز الفعالة. يجب على المشغلين مراجعة السياسات المتأثرة وإعادة تسميتها قبل الترقية.</li>
+<li>core/raft: عدد العمال المتزامنين لإعادة محاولة الانضمام محدود إلى 20. وأي محاولات أخرى لإعادة محاولة الانضمام أثناء تقدم 20 سوف تؤدي إلى حدوث خطأ (<code>too many concurrent raft retry joins in progress</code>).</li>
+<li>الأساسية: مسارات قواعد ACL وSentinel Egypt التي تستهدف دور AppRole أو AWS أو Azure أو GCP أو Kubernetes أو SCEP أو TPM أو فريق GitHub أو مفتاح تعيين سياسة المستخدم أو الشهادة أو اسم CRL أو اسم سياسة ACL/RGP/EGP أو اسم مستخدم مرور المستخدم، تتم مطابقتها الآن مع اسم المورد بأحرف صغيرة، نظرًا لأن هذه الواجهات الخلفية تعمل على حل هذه الأسماء بشكل غير حساس لحالة الأحرف. لم تعد القاعدة المكتوبة باسم مورد بأحرف مختلطة (على سبيل المثال <code>auth/approle/role/MyRole</code>) تتطابق مع طلبات هذا المورد ويجب إعادة كتابتها باستخدام اسم صغير (<code>auth/approle/role/myrole</code>). النموذج ذو الأحرف الصغيرة هو أيضًا ما تلاحظه سياسات Sentinel RGP وEGP على أنه <code>request.path</code>، لذلك يجب أيضًا تحديث قواعد السياسة التي تقارن تلك القيمة بمسار حالة مختلطة (على سبيل المثال <code>request.path is &quot;auth/approle/role/MyRole&quot;</code>). لا تتأثر المصادقة الخارجية والمكونات الإضافية السرية بهذا التطبيع وتستمر في تلقي الطلبات بغلافها الأصلي. ستفشل قواعد الرفض الموجودة التي تستخدم أسماء الموارد ذات الأحرف المختلطة في الفتح (تصبح مسموحة للجميع) بعد الترقية حتى تتم إعادة كتابتها بأسماء صغيرة.</li>
+<li>النواة: إصدار Bump Go إلى 1.27.1.</li>
+<li>الأساسية: تتطلب إمكانية sudo لـ <code>sys/mounts/auth/&lt;path&gt;/tune</code>، ومطابقة <code>sys/auth/&lt;path&gt;/tune</code>.</li>
+<li>النواة: يرفض Vault الآن المسارات غير الأساسية، مثل المسارات التي تحتوي على شرطة مائلة مزدوجة (<code>path//to/resource</code>)</li>
+<li>النواة: سيقوم Vault الآن بإعادة توجيه المسارات غير الأساسية (التي تحتوي على <code>/./</code> أو <code>/../</code> أو <code>//</code>) إلى مسار نظيف، بدلاً من رفض هذه الطلبات</li>
+<li>النواة: انتقل من github.com/hashicorp/cap إلى v0.12.0</li>
+<li>الأساسية: إزالة الدعم للسمات المكررة في ملفات تكوين HCL وتعريفات السياسة. يفشل دائمًا تحليل HCL بالسمات المكررة، وتمت إزالة متغير البيئة VAULT_ALLOW_PENDING_REMOVAL_DUPLICATE_HCL_ATTRIBUTES الذي قام باستعادة السلوك القديم مسبقًا.</li>
+<li>الأساسية: يمكن الآن مصادقة طلبات DR الثانوية باستخدام رمز الجذر الذي تم إنشاؤه على الملف الأساسي.</li>
+<li>النواة: تتم الآن مصادقة نقاط نهاية sys/generate-root وsys/replication/dr/ Secondary/generate-operation-token افتراضيًا، مع تمكين السلوك القديم غير المصادق من خلال تعيين مفتاح تكوين HCL الجديد Enable_unauthenticated_access ليشمل القيمة &quot;generate-root&quot; أو &quot;generate-operation-token&quot; على التوالي.</li>
+<li>النواة: تتم الآن مصادقة نقاط نهاية sys/rekey افتراضيًا، مع تمكين السلوك القديم غير المصادق من خلال تعيين مفتاح تكوين HCL الجديد Enable_unauthenticated_access ليشمل القيمة &quot;rekey&quot;.</li>
+<li>الأساسية: تمت إزالة الدعم لـ HCP Link، الذي يربط مجموعات Vault المُدارة ذاتيًا بمنصة HashiCorp Cloud Platform (HCP). لم يعد Vault يبدأ اتصال HCP Link، ولم يعد مقطع <code>cloud</code> الموجود في تكوين الخادم له أي تأثير ولن يتم التعرف عليه.</li>
+<li>قاعدة البيانات/قاعدة الأريكة: تحديث البرنامج المساعد إلى [v0.17.0] (https://github.com/hashicorp/vault-plugin-database-couchbase/releases/tag/v0.17.0)</li>
+<li>قاعدة البيانات/elasticsearch: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-database-elasticsearch/releases/tag/v0.21.0">v0.21.0</a></li>
+<li>قاعدة البيانات/mongodbatlas: تحديث البرنامج المساعد إلى [v0.18.0] (https://github.com/hashicorp/vault-plugin-database-mongodbatlas/releases/tag/v0.18.0)</li>
+<li>قاعدة البيانات/redis-elasticache: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-database-redis-elasticache/releases/tag/v0.9.1">v0.9.1</a></li>
+<li>قاعدة البيانات/redis: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-database-redis/releases/tag/v0.9.0">v0.9.0</a></li>
+<li>قاعدة البيانات/ندفة الثلج: تحديث البرنامج المساعد إلى [v0.17.0] (https://github.com/hashicorp/vault-plugin-database-snowflake/releases/tag/v0.17.0)</li>
+<li>http: قم بإرجاع رمز الحالة 431 بدلاً من 400 عند فشل التحقق من صحة حجم رأس الرمز المميز.</li>
+<li>الهوية/scim (المؤسسة): تمت إضافة تبديل &quot;allow_group_adoption&quot; للسماح أو منع SCIM client من اعتماد المجموعات.</li>
+<li>الهوية/scim (المؤسسة): تمت إضافة فحص لموارد الهوية المكررة، والتي، إذا تم اكتشافها، ستتسبب في فشل عملية SCIM مع ظهور رسالة خطأ. لإلغاء الهويات المكررة، يرجى استخدام علامة التنشيط <code>force-identity-deduplication</code>.</li>
+<li>الهوية/scim (المؤسسة): تحميل SCIM clients سيختبر الآن أسماء client المكررة ويزيلها. أصبحت SCIM clients الآن غير حساسة لحالة الأحرف بشكل صحيح.</li>
+<li>الهوية/السكيم: قم بإزالة علامة تفعيل SCIM؛ أصبحت نقاط نهاية SCIM v2 متاحة دائمًا دون تنشيط مسبق</li>
+<li>الهوية: تتطلب إمكانية <code>sudo</code> لاستدعاء نقطة نهاية دمج كيان الهوية API (<code>identity/entity/merge</code>).</li>
+<li>تقارير استخدام الترخيص (المؤسسة): تم تغيير تنسيق حزم التقارير اليدوية التي تم إنشاؤها بواسطة <code>vault operator utilization</code>. ومن الجدير بالذكر أنها تحتوي على مجموعة من <code>snapshot_records</code> بدلاً من <code>snapshots</code>. يحتوي الحقل <code>decoded_snapshot</code> في كل سجل على البيانات التي يمكن قراءتها بواسطة الإنسان والتي كانت موجودة مسبقًا في مصفوفة <code>snapshots</code>.</li>
+<li>mfa/duo: قم بترقية duo_api_golang client إلى 0.2.0 لتشمل مراجع شهادة Duo الجديدة</li>
+<li>oauth-resource-server: منع Issuer_id من التحول بعد إنشاء ملف تعريف OAuth Resource Server. يجب على المشغلين حذف ملفات التعريف وإعادة إنشائها لتغيير هوية الإصدار.</li>
+<li>oauth-resource-server: منع تحور Unique_id_claim بعد إنشاء ملف تعريف OAuth Resource Server. يجب على المشغلين حذف ملفات التعريف وإعادة إنشائها لتغيير Unique_id_claim.</li>
+<li>oauth-resource-server: لم تعد ميزة OAuth Resource Server تتطلب التنشيط عبر نقطة النهاية <code>sys/activation-flags/oauth-resource-server/activate</code>.</li>
+<li>oauth-resource-server: قم بتحديث تكوين OAuth Resource Server ليشمل خيارات المطالبة المخصصة للمعرف الفريد والممثل للرمز المميز.</li>
+<li>التغليف: يتم الآن تصدير صور الحاوية باستخدام تخطيط صورة OCI مضغوط.</li>
+<li>التغليف: تم الآن إنشاء صور حاوية UBI على صورة UBI 10 البسيطة.</li>
+<li>الأسرار/الإعلان: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-ad/releases/tag/v0.23.0">v0.23.0</a></li>
+<li>أسرار/alicloud: تحديث البرنامج المساعد إلى [v0.23.0] (https://github.com/hashicorp/vault-plugin-secrets-alicloud/releases/tag/v0.23.0)</li>
+<li>الأسرار/الأزرق: قم بتحديث البرنامج المساعد لأسرار المؤسسة Azure ليشمل الأدوار الثابتة.</li>
+<li>الأسرار/اللازوردية: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-azure/releases/tag/v0.28.3+ent">v0.28.3+ent</a></li>
+<li>الأسرار/gcp: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-gcp/releases/tag/v0.25.0">v0.25.0</a></li>
+<li>الأسرار/gcpkms: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-gcpkms/releases/tag/v0.25.0">v0.25.0</a></li>
+<li>الأسرار/keymgmt: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-keymgmt/releases/tag/v0.20.1+ent">v0.20.1+ent</a></li>
+<li>الأسرار/kmip: تحديث البرنامج المساعد إلى v0.20.0</li>
+<li>الأسرار/kubernetes: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-kubernetes/releases/tag/v0.14.0">v0.14.0</a></li>
+<li>الأسرار/kv: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-kv/releases/tag/v0.27.0">v0.27.0</a></li>
+<li>الأسرار/ldap (المؤسسة): سيتم ترحيل الأدوار الثابتة من قائمة الانتظار المُدارة بواسطة البرنامج الإضافي إلى نظام Vault Enterprise Rotation Manager. يمكن التحقق من تقدم ترحيل الدور الثابت وإدارته من خلال نقطة نهاية ترحيل ثابتة جديدة. راجع [وثائق LDAP] (https://developer.hashicorp.com/vault/docs/secrets/ldap#static-role-migration-to-rotation-manager) لمزيد من التفاصيل حول هذه العملية.</li>
+<li>أسرار/mongodbatlas: تحديث البرنامج المساعد إلى [v0.18.0] (https://github.com/hashicorp/vault-plugin-secrets-mongodbatlas/releases/tag/v0.18.0)</li>
+<li>الأسرار/openldap: تحديث البرنامج المساعد إلى <a href="https://github.com/hashicorp/vault-plugin-secrets-openldap/releases/tag/v0.19.3+ent">v0.19.3+ent</a></li>
+<li>Secrets/pki: لم تعد نقاط نهاية التوقيع الحرفي تتجاهل امتداد القيود الأساسية في CSRs، حيث تستخدمها في الشهادات التي تم إنشاؤها إذا كانت isCA=خطأ أو ترجع خطأ إذا كانت isCA=صحيح</li>
+<li>Secrets/ssh: أحجام مفاتيح RSA تقتصر الآن على الحد الأقصى لحجم 8192 بت لمعالجة CVE-2026-39829</li>
+<li>الأسرار/ Terraform: تحديث البرنامج المساعد إلى [v0.15.0] (https://github.com/hashicorp/vault-plugin-secrets-terraform/releases/tag/v0.15.0)</li>
+<li>Secure-plugin-api: التحديث إلى v0.2.0</li>
+<li>التخزين: ترقية مكتبة aerospike client إلى الإصدار 8.</li>
+<li>واجهة المستخدم/الأسرار: تمت إعادة تسمية مسارات عناوين URL لمحركات الأسرار من &quot;/ الأسرار&quot; إلى &quot;/ محركات الأسرار&quot;</li>
+<li>واجهة المستخدم: قم بإزالة مؤشر حالة رابط HCP بعد إيقاف رابط HCP.</li>
+<li>واجهة المستخدم: إزالة القدرة على حذف محركات الأسرار بشكل مجمّع من عرض القائمة.
+الميزات:</li>
+<li><strong>دعم تحويل FF1 (للمؤسسات)</strong>: إضافة دعم لخوارزمية التشفير (FPE) لتنسيق FF1 المعتمد من NIST، وعملية إعادة تغليف جديدة للمساعدة في النقل
+من FF3-1 إلى FF1.</li>
+<li><strong>PKI External CA (Enterprise)</strong>: مكون إضافي جديد يوفر القدرة على الحصول على شهادات PKI من موفري CA العامين من خلال بروتوكول ACME</li>
+<li><strong>دعم وكيل الذكاء الاصطناعي (تجريبي/مؤسسي)</strong>: يضيف دعمًا تجريبيًا لوكلاء الذكاء الاصطناعي من الدرجة الأولى. يضيف سجل وكيل لتسجيل الوكلاء، ويضيف دعمًا لاستخدام Vault كخادم موارد OAuth لكيانات الوكيل المسجلة. عند التهيئة، يسمح باستخدام OAuth 2.0 JWTs لتفويض الطلبات إلى Vault مباشرةً، دون الحاجة إلى رمز Vault المميز.</li>
+<li><strong>دعم وكيل الذكاء الاصطناعي (للمؤسسات)</strong>: أصبح دعم Vault لعملاء الذكاء الاصطناعي من الدرجة الأولى متاحًا الآن بشكل عام. يضيف سجل وكيل لتسجيل الوكلاء، ويضيف دعمًا لاستخدام Vault كخادم موارد OAuth لكيانات الوكيل المسجلة. عند التهيئة، يسمح باستخدام OAuth 2.0 JWTs لتفويض الطلبات مباشرة إلى Vault، دون الحاجة إلى رمز Vault المميز.</li>
+<li><strong>واجهة مستخدم سجل الوكيل (المؤسسة)</strong>: يضيف قسم أمان الوكيل الجديد إلى شريط التنقل الأساسي باستخدام صفحة سجل الوكيل حيث يمكن للمشغلين عرض وكلاء الذكاء الاصطناعي المسجلين والبحث عنهم وإدارتهم وكيانات Vault المرتبطة بهم والأسماء المستعارة والسياسات المعينة والحالة التشغيلية.</li>
+<li><strong>التنفيذ التلقائي لتحدي DNS-01 لـ PKI External CA</strong>: التكامل مع موفري DNS التاليين لتحقيق تحدي DNS-01 تلقائيًا: AWS Route53، وAzure DNS، وGoogle Cloud DNS، وBIND والخوادم الأخرى المتوافقة مع RFC2136.</li>
+<li><strong>إعادة تحميل شهادة TLS تلقائيًا</strong>: يقبل مستمعو TCP خيار <code>tls_reload_interval</code> الجديد. عند التعيين، يتحقق Vault بشكل دوري من التغييرات في <code>tls_cert_file</code> و<code>tls_key_file</code> ويعيد تحميل الشهادة تلقائيًا، بحيث يتم التقاط الشهادات التي تم تدويرها دون إعادة تشغيل العقدة أو إرسال SIGHUP.</li>
+<li><strong>لوحة معلومات مقاييس الفوترة</strong>: قم بإنشاء لوحة تحكم جديدة للفوترة ذات تخطيط سريع الاستجابة لعرض بيانات القياس.</li>
+<li><strong>الوضع الداكن (تجريبي)</strong>: تمت إضافة دعم الوضع الداكن إلى واجهة مستخدم Vault. يمكن للمستخدمين الآن الاختيار بين السمات الفاتحة أو الداكنة أو المفضلة للنظام من قسم المظهر في تفضيلات المستخدم.</li>
+<li><strong>Health Check Manager</strong>: يضيف نظامًا مخصصًا لإدارة ومراقبة سلامة مكونات Vault Enterprise الإضافية. وهذا يوفر للمشغلين ومهندسي المنصات آلية واضحة للتحقق من الاتصال والمصادقة مقابل الأنظمة الخارجية.</li>
+<li><strong>تكامل ترخيص IBM PAO</strong>: تمت إضافة دعم ترخيص IBM PAO، مما يسمح باستخدام Vault Enterprise مع مفتاح ترخيص IBM PAO. مطلوب مقطع تكوين جديد <code>license_entitlement</code> في تكوين Vault لاستخدام ترخيص IBM. لمزيد من التفاصيل، راجع <a href="https://developer.hashicorp.com/vault/docs/license#ibm-pao-license-keys">وثائق الترخيص</a>.</li>
+<li><strong>KMIP أحضر CA الخاص بك</strong>: أضف API جديد لإدارة المراجع المصدقة المتعددة للتحقق من client وجعل من الممكن استيراد المراجع المصدقة الخارجية.</li>
+<li><strong>المكوّن الإضافي لـ LDAP Secrets Engine Enterprise</strong>: أضف المكوّن الإضافي الجديد لـ LDAP Secrets Engine Enterprise. يضيف إصدار المؤسسة هذا دعمًا للأدوار الثابتة المُدارة ذاتيًا ودعم مدير التدوير لتدوير الأدوار الثابتة تلقائيًا. يمكن تعيين تكوينات المكونات الإضافية الجديدة على أنها &quot;مُدارة ذاتيًا&quot;، مما يؤدي إلى تخطي متطلبات حقل bindpass والسماح للأدوار الثابتة باستخدام كلمة المرور الخاصة بها لتدوير بيانات الاعتماد الخاصة بها. يدعم تدوير بيانات اعتماد الدور الثابت التلقائي عمليات التدوير المجدولة الدقيقة وسياسات إعادة المحاولة من خلال Vault Enterprise.</li>
+<li><strong>تدوير محرك أسرار LDAP عند القراءة (المؤسسة)</strong>: أضف دعم التدوير عند القراءة للأدوار الثابتة في محرك أسرار LDAP، مما يؤدي إلى دوران فوري لبيانات الاعتماد عند القراءة، مع فترة تهدئة قابلة للتكوين وتجاوز لكل دور.</li>
+<li>** تسجيل الدخول MFA TOTP التسجيل الذاتي (المؤسسة) **: تبسيط إنشاء بيانات اعتماد تسجيل الدخول MFA TOTP للمستخدمين، مما يسمح لهم بالتسجيل الذاتي MFA TOTP باستخدام رمز QR (سر TOTP) الذي تم إنشاؤه أثناء تسجيل الدخول. الوظيفة الجديدة قابلة للتكوين على شاشة تكوين طريقة MFA لتسجيل الدخول إلى TOTP وعبر المعلمة <code>enable_self_enrollment</code> في API.</li>
+<li><strong>دعم ML-DSA في PKI</strong>: أضف دعمًا للتوقيعات ما بعد الكم باستخدام مفاتيح ML-DSA في محرك أسرار PKI.</li>
+<li><strong>مساحة الاسم (المؤسسة)</strong>: أضف <code>operator_namespace_path</code> إلى تكوين المستمع لتقييد وصول HTTP إلى شجرة فرعية محددة لمساحة الاسم، مما يتيح عزل مساحة الاسم لكل مستمع.</li>
+<li><strong>PKI BYOK CA Key Migration (مؤسسة)</strong>: نقطة نهاية <code>POST /pki/keys/:uuid/export</code> جديدة محمية بنظام Sudo تغطي مفتاح CA الخاص مع مفتاح عام يوفره المتصل باستخدام RSA-OAEP-SHA256 أو ECDH-ES أو ML-KEM. يمكن لمثيل Vault الوجهة استيراد الكائن الثنائي عبر <code>POST /pki/keys/import</code> باستخدام <code>wrapped_key</code> و<code>export_key_hmac</code>. يتم تسجيل أحداث التصدير كسجلات تدقيق واضحة للتلاعب ومثبتة على بصمة SPKI لمفتاح CA، والتي تنجو من دورات الحذف وإعادة الاستيراد وتظهر كتحذيرات على قراءات جهة الإصدار.</li>
+<li><strong>دعم PKI PKCS#12 وJKS</strong>: يضيف دعمًا لحزم شهادات PKCS#12 (PFX) وJava keytool (JKS) إلى نقاط نهاية PKI ذات الصلة. يتم إرجاع الحزم كملفات مشفرة بـ base64 ومحمية بكلمة مرور.</li>
+<li><strong>PKI Secure Key Export (Enterprise)</strong>: إضافة نقطة نهاية CRUD لإدارة مفاتيح التصدير (LIST/WRITE/READ/DELETE /pki/export) لدعم ترحيل المفتاح الخاص الآمن لـ CA بين حوامل PKI.</li>
+<li><strong>المكونات الإضافية (للمؤسسات)</strong>: السماح بتجاوز الإصدار المثبت عند إنشاء محركات قاعدة البيانات وتحديثها</li>
+<li><strong>المكونات الإضافية (للمؤسسات)</strong>: السماح بتجاوز الإصدار المثبت عند تمكين وضبط الواجهات الخلفية للمصادقة والأسرار</li>
+<li><strong>سياسات التناوب</strong>: إضافة دعم لمعلمات التناوب التلقائية إلى سياسات التناوب</li>
+<li><strong>الإصدار التجريبي لتوفير الهوية SCIM 2.0 (بيتا/مؤسسي)</strong>: يضيف دعمًا تجريبيًا لـ Vault للعمل كخادم SCIM 2.0، مما يسمح بالإدارة الخارجية لكيانات Vault والأسماء المستعارة والمجموعات.</li>
+<li><strong>دعم رمز SCIM (للمؤسسات)</strong>: أضف دعمًا لرموز SCIM عبر <code>token_type=scim</code> مع حدود الرمز المميز النشط لكل client والحد الأقصى لأسقف TTL.</li>
+<li><strong>دعم SLH-DSA للتوقيع/التحقق المختلط في محرك Transit (المؤسسة)</strong>: أضف دعمًا لـ SLH-DSA كمكون PQC لعمليات التوقيع/التحقق المختلط. وهذا متوافق مع كل من ECDSA (p-256، P-384، P-521) وEd25519.</li>
+<li><strong>Secrets Sync UI</strong>: تمت إضافة دعم اتحاد هوية عبء العمل (WIF) في واجهة المستخدم لوجهات مزامنة AWS وAzure وGCP</li>
+<li><strong>واجهة مستخدم مزامنة الأسرار</strong>: إضافة دعم لمزامنة الأدوار الثابتة لقاعدة البيانات</li>
+<li><strong>Secrets Sync UI</strong>: تنفذ معرف مفتاح AWS KMS ودعم مفاتيح KMS الإقليمية</li>
+<li><strong>Secrets Sync UI</strong>: تنفيذ مناطق النسخ المتماثلة لـ GCP ودعم التشفير</li>
+<li><strong>تجديد كتالوج واجهة مستخدم أسرار المحركات</strong>: عرض مُعاد تصميمه لكتالوج محركات الأسرار عند تمكين المحرك، وإضافة المزيد من واصفات المحرك والقدرة على البحث في الكتالوج عن المحرك المثالي للاستفادة منه.</li>
+<li>** لافتة موافقة القياس عن بعد **: أضف لافتة موافقة تسمح للمستخدمين بقبول أو إلغاء تجميع بيانات الاستخدام المجهولة cline للمساعدة في تحسين Vault.</li>
+<li><strong>تكامل القالب لـ PublicPKICA</strong>: تتم الآن إعادة عرض قوالب Vault Agent تلقائيًا عند إصدار شهادة CA خارجية لـ PKI أو تجديدها.</li>
+<li><strong>Terraform Code Generator</strong>: يضيف مقتطفات كود TFVP إلى أسطح سياسة ACL (العرض والنشرة المنبثقة والنموذج)، مدعومًا بمحرك رسم خرائط جديد قابل لإعادة الاستخدام لإنشاء HCL من حمولات Vault API.</li>
+<li><strong>Transit Crypto Agility</strong>: يتيح للعملاء تغيير أساسيات التشفير في محرك النقل. يؤدي هذا إلى إضافة نقاط نهاية جديدة <code>/transit/keys/:name/algorithm</code> و<code>/transit/keys/:name/import_version</code>.</li>
+<li><strong>مقدمة سياسات UI ACL</strong>: مقدمة الإعداد التي توفر سياق الميزات للمستخدمين.</li>
+<li><strong>مقدمة طرق مصادقة واجهة المستخدم</strong>: مقدمة الإعداد التي توفر سياق الميزات للمستخدمين.</li>
+<li><strong>معالج مساحة اسم واجهة المستخدم (المؤسسة)</strong>: معالج الإعداد الذي يقدم النصائح للمستخدمين بناءً على الاستخدام المقصود ويرشدهم خلال عملية إنشاء مساحة الاسم.</li>
+<li><strong>مولد سياسة واجهة المستخدم (المؤسسة)</strong>: يضيف القائمة المنبثقة لمولد السياسة إلى محركات أسرار KV V2 وPKI المملوءة مسبقًا بطلبات API ذات الصلة لكل صفحة.</li>
+<li><strong>مقدمة محركات واجهة المستخدم السرية</strong>: مقدمة الإعداد التي توفر سياق الميزات للمستخدمين.</li>
+<li>** تسجيل الدخول إلى شهادة TLS لواجهة المستخدم **: أضف دعم تسجيل الدخول إلى واجهة المستخدم لمصادقة شهادة (TLS).</li>
+<li><strong>واجهة المستخدم: دعم المكونات الإضافية الخارجية المبنية على Hashi</strong>: التعرف على المكونات الإضافية المبنية على Hashi ودعمها عند تشغيلها كثنائيات خارجية</li>
+<li><strong>واجهة المستخدم: دعم المكونات الإضافية الخارجية من Hashi</strong>: دعم تحديثات إصدار المكونات الإضافية الخارجية عبر واجهة المستخدم الرسومية.</li>
+<li><strong>واجهة المستخدم: تثبيت المكونات الإضافية الخارجية ذات الإصدار</strong>: إضافة القدرة على تثبيت المكونات الإضافية الخارجية المسجلة مسبقًا وتحديد إصدار عند تمكين المحركات السرية.</li>
+<li><strong>واجهة المستخدم: PKI External CA</strong>: إضافة طرق عرض لفحص أوامر ACME (الأوامر النشطة حسب الدور، والبحث حسب معرف الطلب أو الشهادة)، وحساب ACME، وموفر DNS، وتكوينات الدور، واسترداد الشهادات المخزنة مؤقتًا.</li>
+<li><strong>إعدادات تفضيلات المستخدم</strong>: تمت إضافة صفحة تفضيلات المستخدم (<code>/vault/&lt;cluster&gt;/user-preferences</code>) التي يمكن الوصول إليها من قائمة الحساب. يتضمن قسم البيانات والخصوصية مع تبديل موافقة القياس عن بعد والذي يستمر لكل متصفح في localStorage.</li>
+<li><strong>وكيل Vault: دعم بروتوكول ACME</strong>: أضف دعمًا لدعم سير عمل CA ACME العام بشكل أصلي</li>
+<li><strong>Vault Client (Enterprise)</strong>: تقديم <code>vault-client</code>، وهو ثنائي أصغر يتضمن Vault Agent وVault Proxy وأوامر CLI للتفاعل مع خادم Vault، ولكن ليس الخادم نفسه. وهي متوفرة كحزم مضغوطة وصور حاوية جبال الألب.</li>
+<li><strong>oauth-resource-server</strong>: تمت إضافة مقياس <code>oauth_denylist.entries.gauge</code> لمراقبة إدخالات قائمة رفض رمز OAuth المميزة.</li>
+<li><strong>secrets-sync (enterprise)</strong>: تمت إضافة دعم لمحرك أسرار قاعدة البيانات كمصدر مزامنة، مما يسمح بمزامنة بيانات اعتماد الدور الثابت مع الوجهات الخارجية.</li>
+<li>oauth-resource-server: تمت إضافة نقطة نهاية بيانات تعريف الموارد المحمية لـ OAuth (RFC 9728) لنشر أنواع Author_details وتمكين الاكتشاف التلقائي بواسطة خوادم التفويض عبر /.well-known/oauth-protected-resource</li>
+<li>مزامنة الأسرار: دعم اتحاد هوية عبء العمل المطبق لتدفقات مزامنة الأسرار.</li>
+<li>الأسرار: تمت إضافة القدرة على عرض الأسرار بتنسيق YAML
+التحسينات:</li>
+<li>** تحسين واجهة مستخدم Secrets Engines **: طرق عرض التكوين المحدثة وإضافة دعم اللحن للتكوينات عبر جميع محركات الأسرار المتوافقة.</li>
+<li><strong>تحسين واجهة مستخدم الشريط الجانبي</strong>: إضافة شريط التنقل العلوي، وتحديث بنية التنقل في الشريط الجانبي، وتحديث رؤوس الصفحات.</li>
+<li>قم بتحديث github.com/dvsekhvalnov/jose2go لإصلاح الثغرة الأمنية CVE-2025-63811.</li>
+<li>النشاط (المؤسسة): أضف مساحة الاسم التراكمية client لعدد API عند <code>sys/internal/counters/activity/cumulative</code>. بالنسبة لكل مساحة اسم في الاستجابة، فإنها تُرجع مجموع أعداد client الخاصة بها ومجموع مساحات الأسماء الفرعية الخاصة بها.</li>
+<li>سجل الوكيل (المؤسسة): أضف علامة <code>local</code> إلى تسجيلات الوكيل. عند استخدام <code>local=true</code>، لا يتم نسخ التسجيلات إلى مجموعات النسخ المتماثل للأداء الأخرى ويتم الاحتفاظ بها محليًا في المجموعة الحالية.</li>
+<li>سجل الوكيل (المؤسسة): تمت إزالة القيد الذي كان يمنع استخدام &quot;الرفض&quot; في سياسات السقف، مما أدى إلى حدوث أخطاء في الطلب.</li>
+<li>agent/pkiexternalca: استبدل go.uber.org/atomic بـ sync/atomic (stdlib) للعمليات المنطقية الذرية في الحزمة pkiexternalca.</li>
+<li>api: أضف معلمات <code>start_month</code> و<code>end_month</code> إلى نقطة النهاية <code>/sys/billing/overview</code> للسماح بالاستعلام عن بيانات الفواتير لنطاقات زمنية محددة.</li>
+<li>api: أضف حقل مجموع SHA256 إلى قائمة استجابة json للمكونات الإضافية الخارجية.</li>
+<li>api: أضف Migration_done_at_epoch إلى استجابة حالة النظام/الختم.</li>
+<li>api: تمت إضافة نقطة نهاية <code>sys/reporting/scan</code> المسموح بها من Sudo والتي ستخرج مجموعة من الملفات التي تحتوي على معلومات حول حالة Vault إلى الموقع المحدد بواسطة عنصر التكوين <code>reporting_scan_directory</code>.</li>
+<li>auth/aws: تمت إضافة بيانات تعريف OpenAPI المفقودة لنقاط نهاية aws auth</li>
+<li>auth/aws: قم بترحيل طريقة مصادقة AWS، وAPI العامة client (<code>api/auth/aws</code>)، ومساعد بيانات تسجيل الدخول المشترك (<code>internal/awsutil/v2</code>) من AWS SDK لـ Go v1 إلى v2.</li>
+<li>المصادقة/الشهادة: دعم تسجيل الدخول عبر رؤوس الشهادات المُعاد توجيهها بواسطة x حتى مع تعطيل طبقة النقل الآمنة في مستمع الخزنة.</li>
+<li>auth/jwt (OAuth RS): أضف دعم EdDSA/Ed25519 إلى مسار التحقق من صحة JWT لخادم مورد OAuth. يمكن الآن تسجيل المفاتيح العامة Ed25519 عبر <code>public_keys</code> ويتم الآن قبول <code>supported_algorithms = [&quot;EdDSA&quot;]</code> في وقت التكوين ووقت التشغيل.</li>
+<li>auth/jwt: أضف حقول قيود المعلمات (Allowed_parameters، Den_parameters، Required_parameters) إلى vault: مخطط نوع path_access RAR والبيانات التعريفية لدعم طلب تفويض موارد OAuth الكامل</li>
+<li>auth/ldap: اطلب كلمات مرور غير فارغة في أمر تسجيل الدخول لمنع الوصول غير المصادق إلى Vault.</li>
+<li>auth/okta: أضف وصف مسار OpenAPI المفقود للمسار /auth/{okta_mount_path}/verify/{nonce}.</li>
+<li>auth/okta: تمت إضافة البيانات الوصفية المفقودة لـ OpenAPI لنقاط نهاية البرنامج المساعد auth Okta</li>
+<li>auth/spiffe (مؤسسة): أضف معالج cli لتسجيل الدخول إلى SPIFFE.</li>
+<li>المصادقة/الرمز المميز: أضف قائمة رفض عامة لإلغاء OAuth JWTs لمنع ترخيص رموز مميزة محددة عبر جميع مساحات الأسماء.</li>
+<li>المصادقة/الرمز المميز: أضف نقطة النهاية <code>revoke-oauth</code> لإلغاء رمز OAuth خارجي بواسطة جهة الإصدار والمعرف الفريد.</li>
+<li>المصادقة/الرمز المميز: يدعم المصادقة/الرمز المميز/إلغاء الوصول الآن إلغاء رموز JWT المميزة بواسطة الملحق</li>
+<li>ci (مؤسسة): قم بتحميل مقاييس مدة مرحلة البناء إلى Instana لإمكانية ملاحظة CI.</li>
+<li>cli: انقل طرق تسجيل الدخول spiffe وtpm CLI إلى CE.</li>
+<li>الأمر/الوكيل: قم بترحيل AWS client من aws-sdk-go v1 إلى aws-sdk-go-v2.</li>
+<li>التكوين/المستمع: يسجل التحذيرات بشأن تكوينات x-forwarded-for غير الصالحة.</li>
+<li>فواتير الاستهلاك: أضف نقطة نهاية <code>sys/billing/config</code> جديدة للسماح بتكوين الاحتفاظ ببيانات الفوترة (13 شهرًا على الأقل، بحد أقصى 6 سنوات).</li>
+<li>فواتير الاستهلاك: إضافة تتبع الفواتير لحساب خدمة LDAP وOpenLDAP
+مجموعات المكتبة كجزء من مقاييس دور HWM ومقياس استخدام المنتج لعدد التشغيل.</li>
+<li>فواتير الاستهلاك: أضف تتبع الفوترة للأدوار الثابتة للحساب المحلي لنظام التشغيل لدعم مقاييس الفوترة القائمة على الاستهلاك وتتبع علامات المياه العالية (HWM).</li>
+<li>فواتير الاستهلاك: تمت إضافة مقاييس فواتير الاستهلاك لعمليات حماية بيانات GCP KMS.</li>
+<li>فواتير الاستهلاك: تمت إضافة مقاييس فواتير الاستهلاك لرموز OIDC.</li>
+<li>فواتير الاستهلاك: تمت إضافة مقاييس فواتير الاستهلاك لشهادات PKI الخارجية CA.</li>
+<li>فواتير الاستهلاك: تمت إضافة مقاييس فواتير الاستهلاك لرموز SPIFFE JWT.</li>
+<li>فواتير الاستهلاك: تضيف نقطة نهاية <code>sys/billing/overview</code> جديدة تُرجع مقاييس فواتير الاستهلاك الحالية والسابقة. يمكن الوصول إليها عبر طريقة API client <code>client.Sys().BillingOverview()</code>.</li>
+<li>فواتير الاستهلاك: تمكين نقطة النهاية <code>sys/billing/overview</code> في مساحة اسم المسؤول.</li>
+<li>فواتير الاستهلاك: تم الآن تقريب قيم Float64 التي تم إرجاعها بواسطة <code>sys/billing/overview</code> إلى 4 منازل عشرية.</li>
+<li>فواتير الاستهلاك: زيادة الاحتفاظ ببيانات الفوترة من شهرين إلى 37 شهرًا. تقوم نقطة النهاية <code>/sys/internal/billing/overview</code> API الآن بإرجاع 37 شهرًا من بيانات فواتير الاستهلاك التاريخية بشكل افتراضي.</li>
+<li>فواتير الاستهلاك: يتم الآن تخزين بيانات الإسناد لمقاييس فواتير الاستهلاك. يمكن تكوين فترة الاحتفاظ عبر المعلمة <code>attribution_retention_months</code> الجديدة على <code>sys/billing/config</code> (0–72 شهرًا، الافتراضي 37). يؤدي الإعداد إلى 0 إلى تعطيل تخزين الإسناد ومسح جميع بيانات الإسناد الموجودة على الفور.</li>
+<li>فواتير الاستهلاك: تقوم نقطة النهاية <code>/sys/internal/billing/overview</code> API الآن بإرجاع جميع أنواع المقاييس في الاستجابة دائمًا، حتى عندما تكون قيمها صفرًا. وهذا يضمن بنية استجابة متسقة لتسهيل تحليل جانب client.</li>
+<li>النواة (المؤسسة): اجعل اكتشاف حالة الجمود في التفاف الختم قابلاً للتكوين عن طريق إضافة &quot;ختم الختم&quot; إلى التكوين الحالي Detect_deadlocks.</li>
+<li>الأساسية (المؤسسة): يعرض التكوين المعقم الآن تكوين kms_library.</li>
+<li>الأساسية (المؤسسة): أضف ترخيص خادم موارد OAuth_details واكتب نقاط نهاية الاكتشاف وقم بمحاذاة مطالبة vault:path_access المطابقة للدلالات مع تقييم المسار/القدرات؛ لم تتم مصادقة نقاط نهاية الاكتشاف.</li>
+<li>النواة (المؤسسة): أضف <code>disallow_env_vars</code> في PKCS#11 للسماح بتكوين كل مفتاح لخوارزمية تشفير RSA.</li>
+<li>الأساسية (المؤسسة): أضف نقطة نهاية <code>sys/config/ui/checklist-state</code> للاستمرار واسترداد تقدم قائمة التحقق من الإعداد.</li>
+<li>الأساسية (المؤسسة): أضف نقطة نهاية عند <code>sys/config/oauth-resource-server/id/:config_id</code> لقراءة ملفات تعريف خادم موارد oauth بواسطة <code>config_id</code></li>
+<li>النواة (المؤسسة): أضف إعداد common_criteria_mode feature_flags الذي يحد من مجموعات تشفير TLS للمستمع.</li>
+<li>النواة (المؤسسة): تمت إضافة مقياس جديد للقياس عن بعد <code>vault.core.license.termination_time_epoch</code>.</li>
+<li>النواة (المؤسسة): جعل التحقق من خادم موارد OAuth JWT <code>typ</code> أكثر تساهلاً للرموز المميزة من IdPs مثل Okta من خلال السماح برأس <code>typ</code> المفقود، مع تقييد قيم <code>typ</code> الحالية على <code>at+jwt</code> و<code>application/at+jwt</code> و<code>JWT</code>.</li>
+<li>النواة (المؤسسة): السماح بتغيير تكوين التفاف الختم الخاص بـ Secretmounts عبر المصادقة و/أو ضبط التثبيت بدلاً من فقط عند إنشاء التثبيت.</li>
+<li>الأساسية (المؤسسة): تمكين مدير التناوب من إرسال معلومات التناوب المطلوبة بواسطة الواجهات الخلفية للمكونات الإضافية أثناء عمليات التسجيل والتناوب. يتيح ذلك للواجهات الخلفية للمكونات الإضافية الحصول على السياق اللازم لإدارة حالة التدوير الخاصة بها بشكل فعال.</li>
+<li>الأساسية (المؤسسة): تمكين مدير التناوب من استخدام سياسات إعادة المحاولة القابلة للتكوين للحد من سلوك إعادة المحاولة لإدخالات التدوير وتضمين آلية عزل للتعامل مع الإدخالات التي تتجاوز الحد الأقصى لمحاولات إعادة المحاولة.</li>
+<li>الأساسية (المؤسسة): تحسين معالجة أخطاء مدير التدوير من خلال تنفيذ التراجع عند إعادة ترتيب عمليات التدوير الفاشلة</li>
+<li>الأساسية (المؤسسة): تنافس قفل التفاف أميريوليت للمسارات الأساسية.</li>
+<li>core/acl: يضيف خيار تكوين <code>deny_slash_in_templated_path</code> العام لرفض وجود الخطوط المائلة في قوالب الهوية المقدمة في السياسات، والإعداد الافتراضي هو <code>false</code>.</li>
+<li>النواة/التعداد: أضف مقياس استخدام المنتج <code>vault.secret.engine.transform.role.count</code> للإبلاغ عن عدد أدوار محرك التحويل السري.</li>
+<li>الأساسية/التعداد: إضافة مقاييس استخدام المنتج <code>vault.auth.method.cert.role.count</code>، و<code>vault.auth.method.cert.crl.count</code>، و<code>vault.auth.method.spiffe.role.count</code>، و<code>vault.auth.method.scep.role.count</code> للإبلاغ عن عدد أدوار مصادقة Cert وCRLs، وأدوار مصادقة SPIFFE، وأدوار مصادقة SCEP عبر جميع مساحات الأسماء وعمليات التثبيت، والإبلاغ عن <code>vault.auth.method.spiffe_enabled</code> عما إذا تم تمكين طريقة مصادقة SPIFFE.</li>
+<li>الأساسية/التعداد: إضافة مقاييس استخدام المنتج التي تبلغ عن عدد تحويلات محرك التحويل السري، والقوالب، والحروف الهجائية، والمتاجر، ونطاقات محرك KMIP السري، وأدوار النطاق، والمراجع المصدقة.</li>
+<li>النواة/الهوية: أضف حقلين جديدين إلى الاسم المستعار API، External_id، والمصدر. لا تؤدي هذه الحقول أي شيء ذي معنى بطبيعتها، وهي جزء من ميزة مستقبلية.</li>
+<li>النواة/الهوية: إضافة خيار تكوين <code>deny_slash_in_templated_path</code> عام لرفض وجود خطوط مائلة في قوالب الهوية المقدمة في السياسات، والإعداد الافتراضي هو <code>false</code>.</li>
+<li>المفاتيح الأساسية/المدارة (المؤسسة): السماح للمفاتيح المُدارة في GCP بالاستفادة من بيانات اعتماد اتحاد هوية عبء العمل</li>
+<li>المفاتيح الأساسية/المدارة/PKCS#11 (المؤسسة): أضف معلمة الواجهة الخلفية PKCS#11 <code>rsa_oaep_hash</code> لاستخدامها في تشفير RSA-OAEP مع آلية CKM_RSA_PKCS_OAEP.</li>
+<li>core/managed-keys/PKCS#11 (enterprise): تم رفض توفير قيمة غير فارغة لحقل واحد بينما يكون الآخر محفوظًا بالفعل. لتبديل أوضاع العنونة، يجب عليك مسح الحقل القديم بشكل صريح عن طريق إرساله كسلسلة فارغة (&quot;&quot;) في نفس الطلب إلى جانب القيمة الجديدة.</li>
+<li>المفاتيح الأساسية/المدارة/PKCS#11 (المؤسسة): يتم الآن فرض الفتحة وtoken_label بشكل صارم كمعرفات حصرية متبادلة لرمز HSM</li>
+<li>الأساسية/المقاييس: يتم الآن تتبع القراءة والإدراج من اللقطة عبر مقاييس <code>vault.route.read-snapshot.{mount_point}</code> و<code>vault.route.list-snapshot.{mount_point}</code>.</li>
+<li>خادم الموارد الأساسية/oauth (المؤسسة): قراءة وإدراج الاستجابات لـ <code>sys/config/oauth-resource-server</code> تتضمن الآن حقل <code>mount_accessor</code> الذي يحتوي على سلسلة الملحقات الاصطناعية المجمعة مسبقًا (<code>oauth-resource-server_&lt;namespace_id&gt;_&lt;config_id&gt;</code>). هذا هو أداة الوصول التي تم الإبلاغ عنها للأسماء المستعارة المدعومة بملف التعريف في الهوية ومخرجات التدقيق، والقيمة المستخدمة لتحديد تلك الأسماء المستعارة في السياسات المُصممة.</li>
+<li>خادم النواة/oauth-resource (المؤسسة): دعم إعداد اسم مطالبة بديل في تكوين موارد OAuth الذي يحدد مكان قراءة تفاصيل التفويض في JWT المقدم. الخيار الجديد &quot;authorization_details_claim&quot; الافتراضي هو &quot;authorization_details&quot;.</li>
+<li>core/oauth-resource-server (enterprise): تتضمن استجابة القائمة لـ <code>sys/config/oauth-resource-server</code> الآن خريطة <code>key_info</code> مرتبطة باسم الملف الشخصي، وكل إدخال يحمل <code>config_id</code> و<code>mount_accessor</code>. يتم الآن فرز أسماء ملفات التعريف المدرجة، ويتم الإبلاغ عن ملفات التعريف التي لا يمكن قراءة تفاصيلها في تحذير استجابة.</li>
+<li>core/oauth-resource-server: دعم محلية البيانات لملفات تعريف تكوين OAuth Resource Server (ملفات التعريف غير المتماثلة).</li>
+<li>النواة/الختم (المؤسسة): تمكين العقد الجديدة من الانضمام إلى مجموعة تم تكوينها باستخدام Seal High Availability.</li>
+<li>الأساسية/الختم (المؤسسة): قم بتحديث مكتبة Oracle Cloud لتمكين تكامل الختم مع المناطق الأحدث.</li>
+<li>النواة/الختم: قم بتحسين حالة sys/seal-backend-status لتوفير مزيد من المعلومات حول الواجهات الخلفية للختم.</li>
+<li>النواة: أضف مقطع تكوين <code>ui_settings</code> مع خيار <code>ui_telemetry</code>، الذي ظهر على واجهة المستخدم عبر نقطة النهاية <code>sys/internal/ui/settings</code>، والتي تتحكم في القياس عن بعد لاستخدام واجهة المستخدم المجهولة.</li>
+<li>الأساسية: كتابة ملف تفريغ goroutine تلقائيًا إلى دليل مؤقت عند إيقاف التشغيل (SIGTERM/SIGINT). يمكن تجاوز دليل الإخراج باستخدام <code>VAULT_STACKTRACE_FILE_PATH</code>، ويمكن منع التفريغ باستخدام حقل التكوين <code>disable_goroutine_trace_dump</code>.</li>
+<li>الأساسية: فرض قيود OAuth Author_details vault: path_access مع المسار/الإمكانيات الصارمة وعناصر التحكم على مستوى المعلمة.</li>
+<li>الأساسية: تحسين إنهاء goroutine أثناء الختم المسبق.</li>
+<li>الأساسية: تحقق من قائمة انتظار مدير التدوير كل 5 ثوانٍ بدلاً من 10 ثوانٍ لتحسين الاستجابة</li>
+<li>dockerfile: سيتم الآن تشغيل الحاوية كمستخدم قبو بشكل افتراضي</li>
+<li>الأحداث (المؤسسة): إضافة دعم إعلامات الأحداث لأحداث الإيجار.</li>
+<li>الأحداث (المؤسسة): إعادة توجيه إشعارات الأحداث من المجموعات الأساسية إلى المجموعات الثانوية</li>
+<li>الأحداث: أضف متغير البيئة <code>VAULT_EVENT_NOTIFICATIONS_BOUNDED_QUEUE_SIZE</code> لتكوين قوائم انتظار الأحداث المحدودة لمشتركي إشعارات الأحداث. اضبط على عدد صحيح موجب (على سبيل المثال، 16) لتمكين القنوات المخزنة مؤقتًا بهذا الحجم (الحد الأقصى 1000). ويمنع هذا استنفاد الموارد في عمليات النشر التي تحتوي على أعداد كبيرة من المشتركين، ولكنه يأتي على حساب احتمال تفويت المشتركين للأحداث. الإعدادات الافتراضية هي 0 (غير مخزن مؤقتًا) للتوافق مع الإصدارات السابقة.</li>
+<li>الأحداث/sqs: ترحيل البرنامج المساعد لاشتراك أحداث SQS من aws-sdk-go v1 إلى aws-sdk-go-v2.</li>
+<li>اذهب: قم بالتحديث إلى golang/x/crypto إلى v0.45.0 لحل GHSA-f6x5-jh6r-wrfv وGHSA-j5w8-q4qc-rx2x وGO-2025-4134 وGO-2025-4135.</li>
+<li>الاسم المستعار للهوية/الكيان: تمت إضافة حقول <code>profile_name</code> و<code>config_id</code> كاختصارات لحل ملف تعريف OAuth Resource Server عند إنشاء أسماء مستعارة للكيان، دون الحاجة إلى <code>mount_accessor</code>. يؤدي حل ملف التعريف أيضًا إلى ربط الاسم المستعار بمصدر ملف التعريف هذا، وهو ما تتطلبه مصادقة OAuth Resource Server. الحقول متنافية مع بعضها البعض ومع <code>mount_accessor</code>.</li>
+<li>الهوية/scim (المؤسسة): أضف نقطة نهاية <code>POST identity/scim/client/&lt;client-name&gt;/link-entity</code> لإعادة إنشاء ملكية SCIM على كيان غير مُدار، واستعادة الأسماء المستعارة المُدارة وعضويات المجموعة.</li>
+<li>الهوية/scim (المؤسسة): أضف نقاط النهاية الإدارية <code>POST identity/scim/client/&lt;client-name&gt;/link-group</code> و<code>POST identity/scim/client/&lt;client-name&gt;/unlink-group</code>. ينقل <code>link-group</code> ملكية مجموعة هوية Vault الحالية غير المُدارة إلى SCIM client المُسمى؛ يجب أن يكون جميع أعضاء المجموعة الحاليين مملوكين بالفعل لـ client. يقوم <code>unlink-group</code> بإزالة ملكية SCIM من المجموعة التي يمتلكها client حاليًا، مما يعيدها إلى الحالة غير المُدارة.</li>
+<li>الهوية/scim (المؤسسة): أضف نقطة نهاية <code>POST identity/scim/client/&lt;client-name&gt;/unlink-entity</code> لإزالة رابط ملكية SCIM من الكيان دون حذفه.</li>
+<li>الهوية/scim (المؤسسة): أضف حقل <code>allow_user_adoption</code> إلى تكوين SCIM client. عند التعيين على <code>true</code>، فإن طلب <code>POST /Users</code> الذي يطابق <code>userName</code> الاسم المستعار لتسجيل الدخول الحالي سيعتمد الكيان الموجود مسبقًا بدلاً من إرجاع التعارض. الإعدادات الافتراضية هي <code>false</code>.</li>
+<li>الهوية/scim (المؤسسة): إضافة دعم لمعلمات الاستعلام <code>attributes</code> و<code>excludedAttributes</code> على نقاط نهاية مستخدم SCIM والمجموعة، مما يسمح للمتصلين بطلب مجموعة فرعية أو استبعاد السمات في الاستجابات وفقًا لـ RFC 7644.</li>
+<li>الهوية/scim (المؤسسة): تمت إضافة دعم التصفية إلى نقاط النهاية <code>GET /scim/v2/Users</code> و<code>GET /scim/v2/Groups</code> لكل RFC 7644. المرشحات المدعومة: <code>userName eq</code> و<code>externalId eq</code> و<code>active eq</code> و<code>meta.lastModified gt/ge/lt/le</code> للمستخدمين؛ <code>displayName eq</code> و<code>meta.lastModified gt/ge/lt/le</code> للمجموعات. تقوم تعبيرات التصفية غير المدعومة بإرجاع HTTP 400. تعلن <code>ServiceProviderConfig</code> الآن عن <code>filter.supported: true</code>.</li>
+<li>الهوية/scim (المؤسسة): إصلاح تصحيح المجموعة لدعم مسارات الأعضاء التي تمت تصفيتها من النموذج <code>members[value eq &quot;uuid&quot;]</code> لعمليات <code>add</code> و<code>replace</code>، بما يتوافق مع تنسيق المسار المدعوم بالفعل لـ <code>remove</code>. يؤدي هذا إلى حل خطأ Okta (&quot;مسار غير مدعوم&quot;) أثناء تحديثات عضوية Group Push. يؤدي عدم تطابق ملكية المجموعة الآن إلى إرجاع 403 محظور (404 لم يتم العثور عليه سابقًا)؛ محاولة إضافة/استبدال الأعضاء المملوكين لـ SCIM client مختلف تقوم الآن بإرجاع 403 (400 سابقًا مع تفاصيل نمط لم يتم العثور عليها).</li>
+<li>الهوية/scim (المؤسسة): تحسين أداء نقطة نهاية قائمة مستخدم SCIM والمجموعة باستخدام فرز البادئة بدلاً من ممر فرز منفصل.</li>
+<li>الهوية/scim (المؤسسة): تمت إعادة تسمية معلمة الموافقة <code>unlink_aliases</code> إلى <code>unlink_secondary_aliases</code> وفصل حمولة الاستجابة إلى <code>unlinked_main_alias_id</code> و<code>unlinked_secondary_alias_ids</code>.</li>
+<li>الهوية/scim (المؤسسة): يدعم ملحق المستخدم 2.1 الآن سمة <code>aliases</code> المُدارة بواسطة client. يمكن لـ SCIM clients دفع مجموعة من إدخالات <code>{mount_accessor, name}</code> على <code>POST</code> و<code>PUT</code> و<code>PATCH /Users</code> لإنشاء أسماء مستعارة ثانوية أو إعادة تسميتها أو إزالتها على كيان يتجاوز الاسم المستعار الأساسي الذي يتحكم فيه <code>alias_mount_accessor</code>.</li>
+<li>الهوية/scim (المؤسسة): تحديث عمليات التصحيح على scim/v2/Users للسماح بإجراء تعديلات متعددة في نفس استدعاء التصحيح، ودعم عمليات التصحيح على بيانات تعريف المستخدم والاسم بالإضافة إلى الحالة النشطة، والسماح بتحديد قيمة <code>path</code> في عمليات التصحيح</li>
+<li>الهوية/scim: يتم دعم امتدادات SCIM الجديدة للمستخدمين والمجموعات، ولكنها تتعارض مع ملحق بيانات تعريف المستخدم.</li>
+<li>الهوية/scim: يستخدم POST /Users لـ client مع alias_mount_accessor الآن كيانًا موجودًا مسبقًا عندما يتطابق اسم المستخدم مع الاسم المستعار لتسجيل الدخول الموجود على التثبيت المستهدف، بدلاً من الفشل في حدوث تعارض.</li>
+<li>الهوية/scim: أصبحت المجموعات غير المُدارة (بدون مالك SCIM) مرئية الآن لجميع SCIM clients عبر GET /Groups وGET /Groups/&lt;id&gt;. تظل المجموعات المملوكة لـ client مختلفة مخفية (403 عند القراءة المباشرة). بالنسبة للمجموعات غير المُدارة، تتم تصفية مصفوفة الأعضاء عند القراءة فقط للأعضاء المملوكين لـ client الطالب.</li>
+<li>الهوية/scim: أصبح <code>externalId</code> الآن اختياريًا على <code>POST /Users</code> ولم يعد مطلوبًا أن يكون فريدًا داخل مساحة الاسم. يمكن لعدة مستخدمين مشاركة نفس قيمة <code>externalId</code>.</li>
+<li>الهوية/scim: السماح باعتماد مجموعات Vault غير المُدارة فقط بناءً على طلبات PUT أو PATCH SCIM.</li>
+<li>الهوية: قم بتضمين حالة الكيان وتفاصيل الطابع الزمني للكيان/الاسم المستعار في استجابات key_info لقائمة الكيانات.</li>
+<li>jwt/oauth-resource-server: يسير تحليل ملف التعريف الآن في سلسلة أسلاف مساحة الاسم، مما يسمح لـ JWT الخاص به بتسجيل ملف تعريف تكوين خادم موارد OAuth الخاص به في مساحة اسم أصل لمصادقة الطلبات التي تستهدف الموارد في مساحات الأسماء الفرعية.</li>
+<li>kmip (مؤسسة): أضف API التجريبي لتنفيذ طلبات KMIP.</li>
+<li>تقارير استخدام الترخيص (المؤسسة): إضافة مقاييس لعدد شهادات PKI الصادرة.</li>
+<li>تقارير استخدام الترخيص (المؤسسة): تتضمن تقارير الاستخدام الآن حقول بيانات تعريف الترخيص الجديدة <code>issuer</code> و<code>edition</code> و<code>add_ons</code> و<code>license_start_time</code> و<code>license_expiration_time</code> و<code>license_termination_time</code>.</li>
+<li>تقارير استخدام الترخيص: تمت إضافة مقاييس فواتير الاستهلاك.</li>
+<li>oauth-resource-server: إضافة دعم لخيارات التحكم في السياسة الدقيقة (قيود المعلمات) في طلبات التفويض الغنية (RAR)، بما في ذلك <code>allowed_parameters</code> و<code>denied_parameters</code> و<code>required_parameters</code> داخل <code>authorization_details</code>.</li>
+<li>oauth-resource-server: إضافة دعم لتعبيرات قالب الهوية (مثل <code>{{identity.entity.id}}</code>) في طلبات التفويض الغنية (RAR).</li>
+<li>oauth-resource-server: تم إرجاع نص خطأ محسّن عند رفض الإذن بواسطة سياسات السقف للإشارة إلى أن سياسات السقف هي التي رفضت الطلب (<code>CEILING_POLICY_DENIED</code>).</li>
+<li>pki: رفض أهداف التحقق غير الآمنة بشكل واضح أثناء التحقق من تحدي ACME HTTP-01 وTLS-ALPN-01</li>
+<li>السياسات: أضف تحذيرًا بشأن مقارنة القائمة عند استخدام المعلمات المسموح بها أو المعلمات المرفوضة</li>
+<li>الإبلاغ عن استخدام المنتج (المؤسسة): أضف مقياس استخدام منتج التعداد <code>vault.secure_hub_connected</code> للإبلاغ عما إذا كانت المجموعة متصلة بالمركز الآمن.</li>
+<li>التدوير: تأكد من تنفيذ عمليات التدوير للمسارات المشتركة فقط على العقدة النشطة للمجموعة الأساسية. تأكد من تنفيذ عمليات التدوير للمسارات المحلية على العقدة النشطة للكتلة المحلية.</li>
+<li>scim: يدعم معالج SCIM Group PATCH الآن حقل المسار في أعضاء النموذج [value eq &quot;id&quot;] عند عمليات الإزالة.</li>
+<li>scim: تتضمن موارد المستخدم الآن حقل <code>groups</code> للقراءة فقط يسرد عضويات المجموعة المباشرة التي يديرها SCIM client الطالب، وفقًا لـ RFC 7643.</li>
+<li>sdk/helper/keysutil: تعمل وظيفة GetPolicy الخاصة بمدير القفل الآن دائمًا على إرجاع سياسة مقفلة، حتى عند تمكين التخزين المؤقت. تحتوي بنية PolicyRequest على حقل جديد للإشارة إلى ما إذا كان المتصل يتطلب قفل الكتابة على السياسة.</li>
+<li>sdk/التدوير: منع محاولات التدوير على وحدة تخزين للقراءة فقط</li>
+<li>sdk: أضف دعم NewTestDockerCluster لتشغيل المكونات الإضافية الخارجية داخل نفس الحاوية مثل الخادم.  أضف أيضًا دعمًا لهذه المكونات الإضافية لكشف المستمعين الخاصين بها، كما يفعل KMIP.</li>
+<li>sdk: أضف alias_metadata إلى حقول tokenutil التي تستخدمها أدوار أسلوب المصادقة.</li>
+<li>sdk: توسيع الدعم لخيارات مجموعة اختبار docker مثل الأختام ومكتبات الكيلومترات وزيادة الإنتروبيا. يأخذ DockerClusterNode.UpdateConfig الآن مجموعة كاملة من خيارات المجموعة بدلاً من تكوين العقدة فقط.</li>
+<li>sdk: أضف WIF ومساعدي التدوير للتحقق مما إذا تم تحديث المعلمات للسماح للمستهلك بمعرفة متى يلزم استمرار التغييرات في التخزين</li>
+<li>المزامنة السرية (المؤسسة): تمت إضافة عدادات القياس عن بعد لعمليات حلقة التسوية، بما في ذلك عدد التصحيحات المكتشفة، ومحاولات إعادة المحاولة، ونتائج العملية (النجاح أو الفشل مع تسميات السبب الداخلية/الخارجية).</li>
+<li>المزامنة السرية (المؤسسة): تمت إضافة عدادات القياس عن بعد لعمليات المزامنة/إلغاء المزامنة مع تصنيف الحالة حسب نوع الوجهة، وعدادات التشغيل المكشوفة في قائمة الوجهات استجابة API.</li>
+<li>المزامنة السرية: إضافة دعم الموازاة لعمليات المزامنة وإلغاء المزامنة لاقترانات تفاصيل المفتاح السري</li>
+<li>استيراد الأسرار: أضف دعمًا لـ <code>allowed_ipv4_cidrs</code> في كتل التكوين <code>source_aws</code> و<code>source_azure</code> للسماح بالاتصالات بنطاقات IPv4 الخاصة المسموح بها بشكل صريح.</li>
+<li>Secrets-PKI (المؤسسة): إضافة بيانات الاستجابة بتنسيق مُحلل إلى سجل التدقيق لبروتوكولات التسجيل.</li>
+<li>مزامنة الأسرار (المؤسسة): تمت إضافة دعم لعلامة force_delete المنطقية (الافتراضي: خطأ). عند تعيينها على &quot;صحيح&quot;، تسمح هذه العلامة بحذف الوجهة حتى إذا كان لا يمكن إلغاء مزامنة اقتراناتها. يجب استخدام هذا الخيار فقط كآلية حذف أخير، حيث أن أي أسرار تمت مزامنتها بالفعل مع الموفر الخارجي ستظل معزولة وتتطلب تنظيفًا يدويًا.</li>
+<li>مزامنة الأسرار (المؤسسة): تم تحسين تجربة المستخدم أثناء تغييرات دورة حياة التحميل عن طريق تشغيل إلغاء المزامنة الفورية للأسرار الخارجية عند حذف محرك الأسرار أو تعطيله. من خلال نقل هذا المنطق من حلقة تسوية الخلفية إلى رد اتصال مباشر، يمنع النظام &quot;التسريبات&quot; الملحوظة ويضمن تنظيف الموارد السرية الخارجية بشكل متزامن مع إلغاء تحميل Vault.</li>
+<li>مزامنة الأسرار: يضيف دعمًا للتشفير الذي يتحكم فيه العميل (مُدار بواسطة CSP) في تدفقات مزامنة الأسرار لوجهة AWS.</li>
+<li>الأسرار/aws: تمت إضافة بيانات تعريف OpenAPI المفقودة لنقاط نهاية محرك aws السري</li>
+<li>الأسرار/aws: قم بترحيل AWS client من aws-sdk-go v1 إلى aws-sdk-go-v2.</li>
+<li>الأسرار/قاعدة البيانات: إضافة دعم دوران الجذر لمحركات أسرار قاعدة بيانات Snowflake باستخدام بيانات اعتماد زوج المفاتيح.</li>
+<li>الأسرار/keymgmt (المؤسسة): إضافة دعم لمفاتيح AWS KMS متعددة المناطق.</li>
+<li>الأسرار/kmip (المؤسسة): التزم بتكوين best_effort_wal_wait_duration عند إعادة توجيه طلبات kmip.</li>
+<li>الأسرار/kv (المؤسسة): دعم قراءة أسرار KVv2 واستعادتها من لقطة محملة، بما في ذلك الاسترداد الموضعي والنسخ من المسار داخل نفس التثبيت ومساحة الاسم.</li>
+<li>الأسرار/ldap: يمكن للمستخدمين الآن إدارة محرك أسرار LDAP وضبطه بشكل كامل. يتضمن ذلك القدرة على عرض محرك LDAP وتحريره وتكوينه.</li>
+<li>الأسرار/pki (المؤسسة): السماح لـ SCEP باستخدام جهة إصدار مدعومة بمفتاح مُدار يستند إلى RSA PKCS#11</li>
+<li>الأسرار/pki (المؤسسة): قم بإرجاع إمكانية POSTPKIOperation ضمن نقطة نهاية SCEP GetCACaps للحصول على دعم client القديم بشكل أفضل.</li>
+<li>الأسرار/pki (المؤسسة): التحقق من صحة السلسلة بأكملها في وضع المعايير المشتركة؛ إضافة حقل لتمكين التحقق من الوقت عند التحقق من الصحة</li>
+<li>الأسرار/pki (المؤسسة): عند تمكين علامة الميزة common_criteria_mode، ستتم معاملة NotBefore دائمًا على أنها صفر.</li>
+<li>الأسرار/pki (المؤسسة): عند تمكين علامة ميزة common_criteria_mode، قم بفرض حد أدنى من استخدامات المفاتيح لكل مجموعة استخدام لمفتاح تحويلة استنادًا إلى قسم RFC 5280 4.2.1.12 أثناء تحديثات دور PKI.</li>
+<li>الأسرار/pki: أضف حقول تكوين ACME Challenge_permit_ip_ranges وتكوين Challenge_excluded_ip_ranges للتحكم في عناوين IP المسموح بها أو غير المسموح بها للتحقق من صحة التحدي.</li>
+<li>الأسرار/pki: إضافة ملحق CRL الأحدث (نقاط توزيع دلتا CRL) إلى قوائم CRL الأساسية</li>
+<li>الأسرار/pki: أضف حقل <code>extra_subject_names_oids</code> إلى الأدوار للسماح بتحديد مكونات إضافية لاسم موضوع معرف الكائن.</li>
+<li>الأسرار/pki: تجنب تحميل معلومات المُصدر عدة مرات لكل توقيع للشهادة</li>
+<li>الأسرار/pki: قم بتضمين معرف AuthorityKeyID الخاص بالشهادة في حقول الاستجابة لنقاط نهاية API التي تصدر الشهادات أو توقعها أو تجلبها.</li>
+<li>الأسرار/pki: يقوم OCSP بملء تفاصيل الاستجابة ضمن قسم <code>supplemental_audit_data</code> الجديد لإدخالات استجابة سجل التدقيق. ستظهر التفاصيل مثل isurer_id وnext_update وocsp_status وserial_number وrevoced_at كقيم hmac افتراضيًا ما لم تتم إضافتها إلى مجموعة مفاتيح <code>audit-non-hmac-response-keys</code> الخاصة بالتثبيت.</li>
+<li>Secrets/pki: أضف حقلاً إضافيًا ليشمل سبب إلغاء RFC 5280 لـ (/pki/revoc) و(/pki/revoc-with-key).</li>
+<li>الأسرار/pki: عندما تكون في وضع المعايير العامة، لا تسمح بتحميل الشهادات بدون سلسلة trust.</li>
+<li>الأسرار/العبور (المؤسسة): تنفيذ دعم الحشو OAEP/PKCS1v15 لتشفير/فك تشفير العمليات للمفاتيح المُدارة.</li>
+<li>الأسرار/العبور، الأساسية: زيادة حد البايتات العشوائية التي يمكن استرجاعها عبر البايت العشوائي APIs.  وأضف خيار الحصول على بايتات PRNG العشوائية المصنفة حسب مصادر عشوائية. لاحظ أن طلبات أعداد كبيرة من البايتات ستؤدي إلى زيادة استخدام ذاكرة Vault وفقًا لذلك.</li>
+<li>الأسرار/العبور: أضف معلمة hash_algorithm في عمليات التشفير/فك التشفير لمفاتيح RSA.</li>
+<li>الأسرار/العبور: التغيير إلى استخدام مكتبات Trail of Bits لتنفيذ توقيع PQC في Transit</li>
+<li>الأسرار/العبور: تحسين أخطاء الاستيراد للمفاتيح غير PKCS#8 لتتطلب PKCS#8 بوضوح.</li>
+<li>التخزين/dynamodb: قم بترحيل الواجهة الخلفية لوحدة تخزين DynamoDB من aws-sdk-go v1 إلى aws-sdk-go-v2.</li>
+<li>التخزين/s3: ترحيل الخلفية للتخزين الفعلي S3 واختبارات اللقطة التلقائية من AWS SDK v1 إلى AWS SDK v2.</li>
+<li>sys (مؤسسة): أضف نقطة نهاية sys/billing/certificates API لاسترداد عدد شهادات PKI الصادرة.</li>
+<li>الرمز المميز: أضف تسجيل تصحيح الأخطاء للتعامل مع الرمز المميز المتسق من جانب الخادم الأجنبي</li>
+<li>العبور (المؤسسة): أضف معلمة السياق إلى مفاتيح البيانات ونقطة نهاية المفاتيح المشتقة، للسماح بتشفير المفتاح المشتق لـ DEKs.</li>
+<li>العبور (المؤسسة): التشفير/فك التشفير مدعوم الآن للمفاتيح المُدارة للجميع
+دعم الواجهات الخلفية الرئيسية المُدارة.</li>
+<li>واجهة المستخدم (المؤسسة): أضف أداة قائمة التحقق الخاصة بالإعداد إلى لوحة المعلومات التي توجه المشغلين الجدد خلال خطوات إعداد Vault الأولية، مع تتبع التقدم وحالة الإكمال على مستوى الخطوة.</li>
+<li>واجهة المستخدم (المؤسسة): أصبح عنصر التنقل في تسجيل الوكيل مخفيًا الآن بناءً على وجود وحدة الترخيص.</li>
+<li>واجهة المستخدم (المؤسسة): ترحيل المخططات من المخططات الخطية إلى المخططات الكربونية في نظرة عامة على استخدام Client ولوحة معلومات استخدام Vault.</li>
+<li>واجهة المستخدم/النشاط (المؤسسة): إضافة نص توضيحي لشرح عمود &quot;الاستخدام الأولي&quot; لن يحتوي إلا على طوابع زمنية لـ clients المستخدمة في البداية بعد الترقية إلى الإصدار 1.21</li>
+<li>واجهة المستخدم/النشاط (المؤسسة): السماح بالاستعلام اليدوي عن استخدام client إذا كانت هناك مشكلة في استرداد وقت بدء الترخيص.</li>
+<li>واجهة المستخدم/النشاط (المؤسسة): تقليل الطلبات إلى تصدير النشاط API عن طريق جلب البيانات الجديدة فقط عند تحميل لوحة المعلومات في البداية أو تحديثها يدويًا.</li>
+<li>واجهة المستخدم/النشاط (المؤسسة): دعم تصفية القائمة المنسدلة للأشهر حسب الطابع الزمني ISO أو قيمة العرض.</li>
+<li>واجهة المستخدم/النشاط: عرض الإجمالي بدلاً من clients الشهرية الجديدة للمجموعات التي يديرها HCP</li>
+<li>واجهة المستخدم/لوحة المعلومات: تم إعادة تنظيم أدوات لوحة المعلومات لتحسين التخطيط وسهولة الاستخدام. تم تحديث عناصر واجهة المستخدم لاستخدام مكونات جدول HDS لتحقيق اتساق أفضل. تم تحسين بطاقة الإجراءات السريعة باستخدام الروابط المستخدمة بشكل متكرر إلى جانب الإجراءات الموجودة.</li>
+<li>ui/pki: إضافة دعم لتكوين معلمات <code>server_flag</code> و<code>client_flag</code> و<code>code_signing_flag</code> و<code>email_protection_flag</code> لإنشاء/تحديث الدور.</li>
+<li>ui/secrets-sync: تحسين مزامنة الأدوار الثابتة لقاعدة البيانات عن طريق بادئة أسماء الأدوار المكتوبة بـ &quot;static-roles/&quot; وربط الأدوار المتزامنة بمسار التثبيت الصحيح.</li>
+<li>ui/secrets-sync: قم بإزالة عناصر الترجمة ومسارات التنقل الفارغة من رؤوس صفحات مزامنة الأسرار.</li>
+<li>واجهة المستخدم: أضف قسم &quot;حول هذا المحرك&quot; إلى نموذج تثبيت المحرك السري لمحركات KV، وAWS، وAzure، وGCP، وقاعدة البيانات.</li>
+<li>واجهة المستخدم: أضف حقلي &quot;مسار التكوين&quot; و&quot;مسار بيانات تعريف التكوين&quot; إلى صفحة المسارات السرية لـ KV v2 والتي تعرض المسارات بدون بادئة /v1/ للاستخدام في السياسات وتكوينات Vault Agent والأدوات الأخرى التي تشير إلى المسار المنطقي.</li>
+<li>واجهة المستخدم: أضف زر &quot;إرسال تعليقات&quot; إلى شريط التنقل الجانبي الأيسر والقائمة المنسدلة لقائمة المساعدة التي تفتح استطلاعًا للتعليقات في علامة تبويب جديدة. متوفر في المجتمع والمؤسسات وHVD.</li>
+<li>واجهة المستخدم: أضف خيار عرض YAML للقراءة فقط إلى صفحة التفاصيل السرية لـ KV v2، إلى جانب طرق عرض واجهة المستخدم وJSON الحالية.</li>
+<li>واجهة المستخدم: إضافة قياس عن بعد للمتصفح للاشتراك في الأحداث، يتم إرساله إلى المقطع عند تمكين القياس عن بعد لواجهة المستخدم وموافقة المستخدم. يغطي معالج مساحة الاسم، وإنشاء الموارد (المحركات السرية، وطرق المصادقة، والسياسات)، والإجراءات السريعة للوحة المعلومات، وأداة محركات الأسرار، وصفحات المقدمة.</li>
+<li>واجهة المستخدم: إضافة دعم لقراءة واستعادة أسرار KV v2 من اللقطات. إضافة خيار تنسيق العرض YAML عند القراءة من اللقطة.</li>
+<li>واجهة المستخدم: أضف دعمًا لأدوار LDAP الثابتة المُدارة ذاتيًا، بما في ذلك تعيين كلمة مرور الحساب في صفحات الإنشاء والتحرير وعرضها من صفحة تفاصيل الدور.</li>
+<li>واجهة المستخدم: أضف تغطية اختبارية مع التأكد من أن مقتطفات الأتمتة تظل مرئية عند تحرير سياسة قائمة التحكم بالوصول (ACL) الحالية</li>
+<li>واجهة المستخدم: تمت إضافة مكون Page::Tabs وترحيل كافة استخدامات Hds::Tabs إليه</li>
+<li>واجهة المستخدم: تضيف مقدمة تأهيلية للكيانات والتي توفر سياق الميزات للمستخدمين.</li>
+<li>واجهة المستخدم: تضيف مقدمة تأهيلية للمجموعات التي توفر سياقًا مميزًا للمستخدمين.</li>
+<li>واجهة المستخدم: تضيف مقدمة تأهيلية لموفر OIDC والتي توفر سياق الميزات للمستخدمين.</li>
+<li>واجهة المستخدم: بعد حفظ أو تجاهل cli في نموذج التغييرات غير المحفوظة، سينتقل المستخدم الآن إلى رابط الوجهة المقصود.</li>
+<li>واجهة المستخدم: يتم الآن تخزين هوية التحليلات مؤقتًا وتطبيقها عندما يقبل المستخدم شعار الموافقة، مما يضمن تحديد الجلسات بشكل صحيح حتى عند منح الموافقة بعد تحميل مسار المجموعة.</li>
+<li>واجهة المستخدم: نقل <code>@hashicorp/design-system-components</code> من 4.24.1 إلى 5.2.0 وترحيل رموز SCSS المميزة للتنقل الجانبي.</li>
+<li>واجهة المستخدم: نقل <code>dompurify</code> من <code>3.4.6</code> إلى <code>3.4.13</code>.</li>
+<li>واجهة المستخدم: قم بنقل dompurify إلى 3.4.15 لمعالجة تحذيرات SECVULN</li>
+<li>واجهة المستخدم: Bump js-yaml من 5.2.1 إلى 5.4.1</li>
+<li>واجهة المستخدم: Bump pnpm.overrides الإدخال لـ <code>tmp</code> من 0.2.6 إلى 0.2.7.</li>
+<li>واجهة المستخدم: Bump pnpm.overrides الإدخال لـ <code>ws</code> من 8.20.1 إلى 8.21.0.</li>
+<li>واجهة المستخدم: اقتباس الصدفة من 1.8.4 إلى 1.9.0.</li>
+<li>واجهة المستخدم: يؤدي الآن إلغاء دور LDAP أو تحرير المكتبة إلى الرجوع إلى صفحة التفاصيل الخاصة به بدلاً من القائمة.</li>
+<li>واجهة المستخدم: يتم الآن التنقل باستخدام أداة تسليط الضوء على ميزة لوحة المعلومات من خلال بطاقات &quot;الجديد&quot; المتعددة مع موضع بدء عشوائي وترقيم الصفحات للخلف/التالي.</li>
+<li>واجهة المستخدم: عرض الأخطاء باستمرار عبر التطبيق وإظهار رسائل API حيثما كان ذلك متاحًا.</li>
+<li>واجهة المستخدم: تمكين تحليلات القطاعات لمجموعات Vault المُدارة ذاتيًا في الإنتاج</li>
+<li>واجهة المستخدم: كشف حقل مفتاح RSA الخاص في واجهة المستخدم عند إنشاء بيانات الاعتماد باستخدام محرك أسرار قاعدة بيانات ندفة الثلج. في السابق، كان هذا الحقل يظهر فقط في cli.</li>
+<li>واجهة المستخدم: قم بزيادة عرض عنصر القائمة عند إضافة سياسات إلى مجموعات أو كيانات لعرض أسماء أطول وإضافة تلميح أداة لعرض التسميات الكاملة.</li>
+<li>واجهة المستخدم: تم ترحيل مكون ExternalLink إلى روابط HDS.</li>
+<li>واجهة المستخدم: تمرير الشخصية في حمولة الحدث وإصدار &quot;غير معروف&quot; عند عدم تعيين أي شخصية.</li>
+<li>واجهة المستخدم: قم بتحسين موفر تحليلات الشريحة لاستخدام معرف المجموعة كمعرف المثيل، وحذف معرف الاشتراك لمجموعات المجتمع. إضافة تتبع الأحداث وتقليص خصائص الأحداث غير المستخدمة.</li>
+<li>واجهة المستخدم: قم بإزالة عناصر Vercel Storybook غير المستخدمة (<code>vercel.json</code>، <code>metadata.json</code>) المتبقية من إزالة Storybook في عام 2022</li>
+<li>واجهة المستخدم: إعادة تسمية مسار تفضيلات المستخدم والمكونات والأصول الثابتة إلى التفضيلات لتحقيق الاتساق</li>
+<li>واجهة المستخدم: استبدل PostHog بـ Segment باعتباره المزود الوحيد للقياس عن بعد لمجموعات HVD، وميز بين HVD وعمليات النشر المُدارة ذاتيًا في سمات تحليلات القطاع.</li>
+<li>واجهة المستخدم: استبدل مكون القائمة المنسدلة القديم بقائمة HDS المنسدلة في القائمة المنسدلة السرية للنسخ.</li>
+<li>واجهة المستخدم: استبدل مكونات القائمة المنسدلة القديمة بقائمة HDS المنسدلة في صفحات مُصدر PKI.</li>
+<li>واجهة المستخدم: قم بالتمرير إلى أعلى الصفحة عند تحميل الخطوة 3 من معالج إنشاء مساحة الاسم</li>
+<li>واجهة المستخدم: يتطلب نموذج تأكيد حذف محرك الأسرار الآن كتابة <code>delete-engine</code> للتأكيد، ويعرض اسم المحرك، والعدد السري (محركات KV فقط)، وقائمة بما سيتم حذفه نهائيًا. تم الآن تحديث ConfirmModal ليشمل نوعًا اختياريًا للتأكيد.</li>
+<li>واجهة المستخدم: اضبط حجم ترقيم الصفحات على 10 لعرض قائمة الرسائل المخصصة وقم بتبديل رؤية زر &quot;تطبيق المرشحات&quot; بناءً على اختيار المرشح.</li>
+<li>واجهة المستخدم: إظهار تحذير عندما يقوم المستخدم بإنشاء سياسة دون أي إمكانات في القائمة المنبثقة للسياسة.</li>
+<li>واجهة المستخدم: قم بتوفير رابط لوثائق أحداث القياس عن بعد لواجهة المستخدم في لافتة موافقة القياس عن بعد لواجهة المستخدم</li>
+<li>واجهة المستخدم: تتبع الحدث التحليلي عندما يقوم المستخدم بتغيير تفضيلات نظام الألوان الخاص به</li>
+<li>واجهة المستخدم: تحديث سياسة ACL/EGP/RGP ومجموعات الهوية والأسماء المستعارة للمجموعة ومساحات الأسماء وطرق عرض قائمة محرك الأسرار.</li>
+<li>واجهة المستخدم: تحديث صفحة قائمة كيانات الهوية بمكون جدول جديد ولوحة تفاصيل منبثقة.</li>
+<li>واجهة المستخدم: قم بتحديث القائمة المنسدلة لإصدار KV لاستخدام مكونات HDS.</li>
+<li>واجهة المستخدم: قم بتحديث القائمة المنسدلة لإدخال الإكمال التلقائي لاستخدام مكون القائمة المنسدلة HDS.</li>
+<li>واجهة المستخدم: تحديث النسخة والأنماط في صفحة تفضيلات المستخدم</li>
+<li>واجهة المستخدم: تحديث النسخة في صفحة دمج الكيانات لتحديد معرف الكيان هو إدخال البيانات المطلوبة عند دمج الكيانات.</li>
+<li>واجهة المستخدم: تحديث تصميم Sidenav وإضافة شريط التنقل العلوي.</li>
+<li>واجهة المستخدم: تم تحديث محاذاة حاوية الصفحة والحد الأقصى للعرض لتقليل المسافة البيضاء في إطارات العرض الكبيرة</li>
+<li>واجهة المستخدم: قم بترقية نظام تصميم HashiCorp (HDS) إلى 6.5.0 ورموز التصميم إلى 5.1.0.</li>
+<li>واجهة المستخدم: يقوم برنامج Upgrade Path Analyzer بتحديد أحدث إصدار متاح افتراضيًا ويعرض رسالة الحالة عندما يكون المستخدم محدثًا بالفعل.</li>
+<li>واجهة المستخدم: ترقية أخطاء أسطح محلل المسار API</li>
+<li>واجهة المستخدم: تتضمن صفحة تفضيلات المستخدم الآن محدد شخصية &quot;دورك&quot; حتى يتمكن المستخدمون من التعريف ذاتيًا كمطور أو مهندس النظام الأساسي / مسؤول Vault أو محلل أمان أو غير ذلك.</li>
+<li>واجهة المستخدم: لم تعد صفحة تفضيلات المستخدم تعرض قسم البيانات والخصوصية (القياس عن بُعد) للمجموعات المُدارة بواسطة HVD، حيث لا يكون تبديل المقطع قابلاً للتطبيق.</li>
+<li>واجهة المستخدم: لم يعد <code>unsafe-inline</code> مدرجًا في توجيه <code>style-src</code> CSP.</li>
+<li>واجهة المستخدم: قم بإضافة عمليات التحقق من الصحة إلى محرر السياسة المرئية لـ ACL لمنعه من حفظ السياسات بمسارات أو إمكانيات فارغة.</li>
+<li>واجهة المستخدم: السماح بطي شريط التنقل الجانبي</li>
+<li>متنوع: استبدل استخدام patrickmn/go-cache بـ geledator/ttlcache للحصول على مزيد من التحكم في goroutine البواب الذي يتعامل مع انتهاء صلاحية العنصر.</li>
+<li>vault/acl_util_ent vault/policy_util_ent vault/logic_system_helpers_ent: تحديث github.com/hashicorp/sentinel من v0.26.3 إلى الأحدث للانتقال من aws-sdk-go v1 إلى aws-sdk-go-v2.</li>
+<li>vault/managed_key: قم بترحيل AWS client من aws-sdk-go v1 إلى aws-sdk-go-v2.
+إصلاحات الأخطاء:</li>
+<li>الوكيل/الوكيل: تم إصلاح الخلل حيث تراكمت رؤوس أسلوب المصادقة على API client عبر دورات إعادة المصادقة.</li>
+<li>الوكيل: تم إصلاح الخلل حيث يتم إعادة الاتصال برأس رمز Vault المميز المتراكم للقيم المكررة عبر WebSocket في أداة تحديث ذاكرة التخزين المؤقت السرية الثابتة.</li>
+<li>استرداد الأسرار (المؤسسة): لا تقم بإعادة التوجيه إلى العقدة النشطة لطلبات القائمة إلى <code>sys/storage/raft/snapshot-load</code> أو قراءة/حذف الطلبات إلى <code>sys/storage/raft/snapshot-load/{id}</code>. إذا كان ذلك ممكنًا، قم بمعالجة هذه الطلبات في وضع الاستعداد للأداء، وإلا قم بإعادة توجيه الطلبات إلى العقدة النشطة.</li>
+<li>استعادة الأسرار (المؤسسة): إصلاح ذعر Vault في cli عند تشغيل <code>vault recover</code> بدون مسار.</li>
+<li>النشاط (المؤسسة): sys/internal/counters/activity يُخرج نوع التثبيت الصحيح عند استدعائه من مساحة اسم غير جذر</li>
+<li>الوكيل/gcp: اشتقاق حساب الخدمة من <code>GOOGLE_APPLICATION_CREDENTIALS</code> بدلاً من <code>&quot;default&quot;</code> الثابت عندما لا يتم تكوين <code>service_account</code> بشكل صريح، وإصلاح <code>Error 400: Invalid form of account ID</code> على Cloud Run وGCE مع حسابات الخدمة غير الافتراضية</li>
+<li>الوكيل/pki-external-ca: إصلاح استخراج سلسلة CA من استجابات Vault PKI API حيث كان حقل <code>ca_chain</code> فارغًا دائمًا في القوالب بسبب المعالجة غير الصحيحة لاستجابات الصفيف</li>
+<li>الوكيل/pkiexternalca: إصلاح توزيع الرمز المميز على نظام PKI وإيقاف تشغيل خادم التحدي HTTP-01 مما يمنع الحصول على الشهادة وإعادة المحاولة</li>
+<li>الوكيل: قم بإصلاح عامل Vault الذي يتجاهل الرموز المميزة المخزنة مؤقتًا على أخطاء الخادم العابرة بدلاً من إعادة المحاولة</li>
+<li>الوكيل: تم إصلاح حالة الجمود الدائم في <code>AuthHandler.Run</code> عند تكوين <code>pki_external_ca</code>، حيث يمكن أن يتم حظر إرسال قناة الرمز المميز إلى أجل غير مسمى بعد إعادة المصادقة، مما يؤدي بصمت إلى إيقاف تجديد الشهادات وعرض القالب.</li>
+<li>api: حساب رأس HTTP Age عند حساب العمر المتبقي لعقد الإيجار، بحيث يتم تجديد عقود الإيجار المقروءة أو المجددة من خلال وكيل التخزين المؤقت مثل Vault Agent قبل انتهاء صلاحيتها.</li>
+<li>التدقيق/الملف: تم فرض المنطق الذي يمنع إعداد البتات القابلة للتنفيذ على أجهزة التدقيق عند إلغاء الختم بدلاً من إنشاء جهاز تدقيق جديد فقط، مما يتسبب في حدوث خطأ عند إلغاء الختم إذا كان جهاز التدقيق الحالي لديه أذونات exec.  يقوم المنطق الآن بتحذير ومسح وحدات بت exec لمنع كشف الأخطاء.</li>
+<li>التدقيق: إصلاح الانحدار من CVE-2025-6000 الذي أدى إلى تعطيل تمكين أجهزة التدقيق على نظام التشغيل Windows عندما تم تكوين دليل البرنامج المساعد.</li>
+<li>التدقيق: جعل تسلسل مخزن تدقيق الملف والمقبس مدركًا للسياق بحيث تتوقف الطلبات الملغاة أو منتهية الصلاحية عن الانتظار خلف عمليات كتابة التدقيق المحظورة، مما يقلل من تراكم goroutines والذاكرة والاتصالات وواصفات الملفات أثناء التنافس على مخزن التدقيق</li>
+<li>auth/approle (المؤسسة): تم إصلاح الخلل الذي حال دون تشغيل الترتيب الدوري على الأداء الثانوي</li>
+<li>auth/approle (مؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/approle: إصلاح التحقق من صحة <code>token_bound_cidrs</code> عند استخدام/128 كتل للدور والمعرف السري</li>
+<li>auth/aws (مؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/aws: أصلح بعض الحالات التي لم يتم فيها استخدام ذاكرة التخزين المؤقت للدور، وبدلاً من ذلك انتقلنا مباشرة إلى التخزين.</li>
+<li>auth/aws: إصلاح الخلل حيث لم يتم الاحتفاظ بتحديثات التدوير وتكوين wif للتخزين</li>
+<li>المصادقة/الشهادة (المؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/cert: أضف دعمًا لرؤوس الشهادات التي تم توجيهها بواسطة x والتي تأتي من AWS ALBs.</li>
+<li>auth/gcp: إصلاح حالات فشل إلغاء السياق المتقطع لمصادقة اتحاد هوية عبء العمل (WIF)</li>
+<li>auth/github (مؤسسة): تعمل معلمة الدور <code>alias_metadata</code> الآن على ملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/jwt: إصلاح ثلاث مشكلات حرجة في OAuth/RAR: عدم تسجيل تفاصيل التفويض في قسم المصادقة في سجلات التدقيق، ومنطق RAR الإلزامي الذي يتطلب بشكل غير صحيح وجود ملف التعريف والتسجيل، ومسار rar_types_metadata_endpoint في البيانات التعريفية لموارد OAuth المحمية</li>
+<li>auth/jwt: تم إصلاح رموز حالة HTTP غير الصحيحة التي تم إرجاعها أثناء تقييم سياسة سقف الوكيل.</li>
+<li>auth/jwt: التحقق من صحة JWT <code>typ</code> من رأس JOSE فقط، لذلك يتم تجاهل مطالبات الرأس المحددة (مثل <code>typ</code>) التي تظهر في حمولة JWT من التحقق من صحة JWT.</li>
+<li>auth/ldap (مؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/okta (مؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>المصادقة/نصف القطر (المؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/scep (مؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>auth/spiffe (مؤسسة): استخدم سلسلة شهادات النظير الكاملة عند التحقق من الشهادات.</li>
+<li>auth/spiffe: معالجة مشكلة تحديث دور بقيم Workload_id_pattern المتداخلة التي كان يحتوي عليها مسبقًا.</li>
+<li>المصادقة/الرمز المميز: إصلاح الخلل الذي تخطى حالة الرمز المميز المحلي وتنظيف مجموعات العلاقات العامة الثانوية بعد إلغاء JWT</li>
+<li>المصادقة/الرمز المميز: تم إصلاح الخلل حيث قام <code>auth/token/lookup</code> و<code>auth/token/lookup-self</code> بإرجاع 403 لرموز JWT في مساحة اسم غير جذر.</li>
+<li>المصادقة/الرمز المميز: منع العقدة الثانوية للأداء من الكتابة إلى قائمة رفض OAuth JWT.</li>
+<li>auth/tpm: إصلاح التنفيذ المعطل لعمليات الاسم المستعار-lookahead وعمليات الدور.</li>
+<li>auth/tpm: تحسين القفل أثناء عمليات تسجيل الدخول.  تم رفض إذن العودة لتجديد تسجيل الدخول بدور غير صالح.  إصلاح التعامل مع الحالة غير المتناسقة عند نقاط نهاية تسجيل الدخول.</li>
+<li>auth/tpm: استخدم التفاف الختم لمراجع التصديق في التخزين.</li>
+<li>المصادقة/كلمة مرور المستخدم (المؤسسة): تقوم معلمة الدور <code>alias_metadata</code> الآن بملء حقل البيانات التعريفية المخصصة للاسم المستعار بدلاً من البيانات التعريفية للاسم المستعار.</li>
+<li>المصادقة: حالة ذعر ثابتة عند إضافة عدد صحيح باعتباره Lease_id في التجديد.</li>
+<li>aws/auth: قم بتنقيح قيم البيانات التعريفية لمثيل EC2 من رسائل خطأ مصادقة AWS.</li>
+<li>cli/تسجيل الدخول: إصلاح تسرب المقبض في <code>vault login -method=tpm</code> عند استخدام جهاز tpm خام مثل /dev/tpm0.</li>
+<li>client/ocsp: يضيف فترة سماح لتجديد الإدخال المخزن مؤقتًا لاستجابة OCSP.</li>
+<li>فواتير الاستهلاك: إصلاح وحدات فوترة رمز هوية OIDC التي يتم حسابها بشكل غير صحيح عبر دورات التدفق الدورية. يطبق مقياس الفوترة الآن تعديل المدة لكل رمز مميز، وبالتالي فإن العدد المبلغ عنه وتفصيل الإسناد لكل تحميل يكون دائمًا متسقًا.</li>
+<li>فواتير الاستهلاك: إصلاح الخلل حيث لم تتم إعادة توجيه وحدات فوترة شهادات PKI وSSH وSSH OTP من العقد الاحتياطية للأداء إلى العقد النشطة للتخزين، مما تسبب في فقدان أحداث الفوترة على العقد الاحتياطية.</li>
+<li>فواتير الاستهلاك: إصلاح الخلل حيث لم تتم إعادة توجيه وحدات فوترة الرمز المميز SPIFFE JWT من العقد الاحتياطية للأداء إلى العقد النشطة للتخزين، مما يتسبب في فقدان أحداث الفوترة على العقد الاحتياطية.</li>
+<li>فواتير الاستهلاك: تم إصلاح الخلل حيث لا يمكن قراءة عدد شهادات SSH المعدلة حسب المدة وعدد OTP الذي يبدأ تمثيله العشري بـ '4' مرة أخرى من التخزين، مما يتسبب في إرجاع <code>sys/billing/overview</code> خطأ 500 مع &quot;lz4: رقم سحري سيء&quot;. يستخدم ترميز التخزين الآن سلاسل عشرية عادية متوافقة مع مقاييس الفوترة الأخرى، مما يتجنب التعرف الخاطئ على أنها بيانات مضغوطة بـ lz4.</li>
+<li>فواتير الاستهلاك: تم إصلاح الخلل حيث لم تتم إعادة توجيه عدد مدة رمز OIDC المميز من العقد الاحتياطية للأداء إلى العقد النشطة للتخزين، مما تسبب في فقدان أحداث الفوترة على العقد الاحتياطية.</li>
+<li>فواتير الاستهلاك: تم إصلاح حالات التوقف التام في KMIP ومسارات فواتير المسح الضوئي عن طريق تجنب الحصول على القفل المتداخل أثناء تعداد التثبيت والمكونات الإضافية.</li>
+<li>فواتير الاستهلاك: يعمل على إصلاح عدد الأدوار الديناميكية والثابتة لـ LDAP وOpenLDAP في فوترة حالة الاستخدام لاستخدام نقاط نهاية العد المخصصة (عدد الأدوار، عدد الأدوار الثابتة) بدلاً من العد المستند إلى القائمة، والذي كان يقلل من عدد الأدوار.</li>
+<li>فواتير الاستهلاك: يعمل على إصلاح الخلل حيث يؤدي إلغاء تسلسل أحرف السطر الجديد في الأعداد المستردة إلى حدوث حالة من الذعر. الآن يتم إزالة المسافات البيضاء البادئة واللاحقة من الأعداد المستردة.</li>
+<li>النواة (المؤسسة): إصلاح الذعر الذري غير المحاذي في كود النسخ المتماثل على منصات 32 بت.</li>
+<li>الأساسية (المؤسسة): تجنب إعادة تغليف الختم المكرر، وتأكد من إعادة تغليف المرتبات الثانوية بعد ترحيل الختم.</li>
+<li>النواة (المؤسسة): قم بتخزين نص POST مؤقتًا على المسارات الثنائية للسماح بإعادة القراءة في محاولات إعادة التوجيه غير المنطقية. يعالج مشكلة تتعلق بإصدارات شهادات SCEP وEST وCMPv2 مع النسخ المتماثل البطيء للكيانات</li>
+<li>النواة (المؤسسة): إصلاح الخلل الذي يتسبب في إعادة تغليف الختم غير الضروري.</li>
+<li>النواة (المؤسسة): إصلاح سباق البيانات والذعر المحتمل أثناء الختم/الكشف</li>
+<li>النواة (المؤسسة): إصلاح سباق البيانات والذعر المحتمل أثناء الختم/الكشف</li>
+<li>الأساسية (المؤسسة): إصلاح العطل عند فصل ختم HSM</li>
+<li>الأساسية (المؤسسة): إصلاح الذعر في <code>collectOperatorImportMetrics</code> عندما يُرجع <code>router.Route</code> استجابة صفرية مع عدم وجود خطأ أثناء قراءة بيانات التعريف KVv2 على العقد الثانوية للأداء. تحدث هذه الحالة أثناء مرحلة المزامنة الجزئية لدفق WAL للصلة الأولية.</li>
+<li>الأساسية (المؤسسة): الحفاظ على بيانات التعريف الملتفة عندما تقوم مجموعة التحكم بإعادة تشغيل طلب معتمد يقوم بإرجاع استجابة ملتفة.</li>
+<li>الأساسية (المؤسسة): تحديث التحقق من الحالة لرمز Sever-Side Consistent Token (SSCT) عند استخدامه في مجموعات الأداء الثانوية. سيتم تفضيل رموز الاستجابة 403 على 412 لطلبات الرموز المميزة غير الصالحة عبر المجموعة إلى العقد النشطة الثانوية.</li>
+<li>السجل الأساسي/النشاط (المؤسسة): إصلاح حالة الذعر في مجموعة مقاييس سياسة CensusReport ACL من خلال التعامل بأمان مع السياسات المفقودة العابرة وبيانات مسار/إذن السياسة الصفرية أثناء تغيير السياسات.</li>
+<li>السجل الأساسي/النشاط (المؤسسة): حل مشكلة الاستقرار حيث يمكن أن تواجه Vault Enterprise حالة من الذعر أثناء تجديد نشاط الفوترة في نهاية الشهر.</li>
+<li>النواة/الهوية (المؤسسة): إصلاح التسجيل المفرط عند تحديث الأسماء المستعارة الموجودة</li>
+<li>الأساسية/تسجيل الدخول: إصلاح الذعر بشأن طلبات تسجيل الدخول المشوهة. يُرجع Vault الآن خطأً لحمولات تسجيل الدخول المشوهة بدلاً من إسقاط اتصال client (لا يوجد فقدان للبيانات).</li>
+<li>المفاتيح الأساسية/المدارة (المؤسسة): السماح بأرقام الفتحات التي تزيد عن 32 بت في المفاتيح المُدارة PKCS#11.</li>
+<li>المفاتيح الأساسية/المدارة (المؤسسة): إصلاح الخلل الذي حال دون تحديث الحقل max_parallel للمفاتيح المدارة PKCS#11.</li>
+<li>المفاتيح الأساسية/المدارة (المؤسسة): إصلاح مشكلة كانت تمنع تعيين استخدامات المفاتيح &quot;mac&quot; و&quot;generate_random&quot;.</li>
+<li>المفاتيح الأساسية/المدارة (المؤسسة): لا ينبغي أن تكون بيانات اعتماد client مطلوبة عند استخدام هويات Azure المُدارة في المفاتيح المُدارة.</li>
+<li>الأساسية/المقاييس: تم إصلاح الخلل حيث لم يكن لـ log_format = &quot;json&quot; أي تأثير على أخطاء مصدر القياس عن بعد من الواجهات الخلفية لـ statsd وstatsite.</li>
+<li>النواة/التثبيتات: تم إصلاح <code>vault secrets move</code> (و<code>vault auth move</code>) لوضع التثبيت بشكل غير صحيح في مساحة الاسم الجذر عندما يكون مسار الوجهة به شرطة مائلة بادئة.</li>
+<li>النواة/التدوير: تجنب تغيير المناطق الزمنية عن طريق تجاهل cron.SpecSchedule</li>
+<li>core/rotationMgr: إصلاح توجيه التخزين لعمليات التثبيت المحلية في مساحات الأسماء لمنع تكرار البيانات التعريفية وضمان الامتثال للقانون العام لحماية البيانات.</li>
+<li>النواة/الختم: تم إصلاح تسرب goroutine الذي يحدث عند انتهاء مهلة التشفير وفك التشفير.</li>
+<li>النواة/اللقطات: تم إصلاح المشكلة أثناء عمليات استعادة لقطة عنصر واحد حيث تم فحص أقفال اللقطة قبل المصادقة، مما أدى إلى عدم تدقيق بعض الطلبات الفاشلة.</li>
+<li>core/wrapping: يفرض sys/wrapping/wrap الآن رموز التفاف بتنسيق uuid، متجاهلاً أي تنسيق التفاف يطلبه المتصل.</li>
+<li>الأساسية: إصلاح أمر <code>vault operator migrate -start</code> عند الترحيل إلى وحدة التخزين المتكاملة.</li>
+<li>الأساسية: إصلاح الخلل حيث يتم تشغيل مؤشر ترابط الخلفية لتنظيف قائمة انتظار مصادقة استجابة MFA على المرتبات الثانوية PR وDR.</li>
+<li>الأساسية: إصلاح الفشل في اكتشاف الأخطاء أثناء عمليات الكتابة التخزينية لمفاتيح totp.</li>
+<li>الأساسية: الحفاظ على معلمات استعلام URL عند إعادة توجيه طلبات API التي تحتوي على شرطة مائلة مكررة إلى مسارها الأساسي. في السابق، أسقطت عملية إعادة التوجيه معلمات مثل <code>?list=true</code>، مما قد يؤدي إلى تغيير نتيجة الطلب.</li>
+<li>الأساسية: تقوم المجموعات الاحتياطية الآن بملء حقل <code>cluster:</code> عند استدعاء <code>sys/metrics</code>.</li>
+<li>الأساسية: قم بتفسير جميع جداول التناوب الجديدة لمدير التناوب على أنها UTC لتجنب الاستخدام غير المقصود لـ tz-local</li>
+<li>الأساسية: يعمل vault kv put/get الآن مع رموز OAuth الخارجية.</li>
+<li>cubbyhole: إصلاح عمليات الكتابة في cubbyhole لرموز JWT في مساحات الأسماء غير الجذرية</li>
+<li>قاعدة البيانات/mssql: أصلح متطلبات &quot;مسؤول النظام&quot; أثناء إلغاء عقد الإيجار عن طريق استبدال إجراء <code>sp_msloginmappings</code> غير الموثق باستعلام بيانات تعريف دقيق. يسمح هذا للمكون الإضافي بالعمل مع <code>VIEW ANY DEFINITION</code> بدلاً من امتيازات <code>sysadmin</code> الكاملة.</li>
+<li>قاعدة البيانات/mssql: إصلاح إبطال السر الديناميكي عن طريق تنفيذ البيانات المخصصة كدفعة واحدة بدلاً من التقسيم على الفواصل المنقوطة</li>
+<li>قاعدة البيانات/ندفة الثلج: إصلاح مشكلة التراجع عن WAL لتدوير بيانات اعتماد جذر زوج المفاتيح.</li>
+<li>قاعدة البيانات: منع تدوير الأدوار الثابتة وبدء الاتصال من التعليق إلى أجل غير مسمى عندما يتم حظر استدعاءات قاعدة البيانات عن طريق إضافة مهلات حول UpdateUser وInitialize</li>
+<li>المصادقة الافتراضية: إصلاح المشكلة عند تحديد &quot;الجذر&quot; بشكل صريح في واجهة مستخدم المصادقة الافتراضية</li>
+<li>المصادقة الافتراضية: أصلح مشكلة تكوينات المصادقة الافتراضية القديمة التي قد تنقطع كجزء من الترقية إلى إصدار أحدث من Vault.</li>
+<li>الأحداث (المؤسسة): إصلاح الخلل حيث تم إيقاف إعادة توجيه الأحداث إلى المرتبات الثانوية للأداء بعد إعادة تشغيل العقدة النشطة أو حدوث حدث تغيير (الختم/إلغاء الختم، وما إلى ذلك).</li>
+<li>الأحداث (المؤسسة): إصلاح الأحداث الفائتة عندما تحدد أحداث متعددة clients نفس مساحة الاسم ومرشحات نوع الحدث ويتم قطع اتصال client واحد.</li>
+<li>الأحداث (المؤسسة): إصلاح الذعر عند تكرار أحداث التأجير.</li>
+<li>تصدير API: قم بتطبيع معلمة end_time في تصدير النشاط API إلى نهاية الشهر لمطابقة السلوك المذكور في الوثائق.</li>
+<li>go-plugin: قم بترقية go-plugin لإصلاح الخلل حيث يمكن أن تتسرب واصفات الملفات عند نشر المكونات الإضافية الخارجية</li>
+<li>http: تخطي تحليل حد JSON على مستمع الكتلة</li>
+<li>الهوية/الاسم المستعار للكيان (المؤسسة): رفض إنشاء الاسم المستعار عندما يقوم <code>mount_accessor</code> الصريح بتسمية ملف تعريف OAuth Resource Server الذي يختلف مُصدره عن <code>issuer</code> المتوفر. تم تخزين هذا الاسم المستعار مسبقًا دون شكوى، ثم تم ربط المُصدر الذي ذكره بدلاً من الملف الشخصي الذي أشار إليه المُدخل. الأسماء المستعارة المخزنة بالفعل مع هذا التناقض تستمر في العمل ولا يتم إعادة التحقق من صحتها، ولكن تم الآن رفض إعادة إرسالها إلى <code>identity/entity-alias</code>؛ قم بتحديثه من خلال <code>identity/entity-alias/id/{id}</code> بدلاً من ذلك، وهو ما لم يتأثر.</li>
+<li>الهوية/الكيان: تم إصلاح مشكلة عدم حذف الأسماء المستعارة لكيان <code>from_entity</code> بشكل صحيح أثناء عمليات دمج الكيانات.</li>
+<li>الهوية/scim (المؤسسة): إصلاح استجابات المجموعة بحيث يتم إرجاع مخطط امتداد 2.1 وفقًا لإصدار المخطط الافتراضي client أو المخطط المطلوب بشكل صريح.</li>
+<li>الهوية/scim (المؤسسة): قم بإصلاح رأس استجابة SCIM <code>meta.location</code> و<code>Location</code> الذي يعيد عنوان كتلة داخلي بدلاً من العنوان الذي يستخدمه client. يتم الآن اشتقاق عناوين URL للموقع من رأس <code>Host</code> للطلب الوارد، مما يضمن القيم الصحيحة عند الوصول إلى Vault من خلال موازن التحميل أو الوكيل العكسي مثل HVD.</li>
+<li>الهوية: إصلاح إدخالات member_entity_ids المكررة في المجموعات الخارجية عندما يحمل رمز تسجيل الدخول JWT/OIDC إدخالات اسم المجموعة المتكررة في مطالبة المجموعات.</li>
+<li>الهوية: أصلح المشكلة حيث قد يستهلك Vault ذاكرة أكبر مما هو مقصود في ظل تحميل المصادقة الثقيل.</li>
+<li>الهوية: تم إصلاح مشكلة حيث أدى دمج الكيانات عبر مجموعة ثانوية لنسخ الأداء إلى ترك الكيان المصدر كشبح في المجموعة الأساسية.</li>
+<li>الهوية: فشل إنشاء الاسم المستعار للكيان الثابت مع &quot;مساحة اسم ملحق التثبيت لا تتطابق مع مساحة اسم الطلب&quot; عند استخدام ملحق التثبيت الاصطناعي في سياق مساحة الاسم</li>
+<li>الهوية: قم بتطبيع مسارات اسم المجموعة والكيان إلى أحرف صغيرة قبل تقييم قائمة التحكم بالوصول (ACL) لمنع تجاوز سياسة الرفض عبر اختلاف الحالة</li>
+<li>الهوية: إصلاح سلامة الأسماء المستعارة المكررة و/أو الكيانات المتدلية.</li>
+<li>الهوية: تم إصلاح مشكلة سباق البيانات النادرة ولكن المحتملة المتعلقة بالهويات.</li>
+<li>الهوية: التعامل مع إنشاء/تحديث اسم مستعار بدون External_id أو مُصدر</li>
+<li>jwt/oauth-resource-server: تدعم الآن عمليات التحقق من قدرة الرمز المميز OAuth JWTs وتعيد الأذونات بناءً على الوصول المسموح به للرمز المميز.</li>
+<li>kmip (مؤسسة): إصلاح الخلل الذي يمنع المرجع المصدق (CA) القديم من العمل على مستمع مسمى.</li>
+<li>kmip (مؤسسة): إصلاح الخلل الذي من شأنه أن يسبب حالة من الذعر عند إنشاء عمليات زوج المفاتيح التي لا تحدد أي سمات للمفتاح الخاص أو العام.</li>
+<li>مصادقة ldap (للمؤسسة): إصلاح دوران كلمة المرور الجذرية لـ Active Directory من خلال تنفيذ تشفير UTF-16LE والمعالجة الخاصة بالمخطط. يضيف حقل تكوين &quot;المخطط&quot; جديدًا (الإعداد الافتراضي هو &quot;openldap&quot; للتوافق مع الإصدارات السابقة).</li>
+<li>التسجيل: تم إصلاح مشكلة عدم احترام تكوين <code>log_requests_level</code> عند إعادة تحميل SIGHUP عند التعيين على &quot;إيقاف&quot; أو إزالته من ملف التكوين.</li>
+<li>oauth-resource-server (مؤسسة): أصلح المشكلة حيث تم تخطي فرض RAR عندما كانت مطالبة الرمز المميز <code>iss</code> تحتوي على اختلافات تجميلية (مثل حالة غلاف مختلفة أو شرطة مائلة لاحقة) مقارنة بجهة الإصدار المخزنة في ملف تعريف خادم الموارد.</li>
+<li>خادم الموارد oauth (المؤسسة): إصلاح المشكلة حيث تم تجاهل <code>optional_authorization_details</code> بشكل غير صحيح لسير العمل المفوض (OBO) عندما لا يكون لدى الموضوع تسجيل وكيل، مما يؤدي إلى عدم إلزامية RAR في تلك الطلبات.</li>
+<li>oauth-resource-server (enterprise): يعامل ترخيص OAuth Resource Server الآن مصفوفة <code>authorization_details</code> الفارغة مثل مطالبة غائبة عندما تكون تفاصيل التفويض اختيارية. في السابق، تم رفض الرموز المميزة التي تحتوي على مصفوفة فارغة باستخدام <code>RAR_NO_MATCH</code> بدلاً من المتابعة من خلال الهوية العادية وتفويض السياسة.</li>
+<li>oauth-resource-server (مؤسسة): إصلاح تفاصيل ترخيص <code>vault:path_access</code> التي ترفض الطلبات المسموح بها مع <code>RAR_NO_MATCH</code> في مساحات الأسماء غير الجذرية ومعالجة أحرف البدل <code>*</code> و<code>+</code> كأحرف حرفية. تتم الآن مطابقة المسارات مثل مسارات سياسة ACL في مساحة الاسم الخاصة بملف تعريف خادم مورد OAuth الذي قام بالتحقق من صحة الرمز المميز، بما في ذلك عند استخدام الرمز المميز في مساحة اسم فرعية.</li>
+<li>المكونات الإضافية (المؤسسة): إصلاح الخلل حيث لم تكن الطلبات المقدمة إلى المكونات الإضافية الخارجية التي تعدل مساحة التخزين تملأ رأس استجابة X-Vault-Index.</li>
+<li>المكونات الإضافية/قاعدة البيانات/هانا: تم إصلاح خطر إدخال SQL في مسار إلغاء حذف المستخدم الافتراضي عن طريق الاقتباس بأمان من أسماء المستخدمين كمعرفات SQL قبل عبارات ALTER USER وDROP USER.</li>
+<li>المكونات الإضافية/قاعدة البيانات/التحول الأحمر: تم إصلاح خطر حقن SQL في مسار إبطال RemoveUser الافتراضي عن طريق الاقتباس الآمن من أسماء المستخدمين كسلسلة حرفية لـ SQL عند استدعاء terminloop(...)، مما يمنع معالجة بنية البيان.</li>
+<li>المكونات الإضافية: إصلاح مشكلة أمر <code>vault plugin reload -mounts</code> عند التشغيل في مساحة الاسم الجذر</li>
+<li>المكونات الإضافية: إصلاح فشل التحقق من توقيع المكون الإضافي باستخدام مفتاح pgp منتهي الصلاحية عند تسجيل المكون الإضافي.</li>
+<li>المكونات الإضافية: إصلاح الانحدار في البرنامج المساعد sdk حيث قد تشعر المكونات الإضافية الخارجية بالذعر عند القيام بعمليات الكتابة/الحذف للتخزين.</li>
+<li>المكونات الإضافية: قراءة مكون إضافي تم إصداره فقط دون تحديد <code>-version</code>، يؤدي الآن إلى تحديده تلقائيًا عند وجود إصدار واحد فقط، أو إرجاع خطأ في سرد الإصدارات المتاحة، بدلاً من 404 الصامت.</li>
+<li>الوكيل/ذاكرة التخزين المؤقت (المؤسسة): تم إصلاح الخلل في ذاكرة التخزين المؤقت السرية الثابتة حيث تم تخزين طلبات <code>GET</code> مع <code>?list=true</code> بشكل غير صحيح وتم تقديمها قديمة.</li>
+<li>الحصص: يحمي Vault الآن المكونات الإضافية باستخدام عمليات ResolveRole من الذعر
+بشأن إنشاء الحصص.</li>
+<li>النسخ المتماثل (المؤسسة): السماح للمشغلين بإدارة تكوينات اللقطة التلقائية على عقدة DR الثانوية باستخدام رمز عملية DR.</li>
+<li>النسخ المتماثل (المؤسسة): إصلاح الذعر النادر بسبب السباق عند تمكين وحدة ثانوية مع تخزين القنصل.</li>
+<li>التدوير: إصلاح الخلل حيث قد يصاب الأداء الثانوي بالذعر إذا تم إجراء الكتابة على التثبيت المحلي</li>
+<li>sdk/ldaputil: أصلح رسائل الخطأ المشوهة التي تتضمن العنصر النائب <code>{{err}}</code> الحرفي وعلامة <code>%!(EXTRA ...)</code>، وقم بتغليف الخطأ الأساسي حتى يعمل <code>errors.Is</code>/<code>errors.As</code>.</li>
+<li>sdk/rotation: لن تسمح المكالمات اللاحقة بعد الآن بتعيين كلا الحقلين <code>rotation_period</code> و<code>rotation_schedule</code> في وقت واحد. يقوم SDK الآن بإفراغ المجال المقابل بشكل صريح لضمان الاستبعاد المتبادل.</li>
+<li>sdk/testcluster: قم بتنقيح قيمة الرمز المميز للجذر من رسائل سجل مستوى التتبع في مساعد مجموعة اختبار Docker.</li>
+<li>sdk: إصلاحات الأخطاء الصغيرة المتعلقة بتنظيف حاوية اختبار docker وبناء الصور.</li>
+<li>المزامنة السرية (المؤسسة): إصلاح الذعر في اقتران المجموعة API عند استخدام Vault Proxy مع CIDRs المرتبطة بالرمز المميز. حدث الذعر بسبب فقدان معلومات الاتصال أثناء التحقق من صحة CIDR.</li>
+<li>المزامنة السرية (المؤسسة): ذعر ثابت بسبب عدم مرجعية المؤشر عند التوفيق بين الارتباطات. تمت إضافة عمليات فحص الحراسة لمنع الوصول إلى المراجع الصفرية، مما يجعل التعامل مع الارتباط أكثر قوة.</li>
+<li>المزامنة السرية (المؤسسة): إصلاح استمرارية سياسة النسخ المتماثل لـ GCP Secret Manager عبر عمليات إعادة تشغيل Vault.</li>
+<li>المزامنة السرية (المؤسسة): إصلاح حالة السباق في SecretsSetRemoveHandler عن طريق إجراء تسلسل للوصول إلى معاملات MemDB.</li>
+<li>المزامنة السرية (المؤسسة): تم تحسين معالجة أخطاء عدم المزامنة من خلال معالجة الحالات التي لم تعد فيها الوجهة موجودة باعتبارها حالات ناجحة.</li>
+<li>سر/pki: إصلاح أمر ACME لإنهاء حالة السباق حيث يمكن للطلبات المتزامنة إصدار شهادات مزدوجة وواحدة يتيمة من تتبع الطلب</li>
+<li>سر/pki: منع إعادة تسمية المفتاح من قبول اسم يحمله بالفعل مفتاح مختلف.</li>
+<li>الأسرار (pki): السماح بإصدار الشهادات دون استخدام مفتاح server_flag من بروتوكولات SCEP وEST وCMPV2.</li>
+<li>مزامنة الأسرار (المؤسسة): تم تصحيح الخلل حيث تسبب حذف أحدث إصدار سري من KV-V2 في حذف السر الخارجي المرتبط بالكامل. تنفذ مهمة المزامنة الآن آلية احتياطية للإصدار للعثور على أعلى إصدار نشط متاح ومزامنته، مما يضمن الاستمرارية ومنع الحذف غير المقصود للمورد السري الخارجي.</li>
+<li>مزامنة الأسرار (المؤسسة): إصلاح <code>LIST /v1/sys/sync/associations</code> الذي يعيد بشكل متقطع صفر ارتباطات/أسرار عن طريق إعادة توجيه الطلب إلى العقدة النشطة بدلاً من السماح بتقديمه محليًا من خلال وضع الاستعداد للأداء أو الأداء الثانوي.</li>
+<li>مزامنة الأسرار (المؤسسة): إصلاح معالجة تصحيح الوجهة لتطبيع WIF الهوية_token_ttl وفك تشفير خدمة GCP_account_email.</li>
+<li>مزامنة الأسرار (المؤسسة): إصلاح الوجهات التي تم تكوينها باستخدام <code>allowed_ipv4_addresses</code> أو <code>allowed_ipv6_addresses</code> الفاشلة مع <code>INTERNAL_VAULT_ERROR</code> بعد تغيير القيادة، حتى تتم إعادة تطبيق تكوين الوجهة.</li>
+<li>مزامنة الأسرار (المؤسسة): إصلاح المشكلة المتمثلة في عدم إلغاء مزامنة الأسرار بشكل صحيح بعد تغيير تكوين الوجهة.</li>
+<li>مزامنة الأسرار (المؤسسة): إصلاح المشكلة حيث يمكن محاولة حذف مخزن المزامنة عند تعطيل المزامنة.</li>
+<li>مزامنة الأسرار (المؤسسة): تم إصلاح تعيين رمز الاستجابة للخطأ غير الصحيح لعمليات التحقق من صحة التشفير الذي يتحكم فيه العميل لـ GCP Secrets Sync، والتي تم إرجاعها على أنها 500 خطأ داخلي في الخادم بدلاً من 400 طلب سيئ.</li>
+<li>مزامنة الأسرار: أصلح وجهات GCP Secret Manager التي تفقد مفتاح KMS لكل منطقة عند إعادة تشغيل Vault.</li>
+<li>مزامنة الأسرار: يعمل على إصلاح حقل العلامات المخصصة في عرض التفاصيل لعرض المفاتيح ذات القيمة الفارغة</li>
+<li>مزامنة الأسرار: تقوم مزامنة الأسرار APIs بإرجاع رموز الخطأ الجانبية client المناسبة عندما يكون الطلب غير صالح.</li>
+<li>الأسرار/aws: إصلاح إعادة استخدام اتصال STS HTTP بعد ترحيل AWS SDK v2</li>
+<li>الأسرار/اللازوردية: تأكد من التثبيت الصحيح للمكون الإضافي لأسرار مؤسسة Azure.</li>
+<li>الأسرار/قاعدة البيانات (المؤسسة): إصلاح عملية تنظيف العمليات الفرعية والموارد الخاصة بالمكونات الإضافية لقاعدة البيانات عند فشل تهيئة اتصال قاعدة البيانات.</li>
+<li>الأسرار/قاعدة البيانات/mssql: قم بإلغاء تسجيل تكوينات TLS التي لا معنى لها عند تغيير إعدادات TLS لاتصال MySQL أو عند إغلاق الاتصال، مما يمنع تراكم مجموعات الشهادات المحتجزة.</li>
+<li>الأسرار/قاعدة البيانات: إصلاح استئناف WAL للأدوار الثابتة rsa_private_key؛ سيؤدي التدوير المتقطع إلى تجاهل زوج المفاتيح الموجود على متن الطائرة بدلاً من تحريكه للأمام.</li>
+<li>الأسرار/قاعدة البيانات: إصلاح خطأ بيانات الاعتماد المفقودة لأنواع قواعد البيانات دون دعم الإدارة الذاتية مما يقترح بشكل غير صحيح خيار الإدارة الذاتية.</li>
+<li>الأسرار/قاعدة البيانات: قم بتطهير DisplayName الذي يتحكم فيه المتصل قبل استخدامه في أسماء المستخدمين التي تم إنشاؤها لمنع حقن SQL عبر قوالب اسم المستخدم. يضيف تحذيرًا للتكوين عندما يشير قالب username_template إلى DisplayName بدون دالة مقطوعة.</li>
+<li>الأسرار/kmip (المؤسسة): قم بتوجيه مؤشر صفر داخل معالج إبطال الكائنات المُدارة.</li>
+<li>الأسرار/ldap: تمكين التحقق من الترخيص المناسب على الاسم المستعار للمكون الإضافي &quot;openldap&quot;. يؤدي ذلك إلى تمكين ميزات المؤسسة عند تكوين عمليات التثبيت باستخدام الاسم المستعار &quot;openldap&quot;.</li>
+<li>الأسرار/ldap (المؤسسة): يؤدي تدوير الدور الثابت يدويًا إلى إعادة تعيين الطابع الزمني <code>TTL</code> و<code>next_vault_rotation</code> بشكل صحيح وضبط إيقاع التدوير الآلي وفقًا لذلك</li>
+<li>الأسرار/البدو: إصلاح استنفاد الاتصال في ظل التزامن العالي من خلال تقديم HTTP client مشترك ومجمع مع حد اتصال لكل مضيف. في السابق، تم فتح اتصال TCP جديد لكل طلب بيانات اعتماد، مما تسبب في قيام Nomad بإرجاع أخطاء HTTP 429 &quot;عدد كبير جدًا من الاتصالات المتزامنة&quot; عندما تم إنشاء أكثر من 100 عقد إيجار في وقت واحد.</li>
+<li>الأسرار/pki (المؤسسة): معالجة مشكلات إبطال ذاكرة التخزين المؤقت مع CMPv2 على العقد الاحتياطية للأداء.</li>
+<li>الأسرار/pki (المؤسسة): معالجة المشكلات باستخدام SCEP على العقد الاحتياطية للأداء التي تفشل بسبب مشكلات إبطال التكوين إلى جانب أخطاء الكتابة إلى التخزين</li>
+<li>الأسرار/pki (المؤسسة): إصلاح SCEP بعد عدم تسجيل الدخول إلى بيانات التدقيق.</li>
+<li>الأسرار/pki (المؤسسة): إصلاح أخطاء الملخص المتعلقة بـ SCEP عندما تحتوي الطلبات على سلاسل ثمانيات مركبة</li>
+<li>الأسرار/pki (المؤسسة): إصلاح الذعر في تحليل حقل الحارس CMPv2 عندما تكون رسائل طلب الشهادة فارغة.</li>
+<li>الأسرار/pki (المؤسسة): إصلاح مشكلة عدم إعادة إنشاء قائمة الشهادات الباطلة (CRL) الموحدة بعد نقل الخلفية لنسخ الشهادات الملغاة محليًا إلى وحدة تخزين موحدة.</li>
+<li>الأسرار/pki (المؤسسة): قم بتضمين CA الجذر في السلسلة لنقاط نهاية CIEPS عندما يكون الجذر هو المُصدر المباشر، ما لم يكن <code>remove_roots_from_chain</code> صحيحًا.</li>
+<li>الأسرار/pki (المؤسسة): قم بتعديل نقطة نهاية SCEP GetCACaps لتعكس ديناميكيًا التشفير المكوّن وخوارزميات الملخص.</li>
+<li>الأسرار/pki: إصلاح عدم إصدار شهادة PKI بعد مرور الوقت لاحترام الحد الأقصى لـ TTL.</li>
+<li>الأسرار/pki: إزالة القيمة غير الصالحة من القائمة المدعومة لخوارزميات ACME.</li>
+<li>الأسرار/pki: خطأ في الإرجاع عند إصدار/توقيع الشهادات التي تكون NotAfter قبل NotBefore أو التي لا تتضمن فترة صلاحيتها بواسطة CA.</li>
+<li>Secrets/pki: معلمة max_path_length لنقطة النهاية الجذرية/الوسيطة مقيدة الآن بواسطة max_path_length الخاص بتوقيع المرجع المصدق إذا تم تعيينها.</li>
+<li>Secrets/pki: يجب ألا تفشل نقطة النهاية الجذرية/التوقيع الوسيطة عند تزويد CSR بامتداد قيد أساسي يحتوي على isCa مضبوطًا على true</li>
+<li>الأسرار/pki: تحذير إذا كان حقل البلد في الأدوار وعند إنشاء المراجع المصدقة غير متوافق مع ISO 3166</li>
+<li>الأسرار/pki: السماح بأسماء DNS ذات النمط العالمي في alt_names.</li>
+<li>الأسرار/العبور (المؤسسة): أضف دعم المفتاح المُدار إلى علامة CSR وقم بتعيين نقاط نهاية سلسلة الشهادات.</li>
+<li>الأسرار/العبور (المؤسسة): معالجة الذعر عند استخدام مفاتيح Azure المُدارة لعمليات التشفير وفك التشفير.</li>
+<li>الأسرار/العبور (المؤسسة): إصلاح الأخطاء التي تمنع استخدام مفاتيح ML-DSA وSLH-DSA بعد قراءة السياسة من وحدة التخزين.</li>
+<li>الأسرار/العبور: أضف دعم المفتاح المُدار إلى نقطة نهاية إعادة تغليف Transit.</li>
+<li>الأسرار/العبور: إصلاح ذعر مؤشر الصفر عند استعادة بيانات النسخ الاحتياطي المشوهة.</li>
+<li>الأسرار/العبور: إصلاح إعادة توقيع CSR للحفاظ على الإشارات الحرجة للامتداد ومنع إخراج ASN.1 المشوه عند وجود أسماء بديلة للموضوع وامتدادات إضافية</li>
+<li>تسجيل الخدمة/القنصل: تم إصلاح مشكلة قيام Vault بإلغاء تسجيل نفسه نهائيًا من كتالوج خدمة Consul عندما يتم إرسال إشارة SIGHUP/إعادة التحميل ويستخدم التكوين Consul كواجهة خلفية للتخزين بدون مقطع <code>service_registration</code> صريح.</li>
+<li>التخزين/الطوف: رفض قيم <code>performance_multiplier</code> الأقل من أو تساوي الصفر</li>
+<li>tpm cli: قم بإصلاح الأخطاء عند استخدام مسار -tpm-device-path الصريح الذي ليس مقبسًا لأوامر <code>vault tpm</code> و<code>vault login -method=tpm</code>.</li>
+<li>واجهة المستخدم (المؤسسة): إصلاح عدم عرض KV v2 للأسرار في مساحات الأسماء.</li>
+<li>واجهة المستخدم (المؤسسة): إصلاح تعليمات الصفحة المقصودة لـ Secrets Sync التي حدت بشكل غير صحيح من محركات الأسرار المدعومة إلى KV v2</li>
+<li>واجهة المستخدم (المؤسسة): تعمل على إصلاح نموذج تسجيل الدخول بحيث يتم عرض الإدخال بشكل صحيح عندما يكون الرمز المميز هو طريقة تسجيل الدخول المفضلة لمساحة الاسم.</li>
+<li>واجهة المستخدم (المؤسسة): إصلاح لوحة المعلومات المعلقة عند التحميل الأولي بسبب عدم وجود مساحة تخزين في ChecklistStateManager</li>
+<li>ui/pki: يعمل على إصلاح تحليل الشهادة لامتداد <code>key_usage</code> بحيث تعكس التفاصيل قيم الشهادة بدقة.</li>
+<li>ui/pki: يعمل على إصلاح إنشاء دور وتحديثه بحيث يتم تعيين <code>basic_constraints_valid_for_non_ca</code> بشكل صحيح.</li>
+<li>ui/secrets/pki: إصلاح فشل تحميل صفحة قائمة جهات الإصدار عندما يتجاوز عدد جهات الإصدار 10</li>
+<li>واجهة المستخدم/العبور: إصلاح الحالة المحددة في القائمة المنسدلة لإصدار المفتاح عند تحرير مفتاح العبور.</li>
+<li>واجهة المستخدم: أضف التحقق من صحة حقل الاسم لإنشاء نماذج الأدوار وتحريرها في LDAP.</li>
+<li>واجهة المستخدم: معالجة قيم السلسلة بشكل صحيح (&quot;صحيح&quot;/&quot;خطأ&quot;) لـ <code>tls_disable</code> عند عرض حالة TLS في عنصر واجهة مستخدم تكوين المجموعة.</li>
+<li>واجهة المستخدم: إصلاح الخطأ 403 في طريقة المصادقة. تكوين صفحة السياسات التي تمنح القراءة على sys/auth* ولكن ليس sys/auth/*.</li>
+<li>واجهة المستخدم: إصلاح فشل إنشاء الرمز المميز لعملية DR بسبب خطأ 403 عن طريق إرسال رمز الجذر الأساسي كرأس X-Vault-Token.</li>
+<li>واجهة المستخدم: إصلاح فشل طلب قائمة البيانات التعريفية KV v2 للسياسات بدون شرطة مائلة زائدة في المسار.</li>
+<li>واجهة المستخدم: إصلاح طريقة مصادقة Kubernetes التي لا تحفظ <code>token_reviewer_jwt</code> - تم استخدام مفتاح مخطط OpenAPI الخاطئ (<code>KubernetesConfigureRequest</code>) بدلاً من <code>KubernetesConfigureAuthRequest</code>، مما تسبب في حذف حقل JWT من النموذج وحمولة API عند الحفظ.</li>
+<li>واجهة المستخدم: إصلاح التنقل الهرمي لدور LDAP في واجهة المستخدم</li>
+<li>واجهة المستخدم: إصلاح عدم ظهور سياسات سقف تسجيل الوكيل بسبب اسم خاصية غير صحيح</li>
+<li>واجهة المستخدم: قم بإصلاح الحدود clipping على جداول أدوات لوحة المعلومات من خلال تطبيق التصميم المخفي الفائض.</li>
+<li>واجهة المستخدم: إصلاح صفحة الكيانات لإظهار رسالة النجاح بعد تحرير الكيان بنجاح.</li>
+<li>واجهة المستخدم: إصلاح خطأ إعادة التوجيه المفتوح في مسار موفر OIDC.</li>
+<li>واجهة المستخدم: إصلاح عدم تحديث مقتطفات أتمتة إنشاء السياسة عند التبديل من المحرر المرئي إلى محرر التعليمات البرمجية</li>
+<li>واجهة المستخدم: إصلاح رفض القائمة المنبثقة لمولد السياسة لعمليات الحفظ عند عدم تحديد أي إمكانات لقاعدة ما.</li>
+<li>واجهة المستخدم: إصلاح الانحدار حيث قام طلب تكوين فوترة العد client بحذف رأس مساحة الاسم الجذر، مما تسبب في 404s عند المراقبة&gt; Client Count عند عرضها من مساحة اسم فرعية</li>
+<li>واجهة المستخدم: إصلاح ترقيم الصفحات في جدول الأسرار عند تبديل أحجام الصفحات.</li>
+<li>واجهة المستخدم: إصلاح الأسرار لإعادة توجيه محركات الأسرار لعناوين URL التي تم وضع إشارة مرجعية عليها.</li>
+<li>واجهة المستخدم: قم بإصلاح صفحة تفاصيل دور LDAP الثابتة المُدارة ذاتيًا والتي تعرض كلمة مرور فارغة بعد تدوير بيانات الاعتماد يدويًا.</li>
+<li>واجهة المستخدم: إصلاح ربط إجمالي عدد الأسرار في صفحة نظرة عامة على مزامنة الأسرار لمطابقة مفتاح الاستجابة API.</li>
+<li>واجهة المستخدم: تم إصلاح مشكلة حيث أدى تمكين محرك أسرار KV من وضع الاستعداد للأداء أو الأداء الثانوي إلى ظهور خطأ على الرغم من إنشاء التثبيت بنجاح. تنتظر واجهة المستخدم الآن إعادة توجيه الطلب ويصبح التثبيت متاحًا قبل تحميل المحرك الجديد.</li>
+<li>واجهة المستخدم: تم إصلاح هوية التحليلات الثابتة عبر تسجيل الخروج عن طريق استدعاء إعادة التعيين على موفر القطاع.</li>
+<li>واجهة المستخدم: تم إصلاح قائمة الرسائل المخصصة لعرض وقت انتهاء الصلاحية على شارات الرسائل غير النشطة.</li>
+<li>واجهة المستخدم: تم إصلاح كتلة كود سياسة التحرير للمزامنة مع إدخال سياسة المستخدم.</li>
+<li>واجهة المستخدم: تم إصلاح مشكلات الرسوم المتحركة للتنقل في الشريط الجانبي</li>
+<li>واجهة المستخدم: إصلاحات إنشاء PKI للجذر بحيث لا يكون صالحًا بعد التحكم بشكل صحيح في مدخلات انتهاء صلاحية الشهادة.</li>
+<li>واجهة المستخدم: يعمل على إصلاح نموذج تسجيل الدخول بحيث تعرض معلمة استعلام <code>?with=&lt;path&gt;</code> بشكل صحيح التثبيت المحدد فقط عند تكوين عمليات تحميل متعددة من نفس نوع المصادقة باستخدام <code>listing_visibility=&quot;unauth&quot;</code></li>
+<li>واجهة المستخدم: إخفاء قائمة الإدارة في دور LDAP وصفحات تفاصيل المكتبة عندما لا يحتوي الرمز المميز على إجراءات مسموح بها، وإظهار بيانات اعتماد التدوير فقط عندما يتمكن الرمز المميز من تحديث مسار التدوير.</li>
+<li>واجهة المستخدم: تطهير مفاتيح التخزين المحلي للقطاعات عندما يتم إلغاء موافقة التحليلات على clined بحيث لا يتم الاحتفاظ بالبيانات المتعقبة مطلقًا بعد قيام المستخدم بإلغاء الاشتراك</li>
+<li>واجهة المستخدم: قم بالإبلاغ عن اسم خطة المؤسسة من خدمة الإصدار بدلاً من الاستدلال من معرف الترخيص</li>
+<li>واجهة المستخدم: حل مشكلة الوميض في صفحة تسجيل الدخول عند إضافة شرطة مائلة زائدة إلى مساحة الاسم في الحقل.</li>
+<li>واجهة المستخدم: تم حل الانحدار الذي منع المستخدمين الذين لديهم أذونات الإنشاء والتحديث على أسرار KV v1 من فتح عرض التحرير. تتعرف واجهة المستخدم الآن بشكل صحيح على هذه الإمكانات وتسمح بالتحرير دون الحاجة إلى الوصول الكامل للقراءة.</li>
+<li>واجهة المستخدم: استعادة الأعمدة ذات الحجم الكبير لجداول الأسرار ومساحات الأسماء.</li>
+<li>واجهة المستخدم: يعيد نوع حقل نموذج تكوين طريقة مصادقة شهادة Kubernetes CA إلى محدد الملف</li>
+<li>واجهة المستخدم: تحديث إنشاء الرمز المميز لعملية DR لقبول رمز الجذر الأساسي للمصادقة.</li>
+<li>واجهة المستخدم: تحديث التحقق من صحة KV max_version لعدم السماح بالقيم السالبة.</li>
+<li>واجهة المستخدم: قم بتحديث جدول تسجيل الدخول إلى حسابات LDAP لعرض مكتبات LDAP الهرمية</li>
+<li>واجهة المستخدم: قم بتحديث عدد مكتبة LDAP ليعكس العدد الإجمالي للعقد بدلاً من عدد الدلائل</li>
+<li>واجهة المستخدم: تحذير على صفحة إنشاء دور LDAP عندما لا يتمكن الرمز المميز من قراءة تكوين المحرك، وإخفاء إنشاء دور عندما لا يتمكن الرمز المميز من إنشاء أدوار، واحتفظ بكلمة المرور المخزنة عندما تُترك فارغة في صفحة تحرير الدور.</li>
+<li>واجهة المستخدم: أضف خاصية TotalItems لإصلاح ترقيم الصفحات في القائمة التي تمت تصفيتها والتي تعرض إجمالي عدد الصفحات غير الصحيح</li>
+<li>واجهة المستخدم: إصلاح عرض زر تجديد الرمز المميز لرفض التجديد الذاتي.</li>
+<li>واجهة المستخدم: أصلح شعار &quot;عدم الوصول&quot; الزائف عند الانتقال إلى Vault UI باستخدام <code>?namespace=root</code> في عنوان URL</li>
+<li>واجهة المستخدم: منع إنشاء سياسة باسم مسافة بيضاء فقط وقطع المسافة البيضاء البادئة/اللاحقة من أسماء السياسات.</li>
+<li>واجهة المستخدم: قم بإزالة إدخال نموذج &quot;نوع بيانات الاعتماد&quot; غير الضروري عند إنشاء أسرار AWS</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/hashicorp/vault">hashicorp/vault</a> · <code>v2.2.0</code> · 15/10/2026 · <a href="https://github.com/hashicorp/vault/releases/tag/v2.2.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vault/2.2.1"> <span class="k">← التالي</span> <span class="t">v2.2.1</span> </a> <a href="/releases/vault/2.1.2"> <span class="k">سابق →</span> <span class="t">v2.1.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/hashicorp/vault/releases/tag/v2.2.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span>hashicorp/vault</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/vault/2.2.2"> <span class="v">v2.2.2</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/vault/2.2.1"> <span class="v">v2.2.1</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/vault/2.2.0" aria-current="true"> <span class="v">v2.2.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/vault/2.1.2"> <span class="v">v2.1.2</span> <span class="d">26-10-07</span> </a> </li><li> <a href="/releases/vault/2.1.1"> <span class="v">v2.1.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/vault/2.1.0"> <span class="v">v2.1.0</span> <span class="d">26-09-01</span> </a> </li><li> <a href="/releases/vault/2.0.4"> <span class="v">v2.0.4</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/vault/2.0.3"> <span class="v">v2.0.3</span> <span class="d">26-06-17</span> </a> </li> </ul> <a href="/ar/releases/vault" class="mono rail-all"> عرض الكل 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

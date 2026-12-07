@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v18.18.2 — STAGS NextStack</title><meta name="description" content="Added canReplayRemoteCompactionFrom() to determine whether a model can replay provider-native compaction produced by another model."><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/oh-my-pi/18.18.2/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v18.18.2 — STAGS NextStack"><meta property="og:description" content="Added canReplayRemoteCompactionFrom() to determine whether a model can replay provider-native compaction produced by another model."><meta property="og:url" content="https://www.stags.cn/ar/releases/oh-my-pi/18.18.2/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/oh-my-pi/18.18.2/#article","headline":"oh-my-pi v18.18.2 release notes","datePublished":"2026-11-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/oh-my-pi/18.18.2/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-pi/18.18.2/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-pi/18.18.2/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-pi/18.18.2/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-pi/18.18.2/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-pi/18.18.2/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-pi/18.18.2/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-pi/18.18.2/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-pi/18.18.2/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-pi/18.18.2/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-pi/18.18.2/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-pi/18.18.2/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-pi/18.18.2/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-pi/18.18.2/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-pi/18.18.2/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-pi/18.18.2/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-pi/18.18.2/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-pi/18.18.2/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-pi/18.18.2/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-pi/18.18.2/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-pi/18.18.2/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-pi/18.18.2/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-pi/18.18.2/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-pi/18.18.2/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-pi/18.18.2/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-pi/18.18.2/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-pi/18.18.2/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-pi/18.18.2/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-pi/18.18.2/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-pi/18.18.2/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-pi/18.18.2/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-pi/18.18.2/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-pi/18.18.2/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-pi/18.18.2/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/oh-my-pi">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v18.18.2 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>3680 كلمات · 17 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--patch">رقعة</span> <span><span class="k">تم النشر</span>٨ نوفمبر ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span class="k">مصدر</span>can1357/oh-my-pi </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-pi/18.18.2/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/oh-my-pi/18.18.2/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>أوه ماي بي v18.18.2</h1>
+<h2>@oh-my-pi/pi-agent-core</h2>
+<h3>أضيفت</h3>
+<ul>
+<li>تمت إضافة <code>canReplayRemoteCompactionFrom()</code> لتحديد ما إذا كان النموذج يمكنه إعادة تشغيل الضغط الأصلي للموفر الذي تم إنتاجه بواسطة نموذج آخر.</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح التقاط محتوى رسالة GenAI الذي تم تكوينه في ملفات <code>.env</code> الخاصة بـ omp بحيث يستمر تطبيقه عندما لا يتم عرض هذه القيم من خلال بيئة العملية.</li>
+<li>إعداد الضغط الثابت لضغط OpenAI عن بعد والذي لا يمكن للنموذج النشط إعادة تشغيله، مما يضمن توسيع المحتوى ويظل متاحًا للضغط.</li>
+<li>تم إصلاح طلبات الضغط العامة عن بعد إلى <code>/chat/completions</code> بحيث تحتفظ جلسات البوابة بالإسناد الصحيح للنموذج لكل طلب.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>أضيفت</h3>
+<ul>
+<li>تمت إضافة دعم سياق تنفيذ التحرير لمعالجات المؤشر، مما يسمح لعمليات التكامل بتحديد الإطارات التي تحقق تعديلات الملف الأصلية واكتشاف متى تمت تسوية التعديلات من جانب الخادم.</li>
+<li>تعمل الاستجابات المصدرة على إعادة تشغيل الأدوات المساعدة حتى يتمكن المتصلون من تحديد المنعطفات التي يتم إرسالها كعناصر حمولة أصلية عند تقدير السياق أو اقتطاعه.</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح مجموعات بيانات الاعتماد التي تم تدويرها والتي تبلغ عن خطأ في مصادقة بيانات اعتماد الأخوة القديمة بدلاً من حالة حد استخدام بيانات الاعتماد المستنفدة ووقت إعادة التعيين.</li>
+<li>تم إصلاح عمليات تحرير صور OpenAI مع فشل العديد من صور الإدخال بسبب تكرار معلمات الصورة.</li>
+<li>فشل موفر المؤشر الثابت في قراءة أجهزة xd:// بسبب معالجة عنوان URL غير الصحيح للجهاز.</li>
+<li>تم إصلاح الجلسات الإنسانية التي تتعطل بعد رفض المنعطفات التي تحتوي على تفكير أو كتل تفكير منقحة عندما يتبعها توجيه أو تذكير أو مطالبة جديدة.</li>
+<li>تطلب استجابات Codex الثابتة فقدان مساحات أسماء الأدوات والأدوات الإضافية التي يوفرها المطور عند إعادة تشغيلها من خلال بوابة المصادقة.</li>
+<li>تم إصلاح استجابات Gemini المشوهة التي يتم التعامل معها على أنها أسباب توقف غير معالجة وفقدان استخدام الرمز المميز؛ يتم التعامل معها الآن على أنها أخطاء نقل عابرة.</li>
+<li>تحسين توافق المؤشر مع وكلاء اعتراض TLS الذين يحظرون HTTP/2 من خلال الرجوع إلى HTTP/1 للتحولات اللاحقة.</li>
+</ul>
+<h2>@oh-my-pi/browser-relay</h2>
+<h3>أضيفت</h3>
+<ul>
+<li>يطلب ملحق المتصفح الآن إذن التنزيلات من Chrome حتى تتمكن علامات تبويب الترحيل من الإبلاغ عن مكان حفظ التنزيلات في omp.</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>ثابت</h3>
+<ul>
+<li>تسعير كتالوج النموذج الثابت وبيانات التعريف الخاصة بحدود الإخراج لمعرفات الاسم المستعار لـ Mistral، بما في ذلك النموذج الافتراضي لـ Mistral Vibe CLI، من خلال تطبيق البيانات التعريفية لنماذجها المستعارة.</li>
+<li>تم تحديث النسخة التجريبية من xAI Grok 4.20 والأسماء المستعارة للوكلاء المتعددين لاستخدام تسعير Grok 4.20-0309 الحالي، بما في ذلك المعدلات الأعلى للمطالبات التي تتجاوز 200 ألف رمز مميز.</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>كسر التغييرات</h3>
+<ul>
+<li>يقبل <code>logoutCredential()</code> الآن <code>AgentSession</code> بدلاً من سجل النموذج ومعرف الجلسة. يجب على المضيفين تثبيت تجديد نموذج محدد النطاق باستخدام <code>AgentSession.setScopedModelsRefresher()</code>؛ لم يعد <code>InteractiveMode</code> و<code>InteractiveModeContext</code> يقبلان <code>refreshScopedModelsAfterLogin</code>.</li>
+<li>يتم استبدال <code>SessionStorage.hasAssistantTurn()</code> بـ <code>scanLines(path, visit)</code> الاختياري، والذي تستخدمه قوائم الجلسات لاستعادة كل من السجل المساعد المفقود والمطالبة الأولى بعد رأس 4 كيلوبايت؛ يجب على وحدات التخزين المخصصة التي نفذت <code>hasAssistantTurn()</code> أن تنفذ <code>scanLines()</code> بدلاً من ذلك.</li>
+</ul>
+<h3>أضيفت</h3>
+<ul>
+<li>يدعم <code>ls</code> المدمج في Shell نظام التشغيل macOS/BSD <code>-O</code>: تكتسب القائمة الطويلة عمود علامات الملفات (<code>hidden</code>، <code>compressed</code>، <code>uchg</code>، <code>restricted</code>، ...) بدلاً من رفض الخيار، لذلك يعمل <code>ls -lO</code> وتكون الأعلام مرئية مرة أخرى.</li>
+<li>تشحن الصدفة <code>sd</code> كمدمج، لذا فإن البحث والاستبدال <code>sd FIND REPLACE [FILES]…</code> (regex أو <code>-F</code> الحرفي، في المكان أو معاينة <code>-p</code>) يعمل بدون تثبيت الثنائي.</li>
+<li>تمت إضافة <code>omp gc --strip</code> (أو <code>gc.strip</code>)، الذي يزيل بيانات إعادة تشغيل الموفر (توقيعات التفكير، والتفكير المشفر، والاستجابات الأصلية المخزنة مؤقتًا، وعناصر التحكم في الطلب) من الجلسات الخاملة لـ <code>gc.stripAfterDays</code> (الافتراضي 30، <code>--strip-after-days</code>)، بما في ذلك الوكيل الفرعي والنصوص المؤرشفة؛ جلسات تجريد لا تزال تستأنف على أي نموذج.</li>
+</ul>
+<h3>تم التغيير</h3>
+<ul>
+<li>ترفض أداة التحرير <code>sloppy</code> (<code>*** Find</code>/<code>*** Replace</code>) الآن فقط العمليات التي تفشل في المطابقة وتطبق الباقي، بما في ذلك عبر الملفات؛ تسرد النتيجة كل عملية مرفوضة في الملف كما هو مكتوب، ويفشل الاتصال فقط في حالة عدم تغيير الملف. الحمولات التي لا يتم تحليلها لا تزال لا تطبق شيئًا.</li>
+<li>يتم الآن تشغيل استدعاء <code>bash</code> الذي يتداخل مع استدعاء آخر (مكالمات متوازية، أو مكالمة أثناء تشغيل أحدهما في الخلفية) في نسخة من جلسة العمل، بحيث يرى متغيرات الجلسة ووظائفها وخياراتها ودليل العمل من قبل الأمر الآخر؛ ما يحدده لا يزال غير موجود.</li>
+<li>يقاطع اختصار المتابعة <code>.</code>/<code>c</code> الآن دورة جارية ويواصلها، في الجلسة الرئيسية وفي عروض الوكيل الفرعي المركزة، بدلاً من الفشل مع &quot;الوكيل قيد المعالجة بالفعل&quot; أو عدم القيام بأي شيء.</li>
+<li>مطالبات النظام المحدثة باستخدام علامة القسم ⁂ وتحسين إرشادات إكمال المهام، بما في ذلك التحقق النسبي وقراءة الملفات بكفاءة وتجميع العمليات المستقلة والتوقف بعد التحقق من التغييرات.</li>
+<li>تمت إضافة بدء تشغيل وكيل فرعي معزول بشكل أسرع لعمليات السحب المدعومة بـ ovnfs، مع الحفاظ على السلوك الأساسي الحالي للمستودعات ذات المستودعات المتداخلة أو الوحدات الفرعية.</li>
+<li>تحسين إدارة الامتدادات والمكونات الإضافية: يقوم <code>/extensions</code> الآن بإدراج الامتدادات وتبديلها من حزم الامتدادات التي تم تكوينها والمكونات الإضافية المثبتة، وتقوم مصادر السوق بحل المسارات النسبية والأسماء العارية بشكل متسق مع Claude Code.</li>
+<li>يتم الآن تحديث قوائم النماذج ذات النطاق بعد تسجيل الخروج، وتحديث كتالوج النماذج، وتسجيل الدخول أو الخروج من RPC، بحيث تظل النماذج المتاحة متزامنة مع المصادقة وتغييرات الموفر.</li>
+<li>تمت إضافة إجراءات المصدر إلى LSP <code>code_actions</code>، بما في ذلك إجراءات مثل تنظيم عمليات الاستيراد، مع التطبيق حسب العنوان أو الفهرس.</li>
+<li>تدعم أتمتة المتصفح الآن التنزيلات من علامات تبويب الترحيل ومحددات <code>role/</code> الأوسع للمعالم الضمنية والأدوار الهيكلية.</li>
+<li>تحسين سير عمل المهارات والجلسات: تصبح المهارات التي تم إنشاؤها أو تثبيتها أثناء الجلسة قابلة للاكتشاف على الفور، وتتلقى الرسائل المخصصة المنسوبة للمستخدم والتي تبدأ الدور الإعداد الفوري المناسب.</li>
+<li>تعرض نتائج الأمان التي تم التحقق منها الآن حالة التحقق والطابع الزمني والمعلومات الموجزة.</li>
+<li>تحتفظ خوادم اللغة ذات الوضع المزدوج بالتشخيصات المدفوعة جنبًا إلى جنب مع تشخيصات السحب، مما يحافظ على أخطاء البناء والنشر عبر عمليات التحرير.</li>
+<li>تحسين التنقل والموثوقية في الجلسة عند تداخل المحولات أو الشوكات أو الفروع أو إعادة تعيين السياق أو الجلسات الجديدة؛ تتم معالجة الطلبات بالترتيب دون تجميد الرسائل أو توجيهها بشكل خاطئ.</li>
+<li>تحسين سلوك التقييم والتنفيذ التفاعلي، بما في ذلك الحفاظ على حالة JavaScript والمخرجات عبر حالات الفشل غير المتزامنة، وأخطاء أكثر وضوحًا في بدء التشغيل ووقت التشغيل، وإعداد تقارير أفضل عند انتهاء النواة أو أوقات التشغيل.</li>
+<li>تظهر الآن رسائل الوالدين إلى الوكيل الفرعي كبطاقات IRC في النصوص المباشرة ونسخ مركز الوكيل.</li>
+<li>يمكن أن تسمح عمليات تشغيل العامل المتوقفة مؤقتًا للجهاز بالنوم عند حدود آمنة واستعادة منع النوم عند استئنافه.</li>
+<li>تحسين التعامل مع إيقاف تشغيل وضع JSON بحيث يتم الحفاظ على أحداث الأداة النهائية والمخرجات المخزنة مؤقتًا.</li>
+<li>تحسين كفاءة المهام والاستجابة للوكلاء الفرعيين المعزولين، والبحث عن الملفات، وتوجيهات المتصفح على Linux/X11، والعمليات طويلة الأمد أو القابلة للإلغاء.</li>
+<li>تم تحديث وثائق إعداد <code>tui.mouse</code> لوصف سلوك تمرير العجلة بدقة.</li>
+<li>يتم الآن حل قيم <code>mnemopi.dbPath</code> التي تبدأ بـ <code>~</code> بالنسبة إلى الدليل الرئيسي.</li>
+<li>يؤدي تعطيل موفر Codex الآن إلى منع تكوينه من تجاوز إعدادات omp، ويمكن تعطيل الموفرين دون تطبيق إعداداتهم الأخرى.</li>
+<li>يعرض <code>omp gc</code> الآن شريط التقدم لكل خطوة بطيئة (جلسات القائمة والمسح، ومسح النصوص بحثًا عن مراجع النقطة، والأرشفة) على المحطات التفاعلية.</li>
+<li>يبدأ <code>omp gc --strip</code> و<code>--compress</code> العمل على الفور بدلاً من قراءة البيانات التعريفية لكل جلسة أولاً، ويقوم <code>--strip</code> بمعالجة عدة جلسات في وقت واحد مع تجريد السجل الجاري للنصوص.</li>
+<li><code>omp gc</code> بدون <code>--apply</code> يقول الآن مقدمًا إنها تجربة جافة.</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح عرض <code>omp --resume</code> لـ <code>(no messages)</code> للجلسات التي تتبع المطالبة الأولى فيها استدعاء ذاكرة كبيرة أو رسالة صورة فقط أو رد <code>/skill:</code> (<a href="https://github.com/can1357/oh-my-pi/issues/16495">#16495</a>)</li>
+<li>في تصور الصدفة، يظل البرنامج النصي المضمّن لأمر قيد التشغيل أو البرنامج النصي heredoc أو البرنامج النصي <code>sh -c</code>/<code>ssh</code> غير باهت مع الأمر بدلاً من أن يتلاشى باعتباره غير نشط.</li>
+<li>يسلط تصور الصدفة الضوء على العناصر الموروثة والنصوص المضمنة خلف المشغلات (<code>uv run python -</code>، <code>timeout 60 python3 -c</code>، <code>env … bun -e</code>، <code>ssh host 'bash -s' &lt;&lt;EOF</code>، <code>ssh host &lt;&lt;EOF</code>، <code>docker run … bash -euc</code>)، ويسمي المورث من خلال سطر <code>#!</code> أو الملف الذي يكتبه (<code>cat &gt; &quot;$dir/lib.rs&quot;</code>)، ويسلط الضوء على Rust، Go، C-family وSwift Heredocs.</li>
+<li>في نظام التشغيل Windows، تحصل الأوامر التي يتم تشغيلها بواسطة أداة bash، بما في ذلك أوامر الخلفية <code>nohup</code>، على وحدة تحكم خاصة بها، وبالتالي فإن البرامج التي تعتمد مباشرة على وحدة التحكم (أشرطة التقدم xperf وPowerShell، ومطالبات كلمة المرور) لم تعد تفسد TUI (<a href="https://github.com/can1357/oh-my-pi/pull/18517">#18517</a> بواسطة <a href="https://github.com/H4vC">@H4vC</a>).</li>
+<li>تعمل قراءة عناوين URL الخاصة بـ Reddit الآن عندما يقوم Reddit بحظر API: تعود المنشورات وسلاسل التعليقات والمحتوى الفرعي وصفحات المستخدم إلى مرآة Redlib ثم إلى أرشيف Arctic Shift، وعرض أشجار التعليقات المتداخلة بالكامل.</li>
+<li>يقتصر xAI <code>web_search</code> على دورتي بحث مستضافتين لكل طلب للمساعدة في منع تكاليف بحث X غير المتوقعة.</li>
+<li>تم إصلاح تسليم حدث الامتداد بحيث يتلقى كل ملحق الأحداث بترتيب الانبعاثات، حتى عندما يكون ملحق آخر بطيئًا في معالجة حدث سابق.</li>
+<li>يرفض <code>pi.sendUserMessage()</code> الآن إسقاط الرسالة قبل بدء المنعطف، بما في ذلك سبب الحد الأقصى للتكلفة عند توفره.</li>
+<li>منع إعدادات OpenTelemetry من ملفات <code>.env</code> المُدارة بواسطة omp من التسرب إلى العمليات الفرعية أو الامتدادات قيد التشغيل.</li>
+<li>لا تكتمل انتظار الخدمة الخاضعة للإشراف إلا بعد نشر السجلات وبيانات التعريف وحالة مالك الجلسة.</li>
+<li>تم إصلاح فقدان البيانات التعريفية لبرنامج Windows الخفي عندما تقرأ عملية أخرى مؤقتًا <code>meta.json</code>.</li>
+<li>تحسين أخطاء إنشاء الصور للإبلاغ عن سبب عدم نجاح كل نموذج في سلسلة احتياطية فاشلة.</li>
+<li>تم إصلاح تبديل النموذج بعد الضغط عن بعد حتى يتمكن موفر الوجهة من استعادة سجل المحادثة الضروري بدلاً من تلقي ملخص العنصر النائب فقط.</li>
+<li>تحترم اتصالات MCP HTTP وSSE عن بعد الآن <code>NODE_EXTRA_CA_CERTS</code> من بيئة الوكيل، بما في ذلك الشهادات التي تم تحميلها بعد بدء التشغيل.</li>
+<li>إعادة استخدام ذاكرة التخزين المؤقت للمزود عبر عمليات التقاط التعلم التلقائي وتحديثات المهارات وتغييرات الجلسة الأخرى التي لا تتطلب إعادة إنشاء موجه النظام بالكامل.</li>
+<li>يؤدي الآن إغلاق سجل <code>/btw</code> أثناء الموافقة على الأداة إلى إرجاع التركيز بشكل صحيح إلى مطالبة الموافقة.</li>
+<li>تتعامل قراءات عناوين URL الآن مع تحديات حماية الروبوتات بشكل أكثر موثوقية، وجرب وكلاء المستخدم البديلين، وأبلغ عن النتائج المحظورة أو الفاشلة بدلاً من إرجاع صفحة الحماية كمحتوى.</li>
+<li>توقف الآن قراءات JSON التي انتهت مهلة أو إلغاؤها عن معالجة <code>jq</code> على الفور.</li>
+<li>إصلاحات تحميل الثنائيات المستقلة التي تستورد المسارات الفرعية <code>@oh-my-pi/pi-utils</code> ذات المستوى الأعلى.</li>
+<li>تستمر تحديثات حالة مهمة HUD الآن في عكس الوقت المنقضي بدلاً من التجميد حتى وصول المخرجات المطابقة.</li>
+<li>يدعم الضغط العام عن بعد الآن خطافات الحمولة النافعة <code>before_provider_request</code>.</li>
+<li>لم تعد عمليات إكمال الخلفية تبدأ المنعطفات المخفية بعد انتهاء مطالبة ACP أو تترك الجلسة مشغولة بشكل غير صحيح.</li>
+<li>تم إصلاح سلوك الصدفة لحالة الخروج وملاءمة <code>EXIT</code> في الأغلفة الفرعية لمطابقة دلالات Bash.</li>
+<li>يتم الاحتفاظ بنتائج ذاكرة التخزين المؤقت للموفر عند استئناف الجلسات بعد التقليم أو اللف أو التفرع أو التنقل في الشجرة أو تغييرات السجل الأخرى.</li>
+<li>تعرض عمليات التحرير الأصلية للمؤشر الآن بطاقات تحرير وفوارق دقيقة، بما في ذلك عمليات التحرير الفاشلة، بدلاً من بطاقات القراءة/الكتابة المنفصلة المضللة.</li>
+<li>يحترم <code>grep</code> و<code>glob</code> الآن المهلة والإلغاء عند توقف حالة ovnfs أو مصافحة البرنامج الخفي.</li>
+<li>تم إصلاح عمليات إيقاف تشغيل <code>--mode json</code> بحيث لا يتم فقدان أو اقتطاع أحداث إكمال الأداة وسجل JSON النهائي.</li>
+<li>يتم الآن تنفيذ الأوامر التي تبدأ بـ <code>cd /</code> من جذر نظام الملفات على النحو المنشود.</li>
+<li>يعد تعديل الإصلاح التلقائي الآن مسؤولاً عن تكاليف إعادة المحاولة والتوقف قبل تجاوز الحد الأقصى لتكلفة الجلسة.</li>
+<li>تقوم أوامر موجه MCP الآن بتعيين الوسائط الموضعية التي تتبع وسائط <code>key=value</code> بشكل صحيح.</li>
+<li>تقوم <code>/shake thinking</code> الآن بالإبلاغ عن الكتل المنطقية التي يستمر الموفر في إعادة تشغيلها والحفاظ عليها، مع تجنب المطالبات غير الدقيقة بتقليل السياق.</li>
+</ul>
+<h2>@oh-my-pi/pi-mnemopi</h2>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح عملية الاسترجاع التي تعيد الملخصات العرضية للذكريات العاملة التي تم إبطالها.</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>أضيفت</h3>
+<ul>
+<li>تمت إضافة تسليط الضوء على بناء جملة Zig لرمز Zig المسور في Markdown.</li>
+<li>تمت إضافة <code>Shell.fork()</code>، وهي قذيفة جديدة تبدأ جلستها من المتغيرات والوظائف والأسماء المستعارة والخيارات ودليل العمل اعتبارًا من آخر حد أمر لها، دون انتظار أمر أثناء الطيران.</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>تتوقف الآن مرشحات jq المضمنة بشكل موثوق عند إحباطها أو انتهاء المهلة، حتى قبل إنتاج المخرجات.</li>
+<li>تم إصلاح تغييرات الدليل المنطقي باستخدام القرص المضغوط وpwd في جلسات Windows Shell الأصلية، بما في ذلك مسارات محرك الأقراص وUNC.</li>
+<li>تم إصلاح واصفات الملفات المغلقة التي تم تمريرها إلى أوامر خارجية على نظام Unix، لذا تفشل عملية الكتابة كما هو متوقع؛ تستخدم التدفقات القياسية المغلقة على نظام التشغيل Windows الآن الجهاز الفارغ.</li>
+<li>تم إصلاح setValue() على نظام Linux للإبلاغ عن النجاح عندما لا يتم تحديث حقول Firefox أو Thunderbird فعليًا، بما في ذلك حقول كلمة المرور؛ تحدد حالات الفشل الآن الحقل المتأثر بشكل مناسب.</li>
+</ul>
+<h2>@oh-my-pi/omp-stats</h2>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح لوحة معلومات التتبع التي كانت تعيد HTTP 431 للجلسات مع العديد من الوكلاء الفرعيين.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>أضيفت</h3>
+<ul>
+<li>تمت إضافة رد اتصال تحديث كتالوج النموذج الذي يتيح للتطبيقات تحديث نطاق النموذج النشط بعد إعادة جلب الكتالوجات.</li>
+<li>الحفاظ على الإجابات غير المكتملة في مربعات حوار السؤال والمحررين المخصصين، مما يسمح للمستخدمين باستئناف المسودات عند إعادة فتحها.</li>
+</ul>
+<h3>تم التغيير</h3>
+<ul>
+<li>معاينات Bash مبسطة لإعادة التوجيه إلى /dev/null من خلال إظهار رمز واحد في الإعداد المسبق لرمز Nerd Font.</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح مشكلات عرض البث والتمرير في المحطات الطرفية دون إخراج متزامن، بما في ذلك الصفوف المكررة والشاشات الفارغة أو خطوط الحالة.</li>
+<li>تم إصلاح عرض Markdown أثناء تدفق عناصر القائمة، مع الحفاظ على النص الغامق وتنسيق العنوان.</li>
+<li>تم إصلاح الالتفاف لوسائط Bash المضمنة الطويلة بحيث تظل المسافة البادئة والحضيض متوازيين.</li>
+<li>تم إصلاح المطالبات وضغطات Enter التي تم إدخالها أثناء بدء تشغيل التطبيق بحيث يتم إرسالها بشكل طبيعي بدلاً من ترك Enter كسطر جديد.</li>
+<li>تم إصلاح النصوص المستعادة بحيث تستخدم استدعاءات الأداة المستعارة نفس العرض مثل استدعاءات الأداة المباشرة.</li>
+<li>بطاقات أدوات مصحح الأخطاء الثابتة التي تحتوي على علامات تبويب وأحرف تحكم في الوسائط بحيث يظل عرضها المعروض دقيقًا.</li>
+<li>تم إصلاح تصميم LaTeX في المحتوى المتداخل، بما في ذلك عمليات إعادة التعيين بالخط العريض والمائل، وتصميم الوسيطة الجذري والاختياري، وتحديد نطاق الألوان، والرياضيات المضمنة في العناوين.</li>
+<li>تم إصلاح عملية إعادة الطلاء غير الضرورية في معالج الإعداد أثناء انتظار الإدخال في محطات ANSI.</li>
+<li>تم إصلاح معالجة أحداث Windows ConPTY بحيث لم تعد بيانات الأحداث الطرفية المتأخرة تظهر في الملحن.</li>
+<li>دعم الارتباط التشعبي OSC 8 الثابت في محطات Rex بحيث تكون عناوين URL النصية ومسارات الملفات قابلة للأوامر clickable.</li>
+</ul>
+<h2>@oh-my-pi/pi-utils</h2>
+<h3>أضيفت</h3>
+<ul>
+<li>تمت إضافة أدوات مساعدة لقراءة تكوين OpenTelemetry من ملفات <code>.env</code> التي يديرها مكتب المرصد الوطني، بما في ذلك <code>$otelEnv</code> و<code>withOmpOtelEnv</code>.</li>
+<li>تمت إضافة أدوات مساعدة لمسار نظام الملفات لفحص المسارات من خلال الجذور المرتبطة، بما في ذلك المسارات غير الموجودة بعد، ولنشر أخطاء نظام الملفات بشكل اختياري في عمليات فحص الدليل.</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>تم إصلاح تحليل JSON المريح بحيث يتم الاحتفاظ بـ <code>__proto__</code> كملكية عادية بدلاً من تعديل النموذج الأولي للكائن الذي تم تحليله.</li>
+<li>تم إصلاح معالجة SIGHUP بحيث تعرض الجلسات الطرفية المتوقفة تلميحات الاسترداد، بما في ذلك الأمر <code>--resume</code>.</li>
+</ul>
+<h2>ما الذي تغير</h2>
+<ul>
+<li>الإصلاح (عامل الترميز): الإبلاغ عن العمل عند التمهيد عند تشغيل مطالبة بدء التشغيل بواسطةmatteoantoci في https://github.com/can1357/oh-my-pi/pull/18270</li>
+<li>الإصلاح (tui): الحفاظ على أنماط LaTeX المتداخلة بواسطة @aleister1102 في https://github.com/can1357/oh-my-pi/pull/18275</li>
+<li>الإصلاح (التقييم): إيقاف استمرار تقدم الوكيل الفرعي الكامل في نتائج التقييم بواسطة @aleister1102 في https://github.com/can1357/oh-my-pi/pull/18281</li>
+<li>العمل الفذ (المواطنون الأصليون): إضافة تسليط الضوء على بناء جملة Zig بواسطة @hellopoisonx في https://github.com/can1357/oh-my-pi/pull/18319</li>
+<li>الإصلاح (tui): تم إيقاف إعادة طلاء مشهد الإعداد الخامل بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18333</li>
+<li>الإصلاح (acp): الاحتفاظ بنتائج الخلفية المتأخرة بدون المنعطفات المخفية بواسطةmgarmash في https://github.com/can1357/oh-my-pi/pull/18342</li>
+<li>الإصلاح (التقييم): الإبلاغ عن سبب توقف وقت تشغيل الخلية، والاحتفاظ بالمخرجات التي أرسلتها @sjawhar في https://github.com/can1357/oh-my-pi/pull/18373</li>
+<li>اختبار (ai،coding-agent): إزالة الدلائل المؤقتة لملفي الاختبار اللذين تسربا بواسطةsjawhar في https://github.com/can1357/oh-my-pi/pull/18376</li>
+<li>الإصلاح (الصدفة): خطأ فادح داخل فخ EXIT يخرج بالحالة التي كانت الصدفة تغادر بها بواسطة @sjawhar في https://github.com/can1357/oh-my-pi/pull/18383</li>
+<li>الإصلاح (وكيل الترميز): تم الاحتفاظ بقائمة mcp خارج عمليات إعادة البناء السريعة بدون تشغيل بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18400</li>
+<li>الإصلاح (الجلسة): الاستمرار في لقطة حالة التقييم التي يتم إلحاقها بإعادة كتابة السجل بواسطة @matereemias في https://github.com/can1357/oh-my-pi/pull/18414</li>
+<li>الإصلاح (الصدفة): يقوم الغلاف الفرعي المتشعب بتشغيل مصيدة EXIT الخاصة به فوق إطارات الوظائف الخاصة به بواسطةsjawhar في https://github.com/can1357/oh-my-pi/pull/18430</li>
+<li>الإصلاح (المؤشر): قم بتثبيت StrReplace الأصلي واكتب كبطاقة تحرير واحدة مع اختلافها بواسطة @KadirBerkpolat1 في https://github.com/can1357/oh-my-pi/pull/18435</li>
+<li>الإصلاح (mnemopi): إبطال الملخصات عندما يتم إبطال مصدرها بواسطةjasonharrison في https://github.com/can1357/oh-my-pi/pull/18437</li>
+<li>الإصلاح (ovnfs): فرض المواعيد النهائية للبحث أثناء الاكتشاف والمصافحة بواسطة @eggpeat في https://github.com/can1357/oh-my-pi/pull/18448</li>
+<li>الإصلاح (عامل الترميز): تم الاحتفاظ بنهايات الأداة وذيل stdout عند خروج إشارة وضع الطباعة بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18451</li>
+<li>الإصلاح (bash): الحفاظ على جذر نظام الملفات عند رفع قرص مضغوط رئيسي بواسطةeggpeat في https://github.com/can1357/oh-my-pi/pull/18456</li>
+<li>الأداء (المهمة): بدء تشغيل الوكلاء الفرعيين المعزولين لـ ovnfs بدون خط أساس لكل تشغيل بواسطة @Gabriel-Hiss في https://github.com/can1357/oh-my-pi/pull/18457</li>
+<li>الإصلاح (تحرير): التحقق من حدود التكلفة لكل إعادة محاولة إصلاح بواسطة @eggpeat في https://github.com/can1357/oh-my-pi/pull/18459</li>
+<li>الإصلاح (الأدوات): طباعة تلميحات الاسترداد على SIGHUP بواسطة @yuzu-octopus في https://github.com/can1357/oh-my-pi/pull/18460</li>
+<li>الإصلاح (الكتالوج): سعر أحدث الأسماء المستعارة لـ grok-4.20 في بطاقة الجيل 0309 بواسطة @ yuzu-octopus في https://github.com/can1357/oh-my-pi/pull/18462</li>
+<li>الإصلاح (tui): إيقاف المطالبة بالتقاط الماوس يحافظ على تمرير Shift + wheel بواسطة @ yuzu-octopus في https://github.com/can1357/oh-my-pi/pull/18463</li>
+<li>الإصلاح (tui): استمر في الضغط على سلسلة Win32 OSC/DCS/APC حتى نهايةها بواسطة @ NetVar1337 في https://github.com/can1357/oh-my-pi/pull/18465</li>
+<li>الفذ (tui): تمكين الارتباطات التشعبية لـ OSC 8 في Rex بواسطة @yuzu-octopus في https://github.com/can1357/oh-my-pi/pull/18467</li>
+<li>الإصلاح (mcp): تعيين الرموز الموضعية على الوسائط المعلنة للموجه بواسطة @tatus9 في https://github.com/can1357/oh-my-pi/pull/18473</li>
+<li>الإصلاح (عامل الترميز): تم تصحيح رصيد الاهتزاز للتفكير المعاد تشغيله بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18477</li>
+<li>الإصلاح (الاهتزاز): التوقف عن الاعتماد وإعادة الكتابة معتقدًا أن إعادة تشغيل الردود الأصلية تظل على السلك بواسطةKrontx في https://github.com/can1357/oh-my-pi/pull/18478</li>
+<li>الإصلاح (الامتدادات): تم تسليم أحداث الانبعاث لكل ملحق بترتيب الانبعاثات بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17681</li>
+<li>الإصلاح (عامل الترميز): تم الإبلاغ عن مطالبات مستخدم الامتداد التي تم إسقاطها بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17682</li>
+<li>الإصلاح (الإطلاق): انتظر نشر خروج البرنامج الخفي بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17690</li>
+<li>الإصلاح (الإطلاق): تمت إعادة محاولة إعادة تسمية البيانات الوصفية المؤقتة لبرنامج Windows الخفي بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17691</li>
+<li>الإصلاح (ai): الحفاظ على إعادة تعيين الحصة بعد الأخوة التي لا معنى لها 401 بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17693</li>
+<li>الإصلاح (الاختبارات): عزل المضيف التفاعلي وحالة التنبؤ بالنص بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17694</li>
+<li>الإصلاح (ai): إرسال عدة مدخلات لتحرير صور OpenAI كصورة [] بواسطةLynricsy في https://github.com/can1357/oh-my-pi/pull/17703</li>
+<li>الإصلاح (lsp): إجراءات التعليمات البرمجية المصدر المدرجة والمطبقة مثل تنظيم عمليات الاستيراد بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17720</li>
+<li>الإصلاح (عامل الترميز): تم إدراج الوحدات المكونة وامتدادات المكونات الإضافية في/الامتدادات بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17738</li>
+<li>الإصلاح (المؤشر): لا تجبر :raw على عناوين URL للجهاز xd:// بواسطةwisehead في https://github.com/can1357/oh-my-pi/pull/17743</li>
+<li>الإصلاح (الوكيل، وكيل الترميز): قراءة السجل وراء الضغط عن بعد لـ OpenAI بعد تبديل النموذج بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/17747</li>
+<li>الإصلاح (ai): معالجة المنعطف الأخير المرفوض عندما تتبعه رسائل المستخدم بواسطةaramalipoor في https://github.com/can1357/oh-my-pi/pull/17791</li>
+<li>عمل روتيني (nix): قم بضغط nix-bun لإسقاط stdenv.isLinux المهمل بواسطة @kevinpita في https://github.com/can1357/oh-my-pi/pull/17798</li>
+<li>الإصلاح (mcp): حزمة CA للوكيل المكرم على عمليات نقل HTTP بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17807</li>
+<li>الإصلاح (tui): المطالبات المقدمة المكتوبة أو المكتوبة أثناء بدء التشغيل بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17823</li>
+<li>الإصلاح (الأدوات): احتفظ بـ <strong>proto</strong> كملكية خاصة في تحليل JSON المريح بواسطة @xiong-wei1 في https://github.com/can1357/oh-my-pi/pull/17829</li>
+<li>الإصلاح (عامل الترميز): تشغيل تحويل سياق الموفر الأساسي في دورات الالتقاط للتعلم التلقائي بواسطةSTRML في https://github.com/can1357/oh-my-pi/pull/17834</li>
+<li>الإصلاح (عامل الترميز): الإعلان عن كتابة مهارة التعلم التلقائي في النص بدلاً من إعادة بناء موجه النظام بواسطةSTRML في https://github.com/can1357/oh-my-pi/pull/17838</li>
+<li>الإصلاح (tui): تمت استعادة تركيز الموافقة بعد سجل راجع للشغل بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17846</li>
+<li>الإصلاح (ai): احتفظ بأدوات Codex ذات مساحة الاسم من خلال بوابة المصادقة بواسطة @codyw912 في https://github.com/can1357/oh-my-pi/pull/17863</li>
+<li>الإصلاح (المتصفح): الإبلاغ عن تنزيلات علامة تبويب الترحيل حيث قام Chrome بحفظها بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/17893</li>
+<li>الإصلاح (عامل التشفير): ابحث عن الأقسام المسماة والأدوار الضمنية الأخرى باستخدام الدور/المحددات بواسطةwill-bogusz في https://github.com/can1357/oh-my-pi/pull/17895</li>
+<li>الإصلاح (iso): مكالمات git rcopy المقيدة لذلك لا يمكن تعليق إعداد العزل بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17902</li>
+<li>الإصلاح (عامل الترميز): إيقاف عنوان URL يقرأ صفحات حظر الروبوتات كمحتوى بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/17904</li>
+<li>الإصلاح (عامل الترميز): منع وكلاء المتصفح من سحب Chrome أمام تطبيقك على Linux X11 بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/17940</li>
+<li>الإصلاح (الإضافات): إيقاف تقييمات jq الملغاة قبل الإخراج الأول بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17951</li>
+<li>الإصلاح (عامل الترميز): بدأ إعداد المنعطفات من خلال الرسائل المخصصة التي تم تشغيلها بواسطة @ Delije4 في https://github.com/can1357/oh-my-pi/pull/17969</li>
+<li>الإصلاح (ai): تعامل مع Gemini MALFORMED_RESPONSE كخطأ عابر توقف بواسطةbreakwaterlabs في https://github.com/can1357/oh-my-pi/pull/17976</li>
+<li>الإصلاح (وكيل الترميز): إعادة حل النماذج المحددة بعد تسجيل الخروج، وتحديث مركز النموذج وتسجيل الدخول RPC بواسطةbreakwaterlabs في https://github.com/can1357/oh-my-pi/pull/17981</li>
+<li>الإصلاح (السوق): حل مصادر المكونات الإضافية ذات الأسماء العارية ضمن pluginRoot بواسطةbreakwaterlabs في https://github.com/can1357/oh-my-pi/pull/17982</li>
+<li>الإصلاح (وكيل الترميز): قم بتوسيع ~ في mnemopi.dbPath بواسطةbreakwaterlabs في https://github.com/can1357/oh-my-pi/pull/17986</li>
+<li>الإصلاح (عامل التشفير): احتفظ بالتاريخ/تذكير cwd بعيدًا عن رسائل كل مكالمة بواسطةsjawhar في https://github.com/can1357/oh-my-pi/pull/17991</li>
+<li>الإصلاح (الامتدادات): حزمة المسارات الفرعية للأداة المساعدة في الإصدارات المستقلة بواسطة @gudkovWay في https://github.com/can1357/oh-my-pi/pull/17994</li>
+<li>الإصلاح (tui): عرض استدعاءات الأداة المُعاد بناؤها من خلال العارض الأساسي بواسطة @ReKon64 في https://github.com/can1357/oh-my-pi/pull/17995</li>
+<li>الإصلاح (عامل الترميز): اتبع العناوين الرئيسية المشتقة من ساعة الحائط في أدوات وظائف HUD بواسطة @ReKon64 في https://github.com/can1357/oh-my-pi/pull/18000</li>
+<li>الإصلاح (الكتالوج): قم بتعيين معرفات الأسماء المستعارة لـ Mistral للنموذج المجمع الذي يطلقون عليه اسمًا مستعارًا بواسطة @revofusion في https://github.com/can1357/oh-my-pi/pull/18010</li>
+<li>الإصلاح (الضغط): تم حل رؤوس البوابة لكل طلب بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18036</li>
+<li>الإصلاح (الصدفة): الحفاظ على جذور Windows أثناء القرص المضغوط المنطقي بواسطة @ jchanghong023 في https://github.com/can1357/oh-my-pi/pull/18042</li>
+<li>الإصلاح (عامل الترميز): تم إصدار فترة النوم عندما يتم إيقاف الوكلاء بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18045</li>
+<li>الإصلاح (الجلسة): تشغيل انتقالات الجلسة المتداخلة واحدة تلو الأخرى بواسطة @sjawhar في https://github.com/can1357/oh-my-pi/pull/18051</li>
+<li>الإصلاح (الإعدادات): تم إسقاط الموفرين المعطلين من طبقة إعدادات المشروع بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18054</li>
+<li>الاختبار (الصدفة): مراقبة المراحل المتوقفة حسب الهوية، وليس عمليات فحص جدول العمليات بواسطةsjawhar في https://github.com/can1357/oh-my-pi/pull/18072</li>
+<li>الإصلاح (tui): تم تقديم التوجيهات الأصلية كبطاقات irc بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18075</li>
+<li>الإصلاح (الأمان): أظهر العثور على التحقق من الصحة في صفحات الموارد بواسطة @roboomp في https://github.com/can1357/oh-my-pi/pull/18085</li>
+<li>الإصلاح (الصدفة): احتفظ بالواصف مغلقًا في أمر خارجي بواسطةsjawhar في https://github.com/can1357/oh-my-pi/pull/18089</li>
+<li>الإصلاح (lsp): دمج تشخيصات الدفع والسحب للخوادم ذات الوضع المزدوج (# 17657) بواسطةharshaygadekar في https://github.com/can1357/oh-my-pi/pull/18117</li>
+<li>الإصلاح (المهارات): ابحث عن مهارة تم إنشاؤها بعد بدء الجلسة بواسطة المهارة:// الاسم بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/18167</li>
+<li>الإصلاح (robomp): إحضار فرع رأس PR عندما يكون مرجع السحب مفقودًا بواسطةdjdembeck في https://github.com/can1357/oh-my-pi/pull/18170</li>
+<li>الإصلاح (tui): الاحتفاظ بالمسودة الأخرى لمربع حوار السؤال عندما يتم إلغاء محررها بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/18214</li>
+<li>الإصلاح (المواطنون): قراءة نص AT-SPI مرة أخرى قبل الإبلاغ عن النجاح بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/18220</li>
+<li>الإصلاح (عامل الترميز): الحفاظ على حالة التقييم بعد رفض الأداة المتأخر بواسطة @will-bogusz في https://github.com/can1357/oh-my-pi/pull/18223</li>
+<li>الإصلاح (lsp): إيقاف الخادم المشترك الذي تم استبداله عند إعادة التحميل بواسطة @Alex-Weggg في https://github.com/can1357/oh-my-pi/pull/18254</li>
+<li>الإصلاح (بحث الويب): يتحول البحث المستضاف لـ cap xai بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/17677</li>
+<li>الإصلاح (عامل الترميز): احتفظ بـ OTEL_* من ملفات .env الخاصة بـ OMP خارج العمليات الفرعية بواسطة @Flare576 في https://github.com/can1357/oh-my-pi/pull/17685</li>
+<li>الإصلاح (الجلسة): تمت استعادة معاينات المنتقي بعد الإدخالات الكبيرة بواسطةroboomp في https://github.com/can1357/oh-my-pi/pull/16500</li>
+<li>الإصلاح (nix): تراكب rust لإصلاح Nightly 2026-11-08 غير متاح بواسطة @ n3oney في https://github.com/can1357/oh-my-pi/pull/18506</li>
+<li>الإصلاح (pi-shell): عزل عناصر Windows الخارجية عن وحدة التحكم المضيفة بواسطة @H4vC في https://github.com/can1357/oh-my-pi/pull/18517</li>
+</ul>
+<h2>المساهمون الجدد</h2>
+<ul>
+<li>@matteoantoci قدموا أول مساهمة لهم في https://github.com/can1357/oh-my-pi/pull/18270</li>
+<li>@hellopoisonx قدموا أول مساهمة لهم في https://github.com/can1357/oh-my-pi/pull/18319</li>
+<li>@Gabriel-Hiss قدم أول مساهمة له في https://github.com/can1357/oh-my-pi/pull/18457</li>
+<li>@tatus9 قدم أول مساهمة له في https://github.com/can1357/oh-my-pi/pull/18473</li>
+<li>@wisehead قدم أول مساهمة له في https://github.com/can1357/oh-my-pi/pull/17743</li>
+<li>@kevinpita قدم أول مساهمة له في https://github.com/can1357/oh-my-pi/pull/17798</li>
+<li>قدم @xiong-wei1 أول مساهمة له في https://github.com/can1357/oh-my-pi/pull/17829</li>
+<li>@gudkovWay قدموا أول مساهمة لهم في https://github.com/can1357/oh-my-pi/pull/17994</li>
+<li>قدمت @ReKon64 أول مساهمة لها في https://github.com/can1357/oh-my-pi/pull/17995</li>
+<li>قام @Flare576 بأول مساهمة له في https://github.com/can1357/oh-my-pi/pull/17685
+** Changelog الكامل **: https://github.com/can1357/oh-my-pi/compare/v18.18.1...v18.18.2</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a> · <code>v18.18.2</code> · 08/11/2026 · <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.2">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/18.18.3"> <span class="k">← التالي</span> <span class="t">v18.18.3</span> </a> <a href="/releases/oh-my-pi/18.18.1"> <span class="k">سابق →</span> <span class="t">v18.18.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.2" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>@oh-my-pi/pi-agent-core</a><a href="#" class="lv3">أضيفت</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/pi-ai</a><a href="#" class="lv3">أضيفت</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/browser-relay</a><a href="#" class="lv3">أضيفت</a><a href="#" class>@oh-my-pi/pi-catalog</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/pi-coding-agent</a><a href="#" class="lv3">كسر التغييرات</a><a href="#" class="lv3">أضيفت</a><a href="#" class="lv3">تم التغيير</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/pi-mnemopi</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/pi-natives</a><a href="#" class="lv3">أضيفت</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/omp-stats</a><a href="#" class="lv3">ثابت</a><a href="#" class>@oh-my-pi/pi-tui</a><a href="#" class="lv3">أضيفت</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/ar/releases/oh-my-pi" class="mono rail-all"> عرض الكل 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

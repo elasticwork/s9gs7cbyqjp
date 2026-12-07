@@ -1,0 +1,1642 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.4.0 — STAGS NextStack</title><meta name="description" content="Highlights · Tracked Regressions · Backward incompatible changes · Deprecations"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/pytorch/2.4.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.4.0 — STAGS NextStack"><meta property="og:description" content="Highlights · Tracked Regressions · Backward incompatible changes · Deprecations"><meta property="og:url" content="https://www.stags.cn/ar/releases/pytorch/2.4.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/pytorch/2.4.0/#article","headline":"pytorch v2.4.0 release notes","datePublished":"2024-07-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"},"opinion":"要 Python3.12 或 FSDP2 的可升并验自定义算子；无需求可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/pytorch/2.4.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.4.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pytorch/2.4.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pytorch/2.4.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pytorch/2.4.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pytorch/2.4.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pytorch/2.4.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pytorch/2.4.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pytorch/2.4.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pytorch/2.4.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pytorch/2.4.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pytorch/2.4.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pytorch/2.4.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pytorch/2.4.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pytorch/2.4.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pytorch/2.4.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pytorch/2.4.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pytorch/2.4.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pytorch/2.4.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pytorch/2.4.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pytorch/2.4.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pytorch/2.4.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pytorch/2.4.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pytorch/2.4.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pytorch/2.4.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pytorch/2.4.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pytorch/2.4.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pytorch/2.4.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pytorch/2.4.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pytorch/2.4.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pytorch/2.4.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pytorch/2.4.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pytorch/2.4.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pytorch/2.4.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pytorch/2.4.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/pytorch">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.4.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>8040 كلمات · 37 دقيقة قراءة</span>  <span class="by-mode mode-analysis">تحليل ستاجز</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٢٤ يوليو ٢٠٢٤</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span class="k">مصدر</span>pytorch/pytorch </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pytorch/2.4.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/pytorch/2.4.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">تحليل الأيول</p> <div class="verdict-hd"> <h2 id="verdict-h">ترقية الحكم</h2> <span class="verdict-level level-upgrade">الترقية الموصى بها</span> </div> <p class="verdict-text">要 Python3.12 或 FSDP2 的可升并验自定义算子；无需求可等</p> <div class="verdict-row"> <span class="verdict-k">من يجب أن يهتم</span> <span class="verdict-tags"> <span class="tag">Python3.12</span><span class="tag">TCPStore libuv</span><span class="tag">自定义算子</span><span class="tag">FSDP2</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">مذكرة المخاطر</span> <span>无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">شهادة</span> <span class="verdict-links"> <a href="https://github.com/triton-lang/triton/pull/4335" target="_blank" rel="noopener">شهادة 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>الشعلة v2.4.0</h1>
+<h1>باي تورش 2.4 Release Notes</h1>
+<ul>
+<li>أبرز</li>
+<li>التراجعات المتعقبة</li>
+<li>التغييرات غير المتوافقة مع الوراء</li>
+<li>الاستهجان</li>
+<li>ميزات جديدة</li>
+<li>التحسينات</li>
+<li>إصلاحات الشوائب</li>
+<li>الأداء</li>
+<li>التوثيق</li>
+<li>المطورين</li>
+<li>الأمن</li>
+</ul>
+<h2>أبرز</h2>
+<p>يسعدنا أن نعلن عن إصدار PyTorch® 2.4!
+يضيف PyTorch 2.4 دعمًا لأحدث إصدار من Python (3.12) لـ <code>torch.compile</code>.
+يمنح تجميد AOTInductor المطورين الذين يقومون بتشغيل AOTInductor مزيدًا من التحسينات المستندة إلى الأداء من خلال السماح لـ
+تسلسل أوزان MKLDNN. بالإضافة إلى ذلك، تم تقديم واجهة خلفية افتراضية جديدة لخادم TCPSore تستخدم <code>libuv</code>
+والتي ينبغي أن تقلل بشكل كبير من أوقات التهيئة للمستخدمين الذين يقومون بمهام واسعة النطاق.
+أخيرًا، مشغل Python المخصص الجديد API يجعل دمج النوى المخصصة أسهل من ذي قبل
+في PyTorch، وخاصة بالنسبة لـ <code>torch.compile</code>.
+يتكون هذا الإصدار من 3661 التزامًا و475 مساهمًا منذ PyTorch 2.3. نريد أن نشكر بصدق لدينا
+مجتمع مخصص لمساهماتك. كما هو الحال دائمًا، نحن نشجعك على تجربة هذه الأشياء والإبلاغ عن أي مشكلات مثلنا
+تحسين 2.4. يمكن العثور على مزيد من المعلومات حول كيفية البدء مع سلسلة PyTorch 2 على موقعنا
+صفحة <a href="https://pytorch.org/get-started/pytorch-2.0/">البدء</a>.
+&lt;الجدول&gt;
+&lt;تر&gt;</p>
+   &lt;td&gt;بيتا
+   &lt;/TD&gt;
+   &lt;td&gt;النموذج الأولي
+   &lt;/TD&gt;
+   &lt;td&gt;تحسينات الأداء
+   &lt;/TD&gt;
+  &lt;/tr&gt;
+  &lt;تر&gt;
+   &lt;td&gt;Python 3.12 دعم torch.compile
+   &lt;/TD&gt;
+   &lt;td&gt;FSDP2: FSDP القائم على DTensor لكل معلمة
+   &lt;/TD&gt;
+   &lt;td&gt;تحسينات torch.compile لمعالجات AWS Graviton (aarch64-linux)
+   &lt;/TD&gt;
+  &lt;/tr&gt;
+  &lt;تر&gt;
+   &lt;td&gt;تجميد AOTInductor لوحدة المعالجة المركزية
+   &lt;/TD&gt;
+   &lt;td&gt;torch.distributed.pipelining، توازي خطوط الأنابيب المبسطة
+   &lt;/TD&gt;
+   &lt;td&gt;تحسين الشكل الرمزي BF16 في TorchInductor
+   &lt;/TD&gt;
+  &lt;/tr&gt;
+  &lt;تر&gt;
+   &lt;td&gt;المشغل المخصص الجديد Python عالي المستوى API
+   &lt;/TD&gt;
+   &lt;td&gt;تتوفر وحدة معالجة الرسومات Intel من خلال إنشاء المصدر
+   &lt;/TD&gt;
+   &lt;td&gt;تحسينات الأداء لمشاريع GenAI باستخدام أجهزة وحدة المعالجة المركزية
+   &lt;/TD&gt;
+  &lt;/tr&gt;
+  &lt;تر&gt;
+   &lt;td&gt;تبديل الواجهة الخلفية للخادم الافتراضي لـ TCPStore إلى libuv
+   &lt;/TD&gt;
+   &lt;TD&gt;
+   &lt;/TD&gt;
+   &lt;TD&gt;
+   &lt;/TD&gt;
+  &lt;/tr&gt;
+  &lt;تر&gt;
+   &lt;TD&gt;
+   &lt;/TD&gt;
+   &lt;TD&gt;
+   &lt;/TD&gt;
+   &lt;TD&gt;
+   &lt;/TD&gt;
+  &lt;/tr&gt;
+&lt;/الجدول&gt;
+*للاطلاع على القائمة الكاملة لتقديمات الميزات العامة click [هنا] (https://docs.google.com/spreadsheets/d/1TzGkWuUMF1yTe88adz1dt2mzbIsZLd3PBasy588VWgk/edit?usp=sharing).
+## الانحدارات المتعقبة
+### استثناء Subproc مع torch.compile وonnxruntime-training
+هناك مشكلة تم الإبلاغ عنها (#131070) عند استخدام `torch.compile` إذا كان `onnxruntime-training` lib
+مثبتة. سيتم إصلاح المشكلة (#131194) في v2.4.1. يمكن حلها محليًا عن طريق تعيين متغير البيئة
+`TORCHINDUCTOR_WORKER_START=fork` قبل تنفيذ البرنامج النصي.
+### لن تعمل عجلات cu118 مع برامج تشغيل ما قبل cuda12
+تم الإبلاغ أيضًا (#130684) أن الإصدار الجديد من triton يستخدم ميزات cuda غير المتوافقة مع برامج تشغيل pre-cuda12.
+في هذه الحالة، يجب تعيين [الحل البديل](https://github.com/triton-lang/triton/pull/4335#issuecomment-2232505298).
+`TRITON_PTXAS_PATH` يدويًا على النحو التالي (قم بتعديل الكود وفقًا لمسار التثبيت المحلي):
+```bash
+TRITON_PTXAS_PATH=/usr/local/lib/python3.10/site-packages/torch/bin/ptxas  python script.py
+```
+## التغيير العكسي غير المتوافق
+### الواجهة الأمامية Python
+#### حجم `TreadPool` الافتراضي لعدد النوى الفعلية (#125963)
+تم تغيير العدد الافتراضي للخيوط المستخدمة للتوازي أثناء العملية من عدد النوى المنطقية إلى عدد
+النوى المادية. من المفترض أن يؤدي ذلك إلى تقليل الاشتراك الزائد الأساسي عند تشغيل عبء عمل وحدة المعالجة المركزية وتحسين الأداء.
+يمكن استعادة السلوك السابق باستخدام torch.set_num_threads لتعيين عدد المواضيع إلى القيمة المطلوبة.
+#### إصلاح معالجة dtype الافتراضية لـ `torch.quasirandom.SobolEngine.draw` (#126781)
+تم تغيير قيمة dtype الافتراضية من `torch.float32` إلى قيمة dtype الافتراضية الحالية كما هو محدد بواسطة
+أن يكون `torch.get_default_dtype()` متوافقًا مع APIs الأخرى.
+#### منع التصنيف الفرعي `torch._C._TensorBase` مباشرة (#125558)
+هذه فئة فرعية داخلية يستخدمها المستخدم ليتمكن من إنشاء كائن يكاد يكون Tensor في Python وكان
+تم الإعلان عنها على هذا النحو في بعض البرامج التعليمية. لم يعد هذا مسموحًا به لتحسين الاتساق ويجب على جميع المستخدمين ذلك
+شعلة فئة فرعية. Tensor مباشرة.
+### قابلية التركيب
+#### الاستخدامات غير التركيبية لـ as_stride + طفرة تحت `torch.compile` ستؤدي إلى ظهور خطأ (#122502)
+يتضمن تدفق `torch.compile` تفعيل أي طفرات داخل المنطقة التي يتم تجميعها. Torch.as_strider هو
+طريقة عرض حالية يمكن استخدامها بشكل غير تركيبي: بمعنى أنه عند الاتصال بـ x.as_strided(...)، فإن as_strided سوف يفعل ذلك فقط
+خذ في الاعتبار حجم التخزين الأساسي لـ x، وتجاهل حجمه/الخطوة/storage_offset الحالي عند إنشاء عرض جديد.
+وهذا يجعل من الصعب تفعيل الطفرات بشكل آمن في عروض as_stride التي تم إنشاؤها بشكل غير تركيبي،
+لذلك نقوم بحظرها بدلاً من المخاطرة بمشاكل الصحة الصامتة ضمن torch.compile.
+يوجد أدناه مثال على الاستخدام غير التركيبي لـ as_stride متبوعًا بالطفرة التي سنخطئ فيها. يمكنك تجنب
+حل هذه المشكلة عن طريق إعادة كتابة استخدامك لـ as_stride بحيث يكون تركيبيًا (على سبيل المثال: إما استخدام مجموعة مختلفة
+من عمليات العرض بدلاً من as_strided، أو استدعاء as_strided مباشرةً على الموتر الأساسي بدلاً من العرض الحالي له).
+```python
+@torch.compile
+def foo(a):
+    e = a.diagonal()
+    # as_strided is being called on an existing view (e),
+    # making it non-compositional. mutations to f under torch.compile
+    # are not allowed, as we cannot easily functionalize them safely
+    f = e.as_strided((2,), (1,), 0)
+    f.add_(1.0)
+    return a
+```
+#### نحن الآن نتحقق من مخططات العمليات المخصصة في وقت التسجيل (#124520)
+في السابق، كان بإمكانك تسجيل عملية مخصصة من خلال تسجيل المشغل APIs، ولكن قم بإعطائها مخططًا يحتوي على
+أنواع غير معروفة لمرسل PyTorch. جاء هذا السلوك من TorchScript، حيث كانت الأنواع &quot;غير المعروفة&quot; ضمنيًا
+يتم التعامل معها بواسطة مترجم TorchScript كمتغيرات للنوع. ومع ذلك، فإن استدعاء مثل هذه العملية المخصصة من خلال pytorch العادي
+سوف يؤدي إلى خطأ في وقت لاحق. اعتبارًا من 2.4، سنثير خطأً في وقت التسجيل، عندما تقوم بتسجيل ملف
+عامل مخصص. يمكنك الحصول على السلوك القديم عن طريق إنشاء المخطط باستخدامallow_typevars=true.
+```
+TORCH_LIBRARY(my_ns, m) {
+  // this now raises an error at registration time: bar/baz are unknown types
+  m.def(&quot;my_ns::foo(bar t) -&gt; baz&quot;);
+  // you can get back the old behavior with the below flag
+  m.def(torch::schema(&quot;my_ns::foo(bar t) -&gt; baz&quot;, /*allow_typevars*/ true));
+}
+```
+### واجهة Autograd الأمامية
+#### حذف torch.autograd.function.traceable APIs (#122817)
+torch.autograd.function.traceable(...) API، الذي يقوم بتعيين سمة الفئة is_traceable
+تم إهمال فئة torch.autograd.Function في 2.3 ويتم الآن حذفها.
+هذا API لا يفعل أي شيء وكان مخصصًا للأغراض الداخلية فقط.
+أدى ما يلي إلى ظهور تحذير في 2.3، والآن هناك أخطاء لأنه تم حذف API:
+```python
+@torch.autograd.function.traceable
+class Func(torch.autograd.Function):
+    ...
+```
+### هندسة الإصدار
+- إزالة caffe2 db وتوزيعه من نظام البناء (#125092)
+### الأمثل
+- إزالة البدل الغريب `SparseAdam` لمدخل Tensor الخام (#127081).
+### الموزعة
+#### جهاز شبكي
+تحديث get_group وإضافة get_all_groups (#128097)
+في 2.3 وما قبله، يمكن للمستخدمين القيام بما يلي:
+```python
+mesh_2d = init_device_mesh(
+    &quot;cuda&quot;, (2, 2), mesh_dim_names=(&quot;dp&quot;, &quot;tp&quot;)
+)
+mesh_2d.get_group()  # This will return all sub-pgs within the mesh
+assert mesh_2d.get_group()[0] == mesh_2d.get_group(0)
+assert mesh_2d.get_group()[1] == mesh_2d.get_group(1)
+```
+ولكن بدءًا من 2.4 فصاعدًا، إذا اتصل المستخدمون بـ `get_group` دون المرور في الظلام، فسيحصل المستخدمون على `RuntimeError`.
+بدلاً من ذلك، يجب عليهم استخدام `get_all_groups`:
+```python
+mesh_2d = init_device_mesh(
+    &quot;cuda&quot;, (2, 2), mesh_dim_names=(&quot;dp&quot;, &quot;tp&quot;)
+)
+mesh_2d.get_group()  # This will throw a RuntimeError
+assert mesh_2d.get_all_groups()[0] == mesh_2d.get_group(0)
+assert mesh_2d.get_all_groups()[1] == mesh_2d.get_group(1)
+```
+#### خط الأنابيب
+إيقاف تشغيل الشعلة الموزعة وخط الأنابيب (#127354)
+في 2.3 وما قبله، يمكن للمستخدمين القيام بما يلي:
+```python
+import torch.distributed.pipeline # warning saying that this will be removed and users need to migrate to torch.distributed.pipelining
+```
+ولكن بدءًا من 2.4 فصاعدًا، إذا كتب المستخدمون الكود أعلاه، فسيحصل المستخدمون على خطأ `ModuleNotFound`.
+بدلاً من ذلك، يجب عليهم استخدام `torch.distributed.pipelining`:
+```python
+import torch.distributed.pipeline # -&gt; ModuleNotFoundError
+import torch.distributed.pipelining
+```
+### جيت
+- إصلاح سلوك التسلسل/النسخ العميق للموترات المستعارة ولكنها غير متساوية (#126126)
+### فكس
+تجديد كامل للتعامل مع التعويم/الترويج (#126905)
+### أو إن إكس
+- إزالة المساهمة والتجارب caffe2 (#125038)
+## الإهمال
+### الواجهة الأمامية Python
+- تحذير المستخدم عند استخدام `torch.load` بقيمة `weights_only=False` الافتراضية (#129239، #129396، #129509).
+  يتم الآن إصدار تحذير إذا لم يتم تحديد قيمة الأوزان_فقط أثناء استدعاء torch.load، مما يشجع المستخدمين على
+  اعتماد الممارسة الأكثر أمانًا عند تحميل الأوزان.
+- إيقاف البث التلقائي الخاص بالجهاز API (#126062)
+  تم توحيد جميع أجهزة البث التلقائي API تحت torch.amp ويمكن استخدامها كبديل مباشر للشعلة.{device}.amp APIs
+  (تمرير وسيطة الجهاز عند الاقتضاء)..
+- تصدير torch.newaxis=None لصفيف Python API/Numpy (#125026)
+### قابلية التركيب
+- توقف عن استدعاء FakeTensor.data_ptr في الوضع المتحمس. FakeTensors عبارة عن موترات بدون مؤشر بيانات صالح، لذلك
+  عام، مؤشر البيانات الخاص بهم ليس آمنًا للوصول إليه. وهذا يجعل من السهل على `torch.compile` تقديم خطأ لطيف
+  رسالة عند تتبع العمليات المخصصة في رسم بياني غير مكتوب بطريقة ملائمة لـ PT2 (لأنها، على سبيل المثال،
+  حاول الوصول مباشرة إلى مؤشر بيانات الموتر من منطقة التعليمات البرمجية التي يتم تتبعها). مزيد من التفاصيل حول دمج العرف
+  يمكن العثور على العمليات مع `torch.compile` [هنا](https://dev-discuss.pytorch.org/t/guide-getting-c-custom-ops-to-work-with-torch-compile/1737) (#123292)
+- الأشكال الديناميكية:
+  - توقيع عملية توجيه الانتباه الفعال للذاكرة SymInt-ify (#125418)
+  - لا تستدعي item() في torch.scalar_tensor بدون فائدة (#125373)
+  - إصلاح النوع العددي لنطاق القيد إلى طويل (#121752)
+  - حراسة التسجيلات التعريفية (#122216)، وvector_norm (#126772)، وunbind (#124959)
+  - قم بإجراء اختبار الخطوة المتوقع في الشعلة._prims_common size غافل (#122370)
+  - استخدم torch._check لتأكيد السلامة في _reshape_view_helper (#125187)
+  - إضافة تعليق رمزي حول الشعلة._check_is_size في Tensor_split (#125292)
+  - جعل الحد الأدنى(الخطوة، الخطوات[idx]) في حجمlapse_view_helper غافلاً (#125301)
+  - لا تقم بقصر الدائرة الكهربائية إذا كان الشكل هو نفسه (#125188)
+### سي بي بي
+- إعادة تصنيع البث التلقائي C++ APIs ليكون غير متوافق مع الجهاز (#124359)
+### هندسة الإصدار
+- إزالة وحدة الطرف الثالث QNNPACK (#126941)
+### الأمثل
+- إهمال LRScheduler.print_lr (#126105)
+### ن
+- سمح `torch.nn.hardtahn` بأن يكون `min_val` أكبر من max_val (#121627)
+### الموزعة
+- نقاط التفتيش الموزعة (DCP)
+  ميزة الوحدات الفرعية المهملة لـ Distributed_state_dict (#127793)
+  في 2.3 وما قبله، يمكن للمستخدمين القيام بما يلي:
+  ```python
+  model = AnyModel(device=torch.device(&quot;cuda&quot;))
+  model_state_dict = get_model_state_dict(model)
+  set_model_state_dict(
+      model,
+      model_state_dict=new_model_state_dict,
+      options=StateDictOptions(strict=False),
+  )
+<h1>Below way of calling API is also legit</h1>
+<p>model_state_dict2 = get_model_state_dict(model, submodules={model.submodule})
+set_model_state_dict(
+model,
+model_state_dict={model.submodule: new_submodel_state_dict},
+options=StateDictOptions(strict=False),
+)</p>
+<pre><code>ولكن من 2.4 فصاعدًا، إذا اتصل المستخدمون بـ `get_model_state_dict` أو `set_model_state_dict` بمسار وحدة فرعية أو
+State_dict، سيرى المستخدمون تحذيرًا بشأن الميزة. لتحقيق نفس الوظيفة، يمكن للمستخدمين يدويا
+قم بتصفية `state_dict` التي تم إرجاعها من `get_state_dict` API وقم بمعالجة model_state_dict مسبقًا
+الاتصال بـ `set_state_dict` API:
+```python
+model = AnyModel(device=torch.device(&quot;cuda&quot;))
+model_state_dict = get_model_state_dict(model)
+set_model_state_dict(
+    model,
+    model_state_dict=new_model_state_dict,
+    options=StateDictOptions(strict=False),
+)
+# Deprecating warnings thrown for the below way of calling API
+model_state_dict2 = get_model_state_dict(model, submodules={model.submodule})
+set_model_state_dict(
+    model,
+    model_state_dict={model.submodule: new_submodel_state_dict},
+    options=StateDictOptions(strict=False),
+)
+</code></pre>
+<ul>
+<li>FullyShardedDataParallel (FSDP)
+إهمال FSDP.state_dict_type وإعادة توجيه المستخدمين إلى Distributed_state_dict (#127794)
+في 2.3 وما قبله، يمكن للمستخدمين القيام بما يلي:
+<pre><code class="language-python">model = AnyModel(device=torch.device(&quot;cuda&quot;))fsdp_model = FSDP(model)# Users can do both ways belowget_model_state_dict(model)with FSDP.state_dict_type(fsdp_model, StateDictType.FULL_STATE_DICT):    fsdp_model.state_dict()
+</code></pre>ولكن بدءًا من 2.4 فصاعدًا، إذا اتصل المستخدمون بـ <code>state_dict</code> أو قاموا بتعيين <code>state_dict</code> باستخدام FSDP.state_dict_type، فسوف يرى المستخدمون تحذيرات. والحل الموصى به الآن هو استخدام <code>get_model_state_dict</code> و<code>set_model_state_dict</code> مباشرة:
+<pre><code class="language-python">model = AnyModel(device=torch.device(&quot;cuda&quot;))fsdp_model = FSDP(model)get_model_state_dict(model)# Deprecating warnings thrown for the below way of calling APIwith FSDP.state_dict_type(fsdp_model, StateDictType.FULL_STATE_DICT):    fsdp_model.state_dict()
+</code></pre></li>
+</ul>
+<h3>ملف التعريف</h3>
+<ul>
+<li>إزالة خطوات استخدام FlameGraph من سلسلة مستند التصدير_المكدس (#123102)
+سيستمر ملف Export_stacks API في العمل كما كان من قبل، ومع ذلك فقد قمنا بإزالة سلسلة المستندات لاستخدام FrameGraph.
+لا تمتلك PyTorch برنامج FrameGraph، ولا يمكنها ضمان أنه يعمل بشكل صحيح.</li>
+</ul>
+<h3>التكميم</h3>
+<ul>
+<li>إزالة عامل التشغيل <code>torch._aminmax</code> المهمل (#125995).
+<code>torch._aminmax</code> -&gt; <code>torch.aminmax</code> بدلاً من ذلك</li>
+</ul>
+<h3>تصدير</h3>
+<ul>
+<li>بدء إيقاف Capture_pre_autograd_graph (#125848, #126403)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>إعادة تصنيع البث التلقائي C++ APIs ليكون غير متوافق مع الجهاز(#124359)
+<code>at::autocast::get_autocast_gpu_dtype()</code> -&gt; <code>at::autocast::get_autocast_dtype(at::kCUDA)</code>
+<code>at::autocast::get_autocast_cpu_dtype()</code> -&gt; <code>at::autocast::get_autocast_dtype(at::kCPU)</code></li>
+<li>إعادة التصنيع التلقائي Python APIs(#124479)
+<code>torch.get_autocast_gpu_dtype()</code> -&gt; <code>torch.get_autocast_dtype(“cuda”)</code>،
+<code>torch.set_autocast_gpu_dtype(dtype)</code> -&gt; <code>torch.set_autocast_dtype(“cuda”, dtype)</code>،
+<code>torch.is_autocast_enabled() </code> -&gt; <code>torch.is_autocast_enabled(“cuda”)</code>،
+<code>torch.set_autocast_enabled(enabled)</code> -&gt; <code>torch.set_autocast_enabled(”cuda”, enabled)</code>،
+<code>torch.get_autocast_cpu_dtype()</code> -&gt; <code>torch.get_autocast_dtype(“cpu”)</code></li>
+<li>جعل torch.amp.autocast أكثر عمومية (#125103)
+<code>torch.cuda.amp.autocast(args…) </code> -&gt; <code>torch.amp.autocast(“cuda”,args…)</code>،
+<code>torch.cpu.amp.autocast(args…) </code> -&gt; <code>torch.amp.autocast(“cpu”, args…)</code>،</li>
+<li>إيقاف تشغيل GradScaler التلقائي الخاص بالجهاز API(#126527)
+<code>torch.cuda.amp.GradScaler(args…) </code> -&gt; <code>torch.amp.GradScaler(“cuda”, args…)</code>،
+<code>torch.cuda.amp.GradScaler(args…) </code> -&gt; <code>torch.amp.GradScaler(“cpu”, args…)</code>،</li>
+<li>تعميم custom_fwd&amp;custom_bwd بحيث لا يعتمد على الجهاز (#126531)
+<code>torch.cuda.amp.custom_fwd(args…) </code> -&gt; <code>torch.amp.custom_fwd(args…, device_type=’cuda’)</code>،</li>
+</ul>
+<h3>أو إن إكس</h3>
+<ul>
+<li>إزالة المزيد من ملفات caffe2 (#126628)</li>
+</ul>
+<h2>ميزات جديدة</h2>
+<h3>الواجهة الأمامية Python</h3>
+<ul>
+<li>أضف
+<ul>
+<li>دعم أحجام int غير الموقعة لـ torch.unique (#123643)</li>
+<li>torch.OutOfMemoryError للدلالة على خطأ نفاد الذاكرة من أي جهاز (#121702)</li>
+<li>API الجديد غير المتوافق مع الأجهزة للبث التلقائي في torch.amp.* (#124938)</li>
+<li>API الجديد غير المتوافق مع الأجهزة للبث/الحدث في الشعلة.{Stream,Event} (#125757)</li>
+<li>دعم القنوات الأخير لوظائف التجميع القصوى والمتوسطة والتكيفية (#116305)</li>
+<li>torch.serialization.add_safe_globals الذي يسمح للمستخدمين بإدراج الفئات المسموح بها للأوزان_فقط
+الحمل (#124331، #124330، #127808)</li>
+<li>دعم التخليل للشعلة.المولد (#126271)</li>
+<li>torch.utils.module_tracker لتتبع الموقع داخل torch.nn.Module التسلسل الهرمي (#125352)</li>
+</ul>
+</li>
+</ul>
+<h3>قابلية التركيب</h3>
+<ul>
+<li>أضف
+<ul>
+<li>OpOverload.redispatch؛ استخدمه في العمليات المخصصة الجديدة API (#124089)</li>
+<li>حقل mutated_args إلى custom_op (#123129)</li>
+<li>مشغلي Python المخصصين الجدد API</li>
+<li>Register_autograd لتسجيل الصيغ العكسية للعمليات المخصصة (#123110)</li>
+<li>torch.library.opcheck (#124496)، torch.library.register_autograd (#124071)، torch.library.register_kernel (#124299)</li>
+</ul>
+</li>
+<li>بطانية الحظر على شدات kwarg فقط (#124805)</li>
+<li>تغيير Register_autograd ليعكس ترتيب setup_context والخلفي (#124403)</li>
+<li>التأكد من تشغيل مستند torch.library تحت xdoctest (#123282)</li>
+<li>إصلاح تقارير وحدة torch.library.register_fake (#125037)</li>
+<li>الصفحة المقصودة الجديدة لوثائق العمليات المخصصة (#127400)</li>
+<li>قم بتحديث OpOverloadPacket إذا تمت إضافة OpOverload جديد (#126863, #128000)</li>
+<li>إعادة تسمية
+<ul>
+<li>الملخص للتسجيل المزيف الجزء 1/2 (#123937)</li>
+<li>سجل_إمبل لتسجيل_النواة (#124200)</li>
+</ul>
+</li>
+<li>يتضمن استنتاج المخطط الآن القيم الافتراضية (#123453)</li>
+<li>توقف عن طلب pystub للتسجيل الافتراضي (#124064)</li>
+<li>دعم مدخلات/مخرجات TensorList (#123615)</li>
+<li>تحديث رسالة خطأ التشغيل (#123261)</li>
+<li>إضافة إمكانية توفير مخطط يدوي (#124180)</li>
+<li>إصلاح استنتاج المخطط لوسائط kwarg فقط (#124637)</li>
+<li>mutated_args -&gt; mutates_args (#123437)</li>
+<li>Register_autograd يدعم وسيطات kwargonly غير الموترية (#124806)</li>
+<li>تعيين بعض العلامات عند إنشاء العملية (#124414)</li>
+<li>يقوم setup_context بملء القيم الافتراضية (#124852)</li>
+<li>torch.library.register_fake يقبل المزيد من الأنواع (#124066)</li>
+<li>استخدم العمليات المخصصة python الجديدة API على العمليات الأولية (#124665)</li>
+</ul>
+<h3>الأمثل</h3>
+<ul>
+<li>تمكين دعم <code>torch.compile</code> لـ LRScheduler مع Tensor LRs (#123751، #123752، #123753، #127190)</li>
+</ul>
+<h3>ن الواجهة الأمامية</h3>
+<ul>
+<li>إضافة وحدة RMSNorm (#121364)</li>
+</ul>
+<h3>لينالج</h3>
+<ul>
+<li>تنفيذ svd_lowrank وpca_lowrank للأعداد المركبة (#125580)</li>
+<li>تمديد <code>preferred_backend</code> على الواجهة الخلفية لـ ROCm.</li>
+<li>إضافة تنفيذ cuBLASlt <code>gemm</code> (#122106)</li>
+</ul>
+<h3>الموزعة</h3>
+<p>####ج10د</p>
+<ul>
+<li>تم تنفيذ عناصر IntraNodeComm الأولية لـ <code>allgather_matmul</code> (#118038)</li>
+<li>إضافة المجموعة الأولى القابلة للتمييز <code>all_to_all_single_grad</code> (#123599)</li>
+<li>إضافة إصدارات P2P لعمليات <code>send/recv_object_list</code> (#124379)</li>
+<li>إضافة Collectives جديدة API للقيام بعمليات التجميع الموزعة في Elastic
+تخزين بأوليات أكثر أداءً وقابلة للتصحيح (#126695)</li>
+</ul>
+<h4>FullyShardedDataParallel v2 (FSDP2)</h4>
+<ul>
+<li>FSDP2 هو تطبيق متوازي جديد للبيانات مجزأة بالكامل يستخدم dim-0 القائم على DTensor لكل معلمة
+التقسيم لتحسين المرونة (على سبيل المثال، تجميع كل نوع dtype المختلط، لا توجد قيود على require_grad) بدون
+تكلفة كبيرة للأداء.
+راجع <a href="https://github.com/pytorch/torchtitan/blob/main/docs/fsdp.md">المستند</a> لمزيد من التفاصيل وأ
+مقارنة مع FSDP1 (#122888، #122907، #123142، #123362، #123491، #123857، #119302، #122908، #123953، #120952، #123988، #124293، #124318، #124319، #120256، #124513، #124955، #125191، #125269، #125394، #126070، #126267، #126305، #126166، #127585، #127776، #127832، #128138، #128117، #128242)</li>
+</ul>
+<h4>خط الأنابيب</h4>
+<ul>
+<li>PyTorch تم نقل موازاة خطوط الأنابيب الموزعة APIs من
+[مشروع PiPPy] (https://github.com/pytorch/PiPPy) ومتاح كإصدار أولي في
+بايتورتش 2.4.
+الحزمة موجودة تحت <a href="https://github.com/pytorch/pytorch/tree/main/torch/distributed/pipelining">torch.distributed.pipelining</a>
+ويتكون من جزأين: واجهة أمامية مقسمة ووقت تشغيل موزع.
+تأخذ الواجهة الأمامية المقسمة رمز النموذج الخاص بك كما هو، وتقسمه إلى &quot;أقسام نموذجية&quot;، وتلتقط علاقة تدفق البيانات.
+ينفذ وقت التشغيل الموزع مراحل التدفق على أجهزة مختلفة بالتوازي، ويتعامل مع أشياء مثل تقسيم الدُفعات الصغيرة،
+الجدولة، والاتصالات، وانتشار التدرج.
+لمزيد من المعلومات يرجى مراجعة
+<a href="https://pytorch.org/docs/main/distributed.pipelining.html">التوثيق</a> و
+<a href="https://pytorch.org/tutorials/intermediate/pipelining_tutorial.html">البرنامج التعليمي</a> (#126322، #124776، #125273، #125729، #125975، #126123، #126419، #126539، #126582، #126732، #126653، #127418، #127084، #127673، #127332، #127946، #128157، #128163، #127796، #128201، #128228، #128240، #128236، #128273، #128279، #128276، #128278، #127066)</li>
+</ul>
+<h3>ملف التعريف</h3>
+<ul>
+<li>إضافة دعم لملف التعريف لـ <code>PrivateUse1</code> (#124818)</li>
+</ul>
+<h3>دينامو</h3>
+<ul>
+<li><code>torch.compile</code> متوافق مع Python 3.12.</li>
+<li>الحراسة على سمات الوحدات النمطية nn (#125202) - حراس TorchDynamo على سمات الوحدات النمطية nn. لقد كان هذا مثارًا بشكل متكرر
+مشكلة في الماضي (أمثلة (#111785، #120248، #120958، #117758، #124357، #124717، #124817)).
+يؤدي هذا إلى زيادة سلامة TorchDynamo مع الحد الأدنى من تأثير الأداء.</li>
+<li>تعزيز البنية التحتية لقواعد التتبع التي تم تقديمها مؤخرًا. يتيح ذلك لمستخدمي <code>torch.compile</code> التحكم بسهولة في تتبع TorchDynamo للكود الداخلي لـ PyTorch.</li>
+<li>دعم <code>torch.compile</code> الموسع لمحسن RAdam وAdamax. يُظهر مُحسِّن المترجم الآن أداء SOTA.</li>
+<li>ميزة تجريبية - قدمنا شعلة علم تجريبية جديدة._dynamo.config.inline_inbuilt_nn_modules لتمكين <code>torch.compile</code> من إعادة استخدام المجمعة
+التحف على الكتل المتكررة في النماذج. وهذا يعطي نقطة أخرى في مساحة المقايضة لوقت الترجمة وتسريع الأداء.
+عن طريق نقل <code>torch.compile</code> من النموذج الكامل إلى كتلة متكررة (على سبيل المثال، نقل <code>torch.compile</code> من LLM الكامل إلى كتلة محولات متكررة)،
+يمكننا الآن تحقيق وقت تجميع أسرع مع بعض الانخفاض في الأداء مقارنة بالنموذج الكامل.
+نحن نخطط لجعل هذه العلامة افتراضية على True في إصدار 2.5.</li>
+</ul>
+<h3>تصدير</h3>
+<ul>
+<li>تقديم ShapesCollection، أداة إنشاء الأشكال الديناميكية API (#124898)</li>
+</ul>
+<h3>محث</h3>
+<ul>
+<li>إضافة عامل المسح النقابي ذو الترتيب الأعلى (#119430)</li>
+</ul>
+<h3>جيت</h3>
+<ul>
+<li>إضافة aten::sort.any op لفرز قوائم العناصر العشوائية (#123982)</li>
+</ul>
+<h3>MPS</h3>
+<ul>
+<li>مطابقة torch.mps لواجهة وحدة الجهاز (#124676)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>الواجهة الخلفية لوحدة معالجة الرسومات Intel (#121895)</li>
+<li>البث التلقائي الجديد API torch.amp.is_autocast_available(#124938)</li>
+<li>سمات لدعم جهاز xpu (#121898)</li>
+<li>تنفيذ XPU لمشغلي PyTorch ATen (#120891)</li>
+<li>البث/الحدث العام على الواجهة الخلفية لـ XPU (#125751)</li>
+<li>تتبع GPU على XPU (#121795)</li>
+<li>قم بالتبديل إلى torch.float16 في وضع XPU AMP (#127741)</li>
+</ul>
+<h3>أو إن إكس</h3>
+<ul>
+<li>معيار الطبقة الكمية opset 17 (#127640)</li>
+<li>رمزي_opset19.py ورمزي_opset20.py لدعم opset 19/20، وتوسيع دعم opset 18 (#118828)</li>
+<li>دعم بعض عمليات Bitwise في Onnx Exporter (#126229)</li>
+<li>السماح لنماذج ONNX بدون معلمات (#121904)</li>
+<li>دمج محسن onnxscript (#123379)</li>
+</ul>
+<h3>فولكان</h3>
+<ul>
+<li>تلافيف ثنائية الأبعاد منقولة كميًا (#120151، #122547)</li>
+<li>مشغل ReLU الكمي (#123004)</li>
+</ul>
+<h2>التحسينات</h2>
+<h3>الواجهة الأمامية Python</h3>
+<ul>
+<li>دعم bfloat16 لـ torch.binary_cross_entropy على وحدة المعالجة المركزية (#123823)</li>
+<li>خيار MAP_SHARED لملف torch.load عندما يكون mmap=True (#124889)</li>
+<li>القيمة الافتراضية عند طباعة التوقيع الوظيفي (#127059)</li>
+<li>جميع أنواع وظائف الاختزال التي سيتم تنفيذها بدقة عالية في البث التلقائي (#121324)</li>
+</ul>
+<h3>قابلية التركيب</h3>
+<ul>
+<li>يتم استخدام FakeTensors وmeta Tensors وتفكيكات python لإجراء نشر الشكل عند تتبع الرسم البياني في
+torch.compile. كان هناك الكثير من التحسينات على التغطية في هذا الإصدار:
+<ul>
+<li>قواعد meta / قواعد الموتر المزيفة الجديدة:
+<ul>
+<li>aten._embedding_bag_dense_backward, aten._embedding_bag_per_sample_weights_backward (#125785), aten.randint.out,
+aten.rand.out (#122375)، aten.unique2 (#124306)، aten.histc (#124548)، aten.channel_shuffle (#123033)،
+aten._masked_scale (#127389)، aten.addcdiv.ScalarList، aten.addcmul.ScalarList (#123486)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>التحلل الجديد:
+<ul>
+<li>Aten.resize_as (#122317)، العديد من متغيرات العمليات مع عمليات التفكيك الموجودة (#122979، #115437)</li>
+</ul>
+</li>
+</ul>
+<h3>واجهة Autograd الأمامية</h3>
+<ul>
+<li><code>nn.functional.batch_norm</code>: إضافة قاعدة AD للأمام للواجهة الخلفية miopen (#125069)</li>
+<li><code>nn.functional.scaled_dot_product_attention</code>: إضافة قاعدة خلفية لواجهة cuDNN الخلفية (#122510)</li>
+</ul>
+<h3>هندسة الإصدار</h3>
+<ul>
+<li>إضافة دعم CI لنظام التشغيل aarch64 linux. يتم تشغيل CI عند إضافة تسمية ciflow/linux-aarch64.
+(#120931، #121284، #125255، #121136، #124781، #125599)</li>
+<li>إضافة عجلات CUDA pip التجريبية لبنيات ARM التي تدعم بنية NVIDIA Hopper كثنائيات ليلية
+ونموذج أولي لإصدار PyTorch 2.4.0. (#126174, #127514)</li>
+<li>إضافة دعم لـ CUDA 12.4 في CI/CD (#121684، #121956، #127825، #125944، #128250)</li>
+<li>إضافة دعم لـ numpy 2.0.0rc1 في CI وCD (#123286, #122157)</li>
+<li>تمكين دعم <code>torch.compile</code> وtriton مع Python 3.12 CI/CD (#127547، #123307، #126218)</li>
+<li>تمكين وحدة معالجة الرسومات Intel في CI (#122254، #123920، #125655)</li>
+<li>ترحيل وظائف CI/CD إلى نظام التشغيل macOS 14 (#127582، #127853، #125801)</li>
+<li>ROCM: ترقية CI/CD إلى 6.1 (#124811، #118216، #124300، #125646)</li>
+<li>إصدار CUDNN 9.1.0.70 لإصدارات CUDA 11.8، 12.1، 12.4 (#123475)</li>
+<li>الوحدة الفرعية NCCL v2.20.5 (#121635)</li>
+<li>الوحدة الفرعية الأولىDNN v3.4.2 (#126137)</li>
+<li>وظيفة/فئة مهملة ملفوفة بـ Typing_extensions.deprecated (#127689)</li>
+</ul>
+<h3>ن الواجهة الأمامية</h3>
+<ul>
+<li>إضافة مسار <code>swap_tensors</code> إلى معلمات nn (#124130)</li>
+<li>تخفيف قيود <code>use_count</code> لـ <code>swap_tensors</code> عندما تحتوي العقدة <code>AccumulateGrad</code> على مرجع (#127313)</li>
+<li>زيادة حد الأعداد إلى 2^63 لـreplicatepad1d (#122199)</li>
+<li>استخدم فهرسة <code>int64_t</code> لـ <code>Upsample2d</code> بشكل عكسي (#123682)</li>
+<li>إزالة التحذير من مُنشئ <code>LazyModuleMixin</code> (#123968)</li>
+</ul>
+<h3>الأمثل</h3>
+<ul>
+<li>ردم وندم يدعمان علامة &quot;التكبير&quot; (#126765, #127214)</li>
+<li>تضمين جدولة_on_plateau في optim.h (#121722)</li>
+</ul>
+<h3>بحث</h3>
+<ul>
+<li>السماح بتشغيل foreach ops لأي واجهة خلفية، وليس فقط لوحدة المعالجة المركزية (#127412)</li>
+</ul>
+<h3>كودا</h3>
+<ul>
+<li>تحديث رسالة نفاد الذاكرة لـ CUDA بمعلومات التجمع الخاص (#124673)</li>
+<li>إضافة قاعدة البث التلقائي لـ torch.vdot (#125697)</li>
+<li>إصلاح تلميح النوع لـ cuda.get_device_name() وcuda. get_device_capability() (#126743)</li>
+</ul>
+<h3>التكميم</h3>
+<ul>
+<li>الواجهة الخلفية للمحث X86
+<ul>
+<li>تمكين الوصفة الكمية الخطية والخطية الأحادية لما بعد العملية لـ <code>X86InductorQuantizer</code> (#114853)</li>
+<li>إضافة مرشح وصفة التكميم لكل نوع المشغل لـ <code>X86InductorQuantizer</code> (#122775)</li>
+<li>إضافة وصفة المطمول إلى <code>X86InductorQuantizer</code> (#122776)</li>
+<li>تحسين أداء <code>qconv</code> عن طريق تقليل حمل التكامل (#123240)</li>
+</ul>
+</li>
+<li>تدفق التكميم PT2E
+<ul>
+<li>إضافة دعم لتبديل التحويل + bn + {relu} دمج الأوزان في PTQ وQAT (#122046، #123652)</li>
+<li>تبسيط <code>fake_quant_per_channel</code> (#123186)</li>
+<li>دعم تكميم fp8 (#123161)</li>
+<li>نشر تعريف get_attr من خلال العمليات المعروفة فقط (#124415)</li>
+<li>إصلاح مشكلة خفض nn.linear ops باستخدام kwargs (#126331)</li>
+</ul>
+</li>
+</ul>
+<h3>الموزعة</h3>
+<p>####ج10د</p>
+<ul>
+<li>خيار <code>TORCH_NCCL_HIGH_PRIORITY</code> لـ ProcessGroupNCCL (#122830)</li>
+<li><code>__repr__</code> إلى فئة P2POp (#126538)</li>
+<li><code>commCreateFromRanks</code> إلى c10d (#127421، #127982)</li>
+<li>مساعد <code>dist.get_node_local_rank</code> (#123992)</li>
+<li>خيار لتمكين TCPStore libuv المدعوم لموعد c10d (#124684)</li>
+<li>تم التقاط dtype في مسجل الرحلة (#126581)</li>
+<li>تفعيل ncclCommDevIdxMap دون قيد أو شرط (#122049)</li>
+<li>تمديد تفريغ مسجل الرحلة من المهلة إلى أي استثناء (#123023)</li>
+<li>جعل خادم TCPStore يستخدم libuv بشكل افتراضي (#127957)</li>
+<li>اجعل <code>get_node_local_rank()</code> يقبل التصنيف الاحتياطي (#126737)</li>
+<li>قم بإحباط أجهزة الاتصال في استدعاء Destroy_process_group بشكل افتراضي وتنظيف الكود (#124334)</li>
+<li>تعيين أنواع float8 إلى uint8 لـ allgather (#126556)</li>
+<li>اختياريًا تجنب إعادة ظهور أخطاء CUDA في NCCL Watchdog (#126587)</li>
+<li>فحص TCPStore ملفوف في محاولة/التقاط (#127030)</li>
+<li><code>ProcessGroupWrapper</code> يدعم الواجهة الخلفية المخصصة (#124447)</li>
+<li>لم يتم إحباط ncclComm قبل التحقق من الاستثناء (#124466)</li>
+</ul>
+<h4>جهاز شبكي</h4>
+<ul>
+<li>إضافة خيار الواجهة الخلفية الخاصة (#124780)</li>
+<li>تهيئة موتر الشبكة مع سياق وحدة المعالجة المركزية (#124767)</li>
+<li>إضافة <code>DeviceMesh.from_group()</code> (#124787)</li>
+<li>جعل <code>_validate_tp_mesh_dim</code> يدعم 3D (#125763)</li>
+<li>مجموعات N المدعومة في from_group (#126258)</li>
+<li>التأكد من إمكانية استيراد شبكة الجهاز من torch.distributed (#126119)</li>
+</ul>
+<h4>التكميم الموزع</h4>
+<ul>
+<li>تم استخدام BFloat16 في التكميم الموزع عندما يكون مدعومًا بواسطة NCCL (#125113)</li>
+</ul>
+<h4>البيانات الموزعة الموازية (DDP)</h4>
+<ul>
+<li>إضافة وضع لتجنب الاستنساخ () في DDPSink (#122927)</li>
+</ul>
+<h4>نقاط التفتيش الموزعة (DCP)</h4>
+<ul>
+<li>إضافة المعلمة <code>type_check</code> لنسخ أدوات الإملاء (#127417)</li>
+<li>إضافة خيار صارم إلى <code>DefaultPlanner</code> (#123869)</li>
+<li>الطلبات التي يتم إنشاؤها دائمًا للكائنات غير الموترة (#125334)</li>
+<li>رسم الخرائط بشكل مسطح دائمًا حتى في حالة عدم وجود موتر (#125335)</li>
+<li>التعامل بشكل صحيح مع <code>_extra_state</code> (#125336)</li>
+<li>تنفيذ خيار <code>broadcast_from_rank0</code> للطراز/الأمثل <code>state_dict</code> (#125338، #125339)</li>
+<li>تقديم نقاط تمديد التدريج غير المتزامنة (#122965)</li>
+<li>جعل دعم <code>state_dict</code> الموزع لم يتم تهيئة حالة <code>torch.distributed</code> (#127385)</li>
+<li>جعل اسم المعلمة متسقًا مع الوظيفة المتجاوزة (#124770)</li>
+<li>إزالة دعم Dict[nn.Module, Dict[str, Any]]state_dict (#127070)</li>
+<li>دعم تسوية المحسن <code>state_dict</code> عند الحفظ والتسوية عند التحميل (#127071)</li>
+<li>توحيد توقيعات API لـ <code>set_model_state_dict</code> و<code>set_optimizer_state_dict</code> (#127384)</li>
+</ul>
+<h4>دتنسور</h4>
+<ul>
+<li>دعم خلفي لـ <code>scaled_dot_product_attention</code> (انتباه الفلاش) (#122541)</li>
+<li>المزيد من عمليات البحث (#123214)</li>
+<li>دعم تشغيلي لـ <code>view_as_complex</code> و<code>view_as_real</code> (#122569)</li>
+<li>دعم العمليات للاهتمام بكفاءة الذاكرة (#122996)</li>
+<li>دعم <code>fused_adam</code> و<code>fused_adamw</code> عندما يكون lr موترًا (#126750)</li>
+<li>مُحسِّن ASGD foreach مع اختبارات الوحدة المرتبطة به (#121942)</li>
+<li>مقبض DTensor.device_mesh.device_type في الدينامو (#118803)</li>
+<li>دعم وضع kwargs لـ DTensor.to_local() في الدينامو (#119947)</li>
+<li>عملية التشتت مع النسخ المتماثل البسيط (#126713)</li>
+<li>مشغل توبك الموزع (#126711)</li>
+<li>جعل التنسيب الجزئي عامًا (#127338, #127420)</li>
+<li>التأكد من أن مواصفات الإدخال المتوقعة تحتوي على تعريف الموتر الصحيح (#122949)</li>
+<li>تأكد من أن المعمل العشوائي للموتر التعريفي لا يستبدل حالة rng (#125693)</li>
+<li>انقل فحص الإرجاع المبكر إلى وظيفة redistribute autograd (#121653)</li>
+<li>نقل بعض الوحدات إلى مساحة اسم خاصة (#127339)</li>
+<li>استراتيجية موحدة متعددة الشبكات مع الأدوات (#126712)</li>
+<li>2D clip_grad_norm_ (#121945)</li>
+<li>استراتيجية تكرار بسيطة لـ SVD (#127004)</li>
+<li>تشغيل تنفيذ foreach لـ (1) <code>clip_grad_norm_</code> لـ DTensor افتراضيًا (#126423)، (2) مُحسِّن DTensor افتراضيًا (#123394)</li>
+</ul>
+<h4>FullyShardedDataParallel (FSDP)</h4>
+<ul>
+<li>الجهاز في الوسيطة <code>pin_memory</code> (#119878)</li>
+<li>خاص _unshard API (#124304)</li>
+<li>استخدام خاص 1 في مقياس التدرج المجزأ الخاص بـ FSDP (#126971)</li>
+<li>تجنب مزامنة وحدة المعالجة المركزية في <code>clip_grad_norm_</code> (#122001)</li>
+<li>تم وضع علامة على <code>pre_backward_hook</code> غير قابلة للتسلسل (#125464)</li>
+<li>تخطي قاعدة خطافات FSDP في تكوين الدينامو (#123021)</li>
+<li>استخدام مقبض الجهاز العام بدلاً من cuda (#121620)</li>
+</ul>
+<h4>شارددتينسور</h4>
+<ul>
+<li>دعم التحقق من صحة الرتبة غير المتجاورة في الموتر المجزأ (#123230)</li>
+</ul>
+<h4>الشعلة المرنة</h4>
+<ul>
+<li>واجهة تسجيل معلومات التصحيح للمؤقتات منتهية الصلاحية (#123883)</li>
+<li>خطاف خادم فحص الصحة في الشعلة المرنة (#122750، #123504)</li>
+<li>خيار مشاركة TCPStore الذي أنشأه معالجو الالتقاء (#125743)</li>
+<li>دعم الربط بـ TCP في WorkerServer (#127986)</li>
+<li>تطبيق &quot;معالجات التصحيح الموزعة&quot; (#127805)</li>
+<li>مسح المؤقت للعملية التي تم إنهاؤها بالفعل (#122324)</li>
+<li>تخطي تسجيل المؤقت منتهي الصلاحية للمؤقتات الفارغة منتهية الصلاحية (#125039)</li>
+</ul>
+<h4>الموتر الموازي</h4>
+<ul>
+<li>دعم حرف البدل لـ Tensor Parallel <code>parallelize_plan</code> (#122968)</li>
+<li>دعم kwargs لـ <code>prepare_module_input</code> (#124114)</li>
+</ul>
+<h3>ملف التعريف</h3>
+<h4>التعريف <code>torch.profiler</code>:</h4>
+<ul>
+<li>مقاييس توقيت الأداء وجمع الإحصائيات الأخرى (#123412)</li>
+<li>ستقوم آثار Kineto بتصدير تفاصيل ns للحصول على طوابع زمنية أكثر دقة (#122425، #123650)</li>
+<li>توحيد الجهاز (CUDA، XPU، PrivateUse1) في المعالجة اللاحقة لملف التعريف (#123247)</li>
+<li>تحسين معالجة منشورات ملف التعريف عن طريق تكرار أحداث وظائف الواجهة الأمامية بدلاً من جميع أحداث الوظائف (#124596)</li>
+<li>الإبلاغ عن الخطوات في آثار json (#125851)</li>
+<li>تسجيل نوع نشاط ملف التعريف COLLECTIVE_COMM عندما يكون متاحًا (#121461)</li>
+<li>دعم أجهزة الطرف الثالث التي تبعث نطاقًا لكل مشغل autograd (#125822)</li>
+</ul>
+<h4>لقطة الذاكرة <code>torch.cuda.memory._dump_snapshot</code>:</h4>
+<ul>
+<li>تحسين وصف الكتل ذات الإطارات المفقودة في Memory Visualizer (#124784)</li>
+<li>إضافة التعليقات التوضيحية المسجلة لالتقاط التعليقات التوضيحية لوظيفة السجل (#124179)</li>
+</ul>
+<h4>التعريف <code>record_function</code>:</h4>
+<ul>
+<li>بالنسبة للتأثيرات، قم بتخطي ملف التعريف.record_function_exit (#121829)</li>
+<li>دعم RecordFunctionFast لأخذ المدخلات (#123208)</li>
+<li>دعم kwargs في RecordFunctionFast (#123600)</li>
+<li>جمع أرقام تسلسل autograd على مفاتيح إرسال PythonTLSSnapshot لـ Nested Tensor (#123304)</li>
+</ul>
+<h3>تصدير</h3>
+<ul>
+<li>طابعة للوحدة غير المسطحة (#124315)</li>
+<li>علامة تعطيل_التخصصات_الإجبارية (#124949، #126925)</li>
+<li>دعم التصدير للوظيفة التلقائية (#121990، #122177، #122246)</li>
+<li>أسماء العناصر النائبة القابلة للقراءة لعقد ExportedProgram (#123587، #123590، #124765)</li>
+<li>تمكين set_grad_مشغل الترتيب العالي (#123391، #125066، #121736)</li>
+<li>stack_trace للتصدير غير الصارم (#121034)</li>
+<li>torch_fn، بيانات وصفية أكثر اتساقًا عبر التصدير الصارم وغير الصارم (#122693)</li>
+<li>دعم تتبع الشعلة (#122619، #123370، #122622، #125490)</li>
+<li>السماح بالقيود الثابتة في الأشكال الديناميكية (#121860)</li>
+<li>تجاهل مكالمات logging.Logger.* أثناء تصدير الدينامو (#123402)</li>
+<li>جعل تسلسل البيانات الوصفية أكثر صرامة (#124411)</li>
+<li>تعبئة var_to_val الخاص بـ ShapeEnv أثناء إلغاء التسلسل (#121759)</li>
+<li>النموذج الأولي لـ TorchScript 2 ExportedProgram Converter (#126920, #127466)</li>
+<li>توفير وظيفة التحسين لقبول الإصلاحات المقترحة للأشكال الديناميكية تلقائيًا (#127436)</li>
+<li>حفظ/تحميل مدخلات الأمثلة في برنامج التصدير (#122618)</li>
+<li>اقتراح قيم خافتة ثابتة في إصلاحات الأشكال الديناميكية (#125458)</li>
+<li>خريطة الدعم في وظائف ما قبل الإرسال (#121444)</li>
+<li>قدمنا مفهوم &quot;رموز التأثير&quot;، وهي الطريقة التي نسمح بها للمشغلين ذوي التأثير الجانبي في torch.compile/export (#121552، #122357)</li>
+</ul>
+<h3>فكس</h3>
+<ul>
+<li>أداة الاستدلال على الشكل (#120097)</li>
+<li>Device_ordinal إلى Subgraph في Splitter_base (#125616)</li>
+<li>وظيفة الاستبعاد لقاعدة التصغير (#124504)</li>
+<li>فقدان طرق الطفرة المحظورة في المجموعات غير القابلة للتغيير (#125468)</li>
+<li>خيار تشغيل return_tuple في _SplitterBase (#123868)</li>
+<li>خيار البادئة لـ CapabilityBasedPartitioner (#126382)</li>
+<li>إنشاء وضع اجتياز الكتلة في المصغر لتصحيح أخطاء الرسم البياني (#125613)</li>
+<li>تنفيذ مراقب تحويل الرسم البياني (#127427)</li>
+<li>خيار تضمين الخطوة والتعليق التوضيحي للجهاز في gm.print_readable() (#123690)</li>
+<li>سجل create_node_hook (#126671)</li>
+</ul>
+<h3>دينامو</h3>
+<ul>
+<li>أجرينا تدقيقًا دقيقًا وأصلحنا جميع التسريبات المعروفة في الذاكرة في TorchDynamo.</li>
+<li>لقد قمنا بتعزيز دعم <code>torch.compile</code> + <code>__torch_function__</code> من خلال إلحاق Scaled Dot Product Attention (SDPA) وTensorDict.</li>
+</ul>
+<h3>محث</h3>
+<ul>
+<li>0 تهيئة لأحمال Triton المقنعة (#127311)</li>
+<li>هاليد كود كاش (#126416)</li>
+<li>استنساخ إذا كان الإخراج عرضًا من الثابت (#123200)</li>
+<li>التكوين للسماح بتغيير المخزن المؤقت (#126584)</li>
+<li>قم بتحليل_mem_bound_mm إلى تصاريح التخرج المسبقة واللاحقة للتخصيص (#123376)</li>
+<li>دعم مغو (#123709)</li>
+<li>قطعة أثرية لتسجيل كود kernel_code (#126631)</li>
+<li>التخفيض لـ avg_pool{1, 3}d (#116085)، cummax، cummin (#120429)</li>
+<li>ملفات مفقودة في torch_key (#128230)</li>
+<li>وضع MemoryDep لتتبع التراكمات الذرية (#123223)</li>
+<li>pybind لوظائف Tensor_converter util (#121744)</li>
+<li>عملية qlinear_pointwise.binary للواجهة الخلفية لـ X86Inductor (#123144)</li>
+<li>دعم مكالمات flexattention المتعددة في ترجمة واحدة (#125516)</li>
+<li>Tensor_constantX لاجتياز فحص تحديث المخزن المؤقت الثابت (#122562, #122690)</li>
+<li>تمريرة الرفع الكمي في مرحلة التحويل (#122777)</li>
+<li>تحليل لـ Select_scatter (#124426)</li>
+<li>السماح بتسجيلات cudagraph المتعددة لكل رسم بياني مُجمَّع (#126822)</li>
+<li>الكشف التلقائي عن طفرة المخزن المؤقت والربط الثنائي (#126706)</li>
+<li>التغيير
+<ul>
+<li>تجاوز البيانات لأخذ العناصر القابلة للاستدعاء بدلاً من السلاسل (#123397)</li>
+<li>مواقع الاتصال aot_compile (#122225)</li>
+</ul>
+</li>
+<li>التنظيف لإزالة نمطين متحللين (#123422)</li>
+<li>تأكيد وقت تشغيل Codegen في Inductor (#124874)</li>
+<li>تخصيص أنماط ما قبل التخرج وما بعد التخرج (#121915)</li>
+<li>عدم السماح بدمج الإضافات والتخفيضات (#127048)</li>
+<li>تمكين
+<ul>
+<li>خفض الاندماج الخطي الثنائي (الأحادي) لـ X86Inductor (#122593)</li>
+<li>الأوزان الموضحة عند استخدام CUDA (#124346)</li>
+<li>تجميع AOTInductor الداخلي الفوقي على ROCM (#124123)</li>
+</ul>
+</li>
+<li>تحسين وسائط الإدخال RecordFunctionFast واستخدام وسائط الإدخال في triton_heuristics.py (#123459)</li>
+<li>تصفية Symexprs غير المدخلة من حراس codecache (#128052)</li>
+<li>احصل على الواجهة الخلفية لـ PT2 Cutlass التي تعمل تحت رمز fb (#125688)</li>
+<li>تغليف رمز aoti (#124241)</li>
+<li>تحسين دمج مجموعة المجموعة مع تمكين دمج الوالدين/المستخدمين نفسه (#127648)</li>
+<li>يحترم المحرِّض خطوات العمليات المخصصة بشكل افتراضي (#126986)</li>
+<li>التنفيذ الأولي لـ Inductor FX Graph Remote Cache (#124669)</li>
+<li>اصنع
+<ul>
+<li>torch._inductor.dependeency.Dep فئة مناسبة (#124407)</li>
+<li>تطبيقات الدالة c10/util ostream على رؤوسها (#123847)</li>
+<li>يتم فحص بعض الرسوم البيانية كودا في لغة C++ (#122251)</li>
+</ul>
+</li>
+<li>تمرير معلومات نواة تريتون لتسجيل الوظيفة (#123871)</li>
+<li>اقرأ الأنماط من التكوين بدلاً من التعليمات البرمجية الثابتة (#125136)</li>
+<li>إزالة
+<ul>
+<li>API الذي يسمح بتأكيد وقت التشغيل المؤجل الإضافي أثناء التخفيض (#124864)</li>
+<li>التأكيد على cat target_func (#125540)</li>
+</ul>
+</li>
+<li>تسلسل الأوزان الكبيرة (#123002)</li>
+<li>متخصصون في المحاذاة غير المحمية للمدخلات النموذجية (#123319)</li>
+<li>تخصيص القطة المقسمة (#123045)</li>
+<li>الدعم
+<ul>
+<li>متغير البيئة CUDA_INC_PATH عند تجميع الملحقات (#126808)</li>
+<li>عملية مخصصة في JIT مع غلاف CPP (#122554)</li>
+<li>pytrees كمدخل associative_scan (#122137)</li>
+<li>use_runtime_constant_folding لوحدة المعالجة المركزية (#122563)</li>
+</ul>
+</li>
+<li>حاول إعادة استخدام اسم الرمز القديم بدلاً من اسم الرمز الجديد عند إعادة التسمية (#124782)</li>
+<li>تحديث توقيع وظيفة الإدخال cpp_wrapper (#121745)</li>
+<li>استخدم تجزئة الكود المصدري بدلاً من إصدار الشعلة (#126092)</li>
+<li>تحسينات مختلفة لمعالجة الأخطاء أثناء الضبط التلقائي (#126847)</li>
+<li>دفعة نقطية op + إلغاء ربط تمرير المكدس في مرحلة ما بعد التخرج (#126959)</li>
+<li>تكوين النظام الأساسي المستهدف (#126306)</li>
+<li>تعطيل الحشو الشامل في fbcode (#124191)</li>
+<li>تمكين مسارات البرامج على أجهزة AMD (#125858)</li>
+<li>دعم الخاتمة لقالب Gemm (#126019)</li>
+<li>جعل استدلال Mask_rcnn يعمل في وضع max-autotune (#123008)</li>
+<li>تمريرات pt2 dper: تشغيل دعامة الشكل قبل كل تمريرة (#122451)</li>
+<li>إزالة نمطين متحللين (#123371)</li>
+<li>تبديل يفترض_المحاذاة_المدخلات إلى خطأ (#124336)</li>
+<li>توحيد التحويل الموجه باستخدام at::vec::convert لجميع أنواع البيانات (#119979)</li>
+</ul>
+<h3>جيت</h3>
+<ul>
+<li>إصلاح وظيفة الشكل لـ _batch_norm_with_update (#122430)</li>
+<li>إرفاق الوظيفة المستهدفة بـ OSError عند عدم العثور على المصدر (#125248)</li>
+<li>دعم getattr/hasattr على NamedTuple (#121863)</li>
+</ul>
+<h3>أو إن إكس</h3>
+<ul>
+<li>السماح بتشغيل النماذج المزيفة باستخدام برنامج ONNXProgram.<strong>call</strong> (#122230)</li>
+<li>إصلاح تصدير ONNX مع الطباعة (#123368)</li>
+<li>تحسين وقت تشغيل torch.onnx.export من O(n^2) إلى O(n) (#123025، #123027، #123063، #124909، #123028، #123028، #123029، #123026، #124912)</li>
+<li>جعل ملف ONNXProgram.model_proto وملف القرص متماثلين (#122196)</li>
+<li>تخطي المحسن عند فشله (#127349)</li>
+<li>تحديث جدول التحليل إلى عمليات ATen الأساسية (#127353)</li>
+<li>Beartype لإصدار تحذير بدلاً من الخطأ بشكل افتراضي (#123205)</li>
+</ul>
+<h3>MPS</h3>
+<ul>
+<li>إضافة خطافات التقاط int4_mm وint8_mm و.gputrace الساذجة (#125163)</li>
+<li>فحص أفضل للأخطاء في العملية الخطية (#124952)</li>
+<li>تمكين
+<ul>
+<li>تحديد الفهرس للأنواع المعقدة (#122590)</li>
+</ul>
+</li>
+<li>torch.mm وعمليات أخرى لأنواع dtypes المعقدة (#127241)</li>
+<li>تم تنفيذ isin_Tensor_Tensor_out للواجهة الخلفية لـ MPS (#124896)</li>
+<li>تحسين رسائل الخطأ F.adaptive_avg_pool2d على الواجهة الخلفية لـ MPS (#124143)</li>
+<li>تنفيذ عملية أصلية غير صفرية (#125355)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>تعميم مخصص المضيف ليكون غير متوافق مع الجهاز(#123079)</li>
+<li>جعل الماكرو باستخدام AMP أكثر عمومية(#124050)</li>
+<li>إعادة البناء
+<ul>
+<li>سياسة البث التلقائي لـ AMP الخاصة بـ CUDA ستكون عامة(#124051)</li>
+<li>تتبع وحدة معالجة الرسومات (GPU) ليكون غير متوافق مع الجهاز(#121794)</li>
+</ul>
+</li>
+<li>دعم البث/الحدث العام على الواجهة الخلفية لـ CUDA/HIP(#125757)</li>
+</ul>
+<h2>إصلاحات الأخطاء</h2>
+<h3>إصلاحات الواجهة الأمامية لـ Python</h3>
+<ul>
+<li>مزامنة DtoH في torch.index_put_ (#125952)</li>
+<li><code>torch.load</code> Map_location للفئة الفرعية المجمعة والجهاز الذي يتم إجراء تسلسل له من خلال numpy (#126728)</li>
+<li>تسرب الذاكرة في torch.dtype.to_complex() (#125154)</li>
+<li>تلميح نوع منشئ المعلمة (#125106)</li>
+<li>اسم المعلمة في torch.can_cast to from_ (#126030)</li>
+<li>دعم المسارات ذات المساحة في torch.utils.cpp_extensions (#122974)</li>
+<li>دعم المصفوفة numpy في Tensor.<strong>eq</strong> (#122249)</li>
+</ul>
+<h3>إصلاحات قابلية التركيب</h3>
+<ul>
+<li>يتم استخدام FakeTensors وmeta Tensors وتفكيكات python لإجراء نشر الشكل عند تتبع الرسم البياني في
+torch.compile. كان هناك عدد من إصلاحات الأخطاء والتحسينات في هذا الإصدار:
+<ul>
+<li>إصلاحات FakeTensor:
+<ul>
+<li>التعامل مع الوصول إلى الحجم الرمزي في FakeTensor (#124760)</li>
+<li>تجنب cuda init في FakeTensorMode (#124413)</li>
+<li>لا تقم بتشغيل CUDA Lazy init إذا تم تشغيله باستخدام الوضع المزيف (#122636)</li>
+<li>إعادة بناء العمليات المزيفة التي تنتج سيمنتس غير مدعوم للحفظ (#125623)</li>
+</ul>
+</li>
+<li>إصلاحات جهاز التعريف:
+<ul>
+<li>إصلاح مجموعة موتر التعريف_() بشكل غير صحيح لتعديل nbyte من التخزين (#123880)</li>
+<li>إصلاح التسجيل التعريفي aten._weight_int4pack_mm لمدخلات float16 (#124136)</li>
+</ul>
+</li>
+<li>إصلاحات لتحلل python:
+<ul>
+<li>aten.upsample_bicubic2d: دعم uint8 (#120411)</li>
+<li>aten.upsample_nearest* ops: تم تسجيل التفكيك بشكل صحيح لإرسال المفاتيح (#122782)، (#122783)</li>
+<li>_refs.masked_fill: دعم الجهاز Privateuse1 عندما تكون قيمة value.device.type هي وحدة المعالجة المركزية (#124835)</li>
+<li>_refs._reshape_view_helper: اختصار التخصص لتحويل طرق العرض n-d إلى 1-d و1-d إلى 2-d (#127641)</li>
+<li>إصلاح decomp لمنشئ torch.tensor(...) مع قوائم python المتداخلة (#125639)</li>
+<li><code>Aten.rrellu_</code>: إصلاح التحلل عند فقدان القيم الافتراضية (#126978)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>AOTDispatcher هو أحد مكونات مكدس <code>torch.compile</code> الذي يعمل على تشغيل الرسم البياني وتطبيعه وإضافة
+دعم لتجميع الخلف أثناء التدريب. كان هناك العديد من الإصلاحات والتحسينات على AOTDispatcher:
+<ul>
+<li>إصلاح <code>torch.compile</code> المستخدم مع حبات تريتون تحت وضع الاستدلال (#124489)</li>
+<li>إصلاح الرسم البياني غير الصحيح عند تشغيل aten.expand متبوعاً بالطفرة (#122114)</li>
+<li>احتفظ بشكل صحيح بطفرات الإدخال في الرسم البياني عندما تكون تحت torch.no_grad، حتى لو كانت هناك أسماء مستعارة معلقة (#122433)</li>
+<li>إعادة تشغيل العروض الأصلية من كود المستخدم بدلاً من الرجوع إلى as_stride في بعض الحالات، وهو ما يمكن أن يتحسن
+أداء التمرير للخلف في الحالات التي يلتقط فيها <code>torch.compile</code> رسومًا بيانية صغيرة بمخرجات مستعارة لمدخلات الرسم البياني (#121007)</li>
+</ul>
+</li>
+<li>بالنسبة للفئات الفرعية للموتر المستندة إلى <code>__torch_dispatch__</code>، دعم تجاوزات التخطيط المخصص ضمن وضع إرسال الشعلة (#125379)</li>
+</ul>
+<h3>إصلاحات كودا</h3>
+<ul>
+<li>مصفوفة cuda للمصفوفات الفارغة (#121458)</li>
+<li>تراجع الأداء في مشغل kernel لمجموعة foreach_* من العمليات (#123566)</li>
+<li>تنسيق رسالة خطأ نفاد الذاكرة CUDA (#123984)</li>
+<li>تجميع CUblasLt على النوافذ (#125792)</li>
+</ul>
+<h3>إصلاحات الواجهة الأمامية لـ Autograd</h3>
+<ul>
+<li><code>torch.utils.checkpoint</code>: استخدم pytrees لتحسين تحديد حالة RNG المراد تخزينها (#121462)</li>
+<li>إصلاح رسالة خطأ autograd (#123154)</li>
+</ul>
+<h3>إصلاحات هندسة الإصدار</h3>
+<ul>
+<li>إصلاح مشاكل mypy في fake_tensor.py (#124428)</li>
+<li>إصلاح تشغيل: lintrunner --all-files --take FLAKE8 (#124771)</li>
+<li>إصلاح تثبيت libc و libstdcxx على بيئات conda (#121556)</li>
+<li>إصدار الأدوات الهندسية وإصلاحات CI. سير العمل، Trymerge، Bot Labeler، Mergebot (#125042، #121762، #121920، #124965، #122155، #123301، #121733، #127567، #128080)</li>
+</ul>
+<h3>إصلاحات الواجهة الأمامية</h3>
+<ul>
+<li>الوصول إلى الذاكرة الموحدة في وظائف ناقل VSX للقيم الكمية (#122399)</li>
+<li>مسار <code>swap_tensors</code> في <code>nn.Module._apply</code> للوحدات الموروثة من <code>RNNBase</code> (<code>RNN</code>, <code>GRU</code>, <code>LSTM</code>) (#122800)</li>
+<li><code>ctc_loss</code> حافظات زاوية ذات طول صفر/سلبي (#123193)</li>
+<li><code>_LazyConvXdMixin.initialize_parameters</code> وإضافة الاختبارات ذات الصلة (#123756)</li>
+<li><code>load_state_dict</code> بمفتاح غير متوقع تتطابق بادئته مع مفتاح صالح (#124385)</li>
+<li>انتشار <code>requires_grad</code> في <code>nn.utils.parametrize</code> (#124888)</li>
+<li><code>nan</code> مع قيم <code>bfloat16</code> الكبيرة للواجهة الخلفية <code>FlashAttention</code> لـ <code>nn.functional.scaled_dot_product_attention</code></li>
+<li>مشكلة في <code>affine_grid_backward</code> عندما يكون <code>grad_grid</code> غير متجاور (#124370)</li>
+<li>إضافة عمليات التحقق من الأخطاء للمدخلات غير الصالحة على <code>thnn_conv2d</code> (#121906)(#122135)</li>
+</ul>
+<h3>إصلاحات الأمثل الإصلاحات</h3>
+<ul>
+<li>تنفيذ ASGD خاطئ (#125440، #126375)</li>
+<li>تحميل خيارات المحسن من الأرشيف (#125215)</li>
+</ul>
+<h3>إصلاحات اللينالج</h3>
+<ul>
+<li><code>svd_lowrank(..., M)</code> في ظل الإذاعة (#122681)</li>
+<li><code>linalg.vector_norm</code> عند استخدامه مع <code>autocast(cuda)</code> (#125175)</li>
+</ul>
+<h3>إصلاحات CPP</h3>
+<ul>
+<li>التعامل مع جميع الأنواع c10::isSigned (#125637)</li>
+<li>تعطل عملية مضاعفة مصفوفة AVX512 int4 إذا كانت الأوزان غير محاذية (#124128)</li>
+<li>تحميل ملحق C++ مخصص ضمن نموذج DataParallel (#125404)</li>
+</ul>
+<h3>الإصلاحات الموزعة</h3>
+<p>####ج10د</p>
+<ul>
+<li><code>coalescedCollective</code> op تسجيل الطيران (#120430)</li>
+<li>إعداد <code>group_name/group_desc</code> في التهيئة المتلهفة (#127053)</li>
+<li>خطأ في <code>_update_process_group</code> API (#128262)</li>
+<li>خطأ في update_process_group DDP API (#128092)</li>
+<li>تعطل الخطاف الاستثناءي عند الخروج بعد تدمير مجموعة_عملية_العملية (#126739)</li>
+<li>أخطاء مختلفة في <code>TCPStoreLibUvBackend.cpp</code> (#127230)</li>
+<li>مقبض العمل لمدير الدمج (#122849)</li>
+<li>إضافة التحقق من توفر gloo عند إجراء فحص <code>_ProcessGroupWrapper</code> (#124233)</li>
+<li>إضافة تهيئة lastEnqueuedSeq_ و lastCompletedSeq_ في ProcessGroupNCCL (#121980)</li>
+<li>التأكد من عدم تحرير gil عند الاتصال بـ PyBytes (#128212)</li>
+<li>سياق GPU المحمي أثناء الإجهاض (#127363)</li>
+<li>جعل شاشة العرض في وضع السكون عندما نحاول تفريغ مسجل الرحلة (#123788)</li>
+<li>تم تضمين ملف الرأس المرتبط بـ NCCL فقط مع الماكرو <code>USE_C10D_NCCL</code> (#127501)</li>
+<li>منع مكالمات <code>wait_tensor()</code> لمدخلات الرسم البياني من الحصول على DCEd لـ AsyncCollectiveTensor (#125677)</li>
+</ul>
+<h4>جهاز شبكي</h4>
+<ul>
+<li>التجزئة والمعادل غير متطابقين (#123572)</li>
+<li>مشكلة نوع الجهاز في <code>_get_device_handle</code> (#124390)</li>
+<li>تمكين ذاكرة التخزين المؤقت وإعادة استخدام النتائج المقطوعة لمنع السلوكيات غير التقليدية وتوقف NCCL على نطاق واسع (#122975)</li>
+<li>اجعل dtype من موتر الشبكة من <code>init_device_mesh()</code> متوافقًا مع الاتصال المباشر بـ <code>DeviceMesh()</code> (#123677)</li>
+</ul>
+<h4>البيانات الموزعة الموازية (DDP)</h4>
+<ul>
+<li>DDP <code>no_sync</code> عندما يكون <code>find_unused_parameters</code> صحيحًا (#124193)</li>
+</ul>
+<h4>نقاط التفتيش الموزعة (DCP)</h4>
+<ul>
+<li>لإزالة المخزن المؤقت غير المستمر في الحالة الموزعة (#125337)</li>
+<li>يقوم <code>set_optimizer_state_dict()</code> بتغيير المعلمات باستخدام بعض أدوات التحسين (#125708)</li>
+<li>أخطاء مختلفة لـ <code>broadcast_from_rank0</code> (#127635)</li>
+<li>قم بإزالة علامة التحقق من أن FSDP له جذر (#121544)</li>
+<li>حفظ المعلمات في torch.distributed.checkpoint.state_dict.set_optimizer_state_dict (#127644)</li>
+</ul>
+<h4>FullyShardedDataParallel (FSDP)</h4>
+<ul>
+<li>FSDP 2Dstate_dict لاستخدام run_check=False (#123802)</li>
+<li>HSDP: موضع التجزئة (#123778)، رسالة خطأ في التحقق من الصحة (#123019)</li>
+<li>استدعاء_full_params على الوحدة الفرعية (#123290)</li>
+</ul>
+<h4>الشعلة المرنة</h4>
+<ul>
+<li>اجعل <code>torch.multiprocessing.ProcessContext.join()</code> ينتظر خروج جميع العمليات الفرعية قبل العودة (#125969)</li>
+</ul>
+<h3>إصلاحات ملف التعريف</h3>
+<ul>
+<li>خطأ تتبع غير متزامن حيث يتجاوز الطابع الزمني النهائي والأحداث تقع في سنوات في المستقبل (#124080)</li>
+<li>وظيفة جدولة torch.profiler (حدث الوظيفة فقط) لتجميع الأحداث (#125510)</li>
+<li>إضافة اختبار العقل إلى اختبار الوحدة (#124773)</li>
+<li>إضافة الحقل المفقود Device_resource_id في أحداث ملف التعريف (#121480)</li>
+<li>تنظيف use_cuda المهمل افتراضيًا (#126180)</li>
+<li>عدم إصدار تحذير عند استخدام ملف تعريف وحدة المعالجة المركزية (CPU) فقط (#125654)</li>
+<li>التعامل مع المزيد من حالات الكشف عن الأحجام/الخطوات الرمزية (#123696)</li>
+<li>تقليل رسالة التحذير في torch.profiler عند استخدام AMD (#124469)</li>
+<li>قم بتحرير gil في إعداد الملف التعريفي (#121949)</li>
+<li>قم بإزالة *1000 زائدة عن الحاجة إلى الطابع الزمني نظرًا لأن لدينا بالفعل دقة ns (#124374)</li>
+<li>تقسيم ملف اختبار ملف التعريف (#124856)</li>
+</ul>
+<h3>إصلاحات الدينامو</h3>
+<ul>
+<li>&quot;تعذر استنتاج نوع dtype من SymBool&quot; عند استدعاء torch.tensor (#125656)</li>
+<li>استدعاء 'get_attr' في الدينامو 'run_node' (#127696)</li>
+<li>&quot;get_real_value&quot; على العقد النائبة (#127698)</li>
+<li>يفترض نتيجة ثابتة للطرق غير المتخصصة NNModuleVariable (#127695)
+-guard_size_oblivious على التعبير غير الرمزي (#123743)</li>
+<li>الواجهة الخلفية للتلفزيون (#126529)</li>
+<li>إضافة دعم لطريقة is_complex الخاصة بالموتر (#124927)</li>
+<li>السماح للتأكيدات بالفشل (#126661)</li>
+<li>إعادة توجيه OptimizedModule.<strong>setattr</strong> إلى الوحدة الملتفة (#122098)</li>
+<li>دعم التعامل مع الاستثناءات الأولية في الدينامو (#126923)</li>
+<li>تتبع ViewMeta بالمدخلات الرمزية (#125876)</li>
+<li>دعم منصات macOS وLinux/aarch64 (#128124)</li>
+</ul>
+<h3>إصلاحات التصدير</h3>
+<ul>
+<li>معالجة GraphModuleDeserializer للتوقيع (#122342)</li>
+<li>خطأ في get_update_constraint (#125194)</li>
+<li>تحلل التحويل عند التحلل إلى نواة آتون (#123283)</li>
+<li>الوضع ليس على خطأ في المكدس أثناء الحلقة (#122323)</li>
+<li>تأكيدات وقت التشغيل لإضافة وظيفة call_function (#125878)</li>
+<li>to_copy ليتم إدراجه في الرسم البياني المُصدر (#125628)</li>
+<li>عدم التسطيح باستخدام الموترات المكررة (#125192)</li>
+<li>تم رفع nn_module_stack للعقد حول عمليات نقطة التتبع (#124457)</li>
+<li>موتر مزيف متسرب عند تعيين السمة، دعم تخصيص المخزن المؤقت (#122337)</li>
+<li>السماح بـ Dim(1,2) لتصدير الأشكال الديناميكية (v2 بعد الرجوع) (#121910)</li>
+<li>السماح بإنشاء الوحدات في المقدمة (#125725)</li>
+<li>إجراء تسلسل للقائمة الفارغة بشكل صحيح بناءً على نوع الوسيطة (#123748)</li>
+<li>فشل الإصلاح الأمامي لمفتاح torch.export إلى predispatch (#126081)</li>
+<li>التعامل مع الأسماء المستعارة (#127471، #125509، #125758)</li>
+<li>جعل اسم الخطأ خاصًا (#126715)</li>
+<li>احترام النطاق بشكل أكثر صرامة عند إزالة المدخلات في أداة عدم التسطيح (#127607)</li>
+<li>تخطي أداة التحقق nn_module_stack للوحدات النمطية غير fx.GraphModule (#122210)</li>
+</ul>
+<h3>إصلاحات العملات الأجنبية</h3>
+<ul>
+<li>خلل في استيراد الرسم البياني لـ fx triton (#122041)</li>
+<li>قسم الرسم البياني وجعل تأكيد وقت التشغيل يعمل مع الوحدات الفرعية في التصدير (#125793)</li>
+<li>التكرار اللانهائي في اختبار API BC (#125706)</li>
+<li>عدم تطابق حجم الذاكرة من الانقسام/القطعة في الطي الثابت (#125199)</li>
+<li>الدورات الزمنية لاستيراد تريتون (#122059)</li>
+<li>لا تتقاطع عند اللقط لحجم غافل (#123675)</li>
+<li>لا تستخدم وظيفة Proxy torch في مكالمات الحجم Sym (#121981)</li>
+<li>يؤكد FakeTensorProp على تناسق الأحجام عندما تكون البيانات الوصفية موجودة مسبقًا (#124059)</li>
+<li>احتفظ بطفرات إدخال set_() في الرسم البياني AOTDispatcher، وحظر الحالات الأخرى (#122981)</li>
+<li>اصنع
+<ul>
+<li>ربط check_is_size بـ sys.maxsize - 1، لذا تُرجع مقارنة sys.maxsize خطأ (#122372)</li>
+<li>الشعلة._تحقق من فهم المعادلة التبادلية (#125629)</li>
+</ul>
+</li>
+<li>الحفاظ
+-node.meta عند دمج الرسم البياني الفرعي (#125261)
+<ul>
+<li>أمر التقسيم (#122111)</li>
+<li>SymInt غير مدعوم على SymNode (#120816)</li>
+</ul>
+</li>
+<li>إزالة
+<ul>
+<li>العقد المكررة في dfs_iter_find_cycle (#125585)</li>
+<li>شيك غير صحيح (#123616)</li>
+</ul>
+</li>
+<li>تخطي مؤشر_وضع_في dce (#122683)</li>
+</ul>
+<h3>إصلاحات المحث</h3>
+<ul>
+<li>انحدار AFOC QPS (#122944)</li>
+<li>خطأ في تجميع C++ لصفيف الموتر في الوضع abi_compatible</li>
+<li>منطق FakeTensorUpdater لتحديث الموترات الوهمية (#116168)</li>
+<li>مشكلة في رمز القيمة المنطقية عند استدعاء العمليات المخصصة (#127398)</li>
+<li>خطأ عندما يلتقي المخزن المؤقت المتحور بـ .to (#127671)</li>
+<li>مشكلة في إنشاء الكود عند استخدام .item() لوسيطة kernel (#126575)</li>
+<li>مشكلة الشكل الديناميكي عند خفض القطر (#121881)</li>
+<li>انحدار اختبار داخلي (#123481)</li>
+<li>وصول آخر خارج الحدود (#122580)</li>
+<li>التفاف القطة للخلف على Symints (#121527)</li>
+<li>انحدار الكمون التجميعي الناتج عن #127060 (#127326)</li>
+<li>تمريرة الانتشار المستمر (#114471)</li>
+<li>تجميع cuda تحت تنفيذ fbcode عن بعد (#126408)</li>
+<li>خفض الكماكس والكمون للحالة الفارغة (#126461)</li>
+<li>مسار القطع في المحث (#125463)</li>
+<li>حالة الحافة في دمج JIT مقابل AOT بعد الانتهاء من MultiTemplateBuffer (#126622)</li>
+<li>يشمل نظام Python (#125285)</li>
+<li>مشكلة مع randint + الأشكال الرمزية (#122428)</li>
+<li>مشاكل في بطاقات ما قبل التخرج (#123181)</li>
+<li>انتشار القناع بحضور حيث (#125574)</li>
+<li>خطأ في تجميع تخطيط الذاكرة (#123867)</li>
+<li>مفقود def unbacked لـ unbacked في input expr (#127770)</li>
+<li>التالي في كودجين مغو CPP (#126876)</li>
+<li>ops.scan لعوامل التشغيل غير التبادلية (#126633)</li>
+<li>القراءة/الكتابة خارج الحدود في cvt_int64_to_[fp32|int32] (#122511)</li>
+<li>تلميحات جدولة النوع (#127769)</li>
+<li>اختبار مع علامة التضمين (#128200)</li>
+<li>إلى #126656 (#127050)</li>
+<li>خطأ في استيراد do_bench_gpu الرئيسي لـ triton codegen (#126213)</li>
+<li>رمز غير مدعوم في خطوة عند استخدام item() (#122298)</li>
+<li>نوع الإخراج غير مدعوم=s1 (#126797)</li>
+<li>كودجين ScatterFallback (#124580)</li>
+<li>مشكلة في تحريك جهاز موتر ثابت (#128265)</li>
+<li>تأكيد لسلسلة تصحيح العقدة (#127021)</li>
+<li>خطأ الشبكة z للشبكة الكبيرة (#127448)</li>
+<li>استدعاء غير صالح لـ aoti_torch_tensor_copy_ (#126668)</li>
+<li>مسار التحيز الخطي (#127597)</li>
+<li>اختبار ترتيب الحلقات (#127807)</li>
+<li>ملكة جمال عيسى الاختيار المنطقي (#128274)</li>
+<li>نمط ما بعد التخرج (#127457)</li>
+<li>متغيرات البيئة المرتبطة بـ redis في Remote_cache.py (#127583)</li>
+<li>إضافة المرجع acosh المفقود إلى vec256_float_neon.h (#122513)</li>
+<li>التراجع
+<ul>
+<li>&quot;تم إضافة علامة اختيار لخفض التسجيل لتجنب العمليات المتحللة (#117632)&quot; (#122709)</li>
+<li>&quot;ترجمة مسبقة لقوالب التريتون (#121998)&quot; (#123305)</li>
+</ul>
+</li>
+<li>باكبورت https://github.com/openai/triton/pull/3433 (#122470)</li>
+<li>حساب الرقم بشكل صحيح مع Symint في دمج DDP (#124422)</li>
+<li>تعطيل تخصيص المكدس عند وجود عملية احتياطية (#122367)</li>
+<li>لا تقم بإعادة توجيه نطاق قيمة الأصل إلى متغير CSE للمتغيرات التي تم إنشاؤها داخل Codegen (#123099)</li>
+<li>عدم النشر (#124769)</li>
+<li>لا تقم بربط الشرائح الناتجة من نواة القط (#124139)</li>
+<li>تمكين B019 - وضع علامة على تسرب الذاكرة من خلال ذاكرة التخزين المؤقت LRU في الطريقة (#127686)</li>
+<li>ذاكرة التخزين المؤقت للرسم البياني لـ FX: إصلاح ثوابت معالجة الأخطاء (#121925)</li>
+<li>الرجوع إلى الوضع المتحمس عند المشاهدة بعروض بت مختلفة (#120998, #121786)</li>
+<li>تنفيذ التحميل المقنع للأنواع المتكاملة (#122608)</li>
+<li>تحسين دعم مدخلات SymInt غير المدعومة في Inductor (#124739)</li>
+<li>المحث: إصلاح خطوة إخراج التحويل للأشكال الديناميكية (#121400)</li>
+<li>إزالة تصدير الرموز في C shim لنظام التشغيل Windows (#125472)</li>
+<li>التراجع عن &quot;المحرِّض يحترم خطوات العمليات المخصصة بشكل افتراضي (#126986)&quot; (#127923)</li>
+<li>استخدم pexpr، وليس texpr في كود تشغيل Triton (#128038)</li>
+<li>إيقاف تشغيل triton memcache لأجهزة AMD (#122560)</li>
+<li>كتابة جدولة.py [1/2]: إصلاح الخلل (#126610)</li>
+<li>استخدم تخفيض التمرير لأمر التخفيض الحتمي (#115620)</li>
+<li>الإصلاحات إلى الأمام
+<ul>
+<li>لD56289438 (#124882)</li>
+<li>للقوالب + المشاهدات (#127446)</li>
+</ul>
+</li>
+</ul>
+<h3>إصلاحات ONNX</h3>
+<ul>
+<li>إصلاح خطأ العثور على قائمة dtype في المرسل (#122327)</li>
+<li>إعادة تسمية ort إلى maia في الواجهة الخلفية لـ dynamo ort (#124967)</li>
+<li>أوزان نقاط التفتيش المصبوبة لتتناسب مع نوع dtype الخاص بمعلمة النموذج (#122100)</li>
+<li>تقليل التحذير الزائد للمعلومات (#122442)</li>
+<li>منع مُهيئات التكرار عند استدعاء ONNXProgram.save عدة مرات (#122435)</li>
+</ul>
+<h3>إصلاحات MPS</h3>
+<ul>
+<li>حقول واصف FFT لحل مشكلة الدقة (#125328)</li>
+<li>خطأ في تنفيذ FFT أدى إلى إسقاط مكونات التردد السلبي (#123274)</li>
+<li>GELU وLeakyRELU وMISH على الموترات غير المتجاورة (#123049)</li>
+<li>القيمة المطلقة للأنواع المعقدة (#125662)</li>
+<li>نسخ أكبر من 4 جيجابايت (#124635)</li>
+<li>تم استدعاء التعطل مع Binary_cross_entropy لنصف أنواع dtypes (#124258)</li>
+<li>لانحدار MPS في إنشاء العددية (#123234)</li>
+<li>بالنسبة لمشكلة addcdiv المتجاورة (#124442)</li>
+<li>ماتمول ساذج لـ BFloat16 (#121731)</li>
+<li>التالي للقيم السالبة (#125029)</li>
+<li>تجاوز الحد الإجمالي عندما يكون dtype منطقيًا (#125318)</li>
+<li>مشكلة صحة عملية ELU (#125692) ومشكلة صحة mse_loss (#125696)</li>
+<li>إصلاح Fwd لانحدار المشبك (#122148)</li>
+<li>إزالة طرق العرض في مكانها لإصلاح الأعطال المختلفة (#124895)</li>
+</ul>
+<h3>إصلاحات XPU</h3>
+<ul>
+<li>مشكلة التسجيل في XPUGuardImpl (#123523)</li>
+</ul>
+<h2>الأداء</h2>
+<h3>الواجهة الأمامية Python</h3>
+<ul>
+<li>استخدم sleef على macOS Apple silicon بشكل افتراضي (#126509)</li>
+</ul>
+<h3>كودا</h3>
+<ul>
+<li>تسريع نواة torch.softmax (#122970)</li>
+</ul>
+<h3>ن الواجهة الأمامية</h3>
+<ul>
+<li>موازنة عمليات الاختزال عبر بُعد الدُفعة/القناة (#127082)</li>
+</ul>
+<h3>الأمثل</h3>
+<ul>
+<li>إضافة حبات مدمجة سريعة لـ Adam وAdamW وSGD وAdagrad على وحدة المعالجة المركزية (#123074, #123629, #124905)</li>
+</ul>
+<h3>لينالج</h3>
+<ul>
+<li>التحسينات
+<ul>
+<li>أداء وحدة المعالجة المركزية لـ <code>linalg.vector_norm</code> عند تقليل بُعد الطول 1 (#122143)</li>
+<li>أداء FP16 <code>gemv</code> على ARM (#126297، #126745، #126746، #126877، #127033) وBF16 <code>gemm</code> الاحتياطي على ARM (#126592)</li>
+<li>الضبط التلقائي من خلال <code>TunableOp</code> على ROCm (#124362)</li>
+</ul>
+</li>
+</ul>
+<h3>بحث</h3>
+<ul>
+<li>السماح لقيم int بالذهاب إلى المسار السريع لـ _foreach_max (#127303)</li>
+<li><code>_foreach_copy</code> يدعم الآن أنواع مختلفة من المصدر/الوجهة على المسار السريع (#127186)</li>
+</ul>
+<h3>الموزعة</h3>
+<p>####ج10د</p>
+<ul>
+<li>تعطيل حساب المدة الجماعية بشكل افتراضي (#122138)</li>
+</ul>
+<h4>دتنسور</h4>
+<ul>
+<li>تم استخدام str للتقليل_op بدلاً من التعداد c10d (#125172)</li>
+<li>قم بالإرجاع المبكر لـ <code>_split_tensor</code> (#125810)</li>
+<li>ارجع مباشرة<code> local_tensor</code> تحت <code>no_grad</code> (#128145)</li>
+</ul>
+<h4>نقاط التفتيش الموزعة (DCP)</h4>
+<ul>
+<li>تحسين أداء الحالة الموزعة (#125501)</li>
+</ul>
+<h4>الشعلة المرنة</h4>
+<ul>
+<li>تم تغيير قيمة <code>monitor_interval</code> الافتراضية للشعلة إلى 0.1 sec (#124692)</li>
+<li>اضافة توقيت الأحداث لمراحل الالتقاء المختلفة (#125636)</li>
+</ul>
+<h3>جيت</h3>
+<ul>
+<li>إصلاح استخدام الذاكرة الأسية عندما تشترك أنواع TorchScript في نفس الاسم (#121874), (#121928)</li>
+</ul>
+<h3>فكس</h3>
+<ul>
+<li>إضافة جدول جانبي إلى FX Graph لاستعلام O(1) op/target (#121565)</li>
+<li>تطبيق معرفة الحراسة على كل التبسيطات (#123342)</li>
+<li>لا تحسب التلميح في نصيحة_الحجم (#124472)</li>
+<li>تمكين الرسم البياني FX والتخزين المؤقت للأشكال الرمزية (#121697، #125258، #123724، #124610)</li>
+<li>التحسين الجزئي للتسوية/الإزالة في proxy_tensor.py (#121993)</li>
+<li>تحسين بسيط لوقت الترجمة في has_free_symbols (#122144)</li>
+<li>تخطي التأكيد في check_is_size (#124209)</li>
+<li>تعليم ShapeEnv أن a &lt;= b =&gt; a &lt; b + 1 (#123436)</li>
+<li>استخدمsypy xreplace بدلاً من الغواصات (#124208)</li>
+<li><code>_find</code> عدم تحديث البدائل التي لم تتغير (#124274)</li>
+<li>eval_static: الحراس، الحساب غير المدعم مرة واحدة (#124217)</li>
+</ul>
+<h3>محث</h3>
+<ul>
+<li>تسريع <code>convert&lt;float&gt;(Vectorized&lt;half&gt;::loadu(ptr, 8))</code> على ARM (#125889)</li>
+<li>إضافة المزيد من خيارات النواة مم (#125000)</li>
+<li>إضافة دعم NEON ISA
+<ul>
+<li>أجهزة ماكينتوش Arm64 (#122217)</li>
+<li>آرتش64 (#123584)</li>
+</ul>
+</li>
+</ul>
+<h3>MPS</h3>
+<ul>
+<li>تحسينات على أداء int4pack_mm (#125983, #127135, #125704)</li>
+<li>جعل Copy_cast و softmax و cat_out بدون ترتيب (#123191)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>إنتل GPU
+<ul>
+<li>عوامل الالتواء والتفكيك (#117529)</li>
+<li>عوامل ماتمول آتن (addmm، badbmm، الخ.)(#117202)</li>
+</ul>
+</li>
+<li>دعم مخصص مضيف xpu (#123080)</li>
+<li>ون دي إن إن
+<ul>
+<li>التكامل البدائي للتحويل (#117512)</li>
+<li>التكامل البدائي ماتمول (#117112)</li>
+<li>تجميع المكتبة لدعم Intel GPU (#117098)</li>
+</ul>
+</li>
+</ul>
+<h2>التوثيق</h2>
+<h3>الواجهة الأمامية Python</h3>
+<ul>
+<li>إضافة وثيقة ل
+<ul>
+<li>torch.distributions.utils.clamp_probs (#128136)</li>
+<li>المنشئ القديم لـ Tensor (#122625)</li>
+<li>الشعلة.الحجم.رقم (#124186)</li>
+<li>torch.utils.benchmark.utils.compare.Compare (#125009)</li>
+<li>torch.utils.collect_env.get_env_info (#128021)</li>
+</ul>
+</li>
+<li>توضيح السياسة الأمنية (#120531)</li>
+<li>إصلاحات الوثيقة
+<ul>
+<li>مثال على torch.masked_scatter (#123664)</li>
+<li>لتحميل الشعلة Map_location (#125473)</li>
+</ul>
+</li>
+<li>تحسين الوثيقة ل
+<ul>
+<li>torch.set_default_dtype (#121730)</li>
+<li>وسيطة أوزان تحميل الشعلة فقط (#127575)</li>
+</ul>
+</li>
+<li>تحديث الوثيقة ل
+<ul>
+<li>الدوال في الشعلة.متعددة الحدود (#125495)</li>
+<li>وظائف في الشعلة.عشوائية (#125265)</li>
+<li>الشعلة.نقطة (#125908)</li>
+</ul>
+</li>
+</ul>
+<h3>قابلية التركيب</h3>
+<ul>
+<li>إضافة خيارات تصحيح موسعة لاستكشاف مشكلات <code>torch.compile</code> وإصلاحها (#122028)</li>
+</ul>
+<h3>كودا</h3>
+<ul>
+<li>إضافة مستند لـ torch.cuda.nccl.version (#128022)</li>
+<li>إضافة وثائق لـ nvtx.range (#121699)</li>
+</ul>
+<h3>واجهة Autograd الأمامية</h3>
+<ul>
+<li><code>torch.autograd.Function</code>: تحديث المستندات للسياق المنفصل ووظائف إعادة التوجيه (#121955)</li>
+<li><code>torch.utils.checkpoint</code>: تحسين رسالة الخطأ عند استخدام use_reentrant=صحيح عند استخدام .grad() (#125155)</li>
+<li>تحسين وضوح مستند <code>torch.Tensor.backward</code> (#127201)</li>
+<li>إصلاح الكتابة لـ <code>torch.autograd.Function</code> مع ctx-less للأمام (#122167)</li>
+</ul>
+<h3>هندسة الإصدار</h3>
+<ul>
+<li>إصلاح وصلات الشعلة و<code>torch.compile</code> (#121823، #121824)</li>
+<li>أضف
+<ul>
+<li>تعليمات غامضة لقالب خطأ pt2 (#123156)</li>
+<li>تعليمات أفضل لأمر دمج pytorchbot عند الإلغاء (#124947)</li>
+<li>تعليمات حول كيفية تشغيل تغطية المستندات محلياً (#123688)</li>
+</ul>
+</li>
+</ul>
+<h3>ن الواجهة الأمامية</h3>
+<ul>
+<li>إصلاحات
+<ul>
+<li>مثال <code>KLDiv</code> (#126857)</li>
+<li><code>torch.nn.TripletMarginLoss</code> يسمح بهامش أقل أو يساوي 0 (#121978)</li>
+<li>مثال وخطأ مطبعي في مستندات <code>nn.ChannelShuffle</code> و<code>nn.PReLU</code> (#123959)</li>
+<li>الموتر الزائد في مثال <code>nn.MaxUnpool2d</code> (#127850)</li>
+<li>الصياغة في مستند <code>nn.Linear</code> (#127240)</li>
+</ul>
+</li>
+<li>التحسينات
+<ul>
+<li>وثائق <code>NLLLoss</code> (#127346)</li>
+<li>توثيق <code>torch.nn.utils.rnn</code> (#123559)</li>
+<li>توثيق قيمة الإرجاع لـ <code>nn.Module.load_state_dict</code> (#123637)</li>
+<li>وصف المثال لـ <code>torch.nn.utils.rnn.pad_sequence</code> (#123183)</li>
+</ul>
+</li>
+<li>تحديث شرح <code>is_causal</code> في مستند <code>nn.functional.scaled_dot_product_attention</code> (#127209)</li>
+<li>تحذير مستخدمي SDPA بشأن سلوك التسرب (#126294)</li>
+</ul>
+<h3>الأمثل</h3>
+<ul>
+<li>توثيق السلوك الدلالي المحسن المعقد (#121667)</li>
+<li>إضافة مستند المعلمة المفقودة لـ Adagrad (#125886)</li>
+</ul>
+<h3>لينالج</h3>
+<ul>
+<li>تحسين المستندات عند فرز <code>eig</code>/<code>eigvals</code> (#127492)</li>
+</ul>
+<h3>الموزعة</h3>
+<p>####ج10د</p>
+<ul>
+<li>أضف
+<ul>
+<li>صفحة مستندية لـ NCCL ENVs (#128235)</li>
+<li>ملاحظات الترحيل لتغيير نمط خيار --local-rank لـ torchrun لـ PyTorch 2.0 وما بعده (#109480)</li>
+</ul>
+</li>
+<li>الوثائق
+<ul>
+<li>حدود &quot;العلامة&quot; للإرسال/التسجيل nccl (#125278)</li>
+<li>استخدام <code>destroy_process_group</code> (#122358)</li>
+</ul>
+</li>
+<li>إصلاحات
+<ul>
+<li>مثال في مستند <code>torch.distributed.new_subgroups</code> (#123492)</li>
+<li>وثيقة <code>distributed.new_group()</code> (#122703)</li>
+</ul>
+</li>
+</ul>
+<h4>نقاط التفتيش الموزعة (DCP)</h4>
+<ul>
+<li>تصحيح الأخطاء المطبعية في التأكيد (#122633)</li>
+</ul>
+<h4>دتنسور</h4>
+<ul>
+<li>إضافة تعليق على النسخ المتماثل -&gt; جزئي لـ _NormPartial (#121976)</li>
+<li>تحديث مستندات API العامة لـ DTensor (#127340)</li>
+</ul>
+<h4>FullyShardedDataParallel (FSDP)</h4>
+<ul>
+<li>إزالة التحذيرات الزائدة وإعادة كتابة مستندات FSDP (#123281)</li>
+<li>إصلاح المستندات الخاصة بمساعدي PG للعقدة الداخلية/الداخلية (#126288)</li>
+<li>تم تحديث سلسلة الوثائق لتشمل <code>device_mesh</code> arg (#126589)</li>
+</ul>
+<h3>ملف التعريف</h3>
+<ul>
+<li>تم تحديث مستندات PT2+Profiler (#122272)</li>
+</ul>
+<h3>تصدير</h3>
+<ul>
+<li>إصلاح التوثيق الخاص بـregister_fake_class (#126422)</li>
+</ul>
+<h3>فكس</h3>
+<ul>
+<li>وثيقة add_var_to_val (#121850)</li>
+</ul>
+<h3>دينامو</h3>
+<ul>
+<li>إضافة الغوص العميق للدينامو إلى الوثائق (#122305)</li>
+<li>تحديث مستند الترجمة لاقتراح Module.compile (#123951)</li>
+<li>إصلاحات
+<ul>
+<li>عرض الروابط عند التعليمات البرمجية المحيطة في Dynamo Deepdive (#123427)</li>
+<li>الرابط torch.compiler_custom_backends (#125865)</li>
+<li>أخطاء مطبعية في torch._dynamo.config.py (#126150)</li>
+<li>NumPy + مثال عكسي (#126872)</li>
+</ul>
+</li>
+</ul>
+<h3>محث</h3>
+<ul>
+<li>إصلاح مستند aoti لتجنب عدم إمكانية ربط الخطأ المرجعي لقيمة غير ثابتة (#121672)</li>
+<li>وثائق Pattern_matcher.py (#127459)</li>
+</ul>
+<h3>أو إن إكس</h3>
+<ul>
+<li>إصلاح إصدار pytorch لـ onnx في الوثيقة (#124182)</li>
+<li>إضافة سلسلة مستندية إلى Masked_fill، توسيع، تحديد، إلغاء الضغط، cat fns (#128055)</li>
+<li>توثيق torch.onnx.operator.shape_as_tensor (#128051)</li>
+<li>التعليقات السيني الأولية (#127983) (محررة)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>بدء تشغيل PyTorch 2.4 XPU (#127872)</li>
+<li>تحديث دعم Intel GPU على الملف التمهيدي (#126001)</li>
+<li>الموتر (#126383 #127280)</li>
+<li>البث (#121398)</li>
+<li>أمبير (#127276 #127278)</li>
+<li><code>torch.compile</code> مع دعم XPU (#127879)</li>
+</ul>
+<h2>المطورين</h2>
+<h3>قابلية التركيب</h3>
+<ul>
+<li>cpu_fallback لـ aten::triu_indices عند تعطل الجهاز المخصص (#121306)</li>
+<li>API للتحقق من التشغيل في وضع torch_dispatch (#122339)</li>
+<li>توضيح c10::التأكيدات الثابتة لنواة المرسل (#124519)</li>
+</ul>
+<h3>هندسة الإصدار</h3>
+<ul>
+<li>TD (تحديد الهدف) يعيد ترتيب الاختبارات في CI بناءً على الاستدلال و
+يزيل الاختبارات التي يعتقد أنها غير ذات صلة بالتغييرات في العلاقات العامة.
+(#121835، #121836، #122279، #122615، #122901، #124082، #122976، #125931)</li>
+<li>سير عمل اختبار torchbench عند الطلب (#122624).</li>
+<li>BE: تحسينات الوبر (#124743، #124570)</li>
+<li>القدرة على حفظ سجلات TORCH_COMPILE_DEBUG لحالات فشل CI (#124408)</li>
+<li>خيار التجميد لاختبار دقة مغو وحدة المعالجة المركزية في محث CI (#124715)</li>
+</ul>
+<h3>الأمثل</h3>
+<ul>
+<li>تعديل مُحسِّن فحص الجهاز لدعم المزيد من الأجهزة (#124919)</li>
+<li>تحسين الكتابة ورسائل الخطأ في LRScheduler (#125556, #127943, #121633, #125161)</li>
+<li>تهيئة الحالة فقط إذا لزم الأمر في SGD (#123757)</li>
+<li>إعفاء <code>torch.compile</code> من المزيد من الشيكات في Adamax (#123498)</li>
+<li>دمج ملفات pyi في ملفات py للمحسن (#125153, #125452)</li>
+<li>تشديد الشروط الاحتياطية للمحسن المترجم (#125825)</li>
+</ul>
+<h3>الموزعة</h3>
+<p>####ج10د</p>
+<ul>
+<li>رسالة خطأ محدثة للتقليل الشامل المتناثر (#121644)</li>
+<li>أضف
+<ul>
+<li>إمكانية تسجيل الغوص العامة في c10d (#121859)</li>
+<li>تسجيل هدف تفريغ Flight Recorder (#122345)</li>
+<li>ترتيب المصدر في السجلات عند اكتشاف المهلة (#122850)</li>
+<li>المزيد من الحقول للتسجيل الدوري (#123860)</li>
+<li><code>pg_name</code> و<code>pg_desc</code> للمسجل (#126409)</li>
+<li>رقم العمل للمسجل لأغراض التصحيح (#127468)</li>
+</ul>
+</li>
+<li>السماح للمستخدم بتمرير وصف مجموعة العمليات لـ ProcessGroupNCCL (#123472)</li>
+<li>طباعة مدة البث لقناة <code>ncclunique_id</code> (#123963)</li>
+<li>تمرير وتسجيل <code>process_group_name</code> عند إنشاء ProcessGroupNCCL (#123117)</li>
+<li>قم بتمرير اسم الصفحة والوصف إلى جهاز الاتصال NCCL (#124149)</li>
+<li>جعل PG0 فقط يجب أن يتم تفريغه عند انتهاء مهلة مراقبة الخيط (#125356)</li>
+<li>تقسيم seq_id إلى <code>collective_seq_id</code> و<code>p2p_seq_id</code> (#125727)</li>
+<li>طباعة سجلات معينة فقط على الرتبة الرئيسية لكل عقدة (#125432)</li>
+<li>عمل تحذير env vars مرة واحدة فقط خلال البرنامج (#127046)</li>
+</ul>
+<h4>دتنسور</h4>
+<ul>
+<li>إضافة بعض عمليات c10d الأولية إلى <code>CommDebugMode</code> (#125475)</li>
+<li>إزالة السبب الفاشل غير المستخدم (#126710)</li>
+<li>إضافة تتبع <code>all_reduce_coalesced</code> إلى CommDebugMode (#127025)</li>
+</ul>
+<h4>نقاط التفتيش الموزعة (DCP)</h4>
+<ul>
+<li>تسجيل إضافي لتحسين إمكانية المراقبة في DCP (#121352)</li>
+</ul>
+<h4>FullyShardedDataParallel (FSDP)</h4>
+<ul>
+<li>إزالة التحذيرات غير الضرورية (#126365)</li>
+<li>تحذيرات بشأن التغليف <code>ModuleList</code>/<code>ModuleDict</code> (#124764)
+####متنوعة</li>
+<li>إزالة البادئة dist_ من اختصارات TORCH_LOGS (#126499)</li>
+<li>جعل torch.distributed.breakpoint()‎ يعمل ضمن سياقات Python/Meta (#118645)</li>
+</ul>
+<h4>الشعلة المرنة</h4>
+<ul>
+<li>جعل إنشاء دليل السجل غير فعال (#126496)</li>
+</ul>
+<h3>فكس</h3>
+<ul>
+<li>اقترح TORCHDYNAMO_EXTENDED_DEBUG_ envvars عندما يكون ذلك مناسبًا (#122473)</li>
+</ul>
+<h3>محث</h3>
+<ul>
+<li><code>aoti_torch_item</code> كدالة مفيدة (#126352)</li>
+<li>model_type و global_rank لسجل الغوص الخاص بمراقبة تردد نمط أوبتيموس للوحة القيادة (#123398)</li>
+<li>تغيير سجل دمج المجموعة (#122245)</li>
+<li>لا تستخدم <code>importlib.load_module</code> (#122542)</li>
+<li>تمكين التخزين المؤقت للرسم البياني للعملات الأجنبية في جولة أخرى من اختبارات الحث (#121994)</li>
+<li>يحسن
+<ul>
+<li>كتابة الاستثناء. إزالة NOQAs (#125535)</li>
+<li>توقيع create_extern_kernel_out (#123351)</li>
+<li>التسجيل (#122932)</li>
+<li>سجل أوبتيموس للغوص (#122361)</li>
+</ul>
+</li>
+<li>معيدات البناء المتنوعة (#126945)</li>
+<li>طباعة نتيجة وزن الجسم فقط للمرة الأولى التي نقوم فيها بقياس النواة (#123568)</li>
+<li>إعادة البناء
+<ul>
+<li>مخرجات متعددة. codegen_list_tuple_access لاستخدام اختبارات نوع الفئة الفرعية (#121662)</li>
+<li>الفهرسة () في triton.py</li>
+<li>جزء من <code>IterationRangesEntry</code> إلى triton.py (#126944)</li>
+<li>بعض وظائف الأداة المساعدة الاحتياطية (#126182)</li>
+<li>is_legacy_abi_kernel وabi_compatible_kernel (#121523)</li>
+</ul>
+</li>
+<li>تمت إعادة تسميتها بـ <code>mutationlayout</code>/<code>aliasedlayout</code> (#122474)</li>
+<li>توحيد val_to_arg_str و val_to_cpp_arg_str (#126916)</li>
+<li>تحديث
+<ul>
+<li>رسم الخرائط <code>DTYPE_TO_CPP</code> (#126915)</li>
+<li>اختبارات <code>opinfo</code> (الفرق المسطح) (#124657)</li>
+<li>وظائف أداة Tensor_converter (#121743)</li>
+<li>دبوس تريتون (#121268)</li>
+</ul>
+</li>
+<li>استخدم قوالب C++17 المساعدة (#122607)</li>
+<li>حذف مغو <code>config.trace.compile_profile</code> (#127143)</li>
+<li>قم بتسجيل أمر تكوين pt2 إلى الإشارة من محث post grad (#124593)</li>
+<li>إعادة البناء
+<ul>
+<li>رمز لاستخدام Define_kernel وcall_kernel المشابه لـ CUDA (#123704)</li>
+<li>إرسال الجهاز داخل <code>do_bench</code> (#125736)</li>
+</ul>
+</li>
+</ul>
+<h3>MPS</h3>
+<ul>
+<li>إعادة تنظيم المنطق والتسمية في نسخة mm (#123310)</li>
+<li>مؤشر إلى تذكرة الحد غير الصفري رقم 124244</li>
+<li>تقديم فئة MetalShaderLibrary (#125550)</li>
+<li>تضمين MPSGraphVenturaOps.h للأنواع المعقدة على نظام التشغيل macOS12 (#127859)</li>
+<li>تحديد تفاوتات_الحساب (#121754)</li>
+</ul>
+<h3>XPU</h3>
+<ul>
+<li>دعم واجهة تشغيل الجهاز العامة لـ Intel GPU (#121883)</li>
+<li>تمكين تثبيت triton لـ Intel GPU (#122254)</li>
+<li>إعادة استخدام اختبار المحث لوحدة معالجة الرسومات Intel (#122866, #124147)</li>
+<li>تحديث Intel triton لإصدار Pytorch 2.4 (#128615)</li>
+<li>دعم تقسيم التخفيض لوحدة معالجة الرسومات Intel (#129337)</li>
+<li>استدعاء ذاكرة التخزين المؤقت الفارغة لاختبارات الدينامو (#126377)</li>
+<li>دعم سياسة البث التلقائي لـ xpu (#124052)</li>
+</ul>
+<h2>الأمن</h2>
+<h3>الواجهة الأمامية Python</h3>
+<ul>
+<li>تحذير للأوزان_فقط (#129239، #129396، #129509) (راجع قسم الإيقاف)</li>
+</ul>
+<h3>هندسة الإصدار</h3>
+<ul>
+<li>التحديثات المتعلقة بالثغرات الأمنية للحزم المستخدمة في CI (#124614، #124675، #124976، #124983، #125698، #126805، #126989)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/pytorch/pytorch">pytorch/pytorch</a> · <code>v2.4.0</code> · 24/07/2024 · <a href="https://github.com/pytorch/pytorch/releases/tag/v2.4.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pytorch/2.4.1"> <span class="k">← التالي</span> <span class="t">v2.4.1</span> </a> <a href="/releases/pytorch/2.3.1"> <span class="k">سابق →</span> <span class="t">v2.3.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.4.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>أبرز</a><a href="#" class>الانحدارات المتعقبة</a><a href="#" class="lv3">استثناء Subproc مع torch.compile وonnxruntime-training</a><a href="#" class="lv3">لن تعمل عجلات cu118 مع برامج تشغيل ما قبل cuda12</a><a href="#" class>التغيير العكسي غير المتوافق</a><a href="#" class="lv3">الواجهة الأمامية Python</a><a href="#" class="lv3">قابلية التركيب</a><a href="#" class="lv3">واجهة Autograd الأمامية</a><a href="#" class="lv3">هندسة الإصدار</a><a href="#" class="lv3">الأمثل</a><a href="#" class="lv3">الموزعة</a><a href="#" class="lv3">جيت</a><a href="#" class="lv3">فكس</a><a href="#" class="lv3">أو إن إكس</a><a href="#" class>الإهمال</a><a href="#" class="lv3">الواجهة الأمامية Python</a><a href="#" class="lv3">قابلية التركيب</a><a href="#" class="lv3">سي بي بي</a><a href="#" class="lv3">هندسة الإصدار</a><a href="#" class="lv3">الأمثل</a><a href="#" class="lv3">ن</a><a href="#" class="lv3">الموزعة</a><a href="#" class="lv3">ملف التعريف</a><a href="#" class="lv3">التكميم</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/ar/releases/pytorch" class="mono rail-all"> عرض الكل 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

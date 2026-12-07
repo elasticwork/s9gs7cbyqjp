@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>deer-flow v2.1.0 — STAGS NextStack</title><meta name="description" content="DeerFlow 2.1 builds on the 2.0 super-agent harness with a focus on trust, scale, and operability: verifiable agent execution, durable batch delegation, pluggable memory backends, four new sandbox providers, an…"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/deer-flow/2.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="deer-flow v2.1.0 — STAGS NextStack"><meta property="og:description" content="DeerFlow 2.1 builds on the 2.0 super-agent harness with a focus on trust, scale, and operability: verifiable agent execution, durable batch delegation, pluggable memory backends, four new sandbox providers, an…"><meta property="og:url" content="https://www.stags.cn/ca/releases/deer-flow/2.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/deer-flow/2.1.0/#article","headline":"deer-flow v2.1.0 release notes","datePublished":"2026-09-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/bytedance/deer-flow"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/deer-flow/2.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/deer-flow/deer-flow_2.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/deer-flow/2.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/deer-flow/2.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/deer-flow/2.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/deer-flow/2.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/deer-flow/2.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/deer-flow/2.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/deer-flow/2.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/deer-flow/2.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/deer-flow/2.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/deer-flow/2.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/deer-flow/2.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/deer-flow/2.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/deer-flow/2.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/deer-flow/2.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/deer-flow/2.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/deer-flow/2.1.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/deer-flow/2.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/deer-flow/2.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/deer-flow/2.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/deer-flow/2.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/deer-flow/2.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/deer-flow/2.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/deer-flow/2.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/deer-flow/2.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/deer-flow/2.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/deer-flow/2.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/deer-flow/2.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/deer-flow/2.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/deer-flow/2.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/deer-flow/2.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/deer-flow/2.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/deer-flow/2.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/deer-flow/2.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/deer-flow">deer-flow</a> </nav> <h1 class="detail-title"> <span class="p">deer-flow</span> v2.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>4251 paraules · 20 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Sep 24, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener"> <span class="k">Font</span>bytedance/deer-flow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/deer-flow/2.1.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/deer-flow/2.1.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>deer-flow v2.1.0</h1>
+<h2>Destacats</h2>
+<ul>
+<li><strong>Canvis de ruptura: pressuposteu una finestra de migració</strong>: no és un pedaç incorporat de 2.0. Cada resposta HTTP de Gateway porta ara una capçalera <code>X-Trace-Id</code> incondicional, i <code>deerflow_trace_id</code> subministrat per client a les metadades d'execució es sobreescriu: envieu la capçalera de sol·licitud <code>X-Trace-Id</code> per fixar un identificador de correlació (<code>logging.enhance.enabled</code> ara només és de sortida de registre). <code>/mnt/skills</code> està reservat: <code>DEER_FLOW_HOST_SKILLS_PATH</code> / <code>SKILLS_HOST_PATH</code> s'ignoren, s'ometen els muntatges E2B que el dirigeixen i un directori <code>SKILL.md</code> és ara un límit de paquets, de manera que les habilitats imbricades deixen de registrar-se de manera independent. <code>sandbox.replicas</code> s'aplica per a E2B (la política <code>wait</code> per defecte ara pot fallar un torn); <code>database.checkpoint_delta_snapshot_frequency</code> es va traslladar a <code>database.checkpoint_delta.snapshot_frequency</code> amb 1000→10 per defecte (establiu-lo explícitament per mantenir la cadència antiga); i Docker enllaça <code>127.0.0.1</code> per defecte (configureu <code>BIND_HOST</code> per exposar-lo). La memòria es pot connectar mitjançant <code>memory.manager_class</code>: la configuració privada de DeerMem es migra automàticament a <code>memory.backend_config</code> amb un avís, <code>/memory/config</code> ha canviat de forma, <code>storage_path</code> és ara un directori arrel (els valors d'estil de fitxer heretats s'han caigut), les classes d'emmagatzematge personalitzades es mouen a un camí nou i prenen <code>config</code> a <code>config</code> a <code>database.checkpoint_delta_snapshot_frequency</code> sense errors ràpids, <code>database.checkpoint_delta_snapshot_frequency</code> i a <code>database.checkpoint_delta_snapshot_frequency</code>. Mode <code>tool</code>.</li>
+<li><strong>Trust i la seguretat han millorat estructuralment, no estèticament</strong>: l'execució de l'agent verificable significa que les trucades d'eines porten rebuts inviolables, els informes dels subagents han de citar els rebuts, les comprovacions creuades de l'agent principal i <code>acceptance_criteria</code> es comprova de manera determinística per part dels pares amb resultats indecidibles informats NO VERIFICATS. SkillScan ara rep cada byte de fitxer (binaris, arxius imbricats, bytes NUL); els sandbox locals Docker s'uneixen a la passarel·la del pont, executen seccomp per defecte, eliminen totes les capacitats i obtenen <code>no-new-privileges</code>; Els artefactes XML es serveixen com a descàrregues; una llista d'eines buides ara nega en lloc de fallar l'obertura; i hi ha una àmplia desinfecció d'injecció ràpida a través de fets de memòria, <code>SOUL.md</code>, descripcions de subagents i resultats de l'eina web/MCP. Si executeu habilitats/contingut sense rust o càrregues de treball multi-inquilí, només aquestes justifiquen l'actualització.</li>
+<li><strong>L'escala dels subagents i el rendiment a llarg termini aconsegueixen un treball real</strong>: un registre de delegació mantingut pel sistema i un límit total de descàrrega impedeix la re-delegació redundant, un controlador de capacitat per a tot el procés governa la concurrència i l'activació <code>batch_task</code> executa lots duradors i reiniciables amb SQL (arrendaments, reintents, pausa/reprèn/cancel·lar, panell de progrés); El context principal de les instantànies de <code>task(context_mode=&quot;snapshot&quot;)</code> i l'historial de passos del subagent es manté. El rendiment és significatiu per a tirades llargues: l'emmagatzematge de punts de control de mode dual amb LangGraph <code>DeltaChannel</code> talla l'emmagatzematge de fils d'O(N²) a gairebé lineals, els fluxos de xat envien <code>messages-tuple</code> + <code>updates</code> + <code>custom</code> en comptes de <code>values</code> complet (~75% de la càrrega útil SSE es va retransmetre) i s'han indexat diversos O (historial) ZZ. per <code>thread_id</code>, dedup mitjançant el conjunt d'identificacions vistes). La investigació/codificació intensa i els usuaris de lots es beneficien més.</li>
+<li><strong>Operabilitat per a equips i empreses</strong>: la memòria connectable afegeix els backends OpenViking, mem0 i Honcho HTTP a més d'un adaptador FTS5/BM25 integrat, consolidació assistida per LLM i poda d'obligació. L'autenticació empresarial arriba mitjançant OIDC/SSO genèric (Keycloak), testimonis d'accés personal amb àmbit i un proveïdor RBAC integrat que fa complir l'autorització d'eines/models/sandbox tant en muntatge com en temps d'execució, amb un autoregistre local que es pot tancar. MCP es converteix en una infraestructura de producció (durable temps d'execució de tasques que sobreviuen a reinicis, injecció de credencials per usuari, servidors gestionats per configuració) i les extensions fora de l'arbre Python (<code>deerflow extensions install/upgrade/enable/disable/remove</code>, 0.2 API, <code>RunEvidenceReader</code>) us permeten estendre's sense bifurcació. L'espai de treball guanya projectes, ramificació de converses i converses de referència.</li>
+<li><strong>Veredicte d'actualització: sí fort per a gairebé tothom</strong>: 772 PR combinats amb trust, escala, seguretat i treball d'operabilitat fan que 2.1 sigui una actualització convincent, especialment per a desplegaments multi-inquilí/empresa, càrregues de treball de contingut untrust i lots llargs o llargs. El cost principal és la migració de canvi de ruptura anterior: contracte d'identificador de traça, <code>/mnt/skills</code> reservat, forma de configuració de memòria, límits forçats, vinculació de bucle, de manera que els equips amb configuracions personalitzades de DeerMem o classes d'emmagatzematge personalitzades haurien de planificar aquest treball. Només els desplegaments trivials, d'un sol usuari i de curta durada, sense integracions personalitzades, poden ajornar raonablement.</li>
+</ul>
+<h1>DeerFlow 2.1.0</h1>
+<p>DeerFlow 2.1 es basa en l'arnès de superagent 2.0 amb un focus en <strong>trust,
+escala i operativitat</strong>: execució de l'agent verificable, delegació de lots duradora,
+backends de memòria connectables, quatre nous proveïdors de sandbox, una extensió fora de l'arbre
+sistema i l'autenticació i l'autorització de nivell empresarial, embolicat en un
+espai de treball molt més ric amb projectes, ramificació de converses i referència
+converses.
+Aquesta versió tanca la <a href="https://github.com/bytedance/deer-flow/milestone/2">fita 2.1.0</a>
+amb <strong>772 PR fusionats</strong> des del llançament de 2.0.0.</p>
+<blockquote>
+<p>📖 Notes completes: <a href="CHANGELOG.md">CHANGELOG.md</a> · <a href="CHANGELOG_zh.md">中文版</a></p>
+</blockquote>
+<hr />
+<h2>⚠️ Canvis de ruptura</h2>
+<ul>
+<li><strong>Els identificadors de traça són incondicionals</strong>: cada resposta HTTP Gateway porta un
+La capçalera <code>X-Trace-Id</code> i <code>logging.enhance.enabled</code> ara controla la sortida del registre
+només. Els valors <code>deerflow_trace_id</code> subministrats per Client a les metadades d'execució són
+sobreescrit de manera que la capçalera, els registres i l'execució persistent no poden estar en desacord: envia
+la capçalera de la sol·licitud <code>X-Trace-Id</code> per fixar un identificador de correlació. ([#5119])</li>
+<li><strong><code>/mnt/skills</code> està reservat</strong> per a les projeccions d'habilitats gestionades només habilitades.
+<code>DEER_FLOW_HOST_SKILLS_PATH</code> / <code>SKILLS_HOST_PATH</code> ja no s'utilitzen, i
+Els muntatges de l'operador E2B orientats a aquest camí s'ometen amb un avís.
+([#4178])</li>
+<li><strong><code>sandbox.replicas</code> s'aplica</strong> per a E2B com a límit de capacitat; el per defecte
+La política <code>wait</code> ara pot fallar el torn de l'agent en lloc de créixer més enllà del límit.
+([#4391])</li>
+<li><strong>Un directori <code>SKILL.md</code> és un límit de paquet en temps d'execució</strong> — <code>SKILL.md</code> imbricat
+Els fitxers són dades de suport, ja no es registren com a habilitats independents.
+([#4098])</li>
+<li><strong>La memòria es pot connectar</strong> (<code>memory.manager_class</code>): configuració privada de DeerMem
+passar a <code>memory.backend_config</code> (migrat automàticament amb un avís),
+<code>/memory/config</code> ha canviat de forma, <code>storage_path</code> és ara un directori arrel
+(els valors d'estil de fitxer heretats s'eliminen amb un avís), classes d'emmagatzematge personalitzades
+aneu a un camí nou i agafeu <code>config</code> a <code>__init__</code> i un backend sense
+<code>search()</code> falla ràpidament en mode <code>tool</code>. ([#4122], [#4023], [#4324])</li>
+<li><strong><code>database.checkpoint_delta_snapshot_frequency</code></strong> es va traslladar a
+<code>database.checkpoint_delta.snapshot_frequency</code> i el seu valor predeterminat han canviat de
+<code>1000</code> a <code>10</code>: configureu-lo explícitament per mantenir la cadència antiga. ([#4516])</li>
+<li><strong>Docker enllaça loopback per defecte</strong>: el port d'entrada publicat s'enllaça
+<code>127.0.0.1</code> als dos fitxers de redacció, coincidint amb el local-trust documentat
+model de desplegament; configureu <code>BIND_HOST</code> per exposar la pila a altres interfícies.
+([#4618])</li>
+</ul>
+<h2>✨ Destacats</h2>
+<ul>
+<li><strong>Execució de l'agent verificable</strong>: cada trucada a l'eina porta una prova de manipulació,
+el rebut amb segell de temps d'execució i un llibre de rebuts acotat arriba al model
+context; Els informes dels subagents han de citar els rebuts de l'eina amb el lliurament verificable
+gestiona les comprovacions creuades de l'agent principal; i <code>acceptance_criteria</code> activat
+les delegacions es comproven de manera determinística del costat dels pares (existència de fitxers,
+estat de sortida de l'ordre de prova enregistrat), amb informació indecidible
+NO VERIFICAT. ([#4659], [#5076], [#5090], [#5109], [#4365])</li>
+<li><strong>Subagents a escala</strong>: un llibre de delegacions mantingut pel sistema evita
+re-delegació redundant i un límit total de límits ([#3877], [#4115]);
+un controlador de capacitat a tot el procés governa la concurrència i l'acceptació
+L'eina <code>batch_task</code> gestiona grans col·leccions d'articles independents tan duradors,
+lots recolzats per SQL que es poden reprendre amb contractes d'arrendament, reintents, aturar/reprendre/cancel·lar i
+un tauler de progrés del xat ([#4998], [#5289]); <code>task(context_mode=&quot;snapshot&quot;)</code>
+porta una còpia a l'hora d'enviament de la conversa dels pares ([#5367]); i
+L'historial de passos del subagent es manté i es mostra al fil. ([#3845])</li>
+<li><strong>Les tasques programades creixen</strong> — Els horaris <code>interval</code> s'uneixen a <code>once</code> i <code>cron</code>
+([#5291]); Les properes ocurrències de cron es poden previsualitzar abans de desar-les
+([#5381]); executeu els filtres de l'historial del servidor per estat i les pàgines cap enrere
+la IU ([#5384], [#5363]); les tasques poden fixar <code>lead_agent</code> o un agent personalitzat
+([#5286], [#5288]); les ocurrències ocupades fan cua de manera duradora durant els reinicis
+([#4918]); i la recuperació multi-instància ja no interromp les execucions en directe.
+([#4713])</li>
+<li><strong>Memòria connectable</strong>: nous backends OpenViking, mem0 i Honcho mitjançant HTTP
+([#4509], [#4528], [#4730]); un adaptador de recuperació FTS5/BM25 integrat
+([#4360]); Consolidació assistida per LLM i poda de ranci ([#3996],
+[#3860], [#4143]); emmagatzematge incremental de fets per agent ([#4279]); un híbrid
+política de desnonaments ([#4789]); injecció de fet de correcció garantida ([#3592]);
+i activar la deducció de fets d'escriptura. ([#5254])</li>
+<li><strong>Més caixes de sorra, control més estricte</strong>: nou E2B, BoxLite (micro-VM amb càlid
+pool), proveïdors de Tenki i OpenSandbox ([#3883], [#3940], [#3951], [#4382],
+[#4877]); activar la sortida de xarxa <code>isolated</code> / domini-<code>allowlist</code> per a locals
+Sandbox Docker, amb dominis denegats aprovables mitjançant l'entrada humana
+targeta ([#5152]); i contenidors locals endurits: enllaços del port de la passarel·la del pont,
+seccomp per defecte, capacitats abandonades. ([#4986])</li>
+<li><strong>Extensions fora de l'arbre</strong> — Les extensions Python aporten middleware,
+observadors de cicle de vida i model de sistema, serveis de passarel·la i encaminadors HTTP,
+gestionat amb <code>deerflow extensions install/upgrade/enable/disable/remove</code>
+([#4636], [#4684], [#4780], [#5347]); una extensió 0.2 API permet extensions
+observar què va fer l'agent ([#4863]); i un nou contracte <code>RunEvidenceReader</code>
+impulsa un descobriment durador d'execucions modificades basat en el cursor. ([#5405])</li>
+<li><strong>Autorització i autorització empresarial</strong>: OIDC/SSO genèric amb suport Keycloak
+([#3506]); fitxes d'accés personals amb polítiques de ruta amb àmbit ([#5041]); a
+proveïdor RBAC integrat amb autorització d'eina, model i sandbox aplicada
+tant en muntatge com en temps d'execució ([#4260], [#4370], [#4540], [#4911], [#4439]);
+l'autoregistre local es pot tancar al subministrament només d'SSO ([#4311]);
+i les preferències del compte sobreviuen a un navegador esborrat. ([#5397])</li>
+<li><strong>MCP com a infraestructura de producció</strong>: sobreviu un temps d'execució de tasques durador
+La passarel·la es reinicia i informa del progrés a la interfície d'usuari del xat ([#4665], [#4690],
+[#4833]); els servidors compartits poden injectar credencials per usuari o mapa
+secrets amb àmbit de sol·licitud a les capçaleres ([#4868], [#5010]); es gestionen els servidors
+des de Configuració ([#5022]); i un servidor stdio penjat ja no pot aturar el fitxer
+Gateway o muntatge d'agents. ([#4657], [#5217])</li>
+<li><strong>Temps d'execució més ric</strong>: pressupostos de testimoni per execució compartits de manera additiva entre els clients potencials
+agent i subagents ([#3412]); continuacions de gol amb un seguiment, capçat
+recompte ([#3858]); L'emmagatzematge del punt de control de mode dual redueix l'emmagatzematge de fils a llarg termini
+de O(N²) a gairebé lineal ([#4292], [#4638]); el context durador sobreviu
+resum ([#3556], [#3887], [#3906]); notes de tasques d'activació i
+record de la història compactada ([#5382]); una execució es pot llegir amb referència anterior
+converses, concedibles per SDK i el compositor ([#5399], [#5463],
+[#5465]); camps de formulari d'aclariment estructurat ([#4406]); i configurable
+límits de recursivitat per a Gateway i execucions programades. ([#5390], [#4848])</li>
+<li><strong>Models i coneixement</strong> — model per agent i configuració de generació ([#4347]);
+un limitador opcional d'admissió de sol·licituds ritmes les trucades per proveïdor ([#5432]);
+preferits del model per usuari ([#5441]); un perfil Z.AI GLM-5.3-Flash i MiniMax
+Suport de codi ACP ([#5074], [#4846]); activar <code>knowledge_search</code> sobre RAGFlow
+o LightRAG ([#4955], [#5209]); Control de navegador agent recolzat pel dramaturg
+([#4187]); i nous proveïdors de cerca: Serply, Tencent Cloud WSA, Sofya,
+GroundRoute, Crawl4AI, fastCRW i Parallel, amb filtres de recentitat natius.
+([#5023], [#5057], [#5099], [#5239], [#3675], [#3821], [#3585], [#3881],
+[#3866], [#5028])</li>
+<li><strong>Espai de treball</strong> — Els projectes organitzen xats, amb instruccions per projecte, a
+prestatge de documents i promoció de fitxers bidireccional ([#5265], [#5443]); assistent
+converteix la branca en converses laterals amb títols distintius ([#3950],
+[#3934], [#4983]); l'última resposta es regenera i l'usuari torna a editar i
+torna a executar al seu lloc ([#3637], [#4377]); arxivar, restaurar i fixar els xats
+([#5236], [#4442]); un esquema de conversa navega pels xats llargs ([#5025]);
+Vista prèvia dels artefactes CSV/TSV com a taules ([#5284]); artefactes de text flueixen
+els intervals de bytes i els fitxers d'una execució es descarreguen com un zip ([#5056], [#5117]);
+Els servidors, les integracions i les habilitats MCP es passen a una capacitat dedicada
+Centre ([#5468]); i els agents personalitzats obtenen noms de visualització, un nivell de desplegament
+catàleg de subagents i el mode <code>memory_enabled: false</code> sense estat. ([#5324],
+[#4887], [#5167])</li>
+<li><strong>Canals</strong>: un connector nou Buzz (Nostr) ([#4649], [#4727]); <code>/agent list</code> / <code>/agent use</code> Les ordres de missatgeria instantània canvien una conversa a la del propietari
+Agents personalitzats ([#5168]); La deduplicació de webhook recolzada per Postgres permet diversos pods
+servir el mateix canal ([#4210]); i DingTalk guanya fitxer/imatge
+adjunts. ([#4423])</li>
+</ul>
+<h2>🚀 Actuació</h2>
+<ul>
+<li>Emmagatzematge de punt de control de mode dual amb fil de tall LangGraph <code>DeltaChannel</code>
+emmagatzematge des d'O (N²) fins a gairebé lineal per a llargs períodes d'investigació/codificació. ([#4292])</li>
+<li>Els fluxos de xat sol·liciten <code>messages-tuple</code> + <code>updates</code> + <code>custom</code> en lloc de complet
+Instantània de <code>values</code>: l'historial retransmès era d'un 75% de la càrrega útil SSE. ([#5159])</li>
+<li>Índex <code>MemoryRunStore</code> per <code>thread_id</code> i esdeveniments <code>MemoryRunEventStore</code> per
+<code>run_id</code> per eliminar les exploracions O(n). ([#3562], [#3686])</li>
+<li><code>read_file</code> només llegeix l'interval de línia sol·licitat del sandbox en lloc de
+recuperant primer tot el fitxer. ([#3824])</li>
+<li><code>view_image</code> injecta contingut mitjançant <code>wrap_model_call</code>, de manera que fins a 20 MB de base64
+ja no es troba en dos punts de control per imatge vista. ([#5014])</li>
+<li>Emmagatzemar a la memòria cau les execucions regulars de reescriptura de camins i emmascarament de sortida per instància.
+([#3648], [#3713])</li>
+<li>Frontend: uneix els renders en streaming a un pressupost de fotogrames, deixa de tornar a derivar
+contingut del missatge a cada fragment, derivació de dades de còpia establerta a la memòria cau i
+fer complir els pressupostos de ruta JS/CSS. ([#4425], [#4441], [#5095])</li>
+<li>Els marcs en directe del navegador codifiquen com a JPEG, reduint la mida de la càrrega útil del progrés. ([#4836])</li>
+<li>Memòria de passarel·la vinculada després de l'execució del terminal. ([#5112])</li>
+<li>Deduplica els missatges d'IA en streaming mitjançant un conjunt d'identificacions vistes (O(n²) → O(n)). ([#3687])</li>
+<li>Índex de resultats de trucades d'eina per grup. ([#4411])</li>
+</ul>
+<h2>🔒 Seguretat</h2>
+<ul>
+<li><strong>Porta de revisió d'habilitats</strong>: ara SkillScan rep cada byte de fitxer per byte
+(els binaris, els arxius imbricats i els bytes NUL ja no escapen de l'exploració),
+l'extracció de l'arxiu està limitada pel nombre de membres, així com la mida i l'instal·lador,
+la guarda d'exportació i l'escàner comparteixen una definició de fitxer de codi/màgia executable.
+([#5431], [#4241])</li>
+<li><strong>Defenses d'injecció ràpida</strong>: nou programari intermedi de desinfecció d'entrada amb tots dos
+circumval·lacions tancades; untrusted contingut a les indicacions del model (fets de memòria,
+<code>SOUL.md</code>, descripcions de subagents, metadades d'habilitats) HTML amb escape; MindIE
+s'ha escapat l'enquadrament de resposta d'eina; i <code>web_capture</code> i eina d'origen MCP
+resultats desinfectats mitjançant el mateix límit trust que les eines web integrades.
+([#3662], [#5375], [#4028], [#4253], [#4839])</li>
+<li><strong>Enduriment de la caixa de sorra</strong>: les caixes de sorra locals Docker uneixen els ports publicats al
+Passarel·la de pont Docker, executeu el perfil seccomp predeterminat de Docker, deixeu-ho anar tot
+capacitats i obteniu <code>no-new-privileges</code>; <code>SSH_AUTH_SOCK</code> es neteja de
+l'entorn sandbox; i els fitxers d'habilitats projectats són còpies, no
+enllaços durs, de manera que una escriptura sandbox no pot mutar la font canònica.
+([#4986], [#5145], [#4825], [#4830])</li>
+<li><strong>Secrets</strong>: les variables d'entorn secretes heretades s'esborren del
+entorn d'habilitats; Els arguments del llançador de stdio de MCP i les vars env estan restringits
+a la configuració API; credencials que no poden viatjar com a valors de capçalera HTTP
+rebutjat al límit de configuració; i els canvis d'habilitats ja no persisteixen
+va resoldre els secrets de <code>$VAR</code> a <code>extensions_config.json</code>. ([#4018], [#4617],
+[#5066], [#5357])</li>
+<li><strong>Artefactes</strong>: la protecció d'escriptura només de sortides ja no s'enganya
+segments de punts codificats en percentatge o enllaços simbòlics i artefactes XML (qualsevol <code>+xml</code>
+tipus inclòs) es serveixen com a fitxers adjunts de baixada, de manera que el contingut actiu no
+truca al API amb la sessió de l'espectador. ([#5321], [#5353])</li>
+<li><strong>Autorització</strong>: ara nega una llista d'eines buides en lloc de fallar
+obert; run-create s'aplica als punts finals de flux/espera sense estat; un revocat
+La subvenció <code>sandbox:execute</code> es torna a comprovar abans de la reutilització del sandbox; Agent personalitzat
+les llistes d'habilitats s'apliquen al nivell del sistema de fitxers sandbox; i
+Les accions de cancel·lació/retrocés a les unions de flux GET es rebutgen amb 405.
+([#4067], [#5030], [#5006], [#5077], [#5092])</li>
+<li><strong>Altres</strong>: protecció SSRF per a proveïdors de <code>web_fetch</code> autoallotjats; Lark CLI
+els arbres de credencials fan complir les ACL privades a Windows; i streamdown
+la desinfecció es restaura en cadenes personalitzades de rehipe. ([#3942], [#5141], [#4987])</li>
+</ul>
+<h2>🐛 Correccions notables</h2>
+<ul>
+<li><strong>Execucions i temps d'execució</strong>: cancel·leu una execució de qualsevol treballador de passarel·la en directe, no només el
+propietari; la reutilització idempotent entre treballadors ja no bloqueja permanentment el
+fil; Els reintents amb clau resolen la sol·licitud de l'usuari de manera coherent; l'aturada
+run drain sobreviu a la cancel·lació repetida; i una migració reparadora cura
+bases de dades que van saltar silenciosament l'esquema de rellotge de canvi d'execució. ([#4500],
+[#5393], [#5401], [#5487], [#5517])</li>
+<li><strong>Middleware</strong>: tecles de detecció de bucles <code>read_file</code> per rang de línia exacte, per tant
+la navegació a través d'un fitxer ja no atura la parada dura; <code>max_turns</code> ara concedeix
+els girs que anomena (es va passar com a super-passos de LangGraph, ~7–8 per torn);
+els pressupostos testimonis es mantenen a través de les continuacions d'objectius; guàrdies que eliminen les trucades d'eines
+ja no es trenca cada torn posterior de Claude/Responses; i van tornar a intentar trucades de model
+tornar a enviar els avisos a la cua. ([#5486], [#5485], [#5410], [#5447], [#5433])</li>
+<li><strong>Subagents</strong> — un subagent manté les seves instruccions després de la compactació del context;
+l'error d'un subagent delegat ja no falla l'execució principal; repetidament
+els subagents cancel·lats ja no filtren el seu espai d'execució; i Windows
+Les comprovacions d'acceptació fallen tancades en ordres fora de l'abast. ([#5454], [#5407],
+[#5477], [#5162])</li>
+<li><strong>Eines sandbox</strong>: <code>list_dir</code> / <code>glob</code> / <code>grep</code> informen errors remots
+en lloc d'inventar &quot;directori buit&quot; o &quot;no coincideixen&quot;; <code>read_file</code>
+el truncament s'informa en línies amb el punt exacte del currículum; camí d'amfitrió
+l'emmascarament gestiona les unions a l'estil <code>$PATH</code> i les grafies de Windows amb barra inclinada;
+els subagents concurrents treballen més enllà del sostre de la sessió shell AIO; i l'eina CJK
+la sortida ja no està distorsionada a PowerShell. ([#5264], [#5422], [#5380],
+[#5474], [#5418], [#5373], [#5178], [#5440])</li>
+<li><strong>Models</strong>: el testimoni OAuth de Claude Code es llegeix una vegada per procés, per tant, el títol,
+resum, i els models de subagent deixen de perdre la seva credencial; models amb
+<code>supports_reasoning_effort</code> ja no falla en construir; L'eina del Codex no és vàlida
+les trucades es combinen amb els seus resultats; i <code>api_base</code> és honrat en tots
+subclasse <code>BaseChatOpenAI</code>. ([#5411], [#5403], [#5509], [#4146])</li>
+<li><strong>Canals</strong>: WeCom clips i es divideix sobre el límit del protocol de 20 KB en lloc de
+deixar caure la resposta; un missatge de WeChat no codificable ja no deixa caure el seu
+lot; un Discord mort client ja no penja enviaments sortints i congela el
+piscina de canals; Telegram <code>rich_messages</code> només es renderitza quan el text realment
+conté construccions riques; i es transmeten mitjans entrants WeChat/WeCom,
+limitada per la mida i llistada per l'amfitrió. ([#5148], [#4231], [#5227], [#5470],
+[#5225])</li>
+<li><strong>Habilitats i secrets</strong>: activar una habilitat ja no escriu secrets resolts
+a <code>extensions_config.json</code>; restaura les referències <code>$VAR</code> i gira-ne qualsevol
+credencial exposada d'aquesta manera. ([#5357])</li>
+<li><strong>Programador</strong>: s'aplica el pressupost global <code>max_concurrent_runs</code>
+SQLite (no només Postgres) i per a activadors manuals; i una cursa de despatxos
+que podria llançar dues execucions per a una tasca està tancada. ([#5469], [#4769],
+[#4105])</li>
+<li><strong>MCP</strong>: les trucades síncrones paral·leles a un servidor stdio ja no es cancel·len
+connexió entre ells; el grup de sessions manté el seu límit de capacitat per sota
+inicialització simultània; i les preservacions de sondeig de tasques duradores agrupades
+sessions durant els temps d'espera del protocol. ([#5396], [#4962], [#5027])</li>
+<li><strong>Frontend</strong>: l'ordre dels missatges es manté estable durant llargues tirades i es torna a connectar;
+les targetes d'entrada humana mantenen el torn que les va demanar; l'entrada de l'usuari és
+restaurat després d'una nova connexió de flux incremental; demana l'eliminació del xat de la barra lateral
+primer per a la confirmació; i el client emet una trucada d'eina en streaming una vegada, amb
+els seus arguments complets. ([#5293], [#4892], [#5428], [#5406], [#5408])</li>
+</ul>
+<h2>📦 Desplega i opera</h2>
+<ul>
+<li><strong>Docker</strong>: el port d'entrada publicat enllaça el loopback per defecte (vegeu
+canvis trencats); <code>make up</code> espera una sonda de salut de Gateway real abans
+declarant la pila a punt; l'inici tolera la falta d'un <code>.env</code>; i Windows
+El control previ de Git Bash i la gestió de sockets. ([#4618], [#4658], [#4806],
+[#5371], [#5402])</li>
+<li><strong>Kubernetes</strong>: els serveis per zona de sorra són per defecte <code>ClusterIP</code> en comptes de
+<code>NodePort</code>, de manera que només es pot accedir als sandbox dins del clúster ([#4190]);
+Serveis ClusterIP i muntatges de PVC per habilitats amb abast ([#4016], [#3928]); i
+un sidecar opcional del corredor de credencials Lark manté els secrets de l'aplicació fora de la
+sistema de fitxers sandbox. ([#4501])</li>
+<li><strong>Salut i preparació</strong>: el nou <code>GET /health/ready</code> executa una base de dades limitada
+sonda i retorna 503 mentre la base de dades no és accessible; <code>/health</code> es queda
+vivacitat pura. ([#5166])</li>
+<li><strong>Nginx</strong>: les rutes de fil que esperen en una trucada de model permeten 600 segons (a
+lent <code>/compact</code> ja no retorna 504 per al treball que s'ha aplicat) i llarg
+les sol·licituds de xat passen <code>/api/langgraph/</code> sense un 500 en brut. ([#5505], [#4277])</li>
+<li><strong>Configuració</strong>: es selecciona un esquema PostgreSQL personalitzat mitjançant
+<code>postgres_schema</code> i creat automàticament ([#3442]); <code>recursion_limit</code> i
+<code>scheduler.recursion_limit</code> es poden configurar per desplegament ([#5390], [#4848]);
+i <code>make dev</code> conserva l'extra UV <code>ollama</code> durant els reinicis. ([#5318])</li>
+<li><strong>Actualitzacions</strong>: l'inici tolera una base de dades migrada a la més recent revisada
+revisió, mantenint possible el retrocés ([#5219]); els fils heretats obtenen un esdeveniment d'execució
+farciment de llavors ([#4590]); i les connexions Postgres sobreviuen als temps d'espera inactiu mitjançant
+<code>pool_recycle</code>. ([#4230])</li>
+<li><strong>CI i embalatge</strong>: el flux de treball de prova d'unitat de fons es divideix en quatre
+fragments paral·lels amb Postgres/Redis aïllats ([#5137]); i el rebatejat
+El paquet <code>tenki</code> substitueix el <code>tenki-sandbox</code> eliminat per PyPI. ([#5087])</li>
+</ul>
+<h2>🙌 Gràcies</h2>
+<p>Moltes gràcies als 178 col·laboradors que van aconseguir 772 PR fusionats al 2.1.0
+fita i a tots els que han presentat problemes, han provat compilacions i han compartit
+comentaris. DeerFlow 2.1 no existiria sense tu.
+Per ordre alfabètic:</p>
+<ul>
+<li>@0717lee — Fengmin Li</li>
+<li>@ajayr</li>
+<li>@alanhuangyoo</li>
+<li>@Amazingjun-j — Jun</li>
+<li>@angus-guo — gus</li>
+<li>@aniketwaghh — Aniket Wagh</li>
+<li>@AnnaSuSu — Wenchao An</li>
+<li>@AnoobFeng</li>
+<li>@AoHanBei</li>
+<li>@axsapronov — Aleksandr Sapronov</li>
+<li>@AZE98 — Aze</li>
+<li>@Baldwinzc</li>
+<li>@Beautyl0ve</li>
+<li>@belharethsami — Sami Belhareth</li>
+<li>@BetterAndBetterII — Yuzhong Zhang</li>
+<li>@betterkite</li>
+<li>@Beverly621</li>
+<li>@bjtolo</li>
+<li>@BlueX888 — Hakimi</li>
+<li>@Boooobby</li>
+<li>@chaoxi007</li>
+<li>@chengjoey</li>
+<li>@chenjiahan — Jiahan Chen</li>
+<li>@chetan655 — Chetan Sharma</li>
+<li>@chuenchen309 — Andrew Chen</li>
+<li>@codeingforcoffee</li>
+<li>@CorgiBoyG - RongJie G</li>
+<li>@Creeper998</li>
+<li>@cuishuang — cui filtre</li>
+<li>@CyanYuMu</li>
+<li>@cybersentia</li>
+<li>@cyberspace-cs — buleboy</li>
+<li>@Czile-create — Czile</li>
+<li>@d33kayyy</li>
+<li>@dajaohuang — Wu Shuwen</li>
+<li>@DaoyuanLi2816 — Daoyuan Li</li>
+<li>@dcaldr — Dan Caldr</li>
+<li>@deepcoldy — DeepCold</li>
+<li>@DengY11 — Yi Deng</li>
+<li>@diegodscamara — Diego Câmara</li>
+<li>@DorianZheng</li>
+<li>@ech0hol — Zhipeng Zheng</li>
+<li>@ehz0ah — z1gon</li>
+<li>@Eilen6316 — Eilen Shin</li>
+<li>@fallintoplace — Minh Vu</li>
+<li>@fancyboi999 — Xinmin Zeng</li>
+<li>@FanouZeng-TT</li>
+<li>@felix-windsor - Felix Wang</li>
+<li>@fgoll</li>
+<li>@fszcd — GGbond</li>
+<li>@georgeatparallel — George Pickett</li>
+<li>@georgelichen</li>
+<li>@ggnnggez — Nan Gao</li>
+<li>@GodBlf — Xuehao Xu</li>
+<li>@goloisme</li>
+<li>@googio — Serply</li>
+<li>@haimingZZ - Chris Z</li>
+<li>@HaotianChen616</li>
+<li>@hata33 — hataa</li>
+<li>@he-yufeng — Yufeng He</li>
+<li>@heart-scalpel</li>
+<li>@hetaoBackend — DanielWalnut
+-@Huang-404-Q</li>
+<li>@Huixin615</li>
+<li>@hyeonsang010716 — Hyeonsang Cho</li>
+<li>@icn5381</li>
+<li>@imohammedansari — Mohammed Ansari</li>
+<li>@IshaanPotle — Ishaan Potle</li>
+<li>@jamespud — spud</li>
+<li>@Janlaywss — Janlay</li>
+<li>@Jholly2008 — Jholly</li>
+<li>@jianpingpei — muguo</li>
+<li>@jiaqiang000 — jiaqiang0000</li>
+<li>@jie101234 — jie</li>
+<li>@jp0xz</li>
+<li>@kapil971390</li>
+<li>@kassdinzheng123 — Zheng Haoran</li>
+<li>@KevinAndrewDong — dong</li>
+<li>@kongxiangxin — Faré 18 anys l'any que ve</li>
+<li>@KXHXK — KXH</li>
+<li>@Leeminjing — Lee minjing</li>
+<li>@LittleChenLiya — Admireu</li>
+<li>@liunianxuxie</li>
+<li>@LKL-ZREO</li>
+<li>@lllyfff</li>
+<li>@lucky798213 — blau</li>
+<li>@luojiyin1987 — luo jiyin</li>
+<li>@ly-wang19</li>
+<li>@lyxnbclass — shawn</li>
+<li>@març-77</li>
+<li>@MeiSiristhebest — Nefelibata
+-@MeloMei</li>
+<li>@MiaoRuidx</li>
+<li>@Michael-Yu2978 — Michael</li>
+<li>@ming1523</li>
+<li>@Miracle778</li>
+<li>@mvanhorn - Matt Van Horn</li>
+<li>@nankingjing — 黄云龙</li>
+<li>@NewAmorend — Amorend</li>
+<li>@nicochow</li>
+<li>@nothingyuancando — Tsai Yuan</li>
+<li>@ara</li>
+<li>@Osamaali313 — Syed Osama Ali Shah</li>
+<li>@parthiban-sivakumar — Parthiban Sivakumar</li>
+<li>@patrick-andstar — Wu JiaCheng</li>
+<li>@pclin1212 — pclin</li>
+<li>@PeaceMaker-best</li>
+<li>@PiedPiper911</li>
+<li>@poijygfdyy — NanPan</li>
+<li>@praxstack — Prax Lannister</li>
+<li>@pwd11 — wd_pan</li>
+<li>@qin-chenghan</li>
+<li>@qingbo1011</li>
+<li>@rain02333z-spec</li>
+<li>@ranxi2001 — Onefly</li>
+<li>@rayhpeng</li>
+<li>@richardmilles</li>
+<li>@Ricky-7-Yan</li>
+<li>@RongfuShuiping</li>
+<li>@ruirui6946 — yang rui</li>
+<li>@RykerFeng — Ryker_Feng</li>
+<li>@ShenAC-SAC — AochenShen99</li>
+<li>@ShiroKSH — Kushida</li>
+<li>@MerdaK</li>
+<li>@shoemoney — Jeremy Schoemaker</li>
+<li>@Shxiao101 — Shxiao</li>
+<li>@simpleqt — Chen Zhiqian</li>
+<li>@sontianye — No tinc por</li>
+<li>@sqsge</li>
+<li>@starslittle</li>
+<li>@sunshine-lang — Sol</li>
+<li>@Syt3s</li>
+<li>@Terminator6</li>
+<li>@thefoolgy</li>
+<li>@therenansimoes</li>
+<li>@ja saps</li>
+<li>@TNsparrow - Mason Zhou</li>
+<li>@Totoro-qaq — Totoro</li>
+<li>@Tsubaki-01 — Weng Qiang</li>
+<li>@TuNaiChao — No ho ets</li>
+<li>@tvost2 — Otavio Rodriguez Santana</li>
+<li>@tzlwn1 — SPEC</li>
+<li>@Undermoon1412</li>
+<li>@us — Recepta S</li>
+<li>@Comença - Vicki</li>
+<li>@vantanco</li>
+<li>@Vanzeren — Zeren Wang</li>
+<li>@VectorPeak</li>
+<li>@wcy12378 — Chris</li>
+<li>@whhe - He Wang</li>
+<li>@WillemJiang — No estic segur de què fer</li>
+<li>@winklemad - Madan Kumar</li>
+<li>@Wsp030914 — Roc</li>
+<li>@Wuong</li>
+<li>@wutongyuonce — Acció de gràcies</li>
+<li>@xiaodu5</li>
+<li>@xiaoqianbaobao — No estic segur de què fer</li>
+<li>@xiawiie — Això</li>
+<li>@XIIRUAN</li>
+<li>@yeejhyang</li>
+<li>@yjchen101</li>
+<li>@yong326 — yong</li>
+<li>@yu-xin-c — Estel·lar鱼</li>
+<li>@yusufgurdogan — Yusuf Gurdoğan</li>
+<li>@yym36991</li>
+<li>@YZJF</li>
+<li>@zaoshangduziteng — Mal d'estómac al matí</li>
+<li>@ZenCGL — ChenglongZ</li>
+<li>@zeng-bohan</li>
+<li>@ZeroMadLife — ChiHaYa</li>
+<li>@zhangbububu — Keswyk Cheung</li>
+<li>@zhangwei-way</li>
+<li>@Zhengcy05</li>
+<li>@zhernrong92</li>
+<li>@zhfeng — Zheng Feng</li>
+<li>@zhuiyueya — ChaseMoon</li>
+<li>@zkforge — Zhou Kai</li>
+<li>@zwj110610 — zgenu
+Consulteu l'autor complet i la llista de relacions públiques a
+<a href="https://github.com/bytedance/deer-flow/milestone/2">pàgina de fites</a>.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/bytedance/deer-flow">bytedance/deer-flow</a> · <code>v2.1.0</code> · 2026-09-24 · <a href="https://github.com/bytedance/deer-flow/releases/tag/v2.1.0">publicació aigües amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/deer-flow/2.2.0"> <span class="k">← A continuació</span> <span class="t">v2.2.0</span> </a> <a href="/releases/deer-flow/2.0.0"> <span class="k">Anterior →</span> <span class="t">v2.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/bytedance/deer-flow/releases/tag/v2.1.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener"> <span>bytedance/deer-flow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Destacats</a><a href="#" class>⚠️ Canvis de ruptura</a><a href="#" class>✨ Destacats</a><a href="#" class>🚀 Actuació</a><a href="#" class>🔒 Seguretat</a><a href="#" class>🐛 Correccions notables</a><a href="#" class>📦 Desplega i opera</a><a href="#" class>🙌 Gràcies</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/deer-flow/2.2.0"> <span class="v">v2.2.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/deer-flow/2.1.0" aria-current="true"> <span class="v">v2.1.0</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/deer-flow/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-06-25</span> </a> </li> </ul> <a href="/ca/releases/deer-flow" class="mono rail-all"> Veure-ho tot 3 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

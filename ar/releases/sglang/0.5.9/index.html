@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sglang v0.5.9 — STAGS NextStack</title><meta name="description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/sglang/0.5.9/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="sglang v0.5.9 — STAGS NextStack"><meta property="og:description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta property="og:url" content="https://www.stags.cn/ar/releases/sglang/0.5.9/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/sglang/0.5.9/#article","headline":"sglang v0.5.9 release notes","datePublished":"2026-02-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/sgl-project/sglang"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/sglang/0.5.9/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/sglang/sglang_v0.5.9" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/sglang/0.5.9/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/sglang/0.5.9/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/sglang/0.5.9/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/sglang/0.5.9/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/sglang/0.5.9/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/sglang/0.5.9/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/sglang/0.5.9/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/sglang/0.5.9/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/sglang/0.5.9/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/sglang/0.5.9/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/sglang/0.5.9/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/sglang/0.5.9/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/sglang/0.5.9/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/sglang/0.5.9/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/sglang/0.5.9/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/sglang/0.5.9/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/sglang/0.5.9/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/sglang/0.5.9/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/sglang/0.5.9/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/sglang/0.5.9/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/sglang/0.5.9/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/sglang/0.5.9/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/sglang/0.5.9/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/sglang/0.5.9/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/sglang/0.5.9/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/sglang/0.5.9/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/sglang/0.5.9/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/sglang/0.5.9/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/sglang/0.5.9/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/sglang/0.5.9/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/sglang/0.5.9/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/sglang/0.5.9/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/sglang/0.5.9/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/sglang">sglang</a> </nav> <h1 class="detail-title"> <span class="p">sglang</span> v0.5.9 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>10153 كلمات · 47 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--patch">رقعة</span> <span><span class="k">تم النشر</span>٢٤ فبراير ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span class="k">مصدر</span>sgl-project/sglang </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/sglang/0.5.9/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/sglang/0.5.9/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>سجلانج v0.5.9</h1>
+<h1>أبرز</h1>
+<ul>
+<li><strong>تداخل تحميل وزن LoRA مع الحساب</strong>: تداخل تحميل وزن LoRA مع الحساب أثناء الاستدلال، مما يقلل TTFT بنسبة ~78% وTPOT بنسبة ~34.88% على المحولات الكبيرة: #15512</li>
+<li><strong>تكامل نواة TRT-LLM NSA لـ DeepSeek V3.2</strong>: دمج نواة TRT-LLM DSA من أجل Native Sparse Attention، وتعزيز أداء DeepSeek V3.2 بمقدار 3x-5x على منصات Blackwell مع trtllm لكل من --nsa-prefill-backend و-nsa-decode-backend
+(مع انخفاض طفيف في الدقة): #16758، #17662، #18389</li>
+<li><strong>Flashinfer All-to-All MoE Dispatcher</strong>: أضف مرسل Flashinfer الشامل إلى MoE للحصول على اتصالات موازية فعالة للخبراء، مما يتيح التوجيه الأمثل في نماذج MoE: #14668</li>
+<li><strong>دعم FA4 (FP4 Attention) لجهاز التشفير متعدد الوسائط</strong>: تقديم واجهة انتباه FP4 الخلفية ووظيفة الانتباه متغيرة الطول لأجهزة التشفير متعددة الوسائط، مما يتيح استدلالًا أقل دقة لنماذج لغة الرؤية: #13539</li>
+<li><strong>نقطة نهاية API المتوافقة مع الأنثروبي</strong>: أضف توافق API الأنثروبيكي الأصلي إلى SGLang، مما يسمح بالتكامل المباشر مع الأدوات وclients المصممة لتنسيق API الأنثروبي: #18630</li>
+<li><strong>تحسينات SGLang-Diffusion المتقدمة</strong>: تحسينات جاهزة للإنتاج بما في ذلك تقسيم التسلسل على مستوى الرمز المميز، وفك تشفير VAE المتوازي، والنوى المدمجة، ودعم Nunchaku وFP8، ونماذج جديدة متعددة في البرنامج الإضافي ComfyUI: <a href="https://lmsys.org/blog/">مدونة</a></li>
+<li><strong>إصلاح الأخطاء الحرجة في المواصفات V2</strong>: إصلاح الخلل غير الموجود في الفهرس الناتج عن جمع البيانات المهملة في النسخة الثانية من فك التشفير التخميني، مما يؤدي إلى تحسين موثوقية التحقق التخميني: #18958</li>
+<li><strong>نشر DeepSeek على GB300 NVL72</strong>: تحسين العمل لاستدلال السياق الطويل باستخدام تصنيف فك التشفير المسبق وميزات SGLang الأخرى على أحدث منصة GB300 من NVIDIA: <a href="https://lmsys.org/blog/">مدونة</a></li>
+<li>** نسخة AITER إلى 0.1.10.post3 **: دعم FP8 Prefill / Decode / KV Cache</li>
+<li><strong>البحث عن الالتزام بالإصدار في docs.sglang.io</strong>: يمكنك بسهولة العثور على الإصدار الرسمي الأقدم الذي يتضمن علاقات عامة معينة أو التزامًا معينًا، وتبسيط تتبع الإصدار للمستخدمين والمطورين: #18450، <a href="https://docs.sglang.io/references/release_lookup.html">الرابط</a></li>
+</ul>
+<h2>دعم النموذج الجديد</h2>
+<ul>
+<li>كيمي-K2.5: #17789، <a href="https://cookbook.sglang.io/autoregressive/Moonshotai/Kimi-K2.5">كتاب الطبخ</a></li>
+<li>GLM-5: [كتاب الطبخ] (https://cookbook.sglang.io/autoregressive/GLM/GLM-5) (لا يزال يتطلب docker مخصصًا لترقية المحولات، وسيتبع ذلك بإصدار RC نظرًا لأن ترقية المحولات محفوفة بالمخاطر)</li>
+<li>كوين 3.5: #18489، #18926، #18937، [كتاب الطبخ] (https://cookbook.sglang.io/autoregressive/Qwen/Qwen3.5)</li>
+<li>MiniMax 2.5: <a href="https://cookbook.sglang.io/autoregressive/MiniMax/MiniMax-M2.5">كتاب الطبخ</a></li>
+<li>إرني 4.5-VL: #15679</li>
+<li>الخطوة 3-VL: #17513</li>
+<li>الخطوة-3.5-Flash: #18084، <a href="https://cookbook.sglang.io/autoregressive/StepFun/Step3.5">كتاب الطبخ</a></li>
+<li>LLaDA 2.1: <a href="https://cookbook.sglang.io/autoregressive/LLaDA/LLaDA-2.1">كتاب الطبخ</a></li>
+<li>Ring 2.5 1T / Ling 2.5 1T: #18598، <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ring-2.5-1T">كتاب الطبخ</a>، <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ling-2.5-1T">كتاب الطبخ</a></li>
+<li>موفا (الانتشار): #17704</li>
+<li>GLM-OCR: #17582، <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-OCR">كتاب الطبخ</a></li>
+<li>DeepSeek-OCR-2: #17897</li>
+</ul>
+<h2>SGLang-الانتشار</h2>
+<ul>
+<li>دعم نماذج جديدة متعددة في البرنامج المساعد ComfyUI</li>
+<li>الطي المتوازي وفك تشفير VAE المتوازي لتوليد الصور/الفيديو بشكل أسرع</li>
+<li>دعم الننشاكو وFP8 لنماذج الانتشار</li>
+<li>مشاركة التسلسل (على مستوى الرمز المميز) تحل محل مشاركة الإطار لتحسين الكفاءة</li>
+<li>دعم LTX-2: #17495، #17496</li>
+<li>دعم نموذج MOVA: #17704</li>
+<li>تحسينات ذاكرة التخزين المؤقت-DiT وتحسينات النواة المدمجة</li>
+<li>العديد من إصلاحات الأخطاء وإعادة البناء عبر خط أنابيب الانتشار</li>
+</ul>
+<h2>الأداء</h2>
+<ul>
+<li>دمج حبات TRT-LLM NSA مع سرعة تصل إلى 3-5x على Blackwell: #16758، #17662، #18389</li>
+<li>تداخل تحميل وزن LoRA مما يؤدي إلى تقليل TTFT بنسبة 78% تقريبًا: #15512</li>
+<li>Flashinfer مرسل وزارة التعليم الشامل: #14668</li>
+<li>FA4 للتشفير متعدد الوسائط: #13539</li>
+<li>تحسين فك تشفير GDN لـ Qwen3 التالي: #17094</li>
+<li>ضبط حبات MoE المدمجة لـ Llama-4-Scout، MiniMax M2: #17891، #18851، #18833</li>
+<li>التخصيص المسبق للذاكرة المتماثلة لتجنب التجزئة: #17089</li>
+<li>تحسين fused_moe triton kernel TMA: #18782</li>
+<li>نواة تريتون مدمجة للتضمين الدوار Ernie4.5-VL: #18856</li>
+<li>دعم MxINT4 Flashinfer TRT-LLM MoE GEMM: #16892</li>
+<li>دعم AITER MoE لـ GPT-OSS MxFP4: #17735</li>
+</ul>
+<h2>تفصيل التعبئة المسبقة وفك التشفير</h2>
+<ul>
+<li>دعم نقل KV مع MORI-IO: #14626</li>
+<li>نقل Mooncake داخل العقدة عبر NVLink KV: #17866</li>
+<li>تحسين حساب إزاحة KV لنموذج MHA بحجم TP مختلف: #18163</li>
+<li>الوثيقة SGLANG_MOONCAKE_CUSTOM_MEM_POOL: #18259</li>
+</ul>
+<h2>ماجستير في الانتشار (dLLM)</h2>
+<ul>
+<li>إزالة قيود حجم دفعة الرسم البياني cuda: #17458</li>
+<li>خوارزمية العتبة المشتركة لفك تشفير M2T وT2T المشترك: #18171</li>
+<li>استراتيجية جدولة dLLM الأساسية وتنفيذها: #17484</li>
+</ul>
+<h2>فك التشفير التخميني</h2>
+<ul>
+<li>إصلاح الخلل خارج الفهرس الناتج عن جمع البيانات المهملة في المواصفات V2: #18958</li>
+<li>قم بتحريك المهلة للأمام قبل التحقق لإصلاح عدم تطابق مرشح Eagle v1: #18760</li>
+</ul>
+<h2>التبعيات</h2>
+<ul>
+<li>تم تحديث Flashinfer إلى 0.6.3: #17700</li>
+<li>تم تحديث AITER إلى 0.1.10.post3: #18741</li>
+<li>تم تحديث محرك نقل Mooncake إلى 0.3.9: #18316</li>
+</ul>
+<h2>أجهزة AMD</h2>
+<ul>
+<li>تم تحديث AITER إلى v0.1.10.post3 مع دعم FP8 Prefill وFP8 Decode ودعم FP8 KV Cache</li>
+<li>توحيد ROCm 7 وإهمال ROCm 6.3: #17785</li>
+<li>دعم Kimi K2.5 Day 0 ROCm: #17863</li>
+<li>FP8 تكامل نواة الاهتمام: #18528</li>
+<li>تداخل على دفعتين لـ MORI EP: #17953</li>
+<li>اختبارات DeepSeek V3.2 وKimi-K2 CI الليلية: #17523</li>
+</ul>
+<h2>NPU/تصاعدي</h2>
+<ul>
+<li>دعم MiniCPM3-4B: #16866</li>
+<li>دعم Qwen 3.5 على Ascend: #18544</li>
+<li>تحسينات الدقة لـ StableLM-2: #17470</li>
+<li>إصلاحات الأخطاء لـ DeepSeek V3.2 و DeepSeek-VL2: #17007</li>
+</ul>
+<h2>الواجهة الخلفية لوحدة المعالجة المركزية</h2>
+<ul>
+<li>تحسين نموذج Qwen3-Next على وحدة المعالجة المركزية: #12525</li>
+<li>تحسين flash_attn_varlen_func: #15708</li>
+<li>إضافة حبات INT4 لوحدة المعالجة المركزية: #8226</li>
+</ul>
+<h2>تخسيس النواة</h2>
+<ul>
+<li>ترحيل GPTQ-Marlin repack kernel إلى JIT: #18543</li>
+<li>ترحيل AWQ Marlin repack kernel إلى JIT: #18949</li>
+</ul>
+<h2>التوثيق</h2>
+<ul>
+<li>إضافة وثائق RL: #17663</li>
+<li>تحديث وصف تجميع الشعلة: #17819</li>
+<li>تحسين مستندات فك تشفير المواصفات لـ SpecV2/STANDALONE/NGRAM: #18321</li>
+<li>توثيق النشر الموحد: #18095
+#ما تغير</li>
+<li>تحديث الملف التمهيدي للاختبار باستخدام وثائق تسجيل CI وتوجيهات 5090/H100 بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/17368</li>
+<li>تحديث مستندات الاعتماد الخاصة بـ npu بواسطة @amote-i في https://github.com/sgl-project/sglang/pull/17573</li>
+<li>[AMD] CI - ترحيل اختبار الأداء وإصلاح المرحلة b-test-1-gpu-amd بواسطة @yctseng0211 في https://github.com/sgl-project/sglang/pull/17340</li>
+<li>تخطي مجموعة الميزات mm لتجنب EPD OOM بواسطة @liusy58 في https://github.com/sgl-project/sglang/pull/16388</li>
+<li>قم بتحديث إعداد mamba env بواسطةispobock في https://github.com/sgl-project/sglang/pull/17566</li>
+<li>[NPU] إصلاح الأخطاء: إصلاح dsv3.2 وdsvl2 بواسطة @JiaruiChang5268 في https://github.com/sgl-project/sglang/pull/17007</li>
+<li>[AMD CI] إضافة اختبارات 2-GPU sgl-kernel بواسطةbingxche في https://github.com/sgl-project/sglang/pull/17555</li>
+<li>الشعلة المستوردة البطيئة بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/17626</li>
+<li>إعادة تمكين Unit-test-deepep-8-gpu وunit-test-backend-4-gpu-gb200 بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/17438</li>
+<li>إصلاح فشل إطلاق gpt-oss باستخدام الرسم البياني cuda متعدد التعريف بواسطةzminglei في https://github.com/sgl-project/sglang/pull/17532</li>
+<li>[NPU] [CI] قم بتعطيل اختبار mtp مؤقتًا بواسطة @iforgetmyname في https://github.com/sgl-project/sglang/pull/17614</li>
+<li>[NPU] قم بتحديث مستند Ascend NPU بواسطة @Hexq0210 في https://github.com/sgl-project/sglang/pull/17621</li>
+<li>قم بإيقاف تشغيل dit_layerwise_offload لـ wan on rocm بواسطة @zyzshishui في https://github.com/sgl-project/sglang/pull/17569</li>
+<li>اضبط Cooldown_interval_Minutes على 0 لـ liusy58 بواسطة @liusy58 في https://github.com/sgl-project/sglang/pull/17637</li>
+<li>دعم التخصيص المسبق للذاكرة المتماثلة لتجنب التجزئة بواسطة @nvcastet في https://github.com/sgl-project/sglang/pull/17089</li>
+<li>[DeepSeek V3.2] قم بتمكين trtllm NSA باستخدام bf16 kvcache بواسطة @akhilg-nv في https://github.com/sgl-project/sglang/pull/16758</li>
+<li>أضف الواجهة الخلفية fa4 mm و varlen func بواسطة @vincentzed في https://github.com/sgl-project/sglang/pull/13539</li>
+<li>[Refactor] نوع البيانات الجبرية لتكوين nextn + بعض المعادلات الأساسية بواسطة @xyjixyjixyji في https://github.com/sgl-project/sglang/pull/17347</li>
+<li>[DLLM] قم بإزالة قيود حجم دفعة الرسم البياني cuda بواسطة @btw616 في https://github.com/sgl-project/sglang/pull/17458</li>
+<li>أضف الخبراء الموجهين إلى نقاط الإكمال ونقاط نهاية الدردشة/الإكمال بواسطة @mansoor-s في https://github.com/sgl-project/sglang/pull/17434</li>
+<li>[MUSA] [1/N] sglang.check_env بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/16959</li>
+<li>[MUSA] [2/N] تم إنشاء sgl-kernel بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/17053</li>
+<li>إصلاح post_residual_addition بشكل عام بواسطة @nanjiangwill في https://github.com/sgl-project/sglang/pull/17286</li>
+<li>الميزة: إضافة طلب API المتوافق مع openai إلى bench_serving بواسطةdougyster في https://github.com/sgl-project/sglang/pull/17219</li>
+<li>[NPU] يدعم نموذج MiniCPM3-4B لـ npu بواسطة @McZyWu في https://github.com/sgl-project/sglang/pull/16866</li>
+<li>[NPU] حل مشكلة الدقة لـ Stablelm-2-1-6b لـ npu بواسطة @McZyWu في https://github.com/sgl-project/sglang/pull/17470</li>
+<li>[Docker] قم بتثبيت cudnn==9.16 لصورة cuda 13 لتجنب خطأ التحقق بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/17668</li>
+<li>Refactor: قم باستخراج أدوات DeepSeek العامة إلى الوحدة النمطية المشتركة بواسطة @DotSlash-A في https://github.com/sgl-project/sglang/pull/16969</li>
+<li>[الانتشار] دعم LTX-2 PR1 بواسطة @gmixiaojin في https://github.com/sgl-project/sglang/pull/17495</li>
+<li>[الانتشار] دعم LTX-2 PR2 بواسطة @gmixiaojin في https://github.com/sgl-project/sglang/pull/17496</li>
+<li>الإصلاح: تسمية العجلة ليلاً للإصدارات غير المنشورة بواسطة @dougyster في https://github.com/sgl-project/sglang/pull/17538</li>
+<li>[JIT Kernel] أضف بعض غلاف API لوقت تشغيل CUDA لرأس JIT Kernel بواسطة @HydraQYH في https://github.com/sgl-project/sglang/pull/17588</li>
+<li>إصلاح: خطأ السيني في kda بواسطة @strgrb في https://github.com/sgl-project/sglang/pull/17508</li>
+<li>استخدم مجموعة attn tp في التضمين لمزيد من النماذج بواسطةispobock في https://github.com/sgl-project/sglang/pull/17570</li>
+<li>[الانتشار] أضف وقت النشر إلى jit kernel بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/17658</li>
+<li>انقل fa4 من sgl-kernel إلى jit kernel بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/17353</li>
+<li>إضافة مثال وثائقي لوظيفة LoRA المتداخلة في التحميل والتنظيف غير المستخدمة بواسطة @glenliu21 في https://github.com/sgl-project/sglang/pull/17464</li>
+<li>[إصلاح الأخطاء] إصلاح خطأ TypeError عند مستوى طلبات السجل &gt;=2 في عملية إحماء عقدة الملء المسبق بواسطة @yunkchen في https://github.com/sgl-project/sglang/pull/17129</li>
+<li>[Kimi-Linear] تم إعادة بناء Kimi-Linear لدعم RadixLinearAttention بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/17506</li>
+<li>[NPU] إصلاح نوع مسار ملف التعريف torch_npu بواسطةmengchengTang في https://github.com/sgl-project/sglang/pull/17545</li>
+<li>[NVIDIA] أضف مرسل MOE الشامل إلى flashinfer بواسطة @trevor-m في https://github.com/sgl-project/sglang/pull/14668</li>
+<li>إصلاح مشكلة مهلة الاختبار في اختبار العلاقات العامة بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17681</li>
+<li>إصلاح اختبار مفهرس NSA ونقله إلى اختبار الالتزام المسبق بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17682</li>
+<li>قم بتعطيل اختبار التحميل المتداخل لورا مؤقتًا بسبب التقشر بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17683</li>
+<li>الإصلاح: Refactor Register_image_processor لاستخدام kwarg بدلاً من الوسيطة الموضعية بواسطة @JustinTong0323 في https://github.com/sgl-project/sglang/pull/17685</li>
+<li>[الانتشار]: إصلاح تقسيم ZImage SP للتسمية التوضيحية والكامنة بواسطة @dutsc في https://github.com/sgl-project/sglang/pull/17301</li>
+<li>إصلاح حالة تشغيل معالج أمر الشرطة المائلة عن طريق قطع تعليقات @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17691</li>
+<li>أضف التحقق من صحة ملف PyTorch .bin إلى التحقق من صحة وزن CI بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/17533</li>
+<li>[DeepSeek-V3.2] إصلاح TRT-LLM NSA في target_verify/draft_extend بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/17662</li>
+<li>إصلاح حجم تجمع ذاكرة swa مع المواصفات بواسطةispobock في https://github.com/sgl-project/sglang/pull/17630</li>
+<li>[إعادة التصنيع] [CI] قم بإزالة اختبار CI الزائد عن الحاجة بتشغيل الخطوة 2 بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/17584</li>
+<li>إرجاع الصف من https://github.com/sgl-project/sglang/pull/17584/ بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/17701</li>
+<li>[Refactor] استخدم الأداة المساعدة is_in_ci() في معايير JIT kernel بواسطة @luke396 في https://github.com/sgl-project/sglang/pull/17118</li>
+<li>استخدم صندوق المحلل اللغوي المنشور بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17709</li>
+<li>تحديث لاستخدام صندوق بروتوكول openai الرسمي بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17710</li>
+<li>قم بإزالة البروتوكولات المُدارة ذاتيًا حيث تم استبدالها بمواصفات oai الرسمية بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17711</li>
+<li>إعادة بناء [الانتشار]: قم بإزالة رموز ذاكرة التخزين المؤقت للاستيراد البطيء عديمة الفائدة بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/17659</li>
+<li>دعم mxint4 flashinfer_trtllm moe gemm بواسطة @HandH1998 في https://github.com/sgl-project/sglang/pull/16892</li>
+<li>بعض التحديثات على الاختبارات الليلية التي أجراها @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17694</li>
+<li>أضف نوعًا كاملاً في pyproject.tml ليشمل دعم النشر بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17697</li>
+<li>قم بتمديد مهلة اختبارات kernel b200 لاختلافات وحدة المعالجة المركزية بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17718</li>
+<li>[متفرقات] قم بإزالة محلل الأداة ومقياس الشجرة لأنها ليست ذات معنى لأجهزة الصراف الآلي بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17719</li>
+<li>[متفرقات] استبدل رمز استدعاء الأداة الحالي بحزمة صناديق جديدة بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17720</li>
+<li>قم بتحميل مقاييس الاختبار الليلية إلى قطع GH الأثرية بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17696</li>
+<li>إصلاح اختبار سجل التدفق غير المستقر من خلال التعامل مع التخزين المؤقت لنص detokenizer بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17687</li>
+<li>[إصلاح الأخطاء] الإضافة المتكررة لـmodelslim quant_config وإصلاح الأخطاء باستخدام &quot;enable-piecewise-cuda-graph&quot; على NPU بواسطة @chenxu214 في https://github.com/sgl-project/sglang/pull/17511</li>
+<li>إصلاح تثبيت sgl-kernel: فشل بدلاً من PyPI الاحتياطي عند فقدان العناصر بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/17728</li>
+<li>أضف EP=2 إلى اختبارات qwen235b الليلية بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17738</li>
+<li>قم بتحديث Night-test-nvidia.yml لإزالة مشغل الدفع بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17625</li>
+<li>قم بإزالة mcp المُدار ذاتيًا حيث تم استبداله بصندوق rmcp الرسمي بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17740</li>
+<li>[Kimi-Linear] قم بإزالة الكود المكرر في kimi-linear بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/17731</li>
+<li>[NIXL] أضف تحديد الواجهة الخلفية NIXL المخصص لـ KVManager بواسطة @zackyoray في https://github.com/sgl-project/sglang/pull/17146</li>
+<li>دمج مجموعات اختبار الأداء/الدقة في مجموعات المرحلة ب العادية بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/17609</li>
+<li>قم بإزالة Wasm المُدار ذاتيًا حيث تم استبداله بـ smg wa الرسمي ... بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17746</li>
+<li>استبعاد بعض حزم النشر لـ ARM في إصدار docker بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17745</li>
+<li>تحديث نقطة نهاية Wasm بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17748</li>
+<li>[إصلاح] تمرير وسيطة الواجهة الخلفية المفقودة في تهيئة Pipelines_core بواسطة @Prozac614 في https://github.com/sgl-project/sglang/pull/17343</li>
+<li>قم بإزالة الوسائط المتعددة لأن هذا رمز ميت تمامًا بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/17750</li>
+<li>تحسين دقة baichuan2-13B لـ npu بواسطة @McZyWu في https://github.com/sgl-project/sglang/pull/16868</li>
+<li>نسخة Bump FI بواسطة @shaharmor98 في https://github.com/sgl-project/sglang/pull/17700</li>
+<li>إعادة بناء منطق ذاكرة التخزين المؤقت mamba radix في server_args بواسطة @ yizhang2077 في https://github.com/sgl-project/sglang/pull/17645</li>
+<li>[AMD CI] أضف حالات اختبار moonshotai/Kimi-K2-Instruct-0905 بواسطةsogalin في https://github.com/sgl-project/sglang/pull/17656</li>
+<li>[NPU] DeepSeek-V3.2 يدعم npu mlaprolog بواسطة @lawtherWu في https://github.com/sgl-project/sglang/pull/15381</li>
+<li>أضف test_gpt_oss_4gpu.py إلى مجموعة اختبار B200 بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/17743</li>
+<li>الإصلاح: انقل whl ليلاً إلى مجلد إصدار cuda بواسطةdougyster في https://github.com/sgl-project/sglang/pull/17762</li>
+<li>[NPU] قم بتقسيم pyproject npu من pyprojectother بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/17641</li>
+<li>منطق خاص للتحقق من الصحة بواسطةwhybeyoung في https://github.com/sgl-project/sglang/pull/17734</li>
+<li>[المستندات] أضف وثائق RL بواسطةzijiexia في https://github.com/sgl-project/sglang/pull/17663</li>
+<li>الإصلاح (المعالج): دعم InternS1 text_config في معالج InternVL بواسطة @Mahdi-CV في https://github.com/sgl-project/sglang/pull/17040</li>
+<li>[إصلاح الأخطاء] المعالجة الداخلية لتعطل hf3fs رقم 16614 بواسطة @leihuang-sketch في https://github.com/sgl-project/sglang/pull/16938</li>
+<li>[الانتشار] دعم Qwen-Image وMulti-GPU Z-Image وتكامل ComfyUI المحسّن بواسطة @niehen6174 في https://github.com/sgl-project/sglang/pull/17678</li>
+<li>دعم طراز Kimi-K2.5 بواسطة @ yhyang201 في https://github.com/sgl-project/sglang/pull/17789</li>
+<li>[HiCache] [HA 1/N] يدعم إرفاق/فصل وقت تشغيل تخزين HiCache بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/15892</li>
+<li>الإصلاح: الحفاظ على أحداث قطع الاتصال في البرنامج الوسيط الرئيسي api بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/17253</li>
+<li>[AMD] قم بتحديث مستندات dsv3.2 AMD GPU وتوحيد تصميم ROCm TileLang بواسطة @hubertlu-tw في https://github.com/sgl-project/sglang/pull/17783</li>
+<li>[إصلاح الأخطاء] إصلاح المحلل اللغوي عندما تكون continue_final_message=true بواسطة @laixinn في https://github.com/sgl-project/sglang/pull/17065</li>
+<li>[GLM-OCR] دعم نموذج GLM-OCR بواسطة @zRzRzRzRzRzRzR في https://github.com/sgl-project/sglang/pull/17582</li>
+<li>الإصلاح (التكميم): إضافة احتياطي sgl_kernel لتكميم FP4 على وحدات معالجة الرسومات Blackwell بواسطةMikkoParkkola في https://github.com/sgl-project/sglang/pull/17816</li>
+<li>[Doc] تحديث الوصف الخاص بتجميع الشعلة بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/17819</li>
+<li>[NPU] Adapt cann 8.5: استخدم مفهرس sfa وlightning op من تحديث cann وCI بواسطةmonkeyLoveding في https://github.com/sgl-project/sglang/pull/17615</li>
+<li>[DeepSeek] تحديث الاختبارات والوثيقة الخاصة بنقطة تفتيش DeepSeek V3.2 NVFP4 بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/17657</li>
+<li>[الانتشار] مُعاد تصنيع الدقة بواسطة @fsygd في https://github.com/sgl-project/sglang/pull/17751</li>
+<li>جعل flashMLA يعمل على: Cu13، B300 بواسطة @vincentzed في https://github.com/sgl-project/sglang/pull/17600</li>
+<li>[النموذج المختلط] يقوم بتنظيف ودمج الحقول الزائدة عن الحاجة في RadixLinearAttention بواسطة @zminglei في https://github.com/sgl-project/sglang/pull/17660</li>
+<li>تمرير معرفات GPU لقتل الأجهزة المحددة في البرنامج النصي. بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/17840</li>
+<li>[AMD] إهمال منتجات ROCm 6.3 وتوحيد gfx942 على ROCm 7 بواسطة @hubertlu-tw في https://github.com/sgl-project/sglang/pull/17785</li>
+<li>[الانتشار] تطبيق glm-image حبل flashinfer بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/17689</li>
+<li>إصلاح [الانتشار]: إصلاح قمع سجل الأخطاء في الرتب غير الرئيسية بواسطةmickqian في https://github.com/sgl-project/sglang/pull/17712</li>
+<li>[الانتشار] الفذ: أضف وسيطة للتحكم في عدد الطبقات التي تم جلبها مسبقًا في Layerwise-offload بواسطةmickqian في https://github.com/sgl-project/sglang/pull/17693</li>
+<li>[الانتشار] إصلاح إنشاء قمة الرأس بواسطة @ yashikagandhi-google في https://github.com/sgl-project/sglang/pull/17611</li>
+<li>الإصلاح: إضافة انحياز عند تمكين المتغير الاحتياطي mm بواسطة @gongyisheng في https://github.com/sgl-project/sglang/pull/17690</li>
+<li>[AMD] CI - تمكين Deepseekv3.2 على MI325-8gpu ودمج مجموعات اختبار الأداء/الدقة في مجموعات المرحلة B بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/17633</li>
+<li>[DSv32] إسقاط مفهرس qk وكمية التنشيط بواسطة @zianglih في https://github.com/sgl-project/sglang/pull/17688</li>
+<li>[الانتشار] حذف sgl-kernel الذي عفا عليه الزمن time_embedding kernel بواسطةBBuf في https://github.com/sgl-project/sglang/pull/17278</li>
+<li>أضف خادم لوحة معلومات الأداء والواجهة الأمامية لاختبارات CUDA الليلية بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17725</li>
+<li>[الانتشار] مستند: إصلاح أمر تشغيل docker الخاطئ بواسطةmickqian في https://github.com/sgl-project/sglang/pull/17856</li>
+<li>[JIT kernel] قم بتحديث ذاكرة التخزين المؤقت jit_kernel وتطوير المستند بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/17842</li>
+<li>[AMD] أضف اختبارات Kimi-K2 وDeepSeek-V3.2 إلى CI ليلاً بواسطة @michaelzhang-ai في https://github.com/sgl-project/sglang/pull/17523</li>
+<li>[الانتشار] comfyui: إصلاح الخطأ المطبعي في الاستيراد بواسطة @triple-mu في https://github.com/sgl-project/sglang/pull/17834</li>
+<li>[AMD] [Kimi K2.5 Day 0] ROCm: توجيه W4A16 MoE إلى Triton وإصلاح تحميل الوزن المعبأ بواسطة @jhinpan في https://github.com/sgl-project/sglang/pull/17863</li>
+<li>[MUSA] [7/N] تحسين غلاف CUDA / PyNccl لدعم اكتشاف اتصال MTLink بواسطة @gingerXue في https://github.com/sgl-project/sglang/pull/17499</li>
+<li>[الأداء] Tune Llama-4-Scout-17B-16E-Instruct kernel moe بواسطة @zhendonghua في https://github.com/sgl-project/sglang/pull/17891</li>
+<li>اجعل الوظائف في logits_processor.py وsampler.py أكثر نمطية بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/17885</li>
+<li>[الانتشار] دعم نموذج MOVA بواسطة @CloudRipple في https://github.com/sgl-project/sglang/pull/17704</li>
+<li>[JIT Kernel] دعم fused_add_rmsnorm في JIT Kernel بواسطة @HydraQYH في https://github.com/sgl-project/sglang/pull/17677</li>
+<li>[إصلاح] [trtllm-mha] تحديد الخطوات الأساسية عندما يكون num_head = 1 بواسطة @xyjixyjixyji في https://github.com/sgl-project/sglang/pull/17732</li>
+<li>تكامل الواجهة الخلفية mori لاتصالات بيانات EP a2a بواسطة @kkHuang-amd في https://github.com/sgl-project/sglang/pull/17012</li>
+<li>العمل الفذ: إضافة تسجيل رأس الطلب المخصص بواسطة @joearedmond في https://github.com/sgl-project/sglang/pull/17786</li>
+<li>تحديث المستندات الصاعدة بواسطة @amote-i في https://github.com/sgl-project/sglang/pull/17741</li>
+<li>[إصلاح] المحلل اللغوي kimi_k2 بواسطة @JustinTong0323 في https://github.com/sgl-project/sglang/pull/17901</li>
+<li>إصلاح مكالمات الأداة غير المستقرة في نموذج Kimi K2.5 بواسطة @JustinTong0323 في https://github.com/sgl-project/sglang/pull/17914</li>
+<li>[MUSA] [4/N] أضف أدوات مساعدة مشتركة للجهاز، وواجهة خلفية موزعة، وأسلاك تشغيلية مخصصة بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/17246</li>
+<li>[PD] دعم نقل KV مع MORI-IO بواسطة @maning00 في https://github.com/sgl-project/sglang/pull/14626</li>
+<li>إصلاح [الانتشار] [MOVA]: حل عدم تطابق المكتبة في المجدول وتحديث اسم طريقة إلغاء التحميل بواسطةCloudRipple في https://github.com/sgl-project/sglang/pull/17916</li>
+<li>نموذج [الانتشار]: انقل فحص tp_rmsnorm إلى WanTransformerBlock بواسطة @triple-mu في https://github.com/sgl-project/sglang/pull/17792</li>
+<li>إضافة دعم aiterbias moe في نموذج gpt-oss mxfp4 بواسطة @kkHuang-amd في https://github.com/sgl-project/sglang/pull/17735</li>
+<li>[الانتشار]: محاذاة تبعية النشر sglang diffusion AMD pyproject_other.toml مع pyproject.toml بواسطةZiguanWang في https://github.com/sgl-project/sglang/pull/16225</li>
+<li>[مسح] المزامنة مع zImage المنبع بواسطة @ yhyang201 في https://github.com/sgl-project/sglang/pull/17822</li>
+<li>إضافة دعم mxfp8 للتكميم عبر الإنترنت وخطي Triton الكثيف وCUTLASS MoE بواسطة @zianglih في https://github.com/sgl-project/sglang/pull/17449</li>
+<li>دعم LightOnOCR-2-1B بواسطة @shvmjndl في https://github.com/sgl-project/sglang/pull/17806</li>
+<li>[الانتشار]: أضف سمة جهاز وهمية لإصلاح AttributeError بواسطة @ Ratish1 في https://github.com/sgl-project/sglang/pull/17949</li>
+<li>إضافة اختبارات استدعاء الأداة لـ DeepSeek V3.2 في CI ليلاً بواسطةharvenstar في https://github.com/sgl-project/sglang/pull/17951</li>
+<li>[MUSA] أضف تكوين الملصق بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/17923</li>
+<li>إصلاح <code>torch.__version__</code> لـ PEP440 بواسطةEduardDurech في https://github.com/sgl-project/sglang/pull/15682</li>
+<li>إصلاح نطاق Capture_sizes للكمبيوتر الشخصي بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/17956</li>
+<li>إصلاح معالجة logprob_start_len لطلبات التعبئة المسبقة فقط بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/17395</li>
+<li>العمل الفذ: إضافة مهلة للأمام بواسطة @zhooooong في https://github.com/sgl-project/sglang/pull/17831</li>
+<li>[AMD] إصلاح إصدار pip sglang بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/17950</li>
+<li>إضافة تتبع التزامن إلى تقرير استخدام العداء بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17963</li>
+<li>دعم DeepSeek-OCR-2 في SGLang (خط أنابيب رؤية OCR2 ومحاذاة الرمز المميز وإصلاحات تحميل الوزن) # 17833 بواسطةbaonudesifeizhai في https://github.com/sgl-project/sglang/pull/17897</li>
+<li>أضف معيار qk عديم الوزن إلى واجهة RMSNorm لـ Llama 4 بواسطة @b8zhong في https://github.com/sgl-project/sglang/pull/12813</li>
+<li>دعم GPTJForCausalLM بواسطة @wenchen76 في https://github.com/sgl-project/sglang/pull/7839</li>
+<li>[إصلاح] إزالة استيراد النوع غير المستخدم في gpt_j.py بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17975</li>
+<li>إصلاح السيناريو حيث يتم تحديد كمية eh_proj في أوزان الكفالة moe nextn بواسطة @LHXuuu في https://github.com/sgl-project/sglang/pull/17808</li>
+<li>[Intel GPU] إصلاح الجهاز في DeepseekScalingRotaryEmbedding لتشغيل DeepSeek-V2-Lite BF16 على XPU بواسطةpolisettyvarma في https://github.com/sgl-project/sglang/pull/10021</li>
+<li>إصلاح انخفاض أداء زمن الاستجابة للملء المسبق لخدمة مقاعد البدلاء بواسطة @gaopengff في https://github.com/sgl-project/sglang/pull/14592</li>
+<li>[Intel GPU] إصلاح خطأ الاستيراد لتشغيل طراز DeepSeek-V2-Lite مع BF16 على XPU بواسطةpolisettyvarma في https://github.com/sgl-project/sglang/pull/10858</li>
+<li>[وحدة المعالجة المركزية] تحسين طراز Qwen3 التالي على وحدة المعالجة المركزية بواسطة @jianan-gu في https://github.com/sgl-project/sglang/pull/12525</li>
+<li>[وحدة المعالجة المركزية] قم بتحسين flash_attn_varlen_func بواسطةmingfeima في https://github.com/sgl-project/sglang/pull/15708</li>
+<li>[CPU] [INT4] أضف نواة INT4 لوحدة المعالجة المركزية بواسطة @jianan-gu في https://github.com/sgl-project/sglang/pull/8226</li>
+<li>الإصلاح (المعيار): إضافة الوسائط المفقودة لمعيار فك التشفير التخميني بواسطة @cswuyg في https://github.com/sgl-project/sglang/pull/17974</li>
+<li>[NPU] يعزز دقة النموذج kimi-vl-a3b-instruct بواسطة @McZyWu في https://github.com/sgl-project/sglang/pull/17480</li>
+<li>تعديل تنزيل MODELSCOPE بواسطة @Hide-on-bushsh في https://github.com/sgl-project/sglang/pull/17922</li>
+<li>زيادة مهلة تبعية التثبيت لـ gb200 بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17977</li>
+<li>تتبع SGLang: تحسين سمات امتداد الجذر بواسطة @zhanghaotong في https://github.com/sgl-project/sglang/pull/17008</li>
+<li>أضف حالة الرسم البياني cuda إلى سجل التعبئة المسبقة بواسطةispobock في https://github.com/sgl-project/sglang/pull/17836</li>
+<li>إصلاح إعادة تسلسل مؤشر SHM في انتباه DP. بواسطةFlamingoPg في https://github.com/sgl-project/sglang/pull/17930</li>
+<li>تحديث مستندات npu بواسطة @amote-i في https://github.com/sgl-project/sglang/pull/17987</li>
+<li>[النموذج] أضف دعم نموذج K-EXAONE بواسطة @xvyaward في https://github.com/sgl-project/sglang/pull/16294</li>
+<li>[BUGFIX] إصلاح حجم dp &gt; 1 لنموذج qwen3 vl بواسطة @zju-stu-lizheng في https://github.com/sgl-project/sglang/pull/17624</li>
+<li>[الانتشار] إصلاح خطأ lora_scale الافتراضي بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/17982</li>
+<li>تحسين فك تشفير GDN لـ Qwen3 Next بواسطةsamuellees في https://github.com/sgl-project/sglang/pull/17094</li>
+<li>[BugFix] إصلاح تعطل الخادم عند تمكين مواصفات req.grammar وngram بواسطة @SYChen123 في https://github.com/sgl-project/sglang/pull/17585</li>
+<li>[NPU] يدعم وضع llama-3.2-11B-vision-instruct لـ NPU بواسطة @JiaruiChang5268 في https://github.com/sgl-project/sglang/pull/17492</li>
+<li>[sglang] إصلاح تداخل القيمة المبطنة للرمز المميز مع معرف الرمز المميز للنص بواسطة @bixue2010 في https://github.com/sgl-project/sglang/pull/17781</li>
+<li>تحديث المستند لإصدار CANN بواسطةwangtiance في https://github.com/sgl-project/sglang/pull/18014</li>
+<li>[NPU] إصلاح خطأ عنوان url لحزمة sgl-kernel-npu في npu.Dockerfile بواسطة @22dimensions في https://github.com/sgl-project/sglang/pull/18017</li>
+<li>أضف تعليمات البناء ROCm + Mori docker في ملف rocm.Docker بواسطة @kkHuang-amd في https://github.com/sgl-project/sglang/pull/18018</li>
+<li>[الانتشار] إصلاح عدم تطابق وسيطة تضمين وقت FLUX.1-schnell بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/17988</li>
+<li>إصلاح اكتشاف cuBLAS &gt;=12.9 لتسمية الحزمة cu12/cu13 بواسطة @mmangkad في https://github.com/sgl-project/sglang/pull/17766</li>
+<li>إصلاح .gitignore قد يتجاهل ملفات مثل core_attention.py بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/18021</li>
+<li>【docs】【NPU】قم بتحديث مستندات التوازي الخبير لـ Ascend NPU بواسطة @husf1130 في https://github.com/sgl-project/sglang/pull/17940</li>
+<li>أضف اختبار استخدام Reasoning_tokens لاستدعاء الأداة بواسطة @harvenstar في https://github.com/sgl-project/sglang/pull/18022</li>
+<li>تقليل الذاكرة المشتركة لـ Topk kernel من 128 كيلو بايت إلى 32 كيلو بايت لإشغال أفضل بواسطة @hammersam في https://github.com/sgl-project/sglang/pull/17747</li>
+<li>إصلاح OOM في تحميل الوزن DeepSeek عن طريق تأجيل تجسيد الإملاء (الأوزان) بواسطةh suchifeng في https://github.com/sgl-project/sglang/pull/17744</li>
+<li>[EPD] [الأداء] يوازن إرسال ZMQ لخادم التشفير بواسطة @ZhengWG في https://github.com/sgl-project/sglang/pull/16487</li>
+<li>[إصلاح] Triton TP MoE Dpsk V3/Qwen3 Coder with SwapAB بواسطة @b8zhong في https://github.com/sgl-project/sglang/pull/17965</li>
+<li>أضف مهمة Launch_command في تفريغ الأعطال بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/17967</li>
+<li>إعادة بناء [الانتشار]: قم بتقسيم أداة تحميل المكونات إلى ملفات خاصة بالمكونات بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/17820</li>
+<li>[إصلاح] العودة إلى استخدام الواجهة الخلفية CUTLASS <code>mm_fp4</code> بواسطة @b8zhong في https://github.com/sgl-project/sglang/pull/17369</li>
+<li>[MUSA] قم بتحديث دليل الطرف الثالث لإنشاء/_deps بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/18035</li>
+<li>تحديث ملف [CPU] toml بواسطة @ZailiWang في https://github.com/sgl-project/sglang/pull/17861</li>
+<li>تحديث python/sglang/README.md بواسطة @ haojin2 في https://github.com/sgl-project/sglang/pull/18045</li>
+<li>[الأداء] تحسين Mllama LayerNorm -&gt; التحديث بواسطة @vincentzed في https://github.com/sgl-project/sglang/pull/9725</li>
+<li>الإصلاح: إزالة المهمة المكررة لـ use_w4afp8 بواسطة @tianchongchong في https://github.com/sgl-project/sglang/pull/17858</li>
+<li>[الأداء] أضف Flashinfer DeepGEMM SM90 لتحسين SwapAB بواسطة @b8zhong في https://github.com/sgl-project/sglang/pull/15514</li>
+<li>العمل الفذ: التحقق من صحة أجهزة ib في وسيطات الخادم بواسطة @acelyc111 في https://github.com/sgl-project/sglang/pull/17598</li>
+<li>تحسين إخراج الخطأ في الاختبارات كل ليلة بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18053</li>
+<li>تم تخطي التحذير على sm100 بواسطة @mattteochen في https://github.com/sgl-project/sglang/pull/18000</li>
+<li>إصلاح أمر مرحلة إعادة التشغيل مع سجل الالتزام المدمج بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/17960</li>
+<li>[BugFix] إصلاح ملف التكوين المحدد لنموذج المسودة بواسطة @khalil2ji3mp6 في https://github.com/sgl-project/sglang/pull/17815</li>
+<li>قم بتعيين فهرس URL للشعلة في pyproject.toml بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/16802</li>
+<li>[متري] ملصقات قياس إضافية اختيارية بواسطة @yinghai في https://github.com/sgl-project/sglang/pull/18049</li>
+<li>[BugFix] إصلاح مشكلة دقة gpt-oss عند تمكين الرسم البياني cuda متعدد التعريف بواسطةzminglei في https://github.com/sgl-project/sglang/pull/18013</li>
+<li>إصلاح تخصيص ذاكرة التخزين المؤقت swa kv بواسطةispobock في https://github.com/sgl-project/sglang/pull/18039</li>
+<li>تعطيل test_mla_int8_deepseek_v3.py مؤقتًا بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/18057</li>
+<li>ترحيل مهام سير عمل 4-GPU/8-GPU إلى Stage-c وإضافة أدوات تزيين تسجيل CI بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/17299</li>
+<li>إصلاح البرنامج النصي التثبيت للعدائين H200 بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18050</li>
+<li>[إصلاح الأخطاء] إصلاح خطأ العرض (سياق غير متناسق) بواسطةlingebeng في https://github.com/sgl-project/sglang/pull/17699</li>
+<li>[نموذج] دعم MiniCPM-V 4.5 بواسطة @tc-mb في https://github.com/sgl-project/sglang/pull/9610</li>
+<li>إصلاح التحقق من صحة طلب النشر للسماح بعناصر الإدخال المفقودة إذا كان الإدخال يحتوي فقط على نص بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/16610</li>
+<li>تحسين all_reduce في RMSNormTP في minimax_m2 بواسطةrogeryungh في https://github.com/sgl-project/sglang/pull/16483</li>
+<li>إصلاح تبعية CUDA 12 عند استيراد Mooncake في صورة CUDA 13.x الرسمية بواسطةZhenshengWu في https://github.com/sgl-project/sglang/pull/17540</li>
+<li>[الميزة] دعم الملف:// تنسيق URL للمدخلات متعددة الوسائط بواسطة @ppraneth في https://github.com/sgl-project/sglang/pull/14490</li>
+<li>دعم qwen3-next eagle3 بواسطةsleepcoo في https://github.com/sgl-project/sglang/pull/14607</li>
+<li>العمل الفذ: إضافة دعم Ling Flash v2.0 لـ Eagle3 بواسطة @ yefei12 في https://github.com/sgl-project/sglang/pull/15119</li>
+<li>انقل اختبارات 8-GPU المحذوفة إلى الاختبار/اليدوي/ بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18060</li>
+<li>إعادة تعيين حالة إخلاء swa عند التراجع بواسطةispobock في https://github.com/sgl-project/sglang/pull/18059</li>
+<li>[NPU] تعديل المعلمة disaggregation_decode_enable_fake_auto بواسطة @Estrella-xx في https://github.com/sgl-project/sglang/pull/17811</li>
+<li>[NPU] يدعم تمكين عودة الخبراء الموجهين بواسطة @jiashaokun-1 في https://github.com/sgl-project/sglang/pull/17025</li>
+<li>[VLM] تحسين get_rope_index لـ GLM4v بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/17420</li>
+<li>تحسين التخفيض المخصص بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/17674</li>
+<li>[BUGFIX]: استخدام اللغة فقط لا ينبغي أن يؤدي إلى حجز مساحة لبرنامج تشفير الرؤية بواسطة @koush في https://github.com/sgl-project/sglang/pull/18011</li>
+<li>[TestFix] إعادة كتابة اختبارات التحميل المتداخلة لـ LoRA بواسطة @glenliu21 في https://github.com/sgl-project/sglang/pull/18047</li>
+<li>[إصلاح] إزالة كود عدم الاستخدام في MiMo-V2-Flash بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/18051</li>
+<li>الإصلاح: تجنب التخفيض المزدوج في VLM DP Attention بواسطة @ yhyang201 في https://github.com/sgl-project/sglang/pull/17991</li>
+<li>[الانتشار] cli: تقديم تكوين الواجهة الخلفية للاهتمام العام في ServerArgs بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18036</li>
+<li>إصلاح [الانتشار]: إصلاح أسماء المكونات المفقودة لـ VAELoader بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18069</li>
+<li>أضف التحقق من صحة bootstrap_room للكشف عن تلف البيانات التعريفية في تصنيف PD بواسطةSimon-Li في https://github.com/sgl-project/sglang/pull/17430</li>
+<li>[AMD] إصلاح إصدار aiter في صورة rocm بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/18076</li>
+<li>قم بتحسين منطق logprob للتعامل مع الطلب بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/17986</li>
+<li>[EPD] [refactor]: تقديم BaseMMReceiver لتكامل النقل gRPC بواسطة @liusy58 في https://github.com/sgl-project/sglang/pull/17921</li>
+<li>تحسين تصفية وظائف اختبار الالتزام لـ sglang-kernel بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18054</li>
+<li>الإصلاح: نقل برنامج تشفير zmq_to_tokenizer عندما يستمع المضيف إلى 0.0.0.0 بواسطة @RangerCD في https://github.com/sgl-project/sglang/pull/17929</li>
+<li>الإصلاح: تعيين بادئة تحميل الوزن الصحيح لـ Qwen3-VL بواسطة @Lollipop في https://github.com/sgl-project/sglang/pull/18024</li>
+<li>[الانتشار] CI: إهمال WarmupRunner في CI بواسطة @yingluosanqian في https://github.com/sgl-project/sglang/pull/18038</li>
+<li>[AMD] تمكن MoRI من الإصدار والإنشاءات الليلية بواسطة @HaiShaw في https://github.com/sgl-project/sglang/pull/18101</li>
+<li>[الانتشار] إصلاح الخلل الموازي للحلقة مع FA4 بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18062</li>
+<li>دعم smem في نواة per_token_quant_fp8 بواسطة @ zhangxin81 في https://github.com/sgl-project/sglang/pull/16725</li>
+<li>[الانتشار] إزالة تبعية تسريع تعيين الجهاز بواسطةRubiaCx في https://github.com/sgl-project/sglang/pull/18026</li>
+<li>[NPU] يدعم نموذج Mindspore moe بواسطة @zzzzzzzzxh في https://github.com/sgl-project/sglang/pull/15363</li>
+<li>المستندات: انقل Deepseek_ocr إلى استخدام النموذج الشائع وأضف مرجع كتاب الطبخ بواسطة @sglang-bot في https://github.com/sgl-project/sglang/pull/18120</li>
+<li>[NPU] يقوم بتحديث الاختبارات الليلية بواسطة @Sugar920 في https://github.com/sgl-project/sglang/pull/17952</li>
+<li>إضافة دعم نموذج Step-3.5-Flash بواسطة @ yhyang201 في https://github.com/sgl-project/sglang/pull/18084</li>
+<li>[DeepSeek V3.2] [Bugfix] مفهرس الشرائح والحشو fa3 عندما لا يمكن تشغيل الرسم البياني cuda بواسطة @xu-yfei في https://github.com/sgl-project/sglang/pull/17076</li>
+<li>[NPU] يدعم dsv32 radixcache عند الصعود بواسطة @khalil2ji3mp6 في https://github.com/sgl-project/sglang/pull/17964</li>
+<li>[MiMoV2Flash] [عمل]: دعم تداخل الدفعتين بواسطة @TZHelloWorld في https://github.com/sgl-project/sglang/pull/17634</li>
+<li>[إصلاح] سباق البيانات في تجمع req_to_token بواسطةcctry في https://github.com/sgl-project/sglang/pull/17850</li>
+<li>إعادة تمكين test_mla_int8_deepseek_v3.py بعد إصلاح رمز HF بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18123</li>
+<li>الميزة: إضافة اختبار gpt-oss 120b الليلي بواسطة @dougyster في https://github.com/sgl-project/sglang/pull/18134</li>
+<li>[الأداء] تحسين أداء إخلاء ذاكرة التخزين المؤقت الجذرية بواسطة @YiXR في https://github.com/sgl-project/sglang/pull/14339</li>
+<li>[Diffsuion &amp; JIT_kernel] QKNorm cross Heads kernel بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18073</li>
+<li>[HiCache]: دعم تفريغ وحدة المعالجة المركزية DeepSeek v32 بواسطة @hzh0425 في https://github.com/sgl-project/sglang/pull/17415</li>
+<li>[الانتشار] تجربة المستخدم: تحسين التسجيل بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18122</li>
+<li>[نقل sgl-kernel Kernel إلى JIT] أضف حبات JIT concat MLA بواسطة @celve في https://github.com/sgl-project/sglang/pull/17889</li>
+<li>أضف تكوين triton_fused_moe لـ GLM-4.7-FP8 tp8 H20 H20-3e بواسطة @HanHan009527 في https://github.com/sgl-project/sglang/pull/18091</li>
+<li>[الانتشار] إصلاح خدمة image_edit للحصول على خطأ في صورة الإدخال بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18109</li>
+<li>إعادة بناء وزارة التعليم: إعادة بناء <code>modelopt_quant.py</code> -&gt; <code>flashinfer_trllm.py</code> بواسطة @b8zhong في https://github.com/sgl-project/sglang/pull/16685</li>
+<li>دعم تصدير الوثائق المناسبة لأجهزة الكمبيوتر المحمول/التخفيض من أجل التكامل مع المصب بواسطة @klhhhhh في https://github.com/sgl-project/sglang/pull/18131</li>
+<li>[TestFix] استخدم اختبارات الوحدة لاختبارات التحميل المتداخلة لـ LoRA بواسطة @glenliu21 في https://github.com/sgl-project/sglang/pull/18140</li>
+<li>[NVIDIA] أضف وسيطة --top-k إلى run_eval.py بواسطة @kaixih في https://github.com/sgl-project/sglang/pull/18025</li>
+<li>محلل واختبار أداة Gigachat 3 بواسطة @ajpqs في https://github.com/sgl-project/sglang/pull/14765</li>
+<li>إصلاح [HiCache]: تطبيق extra_backend_tag في Mooncake Batch_exists بواسطة @00fish0 في https://github.com/sgl-project/sglang/pull/17265</li>
+<li>[الأداء] استخدم أدوات الأمان <code>load_file</code> في محمل متعدد الخيوط بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18124</li>
+<li>[Docker] إزالة المنطقة الزمنية <code>America/Los_Angeles</code> ذات الترميز الثابت، الافتراضي هو UTC بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18121</li>
+<li>AMD PD/D PR ci بواسطة @Lzy17 في https://github.com/sgl-project/sglang/pull/17183</li>
+<li>الإحماء قبل تحديد زمن وصول التعبئة المسبقة لتحجيم القطعة الديناميكية بواسطة @xiaoweiw-nv في https://github.com/sgl-project/sglang/pull/17198</li>
+<li>[PD] العمل الفذ: دعم نقل nvlink kv داخل عقدة القمر بواسطة @TTThanos في https://github.com/sgl-project/sglang/pull/17866</li>
+<li>[إصلاح الأخطاء] إصلاح Mistral Large 3 NVFP4 TRTLLM MoE بواسطة @elvischenv في https://github.com/sgl-project/sglang/pull/18065</li>
+<li>الإصلاح: إضافة حاوية cu13 dev إلى إصدارنا بواسطة @ishandhanani في https://github.com/sgl-project/sglang/pull/18192</li>
+<li>التراجع عن أنماط استبعاد sgl_kernel المعطلة في مرشح المسارات بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18193</li>
+<li>تمكين اختبار ut لأجهزة xpu بواسطةDiweiSun في https://github.com/sgl-project/sglang/pull/11712</li>
+<li>[HiCache] العمل الفذ: إضافة تفاصيل تفصيلية لنتائج ذاكرة التخزين المؤقت لـ HiCache في مقاييس <code>sglext</code> وPrometheus بواسطة @vladnosiv في https://github.com/sgl-project/sglang/pull/17648</li>
+<li>[الانتشار] قم فقط باستيراد sgl_kernel في مسار op cuda المخصص (SiluAndMul وRMSNorm) بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/15592</li>
+<li>أجهزة [الانتشار]: دعم نماذج النشر على MTGPU (وحدة معالجة الرسومات المتعددة، 5/N) بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/17318</li>
+<li>أجهزة [الانتشار]: دعم نماذج النشر على MTGPU (doc, 6/N) بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/17346</li>
+<li>إضافة حالة اختبار استدعاء أداة متوازية للبث بواسطة @harvenstar في https://github.com/sgl-project/sglang/pull/18097</li>
+<li>تحديث فحص إعادة تسمية الوزن لـ Qwen3 Embeddings بواسطة @ satyamk7054 في https://github.com/sgl-project/sglang/pull/17535</li>
+<li>الإصلاح: التأكد من وضع علامة على whls الليلية بأحدث التزام بواسطةdougyster في https://github.com/sgl-project/sglang/pull/18204</li>
+<li>[الانتشار] إصلاح خطأ ذاكرة التخزين المؤقت للخادم في ظل الطلبات الديناميكية المستمرة بواسطة @nono-Sang في https://github.com/sgl-project/sglang/pull/17140</li>
+<li>[المستندات] أصلح الخطأ المطبعي التمهيدي بواسطة @kuafou في https://github.com/sgl-project/sglang/pull/18207</li>
+<li>إصلاح الجلسة للوسائط المتعددة وإظهارها من خلال Engine بواسطة @aurickq في https://github.com/sgl-project/sglang/pull/18152</li>
+<li>دمج qkvbfg الخطي في جوهرة واحدة وf_b g_b في جوهرة مجمعة. بواسطة @strgrb في https://github.com/sgl-project/sglang/pull/17801</li>
+<li>الإصلاح: إصدار whl الليلي بواسطة @dougyster في https://github.com/sgl-project/sglang/pull/18212</li>
+<li>دعم تصدير وثائق Markdown/Notebook-Friendly للتكامل مع المصب (انسخ جميع ملفات Markdown وrst) بواسطة @klhhhhh في https://github.com/sgl-project/sglang/pull/18223</li>
+<li>[الانتشار] اندماج النواة: إزاحة مقياس الطبقة المتبقية المسورة ودمج نواة إزاحة مقياس الطبقة لـ Qwen-Image وWAN وHunyuanVideo بواسطة @jianyingzhu في https://github.com/sgl-project/sglang/pull/14717</li>
+<li>[DeepGemm] أضف علامة للإحماء السريع بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/18111</li>
+<li>[RadixTree] [5/N Refactor]: تقديم طرق المعالجة المسبقة واللاحقة لمطابقة المفاتيح بواسطة @hzh0425 في https://github.com/sgl-project/sglang/pull/18147</li>
+<li>نقل _alloc_extend_naive من مُخصص npu بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/18200</li>
+<li>[الانتشار] تحديث مالك الكود بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18247</li>
+<li>[الانتشار] خفض مستوى سجل المطالبة من المعلومات إلى التصحيح. بواسطةEvrard-Nil في https://github.com/sgl-project/sglang/pull/17813</li>
+<li>تأكد من أننا نقوم دائمًا بتعطيل ذاكرة Symm بدون حشوة dp بواسطةnvcastet في https://github.com/sgl-project/sglang/pull/18129</li>
+<li>تحسين get_topk_ragged عن طريق دمج الحصول على k و k_scale triton kernel بواسطةBJWang-ant في https://github.com/sgl-project/sglang/pull/16043</li>
+<li>[الانتشار] [mova] أكواد نظيفة بواسطة @CloudRipple في https://github.com/sgl-project/sglang/pull/18107</li>
+<li>[الانتشار] إصلاح خطأ استخدام الذاكرة الزائدة على GPU-0 بواسطة @nono-Sang في https://github.com/sgl-project/sglang/pull/18221</li>
+<li>دعم تمرير المسافات_بين_الرموز_الخاصة لكل طلب بواسطة @RunningLeon في https://github.com/sgl-project/sglang/pull/17939</li>
+<li>دعم interns1-pro بواسطة @RunningLeon في https://github.com/sgl-project/sglang/pull/18145</li>
+<li>إعادة بناء [الانتشار]: انقل model_stages إلى مجلد المراحل بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18248</li>
+<li>[AMD] أضف اختبار kimi mi35x الليلي وتنظيم المجلدات والعديد من إصلاحات الاستقرار بواسطة @michaelzhang-ai في https://github.com/sgl-project/sglang/pull/17895</li>
+<li>الإصلاح: إصلاح MockModelRunner في اختبارات الانتباه بواسطة @ zack041 في https://github.com/sgl-project/sglang/pull/18240</li>
+<li>إضافة تكوين MoE المدمج لـ Qwen3-Coder-Next-FP8 على H100 TP=2 بواسطة @mmangkad في https://github.com/sgl-project/sglang/pull/18195</li>
+<li>[إصلاح الأخطاء] إصلاح خطأ منطقي واضح بواسطة @lingebeng في https://github.com/sgl-project/sglang/pull/18254</li>
+<li>الإصلاح: إضافة SGLANG_IS_IN_CI env var إلى سير عمل مستندات الإصدار بواسطة @zwang86 في https://github.com/sgl-project/sglang/pull/18225</li>
+<li>إصلاح kimi k2.5's moegemm config init بواسطةciciirori في https://github.com/sgl-project/sglang/pull/18064</li>
+<li>[الانتشار] عمل روتيني: منع الأحرف الصينية بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18249</li>
+<li>[PD] تحسين حساب إزاحة kv لنموذج MHA بحجم tp مختلف بواسطة @Ch3ngY1 في https://github.com/sgl-project/sglang/pull/18163</li>
+<li>مستند [PD]: المستند SGLANG_MOONCAKE_CUSTOM_MEM_POOL والقيم المدعومة بواسطة @stmatengss في https://github.com/sgl-project/sglang/pull/18259</li>
+<li>[المستندات] إصلاح الأخطاء الإملائية والأخطاء المطبعية بواسطة @app/ في https://github.com/sgl-project/sglang/pull/18276</li>
+<li>دعم تصدير الوثائق المناسبة لأجهزة الكمبيوتر المحمول/التخفيض من أجل التكامل مع المصب (تحويل ملفات الفئران إلى ملفات md وحفظها) بواسطة @klhhhhh في https://github.com/sgl-project/sglang/pull/18278</li>
+<li>إصلاح test_return_routed_experts لاستخدام sglext على مستوى الاستجابة بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18274</li>
+<li>[الانتشار] دعم إلغاء تحميل الطبقة لـ mova بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18272</li>
+<li>[XPU] دمج MoE والتحسينات الطفيفة في الواجهة الخلفية لاهتمام XPU بواسطةairMeng في https://github.com/sgl-project/sglang/pull/13561</li>
+<li>[تم الإصلاح] دعم TP &gt; 4 دائمًا لـ FP4 Gemm بواسطة @danielafrimi في https://github.com/sgl-project/sglang/pull/17300</li>
+<li>[رسم بياني مجزأ]: دعم MiniMax-M2 بواسطة @hzh0425 في https://github.com/sgl-project/sglang/pull/18217</li>
+<li>[PD] تنظيف بسيط للكود لخلفية Mooncake بواسطة @ShangmingCai في https://github.com/sgl-project/sglang/pull/18279</li>
+<li>docker: أضف تصحيحًا لزيادة مهلة GPU العميقة بواسطة @ishandhanani في https://github.com/sgl-project/sglang/pull/18298</li>
+<li>[الانتشار] [الإصلاح العاجل] إصلاح خطأ الدقة الناتج عن PR 14717 بواسطة @yingluosanqian في https://github.com/sgl-project/sglang/pull/18296</li>
+<li>[Kernel] أضف JIT Apply_rope_with_cos_sin_cache_inplace بواسطة @pansicheng في https://github.com/sgl-project/sglang/pull/18155</li>
+<li>خطأ في الرمي إذا حصلت على محول يحتوي على رموز إضافية بواسطة @glenliu21 في https://github.com/sgl-project/sglang/pull/18046</li>
+<li>[الانتشار] العمل الفذ: اسمح لمجموعة TP الخاصة بـ T5 بإعادة استخدام مجموعة SP الخاصة بالمحول بواسطة @nono-Sang في https://github.com/sgl-project/sglang/pull/17818</li>
+<li>تحسينات NixlKVManager بواسطة @ovidiusm في https://github.com/sgl-project/sglang/pull/17654</li>
+<li>إصلاح الخلل test_frequency_penalty_reduces_word_repetition باستخدام البذور الحتمية بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/18285</li>
+<li>Refactor (qwen3-vl) يعمل على تحسين استيفاء تشفير الموضع بواسطةaaaandychen في https://github.com/sgl-project/sglang/pull/16781</li>
+<li>[Doc] قم بتحسين مستندات فك تشفير المواصفات لـ SpecV2/STANDALONE/NGRAM بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/18321</li>
+<li>[Doc] أضف قسم ملخص لوثيقة فك تشفير المواصفات بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/18323</li>
+<li>[Kernel] قم بترحيل نواة GPTQ-Marlin GEMM إلى JIT بواسطة @celve في https://github.com/sgl-project/sglang/pull/18067</li>
+<li>إصلاح أفضل ممارسات npu بواسطة @amote-i في https://github.com/sgl-project/sglang/pull/18330</li>
+<li>[الانتشار] [الإصلاح السريع] إصلاح انقطاع الرسم البياني torch.compile الناتج عن torch._dynamo.disable بواسطةyingluosanqian في https://github.com/sgl-project/sglang/pull/18336</li>
+<li>أضف اختبار hicache jit بواسطة @XucSh في https://github.com/sgl-project/sglang/pull/17847</li>
+<li>إصلاح [الانتشار]: إلغاء تحميل نموذج تشفير النص في مرحلة ترميز الصور بواسطة @xiaoyewww في https://github.com/sgl-project/sglang/pull/18317</li>
+<li>إضافة اختبارات Nemotron 3 Nano بواسطة @shaharmor98 في https://github.com/sgl-project/sglang/pull/18119</li>
+<li>إضافة إذن CI لـ Shunkangz، dongjiyingdjy، samuellees بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/18377</li>
+<li>[المستندات] أضف دعم Falcon H1 وHunyuan-Large وQwen3-Omni وتحديث استخدام النشر بواسطةpokymono في https://github.com/sgl-project/sglang/pull/17888</li>
+<li>إضافة نموذج هجين PD إلى موصل NIXL بواسطة @nealvaidya في https://github.com/sgl-project/sglang/pull/16229</li>
+<li>دمج مجموعات Stage-c-test-large-4-gpu في أجنحة مقسمة بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/18325</li>
+<li>التراجع عن &quot;[إنشاء] تمكين النواة الكاملة في عجلة aarch64&quot; بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/18385</li>
+<li>[Qwen3Next] تحسين fused_sigmoid_gating_delta_rule_update_kernel بواسطة @hlu1 في https://github.com/sgl-project/sglang/pull/18271</li>
+<li>دعم تنفيذ_shell_command لدعم env var بواسطة @ zhaochenyang20 في https://github.com/sgl-project/sglang/pull/18390</li>
+<li>[NPU] قم بتحديث npu doc بواسطة @Hexq0210 في https://github.com/sgl-project/sglang/pull/18344</li>
+<li>[الانتشار] تطبيق fused_norm_scale_shift على MOVA بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18257</li>
+<li>[Doc] قم بتحديث دليل تثبيت CUDA 13 لتثبيت الشعلة أولاً بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18404</li>
+<li>قم بإزالة وسيطة Normal_type غير الضرورية من GLM-Image dits بواسطة @ haojin2 في https://github.com/sgl-project/sglang/pull/18382</li>
+<li>[Doc] أصلح وثائق <code>--fp4-gemm-backend</code> القديمة بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18350</li>
+<li>إصلاح [الانتشار]: احترام خيار dist_timeout بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18386</li>
+<li>[الانتشار]: دعم حفظ مقاطع الفيديو مباشرة على الخادم لتجنب الحمل الزائد لنقل الموتر بواسطة @nono-Sang في https://github.com/sgl-project/sglang/pull/18253</li>
+<li>[Kimi-K2.5] إصلاح تعيين الوزن NVFP4 Kimi-K2.5 واستبعاد القائمة بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18370</li>
+<li>نموذج [NPU] [الانتشار]: دعم WAN/FLUX/Qwen-Image/Qwen-Image-edit على Ascend بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/13662</li>
+<li>[إصلاح] إصلاح اختيار الواجهة الخلفية بعد تحديث إصدار flashinfer بواسطة @DarkSharpness في https://github.com/sgl-project/sglang/pull/18364</li>
+<li>الإصلاح: مزامنة server_args.kv_cache_dtype عند اكتشاف ذاكرة التخزين المؤقت FP8 KV بواسطة @zack041 في https://github.com/sgl-project/sglang/pull/18394</li>
+<li>[الانتشار] العمل الفذ: دعم جزء التسلسل الفعال بواسطة @nono-Sang في https://github.com/sgl-project/sglang/pull/18161</li>
+<li>[ModelOpt] إصلاح إطلاق Qwen3-235B-A22B-Instruct-2507-NVFP4 المكسور بواسطة @vincentzed في https://github.com/sgl-project/sglang/pull/18189</li>
+<li>[الانتشار] إعادة البناء: أدوات تحميل المكونات المجمعة ضمن دليل Component_loaders/ بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18438</li>
+<li>إصلاح الخلفية TRT-LLM MLA التي تطبق k_scale على ذاكرة التخزين المؤقت BF16 KV في BMM1 بواسطة @debo3 في https://github.com/sgl-project/sglang/pull/18396</li>
+<li>[الانتشار] العمل الرتيب: قم بمراجعة عنوان العملية بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18446</li>
+<li>إضافة دعم توازي الموتر إلى طبقات LFM2 ShortConv بواسطة @ tugot17 في https://github.com/sgl-project/sglang/pull/17777</li>
+<li>[Kimi-K2.5] إصلاح فقدان <code>quant_config</code> في <code>KimiK25</code> بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18440</li>
+<li>قم بتحديث معلومات المؤلف في pyproject.toml بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/18453</li>
+<li>[ModelOPT] دعم Qwen 3 Next Coder NVFP4 بواسطة @vincentzed في https://github.com/sgl-project/sglang/pull/18224</li>
+<li>إعادة هيكلة Mooncake TE كمكون موزع مشترك بواسطةShangmingCai في https://github.com/sgl-project/sglang/pull/17810</li>
+<li>[BugFix] [PD] إصلاح تسرب البيانات الوصفية_buffer_index عند إحباطها في PD بواسطة @ZhengWG في https://github.com/sgl-project/sglang/pull/17483</li>
+<li>الإصلاح: إصلاح نوع قيمة الإرجاع الخاطئ لمشغل نموذج المسودة بواسطة @acelyc111 في https://github.com/sgl-project/sglang/pull/18105</li>
+<li>الإصلاح: استخدم --no-build-isolation للتثبيت البشري بواسطة @harvenstar في https://github.com/sgl-project/sglang/pull/18455</li>
+<li>[AMD] قم بتحديث aiter إلى v0.1.10.post2 بواسطةbingxche في https://github.com/sgl-project/sglang/pull/18423</li>
+<li>[AMD] CI - إصلاح إصدار الصور اليومي من AMD وتثبيت التبعية بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/18452</li>
+<li>[DLLM] أضف خوارزمية JointThreshold لفك تشفير M2T وT2T المشترك بواسطةedwardzjl في https://github.com/sgl-project/sglang/pull/18171</li>
+<li>جعل MoEs للموترات المضغوطة تدعم الطبقات المتجاهلة بواسطة @LHXuuu في https://github.com/sgl-project/sglang/pull/17828</li>
+<li>الرجوع إلى &quot;تحسين get_topk_ragged من خلال دمج الحصول على k وk_scale triton kernel&quot; بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/18471</li>
+<li>العمل الفذ: إضافة دعم ModelScope لنماذج multimodal_gen بواسطة @ yrk111222 في https://github.com/sgl-project/sglang/pull/17924</li>
+<li>العمل الرتيب [الانتشار]: أصلح الإغلاق غير النظيف وتسريبات الموارد بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18477</li>
+<li>[ميزة] دعم الاهتمام ثنائي الاتجاه لـ Gemma-3 بواسطة @zzhbrr في https://github.com/sgl-project/sglang/pull/10707</li>
+<li>مرر <code>quantize_config</code> إلى <code>_initialize_model</code> بواسطة @klshuster في https://github.com/sgl-project/sglang/pull/18273</li>
+<li>إصلاح معيار MMLU لتنزيل البيانات تلقائيًا وحل مشكلة المسار بواسطة @JustinTong0323 في https://github.com/sgl-project/sglang/pull/18486</li>
+<li>[MODEL] إضافة دعم لنماذج Qwen3.5 بواسطة @zju-stu-lizheng في https://github.com/sgl-project/sglang/pull/18489</li>
+<li>[AMD] أضف شاشة AMD CI بواسطةbingxche في https://github.com/sgl-project/sglang/pull/17476</li>
+<li>الفذ (أحداث kv): أضف حقلًا متوسطًا إلى أنواع أحداث KV لتتبع طبقة التخزين بواسطة @ishandhanani في https://github.com/sgl-project/sglang/pull/18205</li>
+<li>المستندات: قم بتوسيع وتحديث وثائق modelopt بواسطة @ zack041 في https://github.com/sgl-project/sglang/pull/18479</li>
+<li>إضافة مقياس ذاكرة التخزين المؤقت_config_info. بواسطة @kartikx في https://github.com/sgl-project/sglang/pull/17273</li>
+<li>[HiCache] [PP] أضف حالة اختبار للتوافق بواسطة @stmatengss في https://github.com/sgl-project/sglang/pull/16395</li>
+<li>إصلاح الدُفعة الخاملة التي تتنبأ بنوع dtype في المواصفات v2 بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/18379</li>
+<li>اجعل bench_one_batch_server متوافقًا مع المزيد من الواجهات الخلفية بواسطة @ maocheng23 في https://github.com/sgl-project/sglang/pull/18512</li>
+<li>[EPD] إضافة آلية إعلام لإصلاح تعليق الخادم وإضافة مهلة env var بواسطة @liusy58 في https://github.com/sgl-project/sglang/pull/18229</li>
+<li>توافق Deepseekv32 مع المحولات v5 بواسطة @ JustinTong0323 في https://github.com/sgl-project/sglang/pull/18297</li>
+<li>دعم GlmMoeDsaForCausalLM بواسطة @ JustinTong0323 في https://github.com/sgl-project/sglang/pull/18521</li>
+<li>[AMD] قم بتشغيل aiter-prebuild بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/18425</li>
+<li>إصلاح [HiCache]: تمت تهيئة StorageMetricsCollector مرتين بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/18354</li>
+<li>[DLLM] استراتيجية جدولة dLLM الأساسية وتنفيذها بواسطةClawSeven في https://github.com/sgl-project/sglang/pull/17484</li>
+<li>[الانتشار] العمل الفذ: دعم فك تشفير wan-vae المتوازي بواسطة @nono-Sang في https://github.com/sgl-project/sglang/pull/18179</li>
+<li>[NPU] [CI] تمكين تشغيل NPU CI متعدد الوسائط عند إجراء التغييرات فقط في multimodal_gen بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/18523</li>
+<li>إصلاح [الانتشار]: إصلاح fsdp بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18187</li>
+<li>[sgl-kernel] قم بترقية Deepgemm بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18362</li>
+<li>[NPU] [المستندات] تعمل على تحسين المستندات لأفضل الممارسات على Ascend NPU بواسطة @husf1130 في https://github.com/sgl-project/sglang/pull/18360</li>
+<li>[NPU] قم بتحديث npu doc بواسطة @Hexq0210 في https://github.com/sgl-project/sglang/pull/18474</li>
+<li>الإصلاح (التكوين): دعم إعداد حالة Mamba dtype عبر ملف التكوين بواسطة @zju-stu-lizheng في https://github.com/sgl-project/sglang/pull/18532</li>
+<li>[NPU] [مستندات] إصلاح الخلل حول الارتباط التشعبي لأفضل الممارسات لـ ascend npu بواسطة @husf1130 في https://github.com/sgl-project/sglang/pull/18561</li>
+<li>استرجاع &quot;[sgl-kernel] ترقية Deepgemm&quot; بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/18562</li>
+<li>فك التشفير المتناثر Tilelang fwd لـ dsv32 mi355 بواسطة @1am9trash في https://github.com/sgl-project/sglang/pull/18488</li>
+<li>إصلاح مفتاح ذاكرة التخزين المؤقت الجذري ليشمل الرموز المميزة التي تم إنشاؤها في المنعطفات المتعددة (الانحدار) بواسطة @ycchen-tw في https://github.com/sgl-project/sglang/pull/16521</li>
+<li>إصلاح سجل التعبئة المسبقة الخاطئة. بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18570</li>
+<li>[Doc] الدليل الشامل: التنقل بين أفضل ممارسات DP وDPA وSMG بواسطة @zhaohaidao في https://github.com/sgl-project/sglang/pull/18096</li>
+<li>تعزيز دليل SMG مع فوائد أنظمة طرح RL بواسطة @ zhaochanyang20 في https://github.com/sgl-project/sglang/pull/18588</li>
+<li>إضافة معدل ضربات ذاكرة التخزين المؤقت UT بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18566</li>
+<li>[AMD] أصلح عطل Janus-Pro وأضف اختبار Kimi-K2.5 الليلي بواسطة @michaelzhang-ai في https://github.com/sgl-project/sglang/pull/18269</li>
+<li>إصلاح الخلل في dsv3.2 بواسطة @BourneSun0527 في https://github.com/sgl-project/sglang/pull/18553</li>
+<li>تعبئة Fp8 مسبقًا لتكامل kernel بواسطة @1am9trash في https://github.com/sgl-project/sglang/pull/18528</li>
+<li>سجل المخازن المؤقتة cp-atten-allgather مع ذاكرة Symm بواسطةwangfakang في https://github.com/sgl-project/sglang/pull/17756</li>
+<li>[NPU] يدعم نموذج skywork-reward-gemma2-2-27B-v0.2 بواسطة @McZyWu في https://github.com/sgl-project/sglang/pull/16947</li>
+<li>[V3.2] قم بتغيير طريقة تقسيم رمز CP الافتراضي إلى <code>--round-robin-split</code> بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/18613</li>
+<li>إضافة دعم لتمكين lora مع تضمين النماذج بواسطة @vedantjh2 في https://github.com/sgl-project/sglang/pull/17780</li>
+<li>إصلاح إحصائيات التعبئة المسبقة لـ dllm بواسطةispobock في https://github.com/sgl-project/sglang/pull/18632</li>
+<li>إضافة بنية نموذج LMF2 MoE بواسطة @ tugot17 في https://github.com/sgl-project/sglang/pull/17997</li>
+<li>تنظيف رسائل سجل بدء التشغيل المزعجة وrefactorloader.py بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/18531</li>
+<li>مستندات [الانتشار]: دمج وثائق النشر في المستندات بواسطة @ qianyue76 في https://github.com/sgl-project/sglang/pull/18095</li>
+<li>[PCG] دعم GPT OSS Triton Kernel بواسطة @Oasis-Git في https://github.com/sgl-project/sglang/pull/18405</li>
+<li>[إصلاح الأخطاء] إصلاح خطأ التكوين الناتج عن PR #18273 بواسطة @1195343015 في https://github.com/sgl-project/sglang/pull/18535</li>
+<li>تجنب مزامنة الدفق الخطي لـ kimi بواسطة @vincentzed في https://github.com/sgl-project/sglang/pull/16186</li>
+<li>إضافة إذن CI لـ Chen-0210 بواسطة @Chen-0210 في https://github.com/sgl-project/sglang/pull/18494</li>
+<li>glm5 md بواسطة @liupeng374 في https://github.com/sgl-project/sglang/pull/18655</li>
+<li>إصلاح [الانتشار]: يتعذر على webui عرض الفيديو الذي تم إنشاؤه بشكل صحيح باستخدام wan2.2 بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/18473</li>
+<li>قم بإدراج المزيد من عمليات تشغيل CI لـ <code>pr-test</code> بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18650</li>
+<li>قم بتحديث الملف التمهيدي glm5 على npu بواسطة @xiaobaicxy في https://github.com/sgl-project/sglang/pull/18657</li>
+<li>إصلاح الحد الأقصى الموازي لـ <code>/rerun-stage</code> بواسطة @ hnyls2002 في https://github.com/sgl-project/sglang/pull/18658</li>
+<li>تحديث تحليل التكوين الكمي modelopt بواسطة @Edwardf0t1 في https://github.com/sgl-project/sglang/pull/13919</li>
+<li>[Mamba] أضف دعم float16 لنوع ذاكرة التخزين المؤقت SSM بواسطة @danielafrimi في https://github.com/sgl-project/sglang/pull/18444</li>
+<li>حاول إصلاح الحد الأقصى المتوازي للاختبار الذي تم تشغيله يدويًا مرة أخرى. بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18686</li>
+<li>تحديث إذن ci بواسطةispobock في https://github.com/sgl-project/sglang/pull/18693</li>
+<li>[AMD] إصدار صورة rocm 7.2، اختبار العلاقات العامة، الاختبار الليلي بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/17799</li>
+<li>[Flashinfer Autotune] إصلاح عطل الضبط التلقائي لـ FlashInfer FP4 MoE عن طريق إزالة التسطيح غير الصحيح على Hidden_states_scale بواسطة @YAMY1234 في https://github.com/sgl-project/sglang/pull/18500</li>
+<li>[Qwen3_5] تنفيذ فئة Refactor <code>Qwen3_5ForCausalLMMTP</code> بواسطة @zju-stu-lizheng في https://github.com/sgl-project/sglang/pull/18538</li>
+<li>قم بتحديث أوامر README لتضمين خيار مسار النموذج بواسطة @wplf في https://github.com/sgl-project/sglang/pull/18557</li>
+<li>الإصلاح: تقوم نقطة نهاية /metrics دائمًا بالإبلاغ عن Engine_type = &quot;unified&quot; في وضع تصنيف PD بواسطة @2JooYeon في https://github.com/sgl-project/sglang/pull/18552</li>
+<li>[صورة Z] استبدل TextEncoderConfig بـ Qwen3TextConfig بواسطة @rootonchair في https://github.com/sgl-project/sglang/pull/18560</li>
+<li>[AMD] تمكين إنشاء صورة الإصدار لـ ROCm 7.2.0 بواسطة @akao-amd في https://github.com/sgl-project/sglang/pull/18698</li>
+<li>[تصاعدي] دعم qwen3.5 بواسطة @chenxu214 في https://github.com/sgl-project/sglang/pull/18544</li>
+<li>[AMD] إعادة ضبط وقت إصدار صورة AMD وتقليل وقت انتظار CI بواسطة @ yctseng0211 في https://github.com/sgl-project/sglang/pull/18707</li>
+<li>[AMD] إصلاح مشكلة الدقة عند تشغيل نموذج TP4 dsv3 مع mtp بواسطة @1am9trash في https://github.com/sgl-project/sglang/pull/18607</li>
+<li>أضف tool_choice=حالة اختبار ليلية تلقائية بواسطةharvenstar في https://github.com/sgl-project/sglang/pull/18302</li>
+<li>جعل docker وسير عمل pypi يعتمدان على العلاقات العامة من أجل العلاقات العامة المتشعبة بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18720</li>
+<li>إصلاح اختبارات العقوبات غير المستقرة باستخدام درجة حرارة أعلى لمقارنة التأثير بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18380</li>
+<li>أضف إحصائية طلب <code>spec_accept_histogram</code> بواسطةscottjlee في https://github.com/sgl-project/sglang/pull/18332</li>
+<li>إعادة البناء: استبدل تجميع proto المحلي بحزمة smg-grpc-proto بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/18682</li>
+<li>[BUGFIX] إصلاح الخلل في التعامل مع ذاكرة التخزين المؤقت mamba radix في server_args بواسطة @ yizhang2077 في https://github.com/sgl-project/sglang/pull/18723</li>
+<li>إصلاح مشكلة تثبيت B200 بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18725</li>
+<li>إعادة البناء: دمج gRPC client في تبعية الصندوق المشترك بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/18730</li>
+<li>تسريع بناء sgl-kernel بواسطةBBuf في https://github.com/sgl-project/sglang/pull/18586</li>
+<li>الإصلاح: إصدار الصورة في سير عمل pypi pr بواسطةdougyster في https://github.com/sgl-project/sglang/pull/18735</li>
+<li>إعادة البناء: إزالة الأسماء المستعارة لإعادة تصدير الصناديق من lib.rs بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/18737</li>
+<li>إعادة استخدام محرك النقل الذي تم تهيئته في متجر كعك القمر بواسطةShangmingCai في https://github.com/sgl-project/sglang/pull/18460</li>
+<li>قم ببناء صورة ROCm7.2 بأحدث AITER v0.1.10.post3 بواسطةHaiShaw في https://github.com/sgl-project/sglang/pull/18741</li>
+<li>[الانتشار] [الأخطاء] إصلاح التهيئة المفقودة لتكوين أداة تشفير النص GLM-Image بواسطة @haojin2 في https://github.com/sgl-project/sglang/pull/18704</li>
+<li>إصلاح مسارات الاستيراد غير الصالحة في glm_image.py بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18757</li>
+<li>التراجع عن التغييرات التي تم إجراؤها علىweight_utils.py بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/18759</li>
+<li>العمل الفذ: دعم البحث عن الإصدار بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/18450</li>
+<li>تعديل التمهيدي glm5 على npu بواسطة @ BourneSun0527 في https://github.com/sgl-project/sglang/pull/18768</li>
+<li>[AMD] إصلاح وحدة معالجة الرسوميات Multimodal Test 1 بواسطة @bingxche في https://github.com/sgl-project/sglang/pull/18716</li>
+<li>[الانتشار] يسمح بتعديل جودة الصور/مقاطع الفيديو التي تم إنشاؤها من خلال الطلبات. بواسطةIPostYellow في https://github.com/sgl-project/sglang/pull/17937</li>
+<li>[BUG] تم إصلاح مشكلة تحميل النموذج المحلي في اختبار إنشاء الوسائط المتعددة بواسطة @blazingbhavneek في https://github.com/sgl-project/sglang/pull/18687</li>
+<li>[النواة] أضف JIT rotary_embedding_kernel بواسطة @pansicheng في https://github.com/sgl-project/sglang/pull/17934</li>
+<li>[المواصفات] قم بتحريك المهلة للأمام قبل التحقق لإصلاح عدم تطابق مرشح Eagle v1 بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18760</li>
+<li>[الانتشار] العمل الفذ: دعم tp لـ qwen-image-edit-2511 بواسطة @xiaoyewww في https://github.com/sgl-project/sglang/pull/18619</li>
+<li>إعادة تسمية vars env لمهلة الطلب لمراحل الانتظار/التشغيل بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18766</li>
+<li>[إصلاح الأخطاء] إضافة تحذيرات عند عدم تطابق مؤشر ذاكرة التخزين المؤقت لمفهرس NSA في وحدة PD بواسطةShangmingCai في https://github.com/sgl-project/sglang/pull/18727</li>
+<li>دعم طراز LingV2_5 بواسطة @ant-yy في https://github.com/sgl-project/sglang/pull/18598</li>
+<li>[الانتشار] العمل الفذ: دعم الواجهة الخلفية للاهتمام SparseVideoGen2 بواسطة @tie-pilot-qxw في https://github.com/sgl-project/sglang/pull/17507</li>
+<li>[الجدول] إصلاح عودة البث لـ custom_info بواسطة @yinghai في https://github.com/sgl-project/sglang/pull/18654</li>
+<li>تنظيف مراحل إعادة التشغيل غير المستخدمة بواسطةispobock في https://github.com/sgl-project/sglang/pull/18788</li>
+<li>اضبط تخصيص ذاكرة التخزين المؤقت لمامبا بواسطةispobock في https://github.com/sgl-project/sglang/pull/18786</li>
+<li>تعزيز اختبار gsm8k بواسطةispobock في https://github.com/sgl-project/sglang/pull/18791</li>
+<li>تنظيف سجل التصحيح لنموذج Ring بواسطةispobock في https://github.com/sgl-project/sglang/pull/18793</li>
+<li>تمت إضافة حارس توفر cuda بواسطة @mattteochen في https://github.com/sgl-project/sglang/pull/18480</li>
+<li>إعادة بناء [الانتشار]: دمج معلمات default_dtype وparam_dtype الزائدة في أداة تحميل FSDP بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18789</li>
+<li>إصلاح [الانتشار]: فحص نوع مهمة webui بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/18462</li>
+<li>[الانتشار] إصلاح الخطأ المطبعي بواسطة @triple-mu في https://github.com/sgl-project/sglang/pull/18790</li>
+<li>عمل [النشر] الرتيب: استخدم عمليات P2P المجمعة في فك تشفير VAE المتوازي بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18728</li>
+<li>[Kernel Slimming] قم بترحيل GPTQ-Marlin repack kernel إلى JIT بواسطة @celve في https://github.com/sgl-project/sglang/pull/18543</li>
+<li>حالة موازية لسياق إعادة البناء بواسطةdongjiyingdjy في https://github.com/sgl-project/sglang/pull/17213</li>
+<li>[إصلاح الأخطاء] إصلاح تسرب فتحة مامبا عند فشل الجدولة مع ذاكرة التخزين المؤقت الأساسية (#15840) بواسطةkuafou في https://github.com/sgl-project/sglang/pull/16067</li>
+<li>إصلاح ذاكرة التخزين المؤقت kv المزدوجة المجانية للطلبات التي انتهت بالفعل وتم تحريرها أثناء الشفعة بواسطة @JD-ETH في https://github.com/sgl-project/sglang/pull/18694</li>
+<li>قم بتحديث المستخدم الذي تم إخطاره في post_ci_failures_to_slack.py بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18817</li>
+<li>[FlashInfer] نسخة Bump FlashInfer من 0.6.2 إلى 0.6.3 بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18448</li>
+<li>تحديث لوحة معلومات الأداء للاختبارات الليلية بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18824</li>
+<li>[الأداء] دعم الرسم البياني cuda المجزأ لـ Qwen3-Next بواسطةzminglei في https://github.com/sgl-project/sglang/pull/17613</li>
+<li>العمل الفذ: إضافة SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE env var بواسطة @YazhiGao في https://github.com/sgl-project/sglang/pull/18743</li>
+<li>[PD-Disagg] إصلاح المضاعفة المجانية عند إلغاء الدفعة المعدة مسبقًا. بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18822</li>
+<li>إضافة مجموعات إحباط المهلة للعادي / النسر. بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18815</li>
+<li>[Env] مركزية hicache vars في Environmental.py بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/17204</li>
+<li>التعامل مع إحباط الطلبات المسحوبة في قائمة انتظار prealloc لفك تشفير disagg بواسطة @qmzznbxhl في https://github.com/sgl-project/sglang/pull/18705</li>
+<li>[الانتشار] [MUSA] الإصلاح: عطل في منصة MUSA بسبب PR #13662 بواسطة @yeahdongcn في https://github.com/sgl-project/sglang/pull/18456</li>
+<li>إصلاح/التكوين الجزئي من البيانات الوصفية المفقودة في قائمة انتظار الانتظار بواسطة @JD-ETH في https://github.com/sgl-project/sglang/pull/17610</li>
+<li>[VLM] [LLM] تحسين fused_moe triton kernel tma بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/18782</li>
+<li>[AMD] إصلاح أخطاء بناء sgl-model-gateway في إصدار ROCm Docker بواسطةbingxche في https://github.com/sgl-project/sglang/pull/18836</li>
+<li>Kernel: تحسين فك تشفير البيانات الوصفية في الواجهة الخلفية متعددة المواصفات لـ NSA باستخدام حبات مدمجة بواسطة @Johnsonms في https://github.com/sgl-project/sglang/pull/17554</li>
+<li>إصلاح dsv32 encode_messages بواسطةwhybeyoung في https://github.com/sgl-project/sglang/pull/18126</li>
+<li>أضف اختبار ci لنموذج الحلقة بواسطةispobock في https://github.com/sgl-project/sglang/pull/18829</li>
+<li>العمل الفذ: دعم <code>mrope_section</code> مع <code>rope_type: &quot;yarn&quot;</code> بواسطة @raayandhar في https://github.com/sgl-project/sglang/pull/13313</li>
+<li>قم بتمكين SGLANG_ENABLE_SPEC_V2 لاختبارات فك التشفير التأملية الليلية بواسطة @Kangyan-Zhou في https://github.com/sgl-project/sglang/pull/18719</li>
+<li>[تخسيس النواة] انقل fast_hadamard_transform إلى jit_kernel بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18475</li>
+<li>[الانتشار] فك تشفير vae باستخدام <code>channels_last_3d</code> بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18540</li>
+<li>أضف أذونات CI بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18847</li>
+<li>إصلاح تحميل النموذج لـ DeepSeek-V3.2-AWQ بواسطةbingps في https://github.com/sgl-project/sglang/pull/16907</li>
+<li>[Doc] تحويل دفتر فك التشفير التخميني إلى علامة تجارية بواسطة @alphabetc1 في https://github.com/sgl-project/sglang/pull/18395</li>
+<li>الطراز: دعم IBM Granite (Dense/Mamba + MoE) بواسطة @blazingbhavneek في https://github.com/sgl-project/sglang/pull/18040</li>
+<li>[الإصلاح] تصحيح تجميع JIT kernel على وحدات معالجة الرسومات الأحدث التي تحتوي على بيانات تعريف برنامج التشغيل القديمة. بواسطة @muse-coder في https://github.com/sgl-project/sglang/pull/18496</li>
+<li>[AMD] إصلاح / qwen3 5 amd cordcutedsl الاحتياطي بواسطة @andyluo7 في https://github.com/sgl-project/sglang/pull/18753</li>
+<li>[الأداء] قم بضبط نواة MiniMax M2 المدمجة على وحدة معالجة الرسومات H100 بواسطة @zhendonghua في https://github.com/sgl-project/sglang/pull/18851</li>
+<li>الأداء: أضف تكوين ضبط minimax-2.5 fused_moe لـ h20 بواسطة @ zhangxiaolei123456 في https://github.com/sgl-project/sglang/pull/18833</li>
+<li>[الانتشار]: تمكين torch.compile لـ UlyssesAttention بواسطة @Ratish1 في https://github.com/sgl-project/sglang/pull/18840</li>
+<li>إصلاح الخلل في kimi2.5 عند dp2 tp4 بواسطة @ haowen-han في https://github.com/sgl-project/sglang/pull/18604</li>
+<li>استخراج القلابة ومؤخر التعبئة المسبقة لاختبارات الأدوات الشائعة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/18857</li>
+<li>إضافة اختبارات قلابة مفقودة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/18859</li>
+<li>[AMD] إصلاح حالات فشل اختبار 1-GPU ليلاً وانحدار خدمة مقاعد البدلاء بواسطة @michaelzhang-ai في https://github.com/sgl-project/sglang/pull/18761</li>
+<li>[الانتشار] الكمي: إضافة دعم لـ svdquant وnunchaku بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18549</li>
+<li>قم بتغيير ملف npu.docker بواسطة @chenxu214 في https://github.com/sgl-project/sglang/pull/18835</li>
+<li>[الانتشار]: تحسين إعادة استخدام المخزن المؤقت لتفريغ الطبقة ومعالجة التخزين المشترك بواسطة @Ratish1 في https://github.com/sgl-project/sglang/pull/18611</li>
+<li>الميزة: إضافة التزام البناء إلى سير عمل sgl kernel بواسطةdougyster في https://github.com/sgl-project/sglang/pull/18853</li>
+<li>تمكين عملية الإحماء السريع لـ DeepGemm في CI لمنع انتهاء مهلة التخزين المؤقت البارد بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/18823</li>
+<li>قم بتحديث تكوين الالتزام المسبق بواسطة @SoluMilken في https://github.com/sgl-project/sglang/pull/18860</li>
+<li>الإصلاح: تحديث سجل Blackwell/رسائل الخطأ لتضمين SM12x بواسطة @blake-snc في https://github.com/sgl-project/sglang/pull/18751</li>
+<li>الإصلاح: إضافة SM110 (Jetson AGX Thor) إلى فحص قدرة Blackwell بواسطةWiwilZ في https://github.com/sgl-project/sglang/pull/18787</li>
+<li>الاختبار: أضف اختبارًا لـ Modelopt FP8 على SM90 بواسطة @ zack041 في https://github.com/sgl-project/sglang/pull/18463
+*fix_get_quant_method_in_fused_moe_condition بواسطةtom-zju في https://github.com/sgl-project/sglang/pull/18459</li>
+<li>استخدم منفذ nccl سريع الزوال عبر get_free_port () بواسطةchanh في https://github.com/sgl-project/sglang/pull/18009</li>
+<li>العمل الفذ: كشف سياسة التجزئة المتسقة في وسيطات جهاز التوجيه Python CLI بواسطةbledden في https://github.com/sgl-project/sglang/pull/17972</li>
+<li>تحسين خيارات ملف التعريف لخدمة مقاعد البدلاء بواسطة @akhilg-nv في https://github.com/sgl-project/sglang/pull/16991</li>
+<li>إصلاح libnuma.so لا يخرج بواسطةQiuMike في https://github.com/sgl-project/sglang/pull/15355</li>
+<li>الإصلاح (sgl-kernel): دعم التحميل المسبق لوقت تشغيل CUDA 13 لـ DGX Spark بواسطة @blake-snc في https://github.com/sgl-project/sglang/pull/18747</li>
+<li>الإصلاح (sgl-kernel): استخدم&gt; = 120 لإرسال SM12x CUDA kernel بواسطة @blake-snc في https://github.com/sgl-project/sglang/pull/18750</li>
+<li>قم بإنشاء ascend_npu_qwen3_5_examples.md بواسطة @chenxu214 في https://github.com/sgl-project/sglang/pull/18864</li>
+<li>تحديث ascend_npu_support.rst بواسطة @chenxu214 في https://github.com/sgl-project/sglang/pull/18868</li>
+<li>إضافة مهارات كلود لـ sgl-kernel وjit-kernel بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18855</li>
+<li>دعم Nsa trtllm mla متفرق fp8 مع Deepseek v3.2 NVFP4 بواسطة @rainj-me في https://github.com/sgl-project/sglang/pull/18389</li>
+<li>الإصلاح: لاحقة تاريخ التطوير ليلاً بواسطةdougyster في https://github.com/sgl-project/sglang/pull/18873</li>
+<li>[VLM] تحسين التضمين الدوار Ernie4.5-VL باستخدام نواة تريتون المندمجة بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/18856</li>
+<li>إصلاح [الانتشار]: تجنب حفظ الإخراج لطلبات الإحماء بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18867</li>
+<li>[الانتشار] مُعيد البناء: يقوم refactor server_args بضبط المنطق والتحقق من صحته بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18863</li>
+<li>[الفرق]: دعم متغير البيئة SGLANG_TORCH_PROFILER_DIR لدليل سجل ملف التعريف بواسطة @Johnsonms في https://github.com/sgl-project/sglang/pull/18454</li>
+<li>[AMD] محول نوع MORI-EP inter kernel بواسطة @Duyi-Wang في https://github.com/sgl-project/sglang/pull/18437</li>
+<li>الوجه القلاب للتعطيل بشكل افتراضي ومعالجة بيئة إعادة البناء بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/18878</li>
+<li>تغيير تنسيق إخراج التفريغ للإملاء بالقيمة والبيانات الوصفية بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/18879</li>
+<li>جمع بيانات تعريف المستوى العلوي لتفريغ الإخراج بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/18880</li>
+<li>دعم تفريغ التدرجات والمعلمات والقيم البطيئة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/18881</li>
+<li>الإصلاح: توحيد خط أنابيب إنشاء الصور docker بواسطةdougyster في https://github.com/sgl-project/sglang/pull/18814</li>
+<li>الإصلاح: إضافة تسجيل الأداء للنشر الليلي بواسطةdougyster في https://github.com/sgl-project/sglang/pull/18023</li>
+<li>إصلاح الفشل الليلي test_lora_qwen3: استبدل المحول بالرموز المضافة بواسطة @alisonshao في https://github.com/sgl-project/sglang/pull/18884</li>
+<li>تحديث ascend_npu_qwen3_5_examples.md بواسطة @realray808 في https://github.com/sgl-project/sglang/pull/18888</li>
+<li>[الانتشار] إصلاح الاسم المستعار للقطة وزن LoRA في إلغاء الدمج بواسطة @ChangyiYang في https://github.com/sgl-project/sglang/pull/18883</li>
+<li>إصلاح تسجيل المعالج GLM-4V عندما يكون glm_ocr غير متاح بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18885</li>
+<li>[JIT kernel] hd=512,1024 في معيار JIT QK (معتمد على CTA) بواسطةvincentzed في https://github.com/sgl-project/sglang/pull/17515</li>
+<li>[الانتشار] التسجيل: تحسين تسجيل ذروة vram بواسطةmickqian في https://github.com/sgl-project/sglang/pull/18865</li>
+<li>الرجوع إلى &quot;[الانتشار]: تحسين إعادة استخدام المخزن المؤقت لتفريغ الطبقة ومعالجة التخزين المشترك&quot; بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18866</li>
+<li>[النموذج] أضف Qwen3ForRewardModel وأصلح Qwen3ForSequenceClassification بواسطة @shvmjndl في https://github.com/sgl-project/sglang/pull/17992</li>
+<li>[الأداء] ~9.5x أسرع في تحميل وزن Blackwell MXFP4 MoE بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18858</li>
+<li>[الانتشار] [Wan]: إصلاح الواجهات الخلفية للانتباه المتفرق التي يتم تطبيقها على الانتباه المتبادل بواسطة @Ratish1 في https://github.com/sgl-project/sglang/pull/17596</li>
+<li>إعادة بناء الواجهة الخلفية لنقل FAKE وإزالة المعلمة --disagregation-decode-enable-fake-auto بواسطة @Estrella-xx في https://github.com/sgl-project/sglang/pull/18345</li>
+<li>[2/N] إعادة عامل التكميم: مخططات MoE للمكثفات المضغوطة بواسطةTamirBaydasov في https://github.com/sgl-project/sglang/pull/17503</li>
+<li>إصلاح modelopt FP8 لإنشاء الأوزان بواسطة @danielafrimi في https://github.com/sgl-project/sglang/pull/18447</li>
+<li>إصلاح الخبير المشترك المدمج GLM-5 بواسطة @FrankMinions في https://github.com/sgl-project/sglang/pull/18804</li>
+<li>[الانتشار]: إصلاح تعطل المجدول في رسائل ZMQ مع عدد إطارات غير متوقع بواسطة @Ratish1 في https://github.com/sgl-project/sglang/pull/17890</li>
+<li>قم بتكييف Qwen2Model._update_causal_mask للمحولات ==4.57.1 بواسطة @pansicheng في https://github.com/sgl-project/sglang/pull/18774</li>
+<li>مشغل [الانتشار]: توحيد التضمين الدوار بواسطة @triple-mu في https://github.com/sgl-project/sglang/pull/18164</li>
+<li>[متفرقات] إضافة حقل البيانات الوصفية في UpdateWeightFromDiskReqInput بواسطةhappierpig في https://github.com/sgl-project/sglang/pull/18821</li>
+<li>تخطي الاختبار غير المستقر test_tool_choice_required_non_streaming لـ Mistral بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18889</li>
+<li>[AMD] إصلاح عطل RotaryEmbedding على AMD/ROCm (الانحدار من #17934) بواسطة @michaelzhang-ai في https://github.com/sgl-project/sglang/pull/18903</li>
+<li>[TBO] إصلاح الرسم البياني cuda بشكل متقطع يصبح خطأ معطل بواسطة @billishyahao في https://github.com/sgl-project/sglang/pull/18320</li>
+<li>[الانتشار] [NPU] [Doc] أضف وثائق NPU للنشر sglang بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/18894</li>
+<li>الرجوع إلى &quot;[AMD] إصلاح تعطل RotaryEmbedding على AMD/ROCm (الانحدار من #17934)&quot; بواسطةHaiShaw في https://github.com/sgl-project/sglang/pull/18922</li>
+<li>[الانتشار]: إصلاح الخلفية الخلفية للفيديو المتفرق من الجيل الثاني والتي يتم تطبيقها على الانتباه المتبادل بواسطة @Ratish1 في https://github.com/sgl-project/sglang/pull/18900</li>
+<li>[الانتشار] إصلاح الحصول على اسم النموذج عندما ينتهي المسار المحلي للنموذج بـ &quot;/&quot; بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/18918</li>
+<li>يستخدم ROCm rotary_embedding من sgl-kernel بواسطةHaiShaw في https://github.com/sgl-project/sglang/pull/18920</li>
+<li>[الانتشار] [NPU] إصلاح CI الذي يتم تشغيله بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/18921</li>
+<li>الرجوع إلى &quot;عامل التشغيل [الانتشار]: توحيد تضمين التضمين الدوار&quot; بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18929</li>
+<li>[PCG] يدعم الرسم البياني cuda متعدد الأجزاء لنموذج kimi الخطي بواسطةzminglei في https://github.com/sgl-project/sglang/pull/18849</li>
+<li>[الانتشار]: اختيار MOVA torch.compile بواسطة @triple-mu في https://github.com/sgl-project/sglang/pull/18914</li>
+<li>[gRPC] إصلاح انقطاع بدء تشغيل المجدول بسبب عامل إعادة البناء المتوازي للسياق بواسطة @slin1237 في https://github.com/sgl-project/sglang/pull/18933</li>
+<li>[الانتشار] تحديث مالك الكود بواسطة @ping1jing2 في https://github.com/sgl-project/sglang/pull/18495</li>
+<li>[3/N] إعادة عامل التكميم: مخططات ModelSlim MoE بواسطةTamirBaydasov في https://github.com/sgl-project/sglang/pull/17993</li>
+<li>الإصلاح (glm-image): تكوين GPU T5 الأحادي + دعم SP للعناصر الكامنة رباعية الأبعاد (#18... بواسطة @Nickcp39 في https://github.com/sgl-project/sglang/pull/18739</li>
+<li>إصلاح bench_serving البادئة المشتركة التي تم إنشاؤها بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/18769</li>
+<li>إصلاح Benchmark_sglang_fused_moe_triton.py بواسطة @satyamk7054 في https://github.com/sgl-project/sglang/pull/18940</li>
+<li>تنظيف تسجيل مقاييس التعبئة المسبقة لإصلاح مقاييس dp-attn بواسطة @ Ratish1 في https://github.com/sgl-project/sglang/pull/18778</li>
+<li>العمل الفذ: إضافة cuda core dump CI warpper بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18909</li>
+<li>أداة أخذ العينات من Refactor: استخدم وظيفة تجزئة أفضل لأخذ العينات الحتمية والإرسال الواضح لمسارات أخذ العينات probs/logprobs/logits بواسطة @merrymercy في https://github.com/sgl-project/sglang/pull/18915</li>
+<li>إصلاح اختبارات التقييم التي لا تلتقط فشل تشغيل الخادم بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18886</li>
+<li>كشف معلمة الأولوية في Engine.generate() وEngine.async_generate() بواسطةPeaBrane في https://github.com/sgl-project/sglang/pull/18944</li>
+<li>العمل الفذ: [Qwen3.5] دعم تكميم FP8 وتكييف النموذج بواسطة @zju-stu-lizheng في https://github.com/sgl-project/sglang/pull/18926</li>
+<li>التراجع عن &quot;إصلاح خدمة مقاعد البدلاء المشتركة التي تم إنشاؤها&quot; بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18956</li>
+<li>العمل الفذ: إضافة دعم disagg لـ nsa وswa مع nixl بواسطة @nealvaidya في https://github.com/sgl-project/sglang/pull/18939</li>
+<li>[عمل] أضف معلمة return_routed_experts إلى async_generate من أجل التكافؤ مع الإنشاء بواسطةAphoh في https://github.com/sgl-project/sglang/pull/18508</li>
+<li>[Refactor] إصلاح اختبار وتنظيف كود hicache بواسطةDarkSharpness في https://github.com/sgl-project/sglang/pull/18555</li>
+<li>إعادة بناء [الانتشار]: توحيد بناء SamplingParams وتحسين أنواع إرجاع DiffGenerator بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18928</li>
+<li>تعمل نماذج الاستدلال على إصلاح المستندات بواسطة @HaiShaw في https://github.com/sgl-project/sglang/pull/18963</li>
+<li>قم بإزالة مصادر امتداد PyTorch سريعة التحول hadamard غير المستخدمة بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18927</li>
+<li>[إصلاح صغير] إصلاح صغير جدًا mul_add خطأ أمامي ساذج بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/18964</li>
+<li>قم بتمكين fa3 PDL من خلال تجميعها مع العلامات المقابلة بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/18756</li>
+<li>[AMD] ROCm7.2: إضافة /sgl-workspace/aiter إلى PYTHONPATH بواسطة @HaiShaw في https://github.com/sgl-project/sglang/pull/18972</li>
+<li>[الأخطاء] منطق حل مهمة إعادة البناء في الوظيفة المعيارية لإنشاء الوسائط المتعددة بواسطةzijiexia في https://github.com/sgl-project/sglang/pull/18948</li>
+<li>إضافة دعم DP ViT لـ Kimi K2.5 بواسطة @ yhyang201 في https://github.com/sgl-project/sglang/pull/18689</li>
+<li>[تم الإصلاح] إضافة دعم رأس Lora Tied lm (لـ Qwen2.5 وGemma وما إلى ذلك من احتياجات الطراز) بواسطة @yushengsu-thu في https://github.com/sgl-project/sglang/pull/18634</li>
+<li>[4/N] إعادة عامل التكميم: مخططات Quark MoE بواسطةTamirBaydasov في https://github.com/sgl-project/sglang/pull/18252</li>
+<li>[الميزة] تنفيذ update_weights_from_disk لـ SGLang-D (الانتشار ... بواسطة @dreamyang-liu في https://github.com/sgl-project/sglang/pull/18306</li>
+<li>[Doc] أضف <code>flashinfer_deepgemm</code> إلى <code>--fp8-gemm-backend</code> بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18982</li>
+<li>إصلاح اختبارات تباعد Qwen3-Next KL غير المستقرة عن طريق التراجع عن إصدار فتحة مامبا بواسطةalisonshao في https://github.com/sgl-project/sglang/pull/18910</li>
+<li>[AMD] إصلاح mi35x dsv32 mtp ليلاً بواسطةbingxche في https://github.com/sgl-project/sglang/pull/18978</li>
+<li>أضف نسخة صفرية مجمعة إلى الواجهة الخلفية لـ NIXL بواسطة @hxieustc في https://github.com/sgl-project/sglang/pull/18850</li>
+<li>[Qwen3.5] تمكين نقطة تفتيش nvfp4 بواسطة @hlu1 في https://github.com/sgl-project/sglang/pull/18937</li>
+<li>إصلاح خطأ PCG MoE بواسطة @Oasis-Git في https://github.com/sgl-project/sglang/pull/17739</li>
+<li>ميزة / إضافة مكالمة نواة تحديث الحالة الانتقائية بواسطة @ shaharmor98 في https://github.com/sgl-project/sglang/pull/18070</li>
+<li>[RadixTree] [4/N Refactor]: انقلavailable_and_evictable_str إلى فئات ذاكرة التخزين المؤقت الأساسية الفردية بواسطة @pansicheng في https://github.com/sgl-project/sglang/pull/17852</li>
+<li>[الانتشار] إعادة تشكيل نواة تريتون بواسطةBBuf في https://github.com/sgl-project/sglang/pull/18966</li>
+<li>[إصلاح] إصلاح الرتبة المستخدمة في المنفذ المتوازي عندما يكون Enable_cfg_parallel خطأ بواسطة @Prozac614 في https://github.com/sgl-project/sglang/pull/18975</li>
+<li>[الانتشار] [NPU] تمكين ملف التعريف على NPU بواسطة @Makcum888e في https://github.com/sgl-project/sglang/pull/17807</li>
+<li>انقل التحقق من صحة طلب lora إلى tokenizer_manager من الخادم بواسطة @ satyamk7054 في https://github.com/sgl-project/sglang/pull/18962</li>
+<li>عمل روتيني [الانتشار]: تحسين استخدام الذاكرة على وحدة معالجة الرسومات على مستوى المستهلك بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18997</li>
+<li>[الانتشار] CI: تمكين الإحماء كإعداد افتراضي بواسطةmickqian في https://github.com/sgl-project/sglang/pull/19010</li>
+<li>إضافة دعم نموذج SDAR بواسطة @chengshuang18 في https://github.com/sgl-project/sglang/pull/18318</li>
+<li>[المواصفات الإصدار 2] إصلاح شعلة gc للمؤشرات المستقبلية بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/18958</li>
+<li>التراجع عن &quot;إضافة دعم نموذج SDAR&quot; بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/19032</li>
+<li>تسجيل الموترات بذاكرة متماثلة لـ qwen بواسطةnvcastet في https://github.com/sgl-project/sglang/pull/18643</li>
+<li>إصلاح تخصيص KV الفوري الطويل من خلال الرجوع إلى شعلة API الأصلية عند تجاوز حد موتر Triton بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/18250</li>
+<li>إصلاح برنامج flashinfer autotune للالتفاف فقط على run_once() بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/19004</li>
+<li>دعم تنظيف مقالب النفايات السابقة في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19013</li>
+<li>تلميح للمستخدمين عند تنفيذها بشكل خاطئ برتب جزئية في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19014</li>
+<li>دعم إخراج التفريغ الذي تم التقاطه والتحكم في إخراج وحدة التحكم في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19017</li>
+<li>دعم تصفية التسميات في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19018</li>
+<li>تحسين التكوين وتحليل البيئة في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19034</li>
+<li>دعم إعادة تعيين وتعزيز نقاط نهاية HTTP للقلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19046</li>
+<li>دعم استخدام منفذ SGLang في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19038</li>
+<li>دعم الميزة/sdar بواسطة @chengshuang18 في https://github.com/sgl-project/sglang/pull/19044</li>
+<li>[إصلاح] [Qwen3.5] قم بتمرير max_mamba_cache_size إلى تجمع mamba في مسار فك تشفير التصنيف بواسطة @YAMY1234 في https://github.com/sgl-project/sglang/pull/19002</li>
+<li>[AMD] استبدل msgpack بـ msgspec في MORI-IO بواسطة @Duyi-Wang في https://github.com/sgl-project/sglang/pull/19007</li>
+<li>إصلاح الوبر على الجزء الرئيسي بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/19052</li>
+<li>الميزة: سير عمل التصحيح docker بواسطةdougyster في https://github.com/sgl-project/sglang/pull/19025</li>
+<li>إصلاح الوبر على الرئيسي بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19054</li>
+<li>تسجيل [الانتشار]: قم بتسجيل الذاكرة المتاحة عندما تبدأ كل مرحلة في مستوى التصحيح بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18998</li>
+<li>[jit kernel] دعم per_token_group_quant_8bit jit kernel بواسطة @yuan-luo في https://github.com/sgl-project/sglang/pull/18905</li>
+<li>[الانتشار] العمل الفذ: دعم الننشاكو لـ Z-Image-Turbo وflux.1 (int4) بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/18959</li>
+<li>إصلاح مسار ذاكرة التخزين المؤقت NSA FP8 KV لكل من trtllm MHA لقطة واحدة بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18931</li>
+<li>[إصلاح] عدم تخطي save_kv_cache لـ dllm بواسطة @DarkSharpness في https://github.com/sgl-project/sglang/pull/19020</li>
+<li>[إصلاح] تشغيل FlashInfer autotune على البث غير الافتراضي لتوافق NCCL 2.29+ بواسطة @nvcastet في https://github.com/sgl-project/sglang/pull/18987</li>
+<li>إصلاح Adjust_num_token_non_padded_for_attn_tp الذي يعيد موتر وحدة المعالجة المركزية بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/19051</li>
+<li>[AMD] يدعم تداخل دفعتين لـ mori ep بواسطة @billishyahao في https://github.com/sgl-project/sglang/pull/17953</li>
+<li>[الإنجاز] العمل الفذ: دعم swa في trtllm_mha بواسطة @LuYanFCP في https://github.com/sgl-project/sglang/pull/18970</li>
+<li>إضافة مجموعة بيانات البادئة المشتركة التي تم إنشاؤها في bench_one_batch بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/18986</li>
+<li>[GPT-OSS] يدعم تكميم fp8 عبر الإنترنت لـ gpt-oss bf16 بواسطةzminglei في https://github.com/sgl-project/sglang/pull/18988</li>
+<li>مخازن إدخال الرسم البياني Refactor بواسطة @ch-wan في https://github.com/sgl-project/sglang/pull/18991</li>
+<li>[DSv32] إصلاح توافق MTP وCP بواسطة @vladnosiv في https://github.com/sgl-project/sglang/pull/19062</li>
+<li>إصلاح الخلل في التخصيص المسبق لـsymm mem بواسطة nvcastet في https://github.com/sgl-project/sglang/pull/19082</li>
+<li>إزالة الخطأ dllm وdiffusion doc في basic_useage بواسطة @zhaochenyang20 في https://github.com/sgl-project/sglang/pull/19105</li>
+<li>[التكميم] دعم تنسيق config.json quantization_config وإصلاح مطابقة الوحدات النمطية وإصلاح تحميل مقياس ذاكرة التخزين المؤقت KV لـ Nemotron بواسطةdanielafrimi في https://github.com/sgl-project/sglang/pull/18546</li>
+<li>إعادة بناء [الانتشار]: تقليل التكرار وتحسين المرحلة api بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/19060</li>
+<li>[FEAT] أضف نقطة نهاية API المتوافقة مع البشر بواسطة @ JustinTong0323 في https://github.com/sgl-project/sglang/pull/18630</li>
+<li>[الانتشار] العمل الفذ: دعم تمرير مسار المكون عبر وسيطات الخادم بواسطةmickqian في https://github.com/sgl-project/sglang/pull/19108</li>
+<li>[ميزة] إعادة كتابة نواة الحبل؛ إزالة تبعيات flashinfer بواسطةDarkSharpness في https://github.com/sgl-project/sglang/pull/18844</li>
+<li>[الانتشار] إعادة هيكلة التضمين الدوار للنشر وتنظيفه بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/19064</li>
+<li>إصلاح التعامل مع الأداة في OpenAIServingChat بواسطة @ JustinTong0323 في https://github.com/sgl-project/sglang/pull/18996</li>
+<li>إصلاح أنماط التعبير العادي KimiK2Detector باستخدام re.DOTALL بواسطة @ JustinTong0323 في https://github.com/sgl-project/sglang/pull/19120</li>
+<li>يمكن أن يحتفظ عرض [sgl] بالذاكرة لفترة طويلة جدًا ويقدم ذاكرة كبيرة بواسطة @bixue2010 في https://github.com/sgl-project/sglang/pull/19109</li>
+<li>[FlashInfer] قم بتبديل دمج FlashInfer allreduce إلى API الموحد بواسطةmmangkad في https://github.com/sgl-project/sglang/pull/18341</li>
+<li>[Refactor] المرحلة المعيارية 1: استخراج الأدوات المساعدة ومجموعات البيانات من bench_serving بواسطة @ Ratish1 في https://github.com/sgl-project/sglang/pull/19077</li>
+<li>[القياس المعياري] إزالة عمليات إعادة التصدير من bench_serving.py بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/19130</li>
+<li>استرجاع &quot;[jit kernel] دعم per_token_group_quant_8bit jit kernel&quot; بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/19131</li>
+<li>إصلاح dev Docker بناء OOM على ARM64 cu13 عن طريق إضافة نظام docker بواسطةKangyan-Zhou في https://github.com/sgl-project/sglang/pull/18947</li>
+<li>[إصلاح] حل سريع لتجاوز سعة int32 في send_kvcache_slice لـ Mooncakes بواسطة @YAMY1234 في https://github.com/sgl-project/sglang/pull/19076</li>
+<li>[الانتشار] تكييف FP8 الخطي مع ميزة sgld (Rebase) بواسطة @fy1214 في https://github.com/sgl-project/sglang/pull/17023</li>
+<li>[خطأ] [DLLM] قيمة max_running_requests مفقودة بواسطةblazingbhavneek في https://github.com/sgl-project/sglang/pull/18740</li>
+<li>إصلاح اهتمام المواصفات v2+dp في الواجهة الخلفية لوكالة الأمن القومي بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/19134</li>
+<li>[Qwen3-التالي] قم بتمكين fused_qkvzba_split_reshape_cat أيضًا للملء المسبق بواسطة @ YAMY1234 في https://github.com/sgl-project/sglang/pull/18917</li>
+<li>[PD] قم بتغيير نوع بيانات تعريف bootstrap_room من int64 إلى uint64 بواسطةShangmingCai في https://github.com/sgl-project/sglang/pull/19141</li>
+<li>إعادة بناء القلابة وتغيير on_forward_pass_start API بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19065</li>
+<li>دعم الإغراق غير التدخلي في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19068</li>
+<li>دعم تمكين التفريغ الجزئي غير التدخلي في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19069</li>
+<li>التعليق التلقائي على السياق في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19071</li>
+<li>استخراج المكونات الإضافية لإطار العمل في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19072</li>
+<li>تعزيز آلية الخطاف في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19073</li>
+<li>تكوين واستدعاء شاحنة قلابة في منطق SGLang الرئيسي بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19093</li>
+<li>دعم شاحنة قلابة متعددة المواقع، تسمى تنظيف exp، وتكوين argparse بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19094</li>
+<li>تحسين إعادة الضبط والحالات وhttp في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19095</li>
+<li>إصلاح الملف الكبير بشكل خاطئ والتعامل مع إعادة ضبط الخطاف غير المتطفل في أداة التفريغ بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19124</li>
+<li>[DSv32] [GLM5] تحسين جودة النموذج عن طريق تجنب فقدان دقة FP32 في <code>weights_proj</code> بواسطة @zianglih في https://github.com/sgl-project/sglang/pull/19041</li>
+<li>دعم تحليل الموتر الأساسي kwargs و megatron في شاحنة قلابة بواسطةfzyzcjy في https://github.com/sgl-project/sglang/pull/19138</li>
+<li>[الانتشار] عمل روتيني: عمليات تنظيف بسيطة بواسطةmickqian في https://github.com/sgl-project/sglang/pull/19123</li>
+<li>[الانتشار] CI: استرخِ في عتبة التحقق من الأداء بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/19154</li>
+<li>إصلاح ملف مقاييس JSONL التالف بسبب عمليات الكتابة المتزامنة بواسطة @talorabr في https://github.com/sgl-project/sglang/pull/19011</li>
+<li>إعادة بناء [الانتشار]: إعادة تسمية وسيطة خادم مسار النموذج الكمي بواسطة @mickqian في https://github.com/sgl-project/sglang/pull/19142</li>
+<li>استرجاع &quot;[AMD] دعم تداخل دفعتين لـ mori ep #17953&quot; بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/19161</li>
+<li>الإصلاح (الانتشار): فرض التحقق الصارم من صحة مرجع الإدخال لـ T2V بواسطة @ Ratish1 في https://github.com/sgl-project/sglang/pull/14825</li>
+<li>التراجع عن &quot;المخازن المؤقتة لإدخال الرسم البياني Refactor (#18991)&quot; بواسطة @Fridge003 في https://github.com/sgl-project/sglang/pull/19173</li>
+<li>قم بتحديث rocm7.2 Dockerfile لتثبيت amdsmi لتهيئة QuickReduce بواسطة @clintg6 في https://github.com/sgl-project/sglang/pull/19091</li>
+<li>إصلاح bench_one_batch_server عن طريق نقل بيانات الطباعة بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/19175</li>
+<li>[AMD] ضبط وتنظيف أعلام ENV بواسطة @HaiShaw في https://github.com/sgl-project/sglang/pull/19176</li>
+<li>[الانتشار] اكتشف مسار VAE المخصص لـ Flux2 من Component_paths بواسطة @ChangyiYang في https://github.com/sgl-project/sglang/pull/19170</li>
+<li>[ROCm] استخدم المسار غير المسجل للتقليل المخصص بالكامل أثناء التقاط الرسم البياني CUDA بواسطة @zyzshishui في https://github.com/sgl-project/sglang/pull/19162</li>
+<li>إعادة تنظيم منطق توبك لتنظيف التعليمات البرمجية وكشف الخبراء المنطقيين بواسطة @ ocss884 في https://github.com/sgl-project/sglang/pull/16945</li>
+<li>استخدم مجموعة mma warp واحدة لـ q_len القصيرة في FA لتحسين أداء فك التشفير بواسطة @Qiaolin-Yu في https://github.com/sgl-project/sglang/pull/18985</li>
+<li>[NPU] قم بنقل sgl-kernel-npu إلى 2026.02.01.post2 بواسطة @iforgetmyname في https://github.com/sgl-project/sglang/pull/19178</li>
+<li>[Refactor] قم بتقسيم rotary_embedding.py إلى حزمة معيارية بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/19144</li>
+<li>[الانتشار] تطابق نمط اسم وحدة التضمين الدوار بواسطة @BBuf في https://github.com/sgl-project/sglang/pull/19179</li>
+<li>[Kernel Slimming] قم بترحيل AWQ marlin repack kernel إلى JIT بواسطة @celve في https://github.com/sgl-project/sglang/pull/18949</li>
+<li>[PD-Disagg] دعم الاستعلام عن رتبة dp من خادم bootstrap. بواسطة @hnyls2002 في https://github.com/sgl-project/sglang/pull/19168</li>
+<li>إضافة مستخدم ci جديد بواسطة @narutolhy في https://github.com/sgl-project/sglang/pull/19133</li>
+</ul>
+<h2>المساهمون الجدد</h2>
+<ul>
+<li>قام @00fish0 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17265</li>
+<li>@1195343015 قاموا بأول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18535</li>
+<li>قام @1am9trash بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18488</li>
+<li>قدمت @22dimensions أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18017</li>
+<li>@2JooYeon قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18552</li>
+<li>@Aphoh قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18508</li>
+<li>@BJWang-ant قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/16043</li>
+<li>@BourneSun0527 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18553</li>
+<li>قام @Ch3ngY1 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18163</li>
+<li>@ChangyiYang قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18883</li>
+<li>قدمت @CloudRipple أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17704</li>
+<li>@DiweiSun قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/11712</li>
+<li>قدمت @DotSlash-A أول مساهمة لها في https://github.com/sgl-project/sglang/pull/16969</li>
+<li>@Duyi-Wang قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18437</li>
+<li>@EduardDurech قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/15682</li>
+<li>قدمت @Estrella-xx أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17811</li>
+<li>@Evrard-Nil قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17813</li>
+<li>@FrankMinions قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18804</li>
+<li>@HaiShaw قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18101</li>
+<li>@HanHan009527 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18091</li>
+<li>قدمت @HandH1998 أول مساهمة لها في https://github.com/sgl-project/sglang/pull/16892</li>
+<li>قدمت @Hide-on-bushsh أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17922</li>
+<li>قدمت @JD-ETH أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18694</li>
+<li>@JiaruiChang5268 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17007</li>
+<li>قدمت @Lollipop أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18024</li>
+<li>@LuYanFCP قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18970</li>
+<li>@Lzy17 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17183</li>
+<li>@Mahdi-CV قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17040</li>
+<li>قام @Makcum888e بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17584</li>
+<li>@McZyWu قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/16866</li>
+<li>@MikkoParkkola قدمت أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17816</li>
+<li>قام @Nickcp39 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18739</li>
+<li>قدمت @PeaBrane أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18944</li>
+<li>@RangerCD قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17929</li>
+<li>قدمت @RubiaCx أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18026</li>
+<li>@RunningLeon قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17939</li>
+<li>@Simon-Li قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17430</li>
+<li>@SoluMilken قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18860</li>
+<li>قام @Sugar920 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17952</li>
+<li>@TTThanos قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17866</li>
+<li>@TamirBaydasov قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17503</li>
+<li>@WiwilZ قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18787</li>
+<li>@YazhiGao قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18743</li>
+<li>@ZhenshengWu قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17540</li>
+<li>@ZiguanWang قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/16225</li>
+<li>@aaaandychen قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/16781</li>
+<li>قدمت @airMeng أول مساهمة لها في https://github.com/sgl-project/sglang/pull/13561</li>
+<li>قام @ajpqs بأول مساهمة له في https://github.com/sgl-project/sglang/pull/14765</li>
+<li>قدم @akao-amd أول مساهمة له في https://github.com/sgl-project/sglang/pull/18698</li>
+<li>@akhilg-nv قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/16758</li>
+<li>@amote-i قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17573</li>
+<li>قام @andyluo7 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18753</li>
+<li>@ant-yy قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18598</li>
+<li>@aurickq قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18152</li>
+<li>@billishyahao قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18320</li>
+<li>@bingps قدمت أول مساهمة لها في https://github.com/sgl-project/sglang/pull/16907</li>
+<li>@bixue2010 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17781</li>
+<li>@blake-snc قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18751</li>
+<li>@blazingbhavneek قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18687</li>
+<li>@bledden قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17972</li>
+<li>قدمت @cctry أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17850</li>
+<li>@celve قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17889</li>
+<li>قدمت @chanh أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18009</li>
+<li>@chengshuang18 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18318</li>
+<li>@chenxu214 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17511</li>
+<li>@ciciirori قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18064</li>
+<li>@clintg6 قاموا بأول مساهمة لهم في https://github.com/sgl-project/sglang/pull/19091</li>
+<li>@cswuyg قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17974</li>
+<li>قام @debo3 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18396</li>
+<li>@dongjiyingdjy قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17213</li>
+<li>@dreamyang-liu قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18306</li>
+<li>قدمت @dutsc أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17301</li>
+<li>@edwardzjl قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18171</li>
+<li>قدمت @fsygd أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17751</li>
+<li>قدم @fy1214 أول مساهمة له في https://github.com/sgl-project/sglang/pull/17023</li>
+<li>@gaopengff قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/14592</li>
+<li>@gingerXue قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17499</li>
+<li>قدم @glenliu21 أول مساهمة له في https://github.com/sgl-project/sglang/pull/17464</li>
+<li>@gongyisheng قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17690</li>
+<li>@hammersam قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17747</li>
+<li>قام @haojin2 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18045</li>
+<li>@haowen-han قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18604</li>
+<li>قدمت @happierpig أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18821</li>
+<li>@h suchifeng قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17744</li>
+<li>قدمت @hxieustc أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18850</li>
+<li>@jhinpan قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17863</li>
+<li>@jianyingzhu قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/14717</li>
+<li>@jiashaokun-1 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17025</li>
+<li>@joearedmond قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17786</li>
+<li>@kaixih قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18025</li>
+<li>قدمت @kartikx أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17273</li>
+<li>@klhhhhh قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18131</li>
+<li>@klshuster قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18273</li>
+<li>@koush قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18011</li>
+<li>@kuafou قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18207</li>
+<li>@laixinn قدمت أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17065</li>
+<li>@lawtherWu قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/15381</li>
+<li>@lingebeng قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17699</li>
+<li>قام @luke396 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17118</li>
+<li>قام @maning00 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/14626</li>
+<li>قام @mansoor-s بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17434</li>
+<li>@maocheng23 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18512</li>
+<li>@mattteochen قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18000</li>
+<li>@mengchengTang قدمت أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17545</li>
+<li>@michaelzhang-ai قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17523</li>
+<li>قدمت @mmangkad أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17662</li>
+<li>@muse-coder قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18496</li>
+<li>@nanjiangwill قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17286</li>
+<li>قام @nono-Sang بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17140</li>
+<li>قدمت @nvcastet أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17089</li>
+<li>قدمت @ovidiusm أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17654</li>
+<li>@pansicheng قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18155</li>
+<li>@ping1jing2 قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18495</li>
+<li>@pokymono قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17888</li>
+<li>قدمت @polisettyvarma أول مساهمة لها في https://github.com/sgl-project/sglang/pull/10021</li>
+<li>@qianyue76 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18095</li>
+<li>@qmzznbxhl قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18705</li>
+<li>@raayandhar قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/13313</li>
+<li>@realray808 قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18888</li>
+<li>@rootonchair قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18560</li>
+<li>قام @shaharmor98 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17700</li>
+<li>@shvmjndl قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17806</li>
+<li>قدمت @sleepcoo أول مساهمة لها في https://github.com/sgl-project/sglang/pull/14607</li>
+<li>قدم @sogalin أول مساهمة له في https://github.com/sgl-project/sglang/pull/17656</li>
+<li>قدمت @strgrb أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17508</li>
+<li>قدمت @talorabr أول مساهمة لها في https://github.com/sgl-project/sglang/pull/19011</li>
+<li>@tc-mb قدمت أول مساهمة لها في https://github.com/sgl-project/sglang/pull/9610</li>
+<li>@tianchongchong قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17858</li>
+<li>@tie-pilot-qxw قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17507</li>
+<li>@tom-zju قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18459</li>
+<li>@triple-mu قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17834</li>
+<li>قام @tugot17 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/17777</li>
+<li>قدم @vedantjh2 أول مساهمة له في https://github.com/sgl-project/sglang/pull/17780</li>
+<li>@wangfakang قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17756</li>
+<li>قام @wenchen76 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/7839</li>
+<li>@xiaobaicxy قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18657</li>
+<li>قدمت @xiaoweiw-nv أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17198</li>
+<li>قدمت @xiaoyewww أول مساهمة لها في https://github.com/sgl-project/sglang/pull/18317</li>
+<li>@xu-yfei قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17076</li>
+<li>قدمت @xvyaward أول مساهمة لها في https://github.com/sgl-project/sglang/pull/16294</li>
+<li>@xyjixyjixyji قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17347</li>
+<li>قدم @ycchen-tw أول مساهمة له في https://github.com/sgl-project/sglang/pull/16521</li>
+<li>@yefei12 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/15119</li>
+<li>@yingluosanqian قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18038</li>
+<li>قدم @yunkchen أول مساهمة له في https://github.com/sgl-project/sglang/pull/17129</li>
+<li>@zack041 قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/18240</li>
+<li>@zackyoray قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17146</li>
+<li>@zhangxiaolei123456 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18833</li>
+<li>@zhangxin81 قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/16725</li>
+<li>@zhaochenyang20 قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18390</li>
+<li>@zhaohaidao قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/18096</li>
+<li>@zhendonghua قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17891</li>
+<li>@zianglih قدم أول مساهمة له في https://github.com/sgl-project/sglang/pull/17688</li>
+<li>@zijiexia قدمت أول مساهمة لها في https://github.com/sgl-project/sglang/pull/17663</li>
+<li>@zju-stu-lizheng قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/17624</li>
+<li>قام @zwang86 بأول مساهمة له في https://github.com/sgl-project/sglang/pull/18225</li>
+<li>@zzhbrr قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/10707</li>
+<li>@zzzzzzzzxh قدموا أول مساهمة لهم في https://github.com/sgl-project/sglang/pull/15363
+** Changelog الكامل **: https://github.com/sgl-project/sglang/compare/v0.5.8...v0.5.9</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a> · <code>v0.5.9</code> · 24/02/2026 · <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/sglang/0.5.10"> <span class="k">← التالي</span> <span class="t">v0.5.10</span> </a> <a href="/releases/sglang/0.5.8"> <span class="k">سابق →</span> <span class="t">v0.5.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span>sgl-project/sglang</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>دعم النموذج الجديد</a><a href="#" class>SGLang-الانتشار</a><a href="#" class>الأداء</a><a href="#" class>تفصيل التعبئة المسبقة وفك التشفير</a><a href="#" class>ماجستير في الانتشار (dLLM)</a><a href="#" class>فك التشفير التخميني</a><a href="#" class>التبعيات</a><a href="#" class>أجهزة AMD</a><a href="#" class>NPU/تصاعدي</a><a href="#" class>الواجهة الخلفية لوحدة المعالجة المركزية</a><a href="#" class>تخسيس النواة</a><a href="#" class>التوثيق</a><a href="#" class>المساهمون الجدد</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/sglang/0.5.23"> <span class="v">v0.5.23</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/sglang/0.5.22"> <span class="v">v0.5.22</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/sglang/0.5.21"> <span class="v">v0.5.21</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/sglang/0.5.20"> <span class="v">v0.5.20</span> <span class="d">26-09-18</span> </a> </li><li> <a href="/releases/sglang/0.5.19"> <span class="v">v0.5.19</span> <span class="d">26-09-05</span> </a> </li><li> <a href="/releases/sglang/0.5.18"> <span class="v">v0.5.18</span> <span class="d">26-08-22</span> </a> </li><li> <a href="/releases/sglang/0.5.17"> <span class="v">v0.5.17</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/sglang/0.5.16"> <span class="v">v0.5.16</span> <span class="d">26-07-25</span> </a> </li> </ul> <a href="/ar/releases/sglang" class="mono rail-all"> عرض الكل 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

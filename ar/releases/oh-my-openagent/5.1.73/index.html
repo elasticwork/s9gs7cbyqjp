@@ -1,0 +1,837 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta property="og:url" content="https://www.stags.cn/ar/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.73/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.73/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.73/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.73/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.73/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.73/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.73/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.73/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.73/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.73/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.73/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.73/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.73/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.73/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.73/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.73/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.73/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.73/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.73/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.73/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.73/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.73/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.73/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.73/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.73/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.73/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.73/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.73/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.73/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.73/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.73/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.73/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.73/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>12834 كلمات · 59 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--patch">رقعة</span> <span><span class="k">تم النشر</span>١٦ نوفمبر ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">مصدر</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.73/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/oh-my-openagent/5.1.73/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>أوه-ماي-أوبيناجنت v5.1.73</h1>
+<p>** تتوقف عروض الجلسة عن بعد عن تلقي كل دلتا متدفقة مرتين. ** يتم الآن استخدام <code>open_session</code> للإنشاء أو الفتح أو التشعب عن بعد في طالب نقطة النهاية (اتصال جديد لكل مكالمة، يتم إغلاقه بمجرد استقراره)، بدلاً من مشاركة الاتصال طويل الأمد الذي يعمل عليه <code>session.attach</code> الأحدث؛ أدى الفتح على الاتصال المشترك إلى ربط اتصال المحرك المفوض للمضيف بالجلسة أيضًا، لذلك كتب المحرك كل دلتا مرتين. يُسمى الآن الاتصال الذي يُقرضه المتصل باسم مستعار، لذا يظل الاتصال المشترك الوحيد لـ CLI مفتوحًا. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>، اعتماد <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a> بواسطة @surlymochan)
+<strong>تبدأ الآن الجلسة الأولى على جهاز تم تمكينه حديثًا بمزامنة الذاكرة.</strong> تم استخدام المزامنة للبدء قبل وجود مستودع الذاكرة، والفشل في كتابة ربط المساحة الخاص به، وتسجيل &quot;فشل بدء مزامنة الذاكرة&quot; وعدم إعادة المحاولة أبدًا؛ ينتظر الآن المستودع ويبدأ من تلقاء نفسه بمجرد إنشاء أول كتابة للذاكرة. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>، الإصلاحات رقم 13486) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>تسقط مزامنة الذاكرة حساب سطح المكتب المستبدل بشكل نظيف.</strong> عندما ينتقل سطح المكتب إلى حساب آخر دون الإعلان عن التقاعد، يفتح المحرك الحساب الجديد لكنه يترك النصف القديم حيًا: ويستمر في الاستماع إلى قناة سطح المكتب ولم تنتهي جلسات المزامنة المفتوحة الخاصة به. وينتهي الحساب القديم الآن بمجرد أن يرى المحرك أنه لم يعد محدثًا، مما يؤدي أيضًا إلى إنهاء جلساته. في جلسة العمل، بدأت العملية قبل أن يتقاعد سطح المكتب مباشرةً، ولم يعد بإمكان حسابه إعادة مقبض من الحساب القديم. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>، متابعة لـ #13327 و #13329) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO جاهز للتحميل على جانب الأداة في جلسة مقسمة: تم الإعلان عن بوابة بدء التشغيل للطلاء الأول لجانب حلقة الوكيل، لذلك لا يقوم جانب الأداة بتسجيل تلك المعالجات أبدًا، وعلى جانب الأداة يتم تشغيل عمل بدء التشغيل المؤجل على الفور بدلاً من انتظار الطلاء الذي لا يأتي أبدًا؛ يتم تسجيل الجلسات المحلية تمامًا كما كان من قبل. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+استخدام الكمبيوتر جاهز لجانب الأداة من الجلسة المقسمة: يتم إبطال التحكم الأمامي، وتنتهي جلسة المحرك، عندما ينتهي تشغيل الجلسة أو يتم إغلاق تلك الجلسة، من خلال دورة حياة تلك الجلسة بدلاً من أحداث الحلقة؛ تتصرف الجلسات المحلية تمامًا كما كان من قبل. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+إضافة الدليل القابل للتنفيذ على أن استخدام الكمبيوتر يُرجع لقطة شاشة واحدة لكل استدعاء أداة، ضمن حدود الالتقاط الحالية ودون تغيير عبر جانب الأداة في الجلسة المقسمة؛ لا يوجد تغيير في السلوك. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+يكون استخدام الكمبيوتر جاهزًا لجانب الأداة في الجلسة المقسمة: هناك، يتبع التحكم الأمامي إعداد exec الخاص بالجهاز (يتم رفضه حتى يتم تمكين exec على هذا الجهاز، ثم يتم منحه لأي جلسة دون تأكيد لكل جلسة)؛ الجلسات المحلية تحافظ على تأكيد اليوم بالضبط. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+يعد استخدام الكمبيوتر جاهزًا لجانب الأداة في الجلسة المقسمة: الجلسات التي تتقاسم جهازًا واحدًا تأخذ المقدمة واحدًا تلو الآخر، ولا يمكن تحريره إلا للحامل؛ تتصرف الجلسات المحلية تمامًا كما كان من قبل. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+يعد استخدام الكمبيوتر جاهزًا لجانب الأداة في الجلسة المقسمة: يتم الإبلاغ عن إذن نظام التشغيل المفقود (تسجيل الشاشة وإمكانية الوصول) المرفوع هناك إلى الجلسة التي تمتلك المكالمة، مرة واحدة لكل إذن، دون علامة جلسة على هذا الجانب؛ تتصرف الجلسات المحلية تمامًا كما كان من قبل. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+**استخدام الكمبيوتر الإصدار 3: يرفض العقد الناتج إيصالًا بموجب تسليم لم يتم التحقق منه ويسبب أسباب الرفض. ** يتم الآن رفض <code>ActionReport</code> الذي يحمل إيصال استهلاك بموجب <code>not_delivered</code> أو <code>delivered_unverified</code> أو <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a>)، سواء عند إنشائه أو عند تحليله من السلك. سبب رفض الواجهة الخلفية هو نوع <code>Reason</code> المغلق، لذا فإن السبب الخاطئ هو خطأ في الترجمة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: مهمة انحدار منضدة استخدام الكمبيوتر تقارن منضدة سطح المكتب بقاعدة وتفشل عند انحدار p50 فوق 30%؛ يتم تشغيله ليلاً وفقًا لعلامة الإصدار الأحدث وعند الإرسال اليدوي، وليس بناءً على طلبات السحب. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+**السؤال أو الموافقة التي تطرحها جلسة عن بعد تصل الآن إلى كل <code>omo remote attach</code> عليها، وليس فقط تلك التي أرسلت المطالبة. ** تعرض واجهة المستخدم الطرفية الطلب وترسل إجابتك مرة أخرى من خلال معرف الطلب الخاص بها، كما فعلت بالفعل مع المطالبات التي أرسلتها بنفسك، وترفضها عندما يجيب عليها جهاز آخر أولاً. لا يزال يتم عرض الإدخال السري أو الموافقة على المنحة فقط على الجهاز الطرفي الذي أثارته المطالبة. يظهر أيضًا الطلب الذي كان في انتظار الإرفاق بالفعل، أو تم رفعه بينما كان رابط الترحيل معطلاً، ويتم رفض الطلب الذي تمت تسويته أثناء فجوة الترحيل بعد إعادة الاتصال (#13474). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>تم التغيير</h3>
+<ul>
+<li>لم يعد قالب ومرجع خطة ulw، وخطوة التحليل الخاصة بـ ulw-execute، ومرجع ulw-loop لإصدار Codex ووكيل الخطة يقولان &quot;الهدف 5-8 لكل موجة؛ أقل من 3 يعني التقسيم الناقص&quot;. يتم تحديد حجم الموجة حسب المهام المستقلة عن بعضها البعض. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>يشير وصف قائمة مهارة الكتلة-ulw الآن إلى أن الرسم البياني تم ضبط حجمه حسب الطلب مع تشغيل واحد لكل مرحلة، مما يتوافق مع نص المهارة المعاد كتابته؛ لم تعد تقول أن مراحل كل مرحلة محددة مقدمًا في جولة واحدة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>لم تعد حلقة ulw تخبر الأهداف الثقيلة باستهداف 5-8 مهام لكل موجة أو تعامل أقل من 3 على أنها تقسيم ناقص؛ يتم تحديد حجم الموجة وفقًا للمهام المستقلة عن بعضها البعض. يمنح البحث الجماعي العقد الرئيسية نفس ملف التسليم ووضع علامات المصدر مثل عقد الحصاد، وكلا إصداري ulw-research يجعل مخفضات الشرائح مشروطة كما يفعل مرجع التخطيط الشامل ulw. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>يقوم Mass-ulw الآن بتغيير حجم الرسم البياني لسير العمل حسب الطلب: رسم بياني صغير افتراضيًا، وعقدة التحقق فقط عندما يكون الفحص النهائي طويلًا جدًا بحيث لا يمكن تشغيله في السطر، وسلاسل لكل عنصر بدلاً من عقدة المراجعة بين الموجات، والبحث الشامل الذي يبدأ من زوايا الموضوع بدلاً من أرضية مكونة من 60 زاوية. تمت إعادة كتابة المهارة ومرجع التخطيط الخاص بها وهي أقصر بمقدار الربع تقريبًا. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>داخليًا: أصبح المحرك المزيف وأداة الاختبار الخاصة بخدمة سطح المكتب الآن عبارة عن حزمة تصدير <code>./testing</code> لـ <code>senpi-desktop-service</code>، وتقوم اختبارات استخدام الكمبيوتر في <code>omo-senpi</code> و<code>senpi-desktop-tool</code> باستيرادها من هناك بدلاً من المسار النسبي إلى شجرة الاختبار الخاصة بها. لا شيء يتغير بالنسبة للمستخدمين. (الاصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>مزامنة الذاكرة: يغطي الاختبار الآن رأسًا بعيدًا يصل إلى الدفق أثناء تشغيل دورة المزامنة ولا يتم تطبيقه بواسطتها، لذلك يجب أن يعمل المحرك دورة أخرى بالضبط لاستلامها؛ الاستيقاظ المفقود هناك يفشل الآن في الاختبار. لا يوجد تغيير في السلوك. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>يتم الآن تشغيل الجلسات البعيدة بشكل افتراضي. في اللحظة التي يكتمل فيها <code>omo login</code>، يقوم بتشغيلها لهذا الجهاز ويقول ذلك في سطر واحد (&quot;جهاز التحكم عن بعد قيد التشغيل لهذا الجهاز: يمكن للأجهزة الأخرى التي تم تسجيل الدخول إليها الوصول إليه. إيقاف التشغيل: تعطيل omo عن بعد&quot;)، وكل بداية omo تحافظ على إعداد الجهاز. يقوم <code>omo remote disable</code> بإيقاف تشغيلها ويتذكر ذلك، لذلك لا يقوم <code>omo login</code> اللاحق ولا بداية omo بتشغيلها مرة أخرى؛ يقوم <code>omo remote enable</code> بإعادة تشغيلها (#13594). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>تفشل اختبارات API المحلية الخاصة بخدمة الجهاز الأساسي عندما يبدأ omo في إرسال نوع طلب لا يحتوي على صف رد في اختبار فك تشفير LA21 أو الذي لا يزال مالك اختبار المطابقة مدرجًا على أنه غير مخدوم (#13491). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code> وأدوات مؤشر الترابط ومزامنة الذاكرة تستخدم API client المحلي الخاص بخدمة الجهاز، والبايت المورّد للبايت من omo-relay-daemon (الرئيسي بعد رقم 1115، بالإضافة إلى تسامح جانب القراءة لـ omo-relay-daemon#1130)، بدلاً من نسخة محررة يدويًا؛ يحافظ اختبار الحماية على client ومصانع الاتصال خلف طبقة خدمة الجهاز (#13475). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>ثابت</h3>
+<ul>
+<li>المخرج الموسع الذي يفشل ككل (هدف غير معروف أو غامض، خيارات غير صالحة، هدف مكرر ضمن <code>dedup: &quot;reject&quot;</code>) والهدف الذي يمر بعد <code>timeoutMs</code> يحصلان على نفس الخطأ المكتوب، ويقوم <code>resultOf</code> الفاشل بتسمية الطلب بدلاً من التعامل مع معرف التشغيل الخاص به كجهاز. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>تم إعادة بناء حساب الجهاز الذي تم شحنه، وخدمة الجهاز، ومزامنة الذاكرة، والتنبيه، والخيط client وحزم Bunshin، ووحدة تسجيل الدخول لمشغل omo-ai (<code>omo login</code> / <code>logout</code> / <code>whoami</code>)، من مصادرها الحالية، وبالتالي لم يعد البرنامج الإضافي والمشغل الذي تم إصداره يتخلف عن الكود المدمج في dev. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>تحمل حزم الخيط المشحونة client وخيط SDK الآن تغيير نموذج الجلسة فقط من #13494، لذا فإن تبديل نموذج الجلسة البعيدة لم يعد يعيد كتابة النموذج الافتراضي للجهاز المستهدف في الإصدار الذي تم إصداره. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>الذاكرة: لم يعد المتنافس الذي يستعيد قفلًا من مالك ميت يفشل عندما يكون ملف القفل قد اختفى بالفعل بحلول الوقت الذي يزيله فيه (كما هو موضح في نظام التشغيل Windows، حيث يفشل المشرفون على انعكاس الذاكرة في القبول). لا يزال يظهر أي خطأ آخر في الإزالة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>تفشل الآن عمليات الجهاز التي يتم تشغيلها من خلال الأسطول المجمع SDK (<code>bunshin</code> في خلايا التقييم) بسبب خطأ كتابي، <code>{ code, message, next_action }</code> مثل أدوات الخيط، بدلاً من جملة النقل الداخلي. تسمي الرسالة العملية والجهاز، ويخبر الرمز الوسيطة الخاطئة (<code>invalid_arguments</code>) بصرف النظر عن الجهاز غير المتصل (<code>device_offline</code>)، ورفض السياسة (<code>scope_denied</code>)، والاتصال المفقود (<code>transport_closed</code>). تمر رموز النتائج التشغيلية الخاصة بالمرحل دون تغيير وتحمل <code>uncertain</code> عندما يكون الجهاز قد قام بتشغيل العملية. يوضح الآن خطأ &quot;عدم النقل&quot; وفشل الاتصال ما يجب فعله بعد ذلك. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>لم يعد استخدام الكمبيوتر على X11 يُبلغ عن خلفية click أو التمرير أو السحب أو الكتابة أو وتر المفاتيح كما يتم تقديمه عندما يسقط التطبيق المستهدف المدخلات الاصطناعية (تطبيقات GTK 3/4 وQt وLibreOffice وChromium وElectron وFirefox التي لا توجد مجموعة أدوات لأسماء فئات النوافذ الخاصة بها، وxterm، الذي لا يمكن لأي تطبيق آخر قراءة إعدادات <code>allowSendEvents</code> الخاصة به). يذهب إدخال الخلفية الآن فقط إلى التطبيقات التي من المعروف أن مجموعة أدواتها تقبلها (تطبيقات Xt وMotif بخلاف تطبيقات xterm وTk)؛ يتم رفض أي تطبيق آخر قبل إرسال أي شيء، مع تقديم إجراء العنصر والتسليم الأمامي كخطوة تالية. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>، العناوين <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>في نظام التشغيل Windows، يتم الآن رفض إدخال لوحة المفاتيح الخلفية التي تحتوي على Ctrl أو Alt أو Shift أو Win أثناء تعطل مفتاح آخر باستخدام <code>BackgroundUnavailable</code> ولا يتم إرسال أي شيء، بدلاً من الإبلاغ عن تسليمه بينما يتلقى التطبيق المفتاح العاري فقط. يغطي هذا أوتار المفاتيح مثل <code>ctrl+k</code>، والمفتاح المحدود والماوس الذي يحمل مثل هذه المفاتيح، وحرفًا واحدًا في أنواع تخطيطات لوحة المفاتيح باستخدام Shift أو AltGr (على سبيل المثال <code>K</code>، أو <code>@</code> على تخطيط ألماني). أرسله باستخدام <code>delivery: &quot;foreground&quot;</code> أو استخدم إجراءات إمكانية الوصول. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>في Linux، تقوم أداة الكمبيوتر <code>desktop.elementAt(x, y)</code> الآن بإرجاع العنصر الموجود أسفل النقطة، مثل زر الضغط في نافذة GTK، بدلاً من الجذر بدون عنوان <code>filler</code> للنافذة في كل نقطة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>مع إجابات اختبار النجاح الحقيقية، أصبح التحقق من عدم تغطية العنصر قبل إجراء إمكانية الوصول يعمل الآن على Linux أيضًا: عنصر آخر من نفس النافذة عبر مركز الهدف يرفض الإجراء مع <code>occluded</code>، كما هو الحال في macOS. لا يتم اعتبار أحفاد الهدف، مثل صف القائمة الأعرض من إطار عرض القائمة، بمثابة تغطية له، على أي نظام أساسي حيث يمكن للواجهة الخلفية مقارنة العناصر. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)</li>
+<li>الذاكرة التي يحتفظ بها جهازان بالفعل بنفس النص، مثل الملفات الافتراضية التي تبدأ بها كل ذاكرة، لم تعد تظهر مرتين بعد أن يبدأ الجهازان في مزامنة مسافة واحدة. يقوم الجهاز الذي ينضم إلى مساحة الآن بدمج نسخته الخاصة من الملف في سطر مشترك سطرًا تلو الآخر، مع الاحتفاظ بكل سطر من كليهما والأسطر التي يشاركونها مرة واحدة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>تمنح مواصفات الإطلاق التي لا تسرد أي ملحقات الآن مضيفها نفس معرف إنشاء وقت التشغيل كما توقع <code>omo host ensure</code>. لا يزال الملف الثنائي المترجم يضيف مجلد المكونات الإضافية الخاص به إلى سطر أوامر ذلك المضيف، لذلك اختلف المعرفان على مثل هذه المواصفات. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>الذاكرة الموجودة في مجلد بدون جهاز تحكم عن بعد لـ git، والذاكرة من جلسة خارج أي مشروع، تتم مزامنتها الآن بين أجهزتك التي سجلت الدخول من خلال مساحة افتراضية لحساب واحد بدلاً من البقاء على الجهاز الذي كتبها. ينتقل المستودع الذي يحتوي على مساحة خاصة به لكل جهاز إلى مساحة الحساب مرة واحدة ويرسل ذاكرته هناك. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)</li>
+<li>يُبلغ الآن المضيف الذي يبدأ تشغيله الثنائي <code>omo</code> عن نفس معرف بنية وقت التشغيل مثل <code>omo host ensure</code> الذي بدأه. أضاف الثنائي مجلد المكونات الإضافية الخاص به إلى سطر أوامر المضيف أعلى مواصفات الإطلاق، لذلك مع عدم وجود مواصفات، أو مع نسخة من المواصفات، اختلف المضيف وCLI: حكم تطبيق سطح المكتب على أن المحرك الخاص به غير متطابق في البناء وخرج المضيف البديل لكل عملية تسليم. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>لم تعد مجموعات اختبار trust الأصلية تفشل عندما يكون <code>TMPDIR</code> الخاص بمشغل الاختبار قابلاً للكتابة في المجموعة: يتم تشغيل كل مجموعة الآن بدليل مؤقت خاص تقبله مرحلة trust (#13697). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li>يقوم <code>omo remote open --model</code> الآن بتعيين النموذج في الجلسة التي أنشأها للتو حتى عندما يختلف معرفه الدائم عن مفتاح قائمة الترحيل الخاص به. إرسال ونموذج ومقاطعة وإغلاق وإرفاق قبول كل من المعرف الدائم الذي تم إرجاعه بواسطة <code>open --json</code> و<code>&lt;device&gt;/&lt;session&gt;</code>؛ المعرف الدائم هو الهوية الأساسية الموثقة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li>يقوم <code>omo remote</code> الآن بطباعة الرسالة الخاصة بمخزن بيانات الاعتماد عندما لا يتمكن من قراءة تسجيل الدخول الخاص بك، مثل تلميح <code>omo account forget</code> لتسجيل دخول مخزن غير صالح أو ملاحظة أن مخزن بيانات اعتماد نظام التشغيل مقفل أو غير قابل للوصول، بدلاً من الإشعار العام فقط. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li>يوفر <code>omo remote wake --help</code> الآن الإعداد الافتراضي الحقيقي للمفتاح: يتم تشغيل التنبيه ما لم تقم بإيقاف تشغيله. كانت تقول &quot;إيقاف ما لم يتم تشغيله&quot;، وهو ما لا يتوافق أبدًا مع خدمة الجهاز. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>لم يعد بدء مضيف الجلسة مهلة عندما يتعين على مشرفه أو الطفل المضيف إعادة تشغيل المحرك. خطوة trust: تحافظ إعادة التشغيل على أنبوب بدء التشغيل الذي يقرأه المشغل، بدلاً من فقدانه والإبلاغ عن مهلات <code>supervisor_bootstrap</code> / <code>host_bootstrap</code> لمضيف سليم (#13622). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>بوابة الموضوع: يقوم برنامج omo بتسجيل وكيل هذا الجهاز dir عند بدء التشغيل حتى عندما يبلغ senpi عن تسجيل نقطة النهاية الخاصة به كمسار نسبي أو غير طبيعي. يعود الأمر إلى وكيل المشغل dir مع تحذير واحد بدلاً من تسجيل أي شيء (#13604). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>تستمر الذاكرة في العمل بعد إعادة تحميل الامتداد، على سبيل المثال عند تغيير <code>SKILL.md</code> الذي تمت مشاهدته (#13098). لم يعد الامتداد المعاد تحميله يفشل في تسجيل الذاكرة باستخدام <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code>. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>قام omob dev ببناء حزمة محرك senpi واحد مرة أخرى: ربط الإصدار المحرك المدمج المصدر فقط في الجذر بينما احتفظ omo-native وomo-senpi وsenpi-task وomo-opencode بنسخة التسجيل، لذلك تم فقدان عملية التسليم trust وانتهت مهلة بدء كل مضيف جلسة منسقة في <code>supervisor_bootstrap</code> (#13620). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li>قامت <code>thread_set_model</code> و<code>omo remote model</code> و<code>omo remote open --model</code> بتغيير النموذج الافتراضي للجهاز المستهدف بالإضافة إلى الجلسة. يحمل سجل المحرك الآن <code>scope: &quot;session&quot;</code>، لذا فإن الجلسة الموجهة فقط هي التي تقوم بتبديل النماذج. وبالمثل، لم يعد <code>thread_set_reasoning</code> يعيد كتابة المستوى الذي يتذكره الجهاز للنموذج؛ فهو يغير مستوى تلك الجلسة فقط. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li>لم يعد <code>omo remote send</code> المنتظر يُبلغ عن دوره على أنه متقطع بسبب مقاطعة تشغيل سابق في نفس الجلسة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>لم يعد <code>omo remote send</code> المنتظر يطبع إجابة الدور مرتين عندما يتم بث الإجابة وتخزينها بالفعل في النص: لا تتم طباعة النص المقروء بمجرد طباعة الدفق لنص هذا الدور. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>لم يعد <code>omo remote send</code> المنتظر يطبع إجابة رسالة مماثلة سابقة كإجابة خاصة به عندما انتهى التشغيل السابق قبل الرد على الإرسال مباشرة: فقط النهاية التي تتبع موجه هذا الإرسال هي التي تنتهي انتظاره. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>لم يعد <code>omo remote send</code> المنتظر يطبع إجابة رسالة مماثلة سابقة عندما لم تحمل تلك الرسالة السابقة معرف رسالة client (إرسال بدون <code>--wait</code>، نص مكتوب في TUI)، والإرسال الذي أعقب دوره المتقطع برسالة لاحقة لا يزال يطبع إجابته الجزئية بعد نص المنعطف اللاحق. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>انتظار <code>omo remote send</code> لمحرك لا يخزن معرف رسالة client يطبع دورة انتهت قبل الرد على الإرسال والخروج، بدلاً من الانتظار حتى إغلاق الجلسة؛ المنعطف المتقطع الذي يتم بث إجابته الجزئية جزئيًا فقط يطبع الباقي. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>الانتظار الأول لـ <code>omo remote send</code> في جلسة تم كتابة رسالتها المطابقة مسبقًا في TUI أو إرسالها بدون <code>--wait</code> لم يعد يطبع إجابة الرسالة السابقة عندما لا يخزن المحرك معرف رسالة client: الرسالة الموجودة بالفعل في الجلسة قبل الإرسال لا يتم اعتبارها أبدًا رسالة مرسلة (لا تزال الرسالة المطابقة المخزنة بين بدء الإرسال وهبوطها الفوري غير قابلة للتمييز، oh-my-openagent#13580). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>أثناء إغلاق حسابات OmO، يقوم <code>omo logout --help</code> و<code>omo whoami --help</code> بطباعة المساعدة الخاصة بهم والخروج 0، كما يفعل <code>omo login --help</code>، بدلاً من رفض تسجيل الدخول؛ ولا تزال أي حجة أخرى مرفوضة. (#13466، الإصلاحات #13461) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>في ثنائي omo المستقل، يصل الآن فحص Kill Guard (<code>omo __kill-guard check ...</code>، الذي يديره الحارس قبل <code>kill</code> أو <code>pkill</code> أو <code>killall</code>) إلى حكم المحرك بدلاً من قراءته كمطالبة للدردشة، لذلك يسمح الحارس بالإشارة أو يرفضها كما يفعل في تثبيت npm. (#13460، الاصلاحات #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li>يقوم <code>thread_list</code> و<code>omo thread list</code> الآن بإدراج المواضيع على جميع أجهزة الحساب في كل مكالمة، وليس فقط مع <code>all_scope</code>. يظهر الخيط المنتهي على جهاز آخر على أنه قابل للاستئناف بدلاً من البث المباشر. تتضمن النتيجة أجهزة الحساب: الاسم، النظام الأساسي، النوع، حالة الاتصال بالإنترنت، آخر ظهور، عدد الخيوط، وما إذا كانت هذه القائمة قد وصلت إليهم، لذلك يتم تسمية الجهاز الذي لم يرد بدلاً من فقدانه بصمت. يقوم <code>omo thread list --json</code> الآن بطباعة هذه النتيجة بأكملها ككائن واحد (<code>threads</code>، <code>devices</code>، <code>remote_unavailable</code>) بدلاً من مصفوفة مجردة من الخيوط، وتقوم القائمة البسيطة بتسمية جهاز مؤشر ترابط كل جهاز آخر وتطبع سطرًا واحدًا لكل جهاز. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>، إصلاحات <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>استخدام الكمبيوتر الإصدار 3 (الواجهة الخلفية الزائفة): يرفض <code>inject()</code> الآن فشلًا مكتوبًا لا يحتوي رمزه وسببه على أي صف في جدول الأخطاء، ويتم تطبيق نفس التحقق من أداة تحميل السيناريو، بدلاً من الفشل لاحقًا. الالتقاط الذي يقل مداه عن بكسل واحد كامل (حجم أو منطقة فارغة، أو أي طول يتم قياسه إلى أقل من 1 بيكسل)، أو يكون مقياسه صفرًا أو سالبًا، أو حجمه أو منطقته سالبًا، يرفض الآن <code>CaptureFailed</code> قبل التخصيص بدلاً من إرجاع إطار 0x0 أو، بالنسبة للحجم السالب مضروبًا في المقياس السلبي، إطارًا موجبًا. يحظر الآن حارس المصدر المزيف أيضًا قراءات البيئة، بما في ذلك استيراد <code>use std::{...}</code> المجمع للوحدة (على سطر واحد أو مقسم عبر الخطوط) وأي مسار إليها. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>تعمل عمليات التشغيل المباشر cu-eval الآن على استعادة كل مهمة وتدميرها في كل مسار خروج، وإغلاق التطبيقات قبل حذف ملفاتها المؤقتة، وإدراج أي خطوة استعادة فشلت في <code>restoreErrors</code> للصف. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>أضيفت</h3>
+<ul>
+<li>تم إعادة بيع نقل الترحيل في رقم 13744 أيضًا في سطح عام جديد: يستغرق <code>createRelayTransport</code> <code>retryUnreachableMs</code> (المدة التي يتم فيها إدراج الجهاز الذي فشل وصفه غير مدعوم قبل أن يُطلب منه مرة أخرى، الافتراضي 30 ثانية)، والنقل الذي يعود به يحتوي على <code>uploadArtifact(bytes)</code> و<code>fetchArtifact</code>، اللذين يحملان أرشيفات <code>pushTree</code> / <code>pullTree</code> عبر التتابع. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>يمكن بدء موضوع جديد بنموذجه ومستوى التفكير ووضع الموافقة والرسالة الأولى في خطوة واحدة، على هذا الجهاز أو على جهاز آخر من أجهزتك: <code>thread_create</code> يأخذ <code>model</code> و<code>reasoning</code> و<code>permission_preset</code> و<code>prompt</code> و<code>delivery</code>، و<code>omo remote open</code> يأخذ <code>--model</code> و<code>--thinking</code> و<code>--worktree</code> (مع <code>--branch</code> و<code>--base</code>) و<code>--prompt</code>. النموذج الذي لا يستطيع الجهاز تشغيله الآن يرفض الإنشاء ولا يترك أي جلسة خلفه، بدلاً من فتح واحدة على النموذج الافتراضي؛ يمكن للوكيل الاحتفاظ أو تضييق وضع الموافقة الخاص به لسلسلة المحادثات التي يقوم بإنشائها، ولا يقوم بتوسيعها أبدًا. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>تعمل طباعة معرف الجلسة <code>omo remote open</code> الآن مع كل فعل <code>omo remote</code> الآخر على الفور. تقبل <code>send</code> و<code>model</code> و<code>interrupt</code> و<code>close</code> و<code>attach</code> <code>thread_id</code> المتين بمفردها (جهازها موجود في قائمة الحساب) أو كـ <code>&lt;device&gt;/&lt;session&gt;</code>، ولم تعد الجلسة المفتوحة منذ لحظة يتم الرد عليها بـ &quot;لا توجد جلسة&quot;. يحصل مؤشر الترابط الذي تم إنشاؤه باستخدام الرسالة الأولى على تلك الرسالة حتى قبل أن يسرد جهازه الجلسة الجديدة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>يمكن إيقاظ الوكيل من خلال جلسة على جهاز آخر في حسابك: يُبلغ <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code> عن تغييرات الحالة وينتهي الانعطاف فور حدوثها، وبعد انخفاض التتابع، أو إعادة تشغيل خدمة الجهاز أو إعادة تشغيل المحرك، فإنه يُبلغ عما تغير في هذه الأثناء، مرة واحدة. يمكن أن يكون <code>&lt;session&gt;</code> هو معرف مؤشر الترابط الذي يعرضه <code>thread_list</code>، أو اسمًا مستعارًا، أو مفتاح الجلسة؛ يتابع <code>&lt;device&gt;/*</code> كل جلسة على هذا الجهاز. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li>يأخذ <code>thread_read</code> <code>wait_ms</code>: بالنسبة لخيط على جهاز آخر، فإنه ينتظر أولاً، حتى هذا الحد، حتى يرى نهاية دورة الخيط (وليس خمولًا مؤقتًا)، ثم يعيد النص مع كيفية انتهاء الانتظار (<code>settled</code> مع <code>turn_id</code> الذي رأى النهاية، <code>timeout</code>، <code>cancelled</code> أو <code>ended</code>). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li><code>/remote</code> داخل TUI: قم بإدراج أجهزة وجلسات هذا الحساب، وافتح جلسة على جهاز آخر، وأرسل إليه رسالة وشاهد الرد، وقم بمقاطعته أو إغلاقه، وتغيير طرازه، وتشغيل جهاز التحكم عن بعد أو إيقاف تشغيله، دون مغادرة OmO. يرشدك جهاز <code>/remote</code> العاري من الجهاز إلى الجلسة إلى ما يجب فعله به. <code>/remote attach</code> يسمي الأمر الذي سيتم تشغيله في محطة جديدة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>يمكن لمزامنة الذاكرة الآن تحليل مفاتيح عبارة الاسترداد واشتقاقها وتنقيحها: ترميز BIP39 الإنجليزي المكون من 24 كلمة و32 بايت عشوائي، والمفاتيح المشتقة من HKDF-SHA-256 المرتبطة بالحساب، ومتجهات الاختبار الثابتة. لا شيء يخلق مفتاح العبارة حتى الآن؛ سيتم تشغيل المزامنة مع عبارة الاسترداد في تغيير لاحق. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>يمكن لمزامنة الذاكرة إنشاء جهاز أول عبارة استرداد: يتطلب تشغيل المزامنة طريقة (مفتاح مرور أو عبارة استرداد)، ويعرض إشعارًا فارغًا ينجو من الأعطال عندما لا يتم حفظ العبارة المعروضة، ويرسل رأس إمكانية المزامنة. يظل إنشاء عبارة خلف علامة client وفحص أرضية الخدمة حتى يصبح جانب الخدمة جاهزًا. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>يمكن استعادة مزامنة الذاكرة باستخدام عبارة الاسترداد وتسجيل مفاتيح العبارة أو تدويرها أو إزالتها من جهاز عضو؛ يبقى إنشاء عبارة خلف علامة client وفحص أرضية الخدمة. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS Live QA: يتحقق سيناريو الكتابة في نافذتين في Chrome من وصول الكتابة في الخلفية إلى النافذة الثانية وترك النافذة الأولى دون تغيير ومفتاح. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS Live QA: يتحقق سيناريو مراقبة النافذة الكثيفة من أن الصفحة التي تحتوي على أكثر من 5000 عقدة إمكانية وصول تُرجع لقطة جزئية في الموعد النهائي، وتنتقل إلى القطع، وتحافظ على الهيكل الافتراضي ضمن ميزانية الرمز المميز الخاصة بها. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>تقوم علامة <code>--list</code> لبرنامج تشغيل macOS QA المباشر بطباعة كل اسم سيناريو على أي مضيف. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>تحدد علامة <code>--dense-rows &lt;n&gt;</code> لبرنامج تشغيل macOS QA المباشر عدد الصفوف التي تعرضها صفحة النافذة الكثيفة (الافتراضي 2000). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>محرك سطح المكتب: الحد الأقصى لحجم الطلب، والحد الأقصى للإطار، والتدفق الخامل يحافظ على تحديد الجلسات الطويلة (P12b). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>استخدام الكمبيوتر الإصدار 3: يشحن Spike SP-B دفتر أستاذ مسبار يصنف فجوات استضافة Bunshin العشرة على أنها مغلقة، أو مفتوحة مع صف خطة، أو تحتاج إلى تغيير المثبت، ويسجل المضيف الذي يدين بكل شرط لا يمكنه قياسه. لا توجد تغييرات في رمز المحرك ولا توجد تغييرات مرئية للمستخدم. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>استخدام الكمبيوتر الإصدار 3: يقع مسبار SP-T Spike لنظام التشغيل macOS تحت <code>crates/omo-computer-backend-macos/probes/</code>. إنه مسبار Bun مع مساعدي الصدفة ودفتر الأستاذ، ويسأل عن العملية التي تفرض رسوم TCC على مشغل استخدام الكمبيوتر، والتي تسجلها المنحة <code>client_type</code>، وما إذا كانت المنحة ستنجو من تبادل الأجيال وإعادة البناء، وما هي جلسة الإطلاق التي يصل إليها المشغل. لا يزال كل صف من صفوف دفتر الأستاذ غير قابل للقياس، في انتظار مضيف macOS 26 بحساب ضمان الجودة وشخص في جلسته. لا يوجد رمز المحرك ولا يتغير أي شيء مرئي للمستخدم. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>استخدام الكمبيوتر الإصدار 3: الواجهة الخلفية المزيفة القابلة للبرمجة النصية تقع في <code>omo-computer-backend-fake</code>. وهو يوفر تنسيق سيناريو واحد مع رفض مؤشر JSON المكتوب لمفتاح غير معروف، وجذر غير كائن، ونافذة متدلية، وزوج من رموز الخطأ لا يحتوي عليه الجدول؛ حوض تسجيل يكتب كل تأثير جانبي على مستوى نظام التشغيل كسطر واحد؛ ساعة مزيفة مدفوعة فقط بواسطة <code>OMO_COMPUTER_FAKE_CLOCK</code>؛ الجداول الزمنية لتحميل المؤشرات وأحداث المراقبين ومدخلات المستخدم؛ خطأ FIFO يتم حل حالات رفضه من خلال جدول <code>COMPUTER_*</code>؛ وشخصيات <code>macos</code> و<code>x11</code> و<code>wayland</code> و<code>win32</code>. يحتوي كل حقل سيناريو على عنصر تحكم وعنصر تحكم فارغ. لا يوجد أي تغيير مرئي للمستخدم حتى الآن؛ محرك سطح المكتب الحالي لم يمس. ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>منضدة زمن الوصول والتقييم المقدر لـ 7 مهام لاستخدام الكمبيوتر الإصدار 2 (P13b). ((<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(publish): تقبل إعادة استخدام البوابة إيصال أساس CI للمشرف لرأس التحرير المجهز (#13886)</li>
+<li>402ffaaa31 دمج طلب السحب رقم 13800 من code-yeongyu/fix/12643-secret-service-none-bus</li>
+<li>aca6ed8280 دمج طلب السحب رقم 13848 من code-yeongyu/docs/13842-mass-ulw-listing-description</li>
+<li>10a7e3692e طلب سحب الدمج رقم 13832 من الكود-yeongyu/rt-u4/s3-on-dev</li>
+<li>8b7fc88cd8 دمج طلب السحب رقم 13813 من الكود-yeongyu/fix/13406-review-lows</li>
+<li>7b81414589 دمج طلب السحب رقم 13826 من الكود-yeongyu/fix/13484-parity-pair-test-code-only</li>
+<li>7bc6f43333 دمج طلب السحب رقم 13730 من الكود-yeongyu/fix/memory-sync-adopt-history-less-13725</li>
+<li>96ecdd62ae طلب سحب الدمج رقم 13791 من الكود-yeongyu/rt-u4/13771-lows</li>
+<li>اختبار 9ed7fbc7a8 (عن بعد): يسرد S3 سطحي الخيوط الجديدين للمطورين (attach-pool.ts، وremote-watch.ts) لـ U5</li>
+<li>ab6d027725 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في rt-u4/s3-on-dev</li>
+<li>7e0c6da7a0 طلب سحب الدمج رقم 13743 من code-yeongyu/feat/remote-session-wait</li>
+<li>اختبار b24d16770b (عن بعد): يحمل S3 جهاز TUI/remote (المكونات/جهاز التحكم عن بعد/tui) كسطح؛ الواردات بين الملفات السطحية ليست الطبقة؛ تنص القاعدة على نطاقها (#13832 مراجعة M1، L1، L2)</li>
+<li>7e14985d44 دمج الفرع &quot;dev&quot; في الإصلاح/13484-parity-pair-test-code-only</li>
+<li>085b855736 دمج طلب السحب رقم 13852 من code-yeongyu/ci/pr-bots-review-lows</li>
+<li>db18c69ac3 دمج طلب السحب رقم 13843 من الكود-yeongyu/fix/13801-review-lows</li>
+<li>اختبار b0825e9929 (eq): احمل جملة قائمة Mass-ulw في darwin-arm64 EQ.omo Goldens</li>
+<li>اختبار fa6c467e67 (eq): أعد تسجيل darwin-arm64 EQ.omo Goldens في dev 9af8d30ba8 باستخدام درجة حرارة فعلية</li>
+<li>871a80863d طلب سحب الدمج رقم 13120 من code-yeongyu/feat/cu-v3-row14-fake-backend</li>
+<li>5a7c887ab3 دمج طلب السحب رقم 13833 من code-yeongyu/ci/platform-red-writer-no-drop</li>
+<li>اختبار 97c5194a96 (eq): احمل ذهبيات darwin-arm64 EQ.omo إلى ملخص مهارات الكمبيوتر المدمج.</li>
+<li>اختبار d6a7e0deb7 (eq): قم بتسجيل linux-x64 EQ.omo Goldens لوصف قائمة Mass-ulw</li>
+<li>b69f5a2bd3 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في docs/13842-mass-ulw-listing-description</li>
+<li>18e650b3f8 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في ci/platform-red-writer-no-drop</li>
+<li>90a79b7694 عمل روتيني (fmt): احتفظ بأربعة مخرجات generator-assets.ts خارج كعكة fmt (fmt: تحقق باللون الأحمر في dev b9be6e581e)</li>
+<li>9af8d30ba8 دمج طلب السحب رقم 13851 من code-yeongyu/docs/13846-wave-size-floors</li>
+<li>d1f028ea87 ci(pr-bots): قم بطي أدنى مستويات المراجعة من #13841 و#13845 (#13840)</li>
+<li>اختبار 1cf026a09a (device-service-core): احتفظ بأنماط إرسال العلاقات العامة من خلال دمج المطورين (أخذ الدمج أنواع الطلبات المرسلة الأقدم الخاصة بالمطور)</li>
+<li>اختبار 0160ca651a (eq): سجل darwin-arm64 EQ.omo Goldens لوصف قائمة الكتلة ulw</li>
+<li>b747ebbc32 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في local/13791-dev</li>
+<li>e96f0c2465 دمج طلب السحب رقم 13845 من code-yeongyu/ci/fold-pr-bots</li>
+<li>577f3a478c دمج طلب السحب رقم 13841 من code-yeongyu/ci/bot-runs-per-pr-concurrency</li>
+<li>0533b3786a طلب سحب الدمج رقم 13771 من الكود-yeongyu/rt-u4/13491-lows</li>
+<li>اختبار b775c1e985(eq): أعد تسجيل darwin-arm64 EQ.omo Goldens عند dev 0543add10f</li>
+<li>8b7d29c926 docs(mass-ulw): عدد ملفات الحصاد حسب فهرس العقدة في التشغيل</li>
+<li>214e0d3764 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في المستندات/13846-wave-size-floors</li>
+<li>5622d72c30 دمج طلب السحب رقم 13847 من code-yeongyu/docs/13834-review-lows</li>
+<li>46bcd4eeba docs(changes): قم بتسمية الجزء changelog بعد #13851</li>
+<li>مستندات b8208c1e26 (التغييرات): أضف الجزء changelog لـ #13850</li>
+<li>5901f88a71 دمج الأصل/dev في الإصلاح/13801-review-lows</li>
+<li>88f0eac9f0 دمج Origin/dev (b9be6e581e, 5.1.73 #13627) في جلسة الانتظار/الانتظار عن بعد</li>
+<li>b82f67d480 docs(skills): موجات خطة الحجم للعمل في ulw-plan وulw-execute وCodex ulw-loop</li>
+<li>عمل روتيني a9b332f3ba (مزامنة الذاكرة): قم بتجديد حزمة مزامنة الذاكرة omo لدلتا العلاقات العامة الخاصة</li>
+<li>اختبار 6430114195 (خدمة الجهاز الأساسية): يقوم فحص الطلب المرسل بفرز قائمته غير الممسوحة ضوئيًا، وبالتالي لا تعتمد النتيجة على ترتيب readdir</li>
+<li>22fa153e18 دمج الأصل/ديف في الإصلاح/الذاكرة-مزامنة-اعتماد-تاريخ-أقل-13725</li>
+<li>885c2769a2 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13406-review-lows</li>
+<li>b9be6e581e دمج طلب السحب رقم 13627 من الكود-yeongyu/chore/omo-5173-train</li>
+<li>مستندات 24cb52cd2d (التغييرات): أضف الجزء changelog لـ #13848</li>
+<li>9decf4ffaa docs(mass-ulw): جعل وصف قائمة المهارات يتطابق مع الرسوم البيانية ذات الحجم المطلوب</li>
+<li>مستندات 30283b84ec (التغييرات): أضف الجزء changelog لـ #13847</li>
+<li>160f150826 مستند (المهارات): قم بطي نتائج المراجعة رقم 13834 إلى كتلة ulw، وulw-loop، وulw-research، والواجهة الأمامية</li>
+<li>bf84999324 دمج dev 0543add10f (يتضمن 5775869b93، #13801 G1 Remote-import-guardfix) في الصف 14 (دمج فقط)</li>
+<li>0543add10f دمج طلب السحب رقم 13834 من code-yeongyu/docs/mass-ulw-request-size-graphs</li>
+<li>afb4c34121 revert (remote): قم بإسقاط تعديل تعليق Remote-session-verbs.ts من هذه المتابعة (#13843 مراجعة M1)</li>
+<li>ea718d2acc قم بإرجاع إصلاح تنسيق وقت التشغيل-dependency-resolution.test.ts؛ #13843 يملكها</li>
+<li>عمل روتيني def196b1ed (مزامنة الذاكرة): مراجعة المستويات المنخفضة على 7b073ca6</li>
+<li>23b700c65f دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في w135/omo-5173-train</li>
+<li>العمل الرتيب d579ab1835 (الإصدار): إعادة إنشاء الحزم على dev d9ccd6420d لـ 5.1.73</li>
+<li>bddac67a2f دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في local/13771-dev</li>
+<li>fd4b11be6a دمج dev d9ccd6420d (الموجة 2: #13810 تجعل عملية إنشاء التطوير نظيفة) في الصف 14 (دمج فقط)</li>
+<li>e6249a4990 دمج الفرع &quot;dev&quot; في الإصلاح/13484-parity-pair-test-code-only</li>
+<li>ad6d439ef7 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في local/13832-dev</li>
+<li>8d31716821 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الفذ/remote-session-wait</li>
+<li>b321aa9e5c دمج الأصل/dev (d9ccd6420d, wave 2 #13810) في feat/remote-session-wait</li>
+<li>عمل روتيني 2bd6f4bddc (عن بعد): مراجعة المستويات المنخفضة لـ #13801 و#13761 (اختبار إرفاق مكرر، تعليق، ثابت ميت)</li>
+<li>b8a3e630b3 دمج طلب السحب رقم 13801 من الكود-yeongyu/fix/13761-remote-cli-dial</li>
+<li>63c6babbf8 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13406-review-lows</li>
+<li>1a7c81ecaf دمج الأصل/dev في العمل الرتيب/omo-5173-train</li>
+<li>d9ccd6420d طلب سحب الدمج رقم 13810 من code-yeongyu/chore/regen-bundles-wave2</li>
+<li>2ecce78060 docs(mass-ulw): وصف تحذيرات البدء دون تسمية التحذيرات الموجودة</li>
+<li>cf0deedbf1 docs(changes): قم بتوجيه الجزء #13834 إلى طلب السحب الخاص به</li>
+<li>92d48de825 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الرسوم البيانية ذات حجم المستندات/mass-ulw-request-size</li>
+<li>مستندات e0fe89ec61 (التغييرات): قم بتسمية الجزء changelog بعد #13834</li>
+<li>7d4d078c43 عمل روتيني (حزمة): قم بتعيين ميزانية omo.js من إعادة إنشاء القطار العلوي (1,497,747 بايت + 4 كيلو بايت)</li>
+<li>ea791d561f ci(platform-red-tracker): لا يمكن لأي مجموعة متزامنة إسقاط تفاصيل التشغيل الأحمر (#13802)</li>
+<li>العمل الروتيني 70bb6cbbe4 (الإصدار): إعادة إنشاء الحزم على dev 050c1879cb لـ 5.1.73</li>
+<li>مستندات d84da7a654 (التغييرات): أضف الجزء changelog لـ #13833</li>
+<li>إصلاح 7b073ca6ce (مزامنة الذاكرة): قم بإسقاط الدفعة الأولى التي لم يتم إرسالها مطلقًا عند انضمام مفتاحها</li>
+<li>مستندات 2a3b6ca797 (المهارات): محاذاة تنفيذ ulw وulw-loop وulw-research مع الرسوم البيانية ذات حجم الطلب الشامل</li>
+<li>6cbf0c6066 docs(mass-ulw): حجم الرسم البياني لسير العمل حسب الطلب وجعل التحقق شيكًا وليس عقدة</li>
+<li>d5cb453479 دمج طلب السحب رقم 13811 من الكود-yeongyu/ci/pr-linux-only-13802</li>
+<li>038c469558 دمج الأصل/dev في العمل الرتيب/omo-5173-train</li>
+<li>اختبار c731edd619 (عن بعد): صفوف S3 وS2 كما هو الحال في dev: لم يتم نقل تخطيط الموضوع بعد، لذا يحتفظ S2 بصفوفه ويسرد S3 أسطح dev الخمسة عشر (يقوم U5/U6 بإزالتها)</li>
+<li>7862411a3a دمج طلب السحب رقم 13809 من code-yeongyu/fix/localpath-test-isolation</li>
+<li>إصلاح 89df41d1bf (rpc): مطابقة اختبارات زوج التكافؤ على TypeScript AST، وليس على النص الممسوح ضوئيًا (#13826 مراجعة L1-L3)</li>
+<li>اختبار 36667ee2d3 (عن بعد): قاعدة G1 S3، حد الاستيراد #13414: تصل الأسطح إلى الطبقة البعيدة فقط من خلال المكونات/remote/index.ts</li>
+<li>f8a6b6cef8 دمج الالتزام '4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2' في rt-u4/13771-reworded</li>
+<li>050c1879cb دمج طلب السحب رقم 13491 من code-yeongyu/test/device-service-core-13475-lows</li>
+<li>اختبار 5775869b93 (عن بعد): ينتظر اختبار دبوس المرفق إزالة نقطة النهاية الخاصة به ويسمي ما يثبته (#13801 مراجعة M1، L1)</li>
+<li>c747b846e2 دمج طلب السحب رقم 12876 من الكود-yeongyu/cu-v2/task-38-on-e</li>
+<li>e202a3fcd5 دمج طلب السحب رقم 13732 من الكود-yeongyu/fix/is6-x11-hit-test</li>
+<li>إصلاح c208512c15 (إصدار): قم بإسقاط مرشح الحالة الميت فقط والنسخة المكررة # 13482 release notes (مراجعة L1، L2)</li>
+<li>e47b5d59c2 دمج الأصل/dev (2bc17a2830) في العمل الفذ/الجلسة البعيدة-الانتظار</li>
+<li>0978963546 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الرتيب/regen-bundles-wave2</li>
+<li>إصلاح 94f3dcf04e (rpc): يتم احتساب اختبار الزوج فقط عندما يظهر نوع السجل في الكود، ولا يتم أبدًا داخل تعليق أو سلسلة أو على $type (#13484 مراجعة L1)</li>
+<li>اختبار 216a9bf331 (remote-import-guard): تجميد استيراد أداة تثبيت موضع المستعرض اليدوي () مثل تركيبات الأخوة الخاصة بها</li>
+<li>اختبار e60b3a798d (خدمة الجهاز الأساسية): Knip Export-Checks Send-request-types.ts كإدخال صريح بدلاً من إدراجه بدون تحديد (#13491 مراجعة M1)</li>
+<li>2a028f70e8 دمج الأصل/dev في الإصلاح/13761-remote-cli-dial</li>
+<li>6e1a29f13a دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13406-review-lows</li>
+<li>70e4e490c1 دمج طلب السحب رقم 13484 من code-yeongyu/docs/13478-rpc-relay-parity</li>
+<li>1c122fcf99 دمج طلب السحب رقم 13734 من الكود-yeongyu/fix/is6-win-bg-chord-truth</li>
+<li>2bc17a2830 دمج طلب السحب رقم 13807 من code-yeongyu/fix/omob-provision-race</li>
+<li>c3b41dff60 دمج طلب السحب رقم 13748 من code-yeongyu/rt/create-options-model-prompt</li>
+<li>مستندات ec3f9beec8 (التغييرات): قم بتسمية وحدة تسجيل الدخول للمشغل وحزمة Bunshin في جزء #13810 (مراجعة منخفضة)</li>
+<li>6577e6e84b دمج طلب السحب رقم 13745 من الكود-yeongyu/fix/11644-stale-owner-enoent</li>
+<li>b1a9f01449 العمل الرتيب (الحزم): إعادة إنشاء Bunshin-ts sdk بعد دمج dev 17c48ba996</li>
+<li>8d4fba2892 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الرتيب/regen-bundles-wave2</li>
+<li>17c48ba996 دمج طلب السحب رقم 13736 من الكود-yeongyu/fix/is6-x11-bg-input-truth</li>
+<li>bbbc6edb9c دمج طلب السحب رقم 13806 من code-yeongyu/fix/thread-list-qa-message-on-dev</li>
+<li>7972966fed Fix(memory-sync): اعتماد ملف الانضمام يخرج في نفس الدورة</li>
+<li>7c87052797 العمل الرتيب (الإصدار): إعادة إنشاء الحزم على dev e478744796 لـ 5.1.73</li>
+<li>535173a7ae دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13406-review-lows</li>
+<li>إصلاح 08419497ee (guard): يسرد G1 عمليات إنشاء الأجهزة البعيدة cli.ts ؛ يستورد cu-eval سطح المكتب SDK بمسار حرفي</li>
+<li>46706254d7 دمج طلب السحب رقم 13744 من code-yeongyu/fix/13406-typed-device-errors</li>
+<li>اختبار c4d13054bf (خدمة الجهاز الأساسية): يتم استيراد فحص الإدخال والتصدير من خلال مسار غير حرفي، لذلك يستمر knip في التحقق من تصدير إدخال الحزمة</li>
+<li>6f6e94f847 عمل روتيني (knip): REMOTE_COMMAND_USAGE هو ملف محلي (dev # 13412 تركه مُصدَّرًا وغير مستخدم؛ knip: تحقق باللون الأحمر في dev 2e5a0215 أيضًا)</li>
+<li>11d84d87d5 docs(changes): جزء من موجة dev regen 2 (#13810)</li>
+<li>8888fcf3c6 عمل روتيني (حزم): قم بإعادة إنشاء كل ملف تم إنشاؤه على dev 2e5a0215a7 (موجة التجديد 2)</li>
+<li>9a637cba7f دمج Origin/dev في rt/create-options-model-prompt (ثانيًا)</li>
+<li>العمل الروتيني 1b7b429c0f (الإصدار): احتفظ بأجزاء changelog الخاصة بالمطور في قطار 5.1.73</li>
+<li>2e02d2c4dc دمج الأصل/dev (e478744796) في العمل الرتيب/omo-5173-train</li>
+<li>291e0c3e26 دمج الأصل/ديف في العمل الفذ/الجلسة البعيدة-الانتظار</li>
+<li>2e5a0215a7 دمج طلب السحب رقم 13741 من الكود-yeongyu/feat/13412-remote-tui</li>
+<li>bd2f7250bb دمج الفرع &quot;dev&quot; في docs/13478-rpc-relay-parity</li>
+<li>اختبار ea7631e0ce(device-service-core): يقرأ دبوس تصدير المواصفات proto أيضًا عملية تصدير بعد ؛ على نفس الخط</li>
+<li>اختبار 504d4fbb9c (device-service-core): يُبلغ فحص الإرسال عن كل وسيطة أولى غير حرفية (M1) ووسائط النوع المتداخلة (L2)؛ يرى دبوس المواصفات الأولية نماذج الإعلان وقائمة التصدير (L1)</li>
+<li>f9b1a7f324 الإصلاح (qa): رسالة فشل التعليق ثم الخروج تحسب سلاسل القائمة (#13789 / #13394 مراجعة منخفضة)</li>
+<li>e478744796 دمج طلب السحب رقم 13786 من الكود-yeongyu/chore/regen-bundles-after-13494</li>
+<li>75f073a162 دمج طلب السحب رقم 13789 من code-yeongyu/fix/thread-list-merged-devices-on-dev</li>
+<li>b8739edd73 دمج طلب السحب رقم 13143 من الكود-yeongyu/spike/cu-v3-row9-tcc</li>
+<li>إصلاح 150cf33979 (omo-native): عزل التزويد القابل للتنفيذ المتزامن (#13795)</li>
+<li>193837882e دمج طلب السحب رقم 12750 من الكود-yeongyu/feat/remote-approvals</li>
+<li>إصلاح c09a616319: احتفظ بسجلات اختبار مسبار المطورين واكتب مستوى التفكير كأحرفه الحرفية بعد دمج التطوير</li>
+<li>إصلاح a2f2868890 (omo-native): يستخدم إرفاق CLI البعيد شكل DeviceServiceDial الجديد (فحص نوع dev باللون الأحمر بعد # 13761)</li>
+<li>اختبار 0bf8752ef8 (عن بعد): يتم إرفاقه بواسطة معرف دائم يستعير اتصال CLI ويتركه مفتوحًا (#13761)</li>
+<li>إصلاح 4cb21d9036 (الكمبيوتر): التعرف على xterm من خلال الرابط /proc exe الخاص به أيضًا، لذلك يتم رفض xterm المعاد تسميته في الخلفية (مراجعة LOW في c57bfd61a4)</li>
+<li>اختبار 16b6d03d6b (الكمبيوتر): يجب رفض xterm المعروف فقط من خلال رابط exe الخاص به في الخلفية (مراجعة LOW على c57bfd61a4)</li>
+<li>138d77a76b دمج طلب السحب رقم 13475 من الكود-yeongyu/feat/device-service-core-vendor-local-api</li>
+<li>034c5890be دمج الالتزام '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' في rt-u4/13491</li>
+<li>9e7b4e15ab دمج طلب السحب رقم 13726 من code-yeongyu/fix/memory-sync-account-default-space-13720</li>
+<li>اختبار 80d5decdba (خدمة الجهاز الأساسية): يغطي دبوس التصدير ذو المواصفات الأولية كل نموذج تصدير؛ يقرأ مسح الإرسال مكالمات الطلب المكتوب&lt;...&gt;() (#13771 LOWs)</li>
+<li>8505581a17 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الرتيب/regen-bundles-after-13494</li>
+<li>5b1e88fed8 دمج الأصل/ديف في أجهزة الإصلاح/قائمة الخيوط المدمجة</li>
+<li>e58ce21728 دمج طلب السحب رقم 13761 من الكود-yeongyu/adopt/12777-remote-view-double-delta</li>
+<li>0b1843ad3b دمج Origin/dev في rt/create-options-model-prompt</li>
+<li>c799c37b0f دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الرتيب/regen-bundles-after-13494</li>
+<li>العمل الرتيب 43233d01a3 (خدمة الجهاز الأساسية): إعادة تثبيت API client المحلي المباع إلى omo-relay-daemon main edd2ee49 (تم دمج relay-daemon#1354 كاسكواش؛ البايتات مطابقة لـ 04288f85)</li>
+<li>a7de4fcc8e طلب سحب الدمج رقم 13135 من الكود-yeongyu/fix/13099-guards-lstat-parent</li>
+<li>7471c3da76 أعد تطبيق &quot;العمل الروتيني (الحزم): احمل Service-auth.generated.js هنا (تمت تسويته بـ #13766)&quot;</li>
+<li>90a9f781a3 دمج طلب السحب رقم 13156 من الكود-yeongyu/spike/cu-v3-row11-bunshin</li>
+<li>c8b075451f الرجوع إلى &quot;العمل الرتيب (الحزم): حمل Service-auth.generated.js هنا (تمت تسويته بـ #13766)&quot;</li>
+<li>2c9de05152 عمل روتيني (حزم): احمل Service-auth.generated.js هنا (تمت تسويته بـ #13766)</li>
+<li>إصلاح 3cc0c3a9eb (مزامنة الذاكرة): إرجاع الالتقاط الأول الحقيقي فقط، واستعادة الالترجيع المعطل</li>
+<li>996064c945 عمل روتيني (حزم): اترك Service-auth.generated.js إلى #13766</li>
+<li>مستندات c50ceb268a (التغييرات): جزء من تجديد الحزمة بعد #13494 (#13786)</li>
+<li>41cdefb5d3 دمج الالتزام '8327954099b6c4969f5afe2b4420eeb8cfd342d8' في rt-u4/13491-lows</li>
+<li>43f443be65 دمج الالتزام '8327954099b6c4969f5afe2b4420eeb8cfd342d8' في rt-u4/13491-lows</li>
+<li>6bf353f78b دمج فرع التتبع عن بعد &quot;Origin/fix/13406-typed-device-errors&quot; في الإصلاح/13406-review-lows</li>
+<li>إصلاح 8327954099 (خدمة الجهاز الأساسية): إعادة البائع المحلي api في omo-relay-daemon 04288f85 (relay-daemon # 1354): لا يوجد Bun global، لذلك يعمل client تحت Node</li>
+<li>be1ef0beb8 دمج طلب السحب رقم 13494 من code-yeongyu/fix/thread-set-model-session-scope</li>
+<li>f261b92c2d طلب سحب الدمج رقم 13729 من الكود-yeongyu/fix/13700-lows</li>
+<li>67c3f2ee1c طلب سحب الدمج رقم 13385 من الكود-yeongyu/t1x/test-audit-omo-2</li>
+<li>اختبار c57bfd61a4 (الكمبيوتر): سيناريو التقاط xterm-click clicks في المقدمة (تم رفض الخلفية لـ xterm)</li>
+<li>إصلاح c6de204c6e (عن بعد): فقط سجلات محتوى التشغيل تظهر التشغيل؛ التعامل مع حالات رفض المراقبة في كلا المسارين (#13743 مراجعة M1، L1)</li>
+<li>اختبار 945ec25fd4 (عن بعد): أحمر - لا يتم تشغيل سجلات الجلسة الخاملة؛ تتم معالجة رفض المشاهدة المتأخرة (#13743 مراجعة على 89c5463)</li>
+<li>0602e9ce93 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cf-13135</li>
+<li>a32254ef2b chore(bundle): قم بتعيين ميزانية omo.js من قياس نتيجة الدمج (+7,946 B لـ / عن بعد)</li>
+<li>3dc66046e7 دمج طلب السحب رقم 13466 من code-yeongyu/fix/ Closed-auth-logout-whoami-help</li>
+<li>cbe1afb5c9 دمج طلب السحب رقم 13460 من code-yeongyu/fix/13449-compiled-kill-guard-dispatch</li>
+<li>4c03fcc568 دمج طلب السحب رقم 13637 من الكود-yeongyu/fix/remote-wake-default-wording</li>
+<li>3af4577c78 دمج طلب السحب رقم 13632 من الكود-yeongyu/fix/trust-exec-keeps-startup-pipe</li>
+<li>8d6a1ac2b0 دمج طلب السحب رقم 13666 من code-yeongyu/fix/remote-open-model-session-id</li>
+<li>2c4c023090 الإصلاح (الكمبيوتر): تقوم الواجهة الخلفية المزيفة ببناء حالات رفضها من السبب المكتوب الذي قدمه dev # 13137 (Refusal::new يأخذ سببًا؛ لا يوجد .wire() في موقع الاتصال؛ تقارن الاختبارات مع Some(Reason::...)); لا يوجد تغيير في السلوك</li>
+<li>568ef3cc5e طلب سحب الدمج رقم 13656 من الكود-yeongyu/test/11778-mid-cycle-rerun</li>
+<li>b8c0ad6eb0 دمج طلب السحب رقم 13698 من الكود-yeongyu/fix/trust-tests-private-tmpdir</li>
+<li>ce7e624ee7 دمج طلب السحب رقم 13481 من الكود-yeongyu/fix/13272-stale-stop-reason</li>
+<li>c1a446a9ba دمج طلب السحب رقم 13712 من code-yeongyu/fix/13614-desktop-service-testing-export</li>
+<li>إصلاح ef9ec6cdb7 (الكمبيوتر): رفض إدخال الخلفية X11 إلى xterm، الذي لا يمكن لـallowSendEvents قراءة client (مراجعة LOW عند 1878d94bbd)</li>
+<li>df093732d8 دمج dev (a6901c2ebc، مع #13137 السبب المكتوب و#13259) في الصف 14 (W2 D1: لقطة أخرى للتطوير في الصف 14، دمج فقط)</li>
+<li>اختبار fc17de8cc4 (الكمبيوتر): تم رفض إدخال خلفية xterm مهما كانت مصادره المرئية (مراجعة LOW، 1878d94bbd)</li>
+<li>إصلاح 4a226a80f1 (خدمة الجهاز الأساسية): أعد تثبيت API المحلي المباع client على برنامج الترحيل الرئيسي 42078b7c؛ صادرات الدبوس Spec-proto.ts (#13475 LOW)</li>
+<li>إصلاح 228cb11305 (خدمة الجهاز الأساسية): إعادة تثبيت API المحلي المباع client إلى omo-relay-daemon main 42078b7c؛ صادرات الدبوس Spec-proto.ts (#13475 LOW)</li>
+<li>a6901c2ebc طلب سحب الدمج رقم 13259 من code-yeongyu/ci/computer-live-macos-tier</li>
+<li>إصلاح f1a6ccc888 (سطح المكتب): أحد الوالدين غير القابل للقراءة لا يجعل الضربة التابعة بمثابة تغطية (#13296)</li>
+<li>إصلاح 6446bbe8ee (عن بعد): سجل يتم التعامل معه بواسطة معرف دائم يسمي المفتاح الذي تم إرفاق جلسته به</li>
+<li>اختبار 62235fe033 (خدمة الجهاز الأساسية): يُبلغ فحص الطلبات المرسلة عن مكالمات الطلب () العارية أيضًا؛ يشير فحص الإدخال إلى ما يتحقق منه (#13491 LOWs)</li>
+<li>إصلاح 3a91f3cbef (عن بعد): يُظهر أي سجل تشغيل متوسط عملية تشغيل؛ أحداث الحالة فقط هي التي تتجاوز خط الأساس (#13743 مراجعة M1, L1)</li>
+<li>اختبار 24403f4933 (عن بعد): أحمر - التشغيل الذي بدأ قبل الانتظار المرفق لم تتم تسويته بواسطة النافذة الهادئة (#13743 مراجعة M1)</li>
+<li>مستندات 55d1b6eda0 (التغييرات): الاحتفاظ بالاسم والأحرف التي تم تغيير تخطيطها في الجزء رقم 13734</li>
+<li>إصلاح b4398314b0 (الكمبيوتر): رفض وتر تعديل تثبيت الماوس في الخلفية قبل تعيين نقطته</li>
+<li>اختبار 7ec816b4d3 (الكمبيوتر): تم رفض الضغط على الماوس في الخلفية باستخدام ctrl+k باعتباره وترًا معدلاً، وتمرير أوتار المعدل فقط</li>
+<li>إصلاح e7457dde98 (عن بعد): المعرف الدائم الذي فشل تحديد موقعه يحافظ على هذا الفشل، وليس جلسة غير معروفة أبدًا (مراجعة M1/L1 لـ 6ce7397)</li>
+<li>3b8aa0497c الإصلاح (عن بعد): بدء مهلة الانتظار وإحباطها قبل الإرفاق؛ إيقاف الساعة التي تفتح متأخرًا (#13743 مراجعة M1, L1)</li>
+<li>اختبار 71fe91a37b (عن بعد): أحمر - الموعد النهائي للانتظار وإلغاء تغطية مرفق الساعة (#13743 مراجعة M1، L1)</li>
+<li>3fbbc17e1a طلب سحب الدمج رقم 13137 من الكود-yeongyu/fix/cu-v3-13118-contract-hardening</li>
+<li>إصلاح b9ecc90511 (مصادقة الخدمة): تستخدم اختبارات مسبار الناقل الخاص ناقلًا لا يمكنه تنشيط الخدمات (#12643)</li>
+<li>اختبار 6e56cb78ad (مصادقة الخدمة): قم بتشغيل تحقيقات الحافلة الخاصة بجانب خدمة سرية قابلة للتنشيط والتي لا تجيب أبدًا (#12643)</li>
+<li>ff68e56aea chore(bundle): رفع ميزانية omo.js لـ /remote في TUI (+6.8 KB, #13412)</li>
+<li>إصلاح 11ba0c9519 (عن بعد): قم بقص سلاسل wait_ms حتى يظل omo.js ضمن ميزانية البايت الخاصة به (#13743)</li>
+<li>6ce7397be3 العمل الروتيني (الحزمة): رفع ميزانية omo.js لخيارات تشغيل Thread_create (+4.0 كيلوبايت)</li>
+<li>إصلاح b383ba6f11 (عن بعد): لا ترسل مطلقًا معرفًا ثابتًا إلى session.attach؛ حدد موقعه أولاً (relay-daemon#1350)</li>
+<li>25e22cb6e3 docs(changelog): أسماء الأجزاء #12777 #13761، والتي تعتمد #13075</li>
+<li>920c16f177 عمل روتيني (omo-native): إعادة إنشاء حزمة مصادقة الخدمة لإصلاح الانتظار (#13743)</li>
+<li>0b14d45bb7 دمج الالتزام '83d42fed42d148abc46550ce8ed71c547860fffa' في rt-u4/13491</li>
+<li>اختبار 83d42fed42 (نص برمجي): تتوقف أرضية تغطية knip عن حساب API client المحلي المباع (مراجعة التخفيض)</li>
+<li>بناء 786bbd9f1b (عن بعد): إعادة إنشاء Service-auth.generated.js لاتصال CLI المقترض وبرنامج الاتصال open_session (#12777)</li>
+<li>نمط d4fae1b810 (موضوع): تنسيق مزيفة اختبار إجابات البحث المدمجة</li>
+<li>ddd7614f6afix(thread): open_session فقط هو الذي يركب اتصاله قصير العمر؛ كل سجل آخر لنقطة النهاية يعيد استخدام السجل المشترك (#12777)</li>
+<li>اختبار 6bd4dc05ac (البرنامج النصي): يسمح الحارس الأساسي المشترك لكاتب DACL الدقيق لنظام التشغيل Windows الخاص بـ omo بالمسار الدقيق</li>
+<li>8ed7ba3306 إعادة تجديد خدمة auth.generated.js؛ يتم الإصلاح الأساسي في PR الخاص بالتطوير (#13484)</li>
+<li>إصلاح 1a7cb5a7e7 (عن بعد): يستقر thread_read wait_ms عند نهاية المنعطف الملحوظ؛ لقطة خاملة ليست واحدة (#13417)</li>
+<li>اختبار 69cd9c77b3 (عن بعد): أحمر - يستقر الانتظار عند نهاية المنعطف الملحوظ، وليس أبدًا في وضع الخمول في اللقطة (#13417)</li>
+<li>عمل روتيني dbc45b415e(service-auth): إعادة إنشاء Service-auth.generated.js؛ ارتكب dev 3975913beb أنه قديم ضد script/build-service-auth.ts</li>
+<li>80a5e9b888 دمج المطور في cu-v2/task-38-on-e</li>
+<li>587f207165 دمج طلب السحب رقم 12849 من الكود-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>0571de8b25 الإصلاح (عن بعد): كل فعل عن بعد يقبل معرف الجلسة المفتوح المطبوع (متين أو مدرج، مجرد أو مؤهل للجهاز)</li>
+<li>إصلاح f4c3a5313f (عن بعد): ختم السجلات المعاد توجيهها باستخدام علامة هدف الشاشة (#13743 دليل حي)</li>
+<li>اختبار 73336b4587 (عن بعد): أحمر - يحمل السجل البعيد الخاضع للمراقبة علامة الهدف، وليس معرف توجيه المحرك (#13743 دليل حي)</li>
+<li>إصلاح ec675da6ed (الخيط): تتناول المطالبة الأولى للإنشاء الجلسة البعيدة الجديدة عن طريق مفتاح الترحيل المسمى المفتوح</li>
+<li>aa9d674a40 دمج #13475 head 3c38fd70 (dev + re-vendor at Relay-daemon eda08c78) في #13491</li>
+<li>3c38fd709c دمج Origin/dev في feat/device-service-core-vendor-local-api: re-vendor local-api في omo-relay-daemon eda08c78 (relay-daemon#1345)</li>
+<li>68d6294781 عمل روتيني (تغييرات): قم بتسمية الجزء حسب العلاقات العامة الخاصة به (#13748)</li>
+<li>إصلاح a6da1d8079 (omo-native): قائمة سلاسل omo - json يطبع المواضيع والأجهزة وremote_unavailable؛ القائمة البسيطة تسمي كل جهاز (#13392)</li>
+<li>اختبار 8ab4ed76c8 (omo-native): تقوم قائمة خيوط omo بطباعة القائمة بأكملها باستخدام أجهزة الحساب (#13392; RED)</li>
+<li>30ff3e818e عمل روتيني (omo-native): إعادة إنشاء حزمة مصادقة الخدمة (#13743)</li>
+<li>إصلاح b152d6e2df (الكمبيوتر): يأخذ الضغط على مفتاح الخلفية نفس رفض التعديل مثل الوتر</li>
+<li>اختبار 36b2e4d880 (عن بعد): مفتوح - اختبارات مالك النموذج تتبع العقد المفتوح الواحد (#13409)</li>
+<li>e9c9d28735 docs(changes): قم بتسمية الجزء بعد الرقم الحقيقي للعلاقات العامة (#13745)</li>
+<li>مستندات 926b4eecc0 (التغييرات): جزء لـ #13744</li>
+<li>7c52f52267 الفذ (الخيط): قم بإنشاء سلسلة رسائل بنموذجها ومنطقها ووضع الموافقة وشجرة العمل والموجه الأول في مكالمة واحدة</li>
+<li>مستندات 57cc5c8ad1(التغييرات): التنبيه والانتظار عن بعد (#13743)</li>
+<li>اختبار d168af91cd (الخيط): يقوم أمر نقطة النهاية غير المفتوحة بتوصيل الاتصال المشترك؛ فقط open_session يتصل بنفسه (#12777)</li>
+<li>3659b4eee4 دمج الأصل/ديف في الإصلاح/12777-remote-view-double-delta</li>
+<li>4dca6c02e9 docs(changes): /remote in TUI (#13741)</li>
+<li>إصلاح 1878d94bbd (الكمبيوتر): trust معرف X-Resource فقط عندما يرى الخادم هذا المحرك ضمن معرف المنتج الخاص به (مراجعة L2)</li>
+<li>16429edf7e feat(remote): استيقظ وانتظر جلسة على جهاز آخر - شاهد الإصدار 2، وراقب RPC &lt;device&gt;/&lt;session&gt;، وread_read wait_ms (#12719، #13417)</li>
+<li>اختبار 34985e9931 (عن بعد): أحمر - شاهد الإصدار 2، مراقبة الأهداف البعيدة لـ rpc، Thread_read wait_ms (#12719، #13417)</li>
+<li>اختبار e317d298ba (الكمبيوتر): يجب ألا يكون معرف معرف X-Resource من مساحة اسم معرف معرف آخر trusted (مراجعة L2)</li>
+<li>الإصلاح 7e1ed14e3c (الكمبيوتر): تحقق من client للنافذة حيث يقع حدث مؤشر الخلفية، وليس فقط المستوى الأعلى (مراجعة L3)</li>
+<li>إصلاح 678d313e10 (عن بعد): يمكن الرد على مربع حوار معلق قبل الإرفاق أو عبر فجوة الترحيل من الإرفاق (الإصلاحات # 13474)</li>
+<li>إصلاح 8700cf0892 (عن بعد): يمرر السطح البطيء مرشح جهاز الجلسات من خلاله</li>
+<li>اختبار 0de89fdddb (عن بعد): تظل قائمة جهاز واحد عبر السطح البطيء جهازًا واحدًا (أحمر)</li>
+<li>إصلاح 8754256eeb (خيط): تتدهور قائمة Thread_list إلى سلاسل رسائل محلية عندما تفشل قراءة معرف هذا الجهاز أو يكون فارغًا (#13610)</li>
+<li>إصلاح d4b7e785de (مزامنة الذاكرة): إرجاع الالتقاط الأول غير المرسل الذي يتوافق مع نسخة المساحة</li>
+<li>إصلاح 61ef113018 (الكمبيوتر): حل xtermallowSendEvents لكل Xrm للهدف client، والقبول فقط عندما يكون كل إدخال مطابق صحيحًا (مراجعة L1)</li>
+<li>f571da390c docs(rpc): --فشل التحقق في صف اختبار زوجي معطل؛ يجب أن يستخدم الاختبار الزوجي طريقته كنوع سجل (#13484 مراجعة L1, L2)</li>
+<li>1c9fa67c72 دمج فرع التتبع عن بعد &quot;الأصل/المطور&quot; في الموافقات الفذة/عن بعد</li>
+<li>32ef1612ea test(thread): thread_list عندما تفشل قراءة معرف هذا الجهاز أو يكون فارغًا (#13394 مراجعة L1، L2؛ RED)</li>
+<li>b572386986 دمج الأصل/ديف في الأجهزة المدمجة للإصلاح/قائمة الخيوط</li>
+<li>اختبار cd8c1caef4 (الكمبيوتر): يجب أن يتبع xtermallowSendEvents Xrm للهدف client (مراجعة L1)</li>
+<li>إصلاح 2ea5aa7e6f (سطح المكتب): لا يقوم سليل الهدف أبدًا بتغطيته في فحص الإطباق (#13296)</li>
+<li>cd01ad202b دمج الفرع &quot;dev&quot; في docs/13478-rpc-relay-parity</li>
+<li>69361aa445 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في Fix/thread-set-model-session-scope</li>
+<li>اختبار 307bafaa0a (مصادقة الخدمة): منح تسجيلات دخول للجهاز المغلق وتخطي الإعداد عن بعد بعد تسجيل الدخول (تم تثبيت خدمة جهاز حقيقية في اختبار HOME وإعادة إنشائها بعد الإزالة على macOS CI)</li>
+<li>اختبار fc47a5f681 (سطح المكتب): قارن بين الضربة المباشرة والدور المبلغ عنه للهدف</li>
+<li>إصلاح edbc6406f5 (الذاكرة الأساسية): تعامل مع ENOENT على فك الارتباط المسيَّج لقفل المالك الميت كما تم استعادته (#11644)</li>
+<li>اختبار 448a66cbeb (الذاكرة الأساسية): قفل المالك الميت الذي يختفي قبل أن يتم فك الارتباط المسور (#11644)</li>
+<li>32fe58b8c1 دمج dev 3975913beb في feat/cu-v3-row14-fake-backend (خذ التطوير مرة واحدة)</li>
+<li>اختبار 18d623db45 (الكمبيوتر): قم بتسمية كل مجموعة أدوات حسب مكتبتها؛ جزء changelog لرقم 13736</li>
+<li>إصلاح 83acd27aec (الكمبيوتر): قراءة آخر إعدادallowSendEvents من الخلف (clippy)</li>
+<li>مستندات c2aa14a7bd(التغييرات): جزء لـ #13734</li>
+<li>إصلاح e4d6fbf046 (الكمبيوتر): يتم إرسال إدخال الخلفية X11 فقط إلى clients المعروفين بقبول الأحداث الاصطناعية (#9109)</li>
+<li>cf6b72e455 refactor (الكمبيوتر): قم بإرجاع رفض وتر التعديل قبل حل نافذة التركيز</li>
+<li>مستندات 5c7ec7b830 (التغييرات): جزء لـ #13732</li>
+<li>إصلاح ca7df9c9b3 (الكمبيوتر): رفض وتر خلفية Windows الذي يحتوي على مُعدِّل</li>
+<li>إصلاح fe9f1f982a (سطح المكتب): ينزل X11 elementAt إلى أعمق عنصر تحت النقطة (#13296)</li>
+<li>اختبار 2d2871c553 (سطح المكتب): يجب على X11 elementAt تسمية العنصر الأعمق تحت النقطة (#13296)</li>
+<li>اختبار d7d15c1aed (الكمبيوتر): يجب رفض وتر تعديل الخلفية على Windows قبل نشر أي شيء</li>
+<li>اختبار 8f709e2cd0 (كمبيوتر): يجب ألا يتم الإبلاغ عن تسليم الخلفية X11 المدخلة مع إيصال غير معروف (#9109)</li>
+<li>ae9a9a7e8b دمج dev 3975913beb في ci/computer-live-macos-tier</li>
+<li>c047f62138 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cf-13137</li>
+<li>46bda809d6 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cf-13135</li>
+<li>مستندات 0846fd8bbd (التغييرات): جزء لـ #13730</li>
+<li>إصلاح a7472f496c (مزامنة الذاكرة): الجهاز الذي ينضم إلى مساحة يستخدم ملفاته التي لا تحتوي على محفوظات، والتي يتم إدخالها فقط</li>
+<li>31d47d5650 العمل الرتيب (التغييرات): جزء اسمه PR # 13729</li>
+<li>نمط 421b8f440e (omo-native): تنسيق اختبارات معرف وقت تشغيل المضيف الجديد</li>
+<li>5336d94402 عمل روتيني (التغييرات): جزء لـ #13728</li>
+<li>08fdc0f56e دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13700-lows</li>
+<li>3975913beb طلب سحب الدمج رقم 13700 من code-yeongyu/fix/7604-compiled-host-launch-profile</li>
+<li>13bd127575 الإصلاح (omo-native): المواصفات التي لا تسرد أي ملحقات تحتفظ بمعرف المضيف الخاص بها؛ تغطية كل أمر مضيف يقدمه المجمع المواصفات (#13700 مراجعة LOWs)</li>
+<li>مستندات ccb92f9b4e (التغييرات): جزء لـ #13726</li>
+<li>إصلاح 6f909940f2 (مزامنة الذاكرة): تتم مزامنة كل ذاكرة غير مسماة عن بعد من خلال مساحة افتراضية لحساب واحد</li>
+<li>إصلاح 07cca166cc (مصادقة الخدمة): لا يؤدي تسجيل الدخول التجريبي إلى تثبيت خدمة الجهاز أو ربطها مطلقًا على مضيف المجموعة (تسربت cli-roundtrip خدمة إطلاق حقيقية على macOS CI)؛ إعادة إنشاء الخدمة-auth.generated.js</li>
+<li>52fdce2a9e دمج التطوير في cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>إصلاح 6047c76d36 (عن بعد): تخطي إعداد جهاز ما بعد تسجيل الدخول على Windows لـ 5.1.73</li>
+<li>العمل الروتيني 5a921fed57 (knip): التصدير - التحقق من مساعد TMPDIR الخاص بأجنحة trust (#13698 CI)</li>
+<li>bf2c5c0e57 العمل الرتيب (التغييرات): قم بتسمية الجزء بعد PR # 13712</li>
+<li>اختبار 5ce3752b91 (خدمة سطح المكتب): كشف المحرك والأداة المزيفة من خلال تصدير ./test (الإصلاحات #13614)</li>
+<li>اختبار 818f408d55 (omo-native): قم بحماية وسيطة مواصفات الإطلاق بدلاً من تأكيدها</li>
+<li>اختبار 5359da06c8 (omo-native): يقوم مساعد TMPDIR الخاص بالحكم على الأسلاف من خلال عرض مساحة اسم المنتج (#13698 مراجعة L1)</li>
+<li>اختبار 095bf459e3 (عن بعد): ينطبق فحص الوضع 0600 لسجل إلغاء الاشتراك على POSIX فقط (لا يحتوي Windows على وحدات بت للوضع؛ #13602 على Windows)</li>
+<li>951c683622 عمل روتيني (تغييرات): قم بتسمية الجزء بعد طلب السحب الخاص به (#13700)</li>
+<li>إصلاح f2cde592c1 (omo-native): يقوم المضيف الذي يبدأ البرنامج الثنائي المترجم بإبلاغ معرف وقت التشغيل الخاص بـ CLI</li>
+<li>مستندات a44c5bd506 (التغييرات): تعمل مجموعات trust باستخدام TMPDIR خاص (#13698)</li>
+<li>اختبار 6eb4bfadb1 (omo-native): تعمل مجموعات trust باستخدام TMPDIR خاص (#13697)</li>
+<li>e61752b04e دمج طلب السحب رقم 13644 من الكود-yeongyu/fix/13638-remote-account-error-lines</li>
+<li>العمل الروتيني 22a629e45d (الإصدار): إعادة إنشاء الحزم في قمة قطار omo-5173 (dev d84b9c2411 + الميزانية + التثبيت الهادئ المحظور)</li>
+<li>إصلاح 9d2a7c8043 (عن بعد): تثبيت خدمة الجهاز المحظور يترك تسجيل دخول omo هادئًا (#13602 متابعة)</li>
+<li>f79a7c382b دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الرتيب/omo-5173-train</li>
+<li>اختبار 0af4ef3c9c (مزامنة الذاكرة): قم بإجراء إعادة التشغيل قبل انتظار أي شيء آخر في الحالة رقم 11778 (مراجعة منخفضة)</li>
+<li>d84b9c2411 طلب سحب الدمج رقم 13630 من الكود-yeongyu/release/v5.1.72-source-state</li>
+<li>c342c71842 قطار (omo-5173): ميزانية omo.js -&gt; 1,489,433 (قياسات قمة القطار 1,485,337 B؛ مقاسة + 4 كيلو بايت، قاعدة الرصاص)</li>
+<li>9a492adb77 docs(changelog): تسجيل إصلاح عقد معرف الجلسة عن بعد (#13666)</li>
+<li>إصلاح 33783d3fab (عن بعد): قبول معرفات الجلسة الدائمة عبر أفعال CLI (#13010)</li>
+<li>قطار 45a05f5dff (omo-5173): فرز صفوف A3، وإسقاط صف FIXTURES المستخدم الآن، وإصلاح إدخالات تجاهل الملفات التي لا معنى لها وتعليقات الصف (مراجعة L1-L3)، من t3fn</li>
+<li>مستندات 574112135b (التغييرات): جزء لـ #13656</li>
+<li>قطار d898650308 (omo-5173): صفوف متماسكة لمكدس العبارات A3 (تركيبات كمدخل؛ برميل/صادرات جديدة مدرجة)، من t3fn (#13336 مالك)</li>
+<li>مستندات c9798e9495 (التغييرات): جزء لـ #13644</li>
+<li>العمل الرتيب 5e77f8c81b (الإصدار): تجديد الحزم في قمة قطار omo-5173 (22 عضوًا)</li>
+<li>اختبار c65eb8ea85 (مزامنة الذاكرة): قم بتثبيت إعادة التشغيل للرأس المعلن عنه أثناء تشغيل الدورة (#11778)</li>
+<li>إصلاح 3b81111f60 (omo-native): يقوم omo Remote بالإبلاغ عن خطوط خطأ متجر الحساب على stderr (#13638)</li>
+<li>اختبار a630ef21c4 (omo-native): يقرأ الحساب البعيد تقارير عن خطوط خطأ المتجر (#13638)</li>
+<li>إصلاح e6c13ffddd (omo-native): يقوم قاذفة الانتظار بترحيل SIGUSR1؛ اختبار fds الخاص باستخدام أنبوب بدء التشغيل (#13632 مراجعة L1، L2)</li>
+<li>مستندات 8e29220e4a (التغييرات): الجزء رقم 13637</li>
+<li>إصلاح 849e2fdd0d (omo-native): استخدام omo Remote Wake يعطي الإعداد الافتراضي الحقيقي لخدمة الجهاز (تشغيل)</li>
+<li>d722ec2f33 ci (سطح المكتب): اطبع الخطأ الأساسي المفقود عند عدم حل علامة الإصدار</li>
+<li>قطار 8a7f8027be (omo-5173): انقل كتلة سجل التغييرات رقم 13334 بعد نص CHANGELOG وأسقط جملة التجديد التي لا معنى لها (مراجعة H1، L1)</li>
+<li>قطار a1e1fda54f (omo-5173): قم بإسقاط أسطر #12779 من الطية (يتم سحبها لكل Q، ولا يتم تشغيل QuickJS بواسطة الكمبيوتر)</li>
+<li>5b3d2898e9 docs(changes): إعادة تنفيذ trust تحافظ على مسار بدء التشغيل (#13632)</li>
+<li>إصلاح d5da11a25c (omo الأصلي): إعادة تنفيذ trust لبدء تشغيل المحرك المنسق تحافظ على أنبوب بدء التشغيل (#13622)</li>
+<li>def19acebb الرجوع إلى &quot;دمج فرع التتبع عن بعد 'origin/m-12779' في العمل الرتيب/omo-5173-train&quot;</li>
+<li>edfb0851ba ci (سطح المكتب): قم بتشغيل المقعد ليلاً وعند الإرسال، وليس عند كل طلب سحب</li>
+<li>9b4c309100 قطار (omo-5173): قم بطي أجزاء العضو إلى 13627.md؛ أسقط جملة التجديد التي لا معنى لها من سطر #13609 (مراجعة L2، #13618)</li>
+<li>b2cc84d1a2 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في العمل الرتيب/omo-5173-train</li>
+<li>84464fc8c4 دمج فرع التتبع عن بعد &quot;Origin/m-12807&quot; في العمل الرتيب/omo-5173-train</li>
+<li>6abb0835b1 دمج فرع التتبع عن بعد &quot;Origin/m-12823&quot; في العمل الرتيب/omo-5173-train</li>
+<li>4cbe4fe63b دمج فرع التتبع عن بعد &quot;Origin/m-12849&quot; في العمل الرتيب/omo-5173-train</li>
+<li>8490d35c0f دمج فرع التتبع عن بعد &quot;Origin/m-12779&quot; في العمل الرتيب/omo-5173-train</li>
+<li>42022b1664 دمج فرع التتبع عن بعد &quot;Origin/m-10519&quot; في العمل الرتيب/omo-5173-train</li>
+<li>ad1f2816b6 دمج فرع التتبع عن بعد &quot;Origin/m-12450&quot; في العمل الرتيب/omo-5173-train</li>
+<li>5a07569fbd دمج فرع التتبع عن بعد &quot;Origin/m-12339&quot; في العمل الرتيب/omo-5173-train</li>
+<li>90e3194a66 دمج فرع التتبع عن بعد &quot;Origin/m-12332&quot; في العمل الرتيب/omo-5173-train</li>
+<li>60a6fc3e2e دمج فرع التتبع عن بعد &quot;Origin/m-12337&quot; في العمل الرتيب/omo-5173-train</li>
+<li>641a1dbcf3 دمج فرع التتبع عن بعد &quot;Origin/m-12328&quot; في العمل الرتيب/omo-5173-train</li>
+<li>e10e54fbb2 دمج فرع التتبع عن بعد &quot;origin/m-12329&quot; في العمل الرتيب/omo-5173-train</li>
+<li>e336118404 دمج فرع التتبع عن بعد &quot;Origin/m-13101&quot; في العمل الرتيب/omo-5173-train</li>
+<li>8e2ab5f7f9 دمج فرع التتبع عن بعد &quot;Origin/m-13334&quot; في العمل الرتيب/omo-5173-train</li>
+<li>3e987f4ac7 دمج فرع التتبع عن بعد &quot;Origin/m-13493&quot; في العمل الرتيب/omo-5173-train</li>
+<li>e23d79e696 دمج فرع التتبع عن بعد &quot;Origin/m-13336&quot; في العمل الرتيب/omo-5173-train</li>
+<li>3e49d16bcb دمج فرع التتبع عن بعد &quot;Origin/m-13335&quot; في العمل الرتيب/omo-5173-train</li>
+<li>a517f21b04 دمج فرع التتبع عن بعد &quot;Origin/m-13330&quot; في العمل الرتيب/omo-5173-train</li>
+<li>ea9647659e دمج فرع التتبع عن بعد &quot;Origin/m-13481&quot; في العمل الرتيب/omo-5173-train</li>
+<li>3be8e7d1cc دمج فرع التتبع عن بعد &quot;Origin/m-13482&quot; في العمل الرتيب/omo-5173-train</li>
+<li>3382e5a226 دمج فرع التتبع عن بعد &quot;Origin/m-12750&quot; في العمل الرتيب/omo-5173-train</li>
+<li>945abeac4e دمج فرع التتبع عن بعد &quot;Origin/m-13609&quot; في العمل الرتيب/omo-5173-train</li>
+<li>38f318cf6f دمج فرع التتبع عن بعد &quot;Origin/m-13602&quot; في العمل الرتيب/omo-5173-train</li>
+<li>1ecf6125f3 دمج فرع التتبع عن بعد &quot;Origin/m-13621&quot; في العمل الرتيب/omo-5173-train</li>
+<li>إصلاح c52e5ee3ec(مزامنة الذاكرة): انتظر الالتزام الأول لمستودع الذاكرة وتوقف عن إعادة قراءة الحساب أثناء الانتظار (#13486)</li>
+<li>cac5ce192b دمج dev facd9fa7ea في cu-v2/task-33-p12b-resource-caps-and-idle-flush</li>
+<li>c57d2495a0 دمج dev facd9fa7ea في cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>468351fc71 دمج dev facd9fa7ea في الإصلاح/docs-chromium-background-input</li>
+<li>e1c1a29b31 دمج dev facd9fa7ea في cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid</li>
+<li>12989c371f دمج dev facd9fa7ea في cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>نمط d41e5bc054: كعكة fmt لملفات O14</li>
+<li>c7b9685f5d دمج dev facd9fa7ea في لقطة شاشة feat/o1d-computer-use-per-call</li>
+<li>إصلاح 169919eaa2 (خدمة الجهاز): مراجعة # 13609 منخفضة</li>
+<li>3fb668f0c8 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13098-memory-sync-provider-reload</li>
+<li>اختبار 4cf8cbafa3 (الذاكرة): تحميل أجيال محمل وقت تشغيل الحساب من خلال مساعد مكتوب واحد</li>
+<li>f19272fdef دمج dev facd9fa7ea في تكوين feat/o14-loopless</li>
+<li>742ee97e03 دمج feat/a3-phrase-enable (أعيد تجميعها على dev facd9fa7ea) في feat/a3-phrase-recovery</li>
+<li>28d748fc0c دمج feat/a3-phrase-parse-derive (7e801b9de0, dev facd9fa7ea) في feat/a3-phrase-enable</li>
+<li>نمط eb79fd0b8a: كعكة fmt لملفات O1a بعد دمج dev</li>
+<li>3560a10202 دمج dev facd9fa7ea في الفذ/o1a-computer-use-scope-revoc</li>
+<li>نمط d921f312d7: كعكة fmt لملفات O12 بعد دمج dev</li>
+<li>نمط a53fae5519: قم بدمج ملفات O1c بعد دمج dev</li>
+<li>نمط 7af60652c9: كعكة fmt لملفات O1b بعد دمج dev</li>
+<li>033e19eb60 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13325-rollover-lows</li>
+<li>نمط ed7c5a624c (مزامنة الذاكرة): تنسيق محلل جلسة الجهاز (#13486)</li>
+<li>7e801b9de0 دمج الأصل/dev (facd9fa7ea) في feat/a3-phrase-parse-derive</li>
+<li>1ab85efcff دمج الأصل/المطور في الإصلاح/مزامنة الذاكرة-الجلسة الأولى-الريبو</li>
+<li>7f36912aa4 دمج dev facd9fa7ea في تقرير feat/o12-computer-use-hand-permission-report</li>
+<li>8802e8dc65 دمج dev facd9fa7ea في feat/o1c-computer-use-foreground-lease</li>
+<li>a3705528fe دمج dev facd9fa7ea في سياسة feat/o1b-computer-use-device-exec</li>
+<li>e1751c30df دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الموافقات الفذة/عن بعد</li>
+<li>مستندات 2fa57f61b8 (التغييرات): الجزء رقم 13609</li>
+<li>2509616fbd دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الإصلاح/13604-review-lows</li>
+<li>إصلاح 6d337d46a2 (عن بعد): يشير إشعار الاختيار غير المحفوظ للتعطيل إلى أن جهاز التحكم عن بعد متوقف عن التشغيل فقط عندما يكون (#13594)</li>
+<li>إصلاح ea342c7ad6 (عن بعد): يستمر التعطيل في حالة إلغاء الاشتراك ولا يمكن حفظه؛ يتم تكريم ~/.omo المرتبط بالمستخدم (#13594)</li>
+<li>إصلاح 8cefe72f32 (عن بعد): اكتب سجل إلغاء الاشتراك دون اتباع الارتباطات الرمزية (#13594)</li>
+<li>إصلاح 9698c0cf02 (عن بعد): تسجيل الدخول omo يفرض إلغاء الاشتراك المسجل بدلاً من طباعته فقط (#13594)</li>
+<li>إصلاح 7fb3e20637 (عن بعد): تعطيل تسجيل إلغاء الاشتراك حتى في حالة عدم إمكانية الوصول إلى خدمة الجهاز (#13594)</li>
+<li>005949332a feat(remote): يتم تشغيل الجلسات البعيدة بشكل افتراضي؛ يقوم تسجيل الدخول omo بتشغيلها ويقول ذلك (#13594)</li>
+<li>إصلاح c1eb98c3d4 (خدمة الجهاز، التغييرات): مراجعة # 13599 LOWs (# 13604)</li>
+<li>مستندات 336d2ba60c (عن بعد): حدد النطاق الحقيقي لضمان عدم وجود معرف (#13481 مراجعة منخفضة)</li>
+<li>إصلاح 9ce5c6100a (عن بعد): لا يأخذ الإرسال المنتظر أبدًا مطالبة مخزنة قبل إرساله كخاص به (#13481 delta)</li>
+<li>إصلاح 81e33dc9ad (عن بعد): لا يزال الإرسال الذي يحمل المعرف يطبع محركًا بدون معرفات منتهية قبل الهدف (# مراجعة 13481)</li>
+<li>إصلاح b0b9a912e2 (عن بعد): يمتلك الإرسال بمعرف المطالبة الخاصة به فقط، ويحتفظ الإرسال الذي تم استبداله بالإجابة (#13481 مراجعة)</li>
+<li>26bf15f94e دمج المطورين في الموافقات الفذة/عن بعد، وتوضيح ما تفعله ملاحظة الحوار بالفعل</li>
+<li>اختبار 3105102079 (مرفق): قم بتغطية GrantSelect والأسئلة المعلقة من خلال get_state (#13482 مراجعة منخفضة)</li>
+<li>إصلاح 93ac3e6832 (مرفق): احتفظ بإطارات الناهض فقط خارج الحالة التي يقرأها TUI (مراجعة رقم 13482)</li>
+<li>إصلاح e948afe2bf (عن بعد): تسوية التشغيل السابق لا تنتهي أبدًا من انتظار الإرسال (مراجعة رقم 13481)</li>
+<li>إصلاح eb3ae5a9ae (إرفاق): تقديم مربعات الحوار والأسئلة المعلقة الخاصة باللقطة كسجلات مرآة (مراجعة رقم 13482)</li>
+<li>إصلاح 98cfbc9f58 (إرفاق): إظهار مربع حوار معلق بالفعل عند بدء الإرفاق (#13482)</li>
+<li>إصلاح af079a7413 (عن بعد): لم يعد الإرسال المنتظر يطبع إجابة الدور مرتين (#13481)</li>
+<li>مستندات ec841f3f4b (التغييرات): جزء من عمليات التحقق من نوع الطلب المرسل لخدمة الجهاز الأساسي (#13491)</li>
+<li>اختبار 01bbe97ee4 (omo-native): إثبات أن العميل لا يزال على قيد الحياة؛ نطاق تعليق الإرسال إلى هذا المسار (#13449)</li>
+<li>3cdfb839df docs(changes): قم بتسمية الجزء بعد PR #13494</li>
+<li>اختبار da35e24fe (خدمة الجهاز الأساسية): قارن فحص النوع المرسل بالقائمة مع النوع الأوسع المستلم (#13487)</li>
+<li>إصلاح b52aaca9e2(مزامنة الذاكرة): تأجيل مزامنة الجلسة الأولى حتى وجود مستودع الذاكرة (#13486)</li>
+<li>مستندات 709748e6d4 (التغييرات): جزء من مجموعة الخيط المحددة النطاق (#9999999)</li>
+<li>إصلاح c86ee46963 (خيط): نطاق set_model للجلسة والتفكير في الجلسة فقط</li>
+<li>اختبار ce1c21848a (خدمة الجهاز الأساسية): خريطة رد LA21 شاملة لأنواع الطلبات التي يرسلها omo؛ التحقق من القائمة المنسدلة غير المخدومة</li>
+<li>76671b24ac docs(rpc): التحقق من اختبارات الزوج المنسقة وشكل ملف الصفوف؛ وضع علامة على المحلي على أنه غير مُقاس (#13484 مراجعة)</li>
+<li>إصلاح 2fd3986fc5 (الخيط): قراءة معلومات جهاز واحدة لكل Thread_list؛ تسمي عناوين الاختبار حقلًا غائبًا (#13394 مراجعة LOWs)</li>
+<li>6c9bb0fe14 docs(rpc): إنشاء جدول تكافؤ محلي مقابل مرحل من جدول طريقة المحرك (#13478)</li>
+<li>اختبار 142bee6dd9 (عن بعد): يظهر مربع حوار قبل الإرفاق أو أثناء فجوة التتابع (أحمر، #13474)</li>
+<li>إصلاح d8f211d8da (عن بعد): لا يشير سبب إيقاف التشغيل السابق إلى تشغيل هذا الإرسال (مراجعة رقم 13272)</li>
+<li>8f9a36241a جوهر خدمة الجهاز: أعد تثبيت api المحلي على omo-relay-daemon main 4ed58920</li>
+<li>إصلاح 7d3686adce (مصادقة الخدمة): خريطة مساعدة مغلقة واحدة؛ صياغة الجزء الذي يواجه المستخدم (#13466)</li>
+<li>952e4b66b1 دمج الأصل/dev في feat/a3-phrase-parse-derive</li>
+<li>اختبار 234b584dfe (خدمة الجهاز الأساسية): يطابق LA21 حقول الرد المحددة الخاصة بـ client</li>
+<li>مستندات 52e5525ce4 (التغييرات): جزء من api client المحلي المباع والحارس G1 (#13475)</li>
+<li>0e9c09f476 نواة خدمة الجهاز: أعد تثبيت api المحلي على Relay-daemon main + #1130؛ إضافة حارس الاستيراد عن بعد G1</li>
+<li>اختبار 0d065ee012 (omo-native): تشغيل حالة الرفض على Linux وmacOS (#13449)</li>
+<li>مستندات c67256c82f (التغييرات): جزء من تسجيل الخروج المغلق/إصلاح مساعدة whoami (#13466)</li>
+<li>إصلاح aeca522926 (مصادقة الخدمة): تسجيل الخروج وإجابة whoami - مساعدة أثناء إغلاق الحسابات (#13461)</li>
+<li>2ffe162d93 دمج dev 83373dcbb5 في feat/cu-v3-row14-fake-backend</li>
+<li>58d2f5c2f0 docs(changes): جزء من إصلاح إرسال Kill-guard المجمع (#13460)</li>
+<li>إصلاح 3179eaba3c (omo-native): أجب على فحص Kill Guard الخاص بـ __kill-guard قبل التمهيد المترجم (#13449)</li>
+<li>3ba81e706b refactor (device-service-core): بائع Relay-daemon local-api client بايت للبايت</li>
+<li>إصلاح e38406bbe6 (الخيط): أضعاف # 13394 مراجعة LOWs؛ قم بإدراج هذا الجهاز في الأجهزة[]</li>
+<li>تغييرات f60e254acc: جزء لـ #13394</li>
+<li>إصلاح 0cabdf12ab (خيط): دمج الأجهزة الأخرى في كل Thread_list، والإبلاغ عن الصفوف المنتهية القابلة للاستئناف، وتسمية الأجهزة والأجهزة التي لم يتم الرد عليها</li>
+<li>726cab58d1 عمل روتيني (knip): قم بإسقاط الصف القديم الموجود مسبقًا وغير المستخدم لـ derive.ts#x25519PublicKey</li>
+<li>إصلاح 901fc947d1 (البرنامج النصي): --تسمي البقايا كل مسار إزالة لا يمكنه التحقق منه، بجانب نتائجه الأخرى، ويفشل في الإغلاق (مراجعة L1 لـ #13135)</li>
+<li>اختبار 453941aa2a (نص برمجي): RED - - يُبلغ المتبقي عن كل مسار إزالة غير قابل للقراءة بجانب النتائج الأخرى، حسب تصنيفه الخاص (مراجعة L1 وL2 رقم 13135)</li>
+<li>اختبار 5691c83b24 (omo-opencode): إسقاط الخطافات/إعادة تشغيل البوابة غير المتزامنة المشتركة لاختبارات الأدوات</li>
+<li>711960b17c دمج الالتزام '83373dcbb545ae2336e58abb46af028e9ad29a9e' في الموافقات الفذة/عن بعد</li>
+<li>13b1bd01ad دمج الفرع &quot;a3-pr2a&quot; في a3-pr2b</li>
+<li>إصلاح 638868aeba (الذاكرة الأساسية): قم بطي المدقق # 13330 (تنسيق مدخلات الملح، رفض nonce غير المتزامن، صفر مفاتيح عند اشتقاق فاشل)</li>
+<li>eef7bbde28 دمج الفرع &quot;a3-pr2a&quot; في a3-pr2b</li>
+<li>30a426adb7 دمج الفرع &quot;a3-pr1&quot; في a3-pr2a</li>
+<li>7f3471cd7f دمج الفرع &quot;a3-pr2a&quot; في a3-pr2b</li>
+<li>عمل روتيني a0a21f1dd6 (الذاكرة الأساسية): أعد تثبيت متجهات العبارة الموردة في خدمة omo-service الرئيسية بعد دمج # 1068</li>
+<li>a3cb9cda78 دمج الفرع &quot;a3-pr2a&quot; في a3-pr2b</li>
+<li>اختبار e52d8e7a96 (الذاكرة الأساسية): قم بتثبيت إشعار الفراغ الذي لم يتم تسليمه بإيقاف التسجيل قبل قراءة علامة client</li>
+<li>إصلاح a5e0abab0f (الذاكرة الأساسية): قم بطي نتائج المدقق على رقم 13336 (إقرار لا يمكن التحقق منه، FMT، لينت)</li>
+<li>نمط 96d8660c4a (نص برمجي): كعكة fmt اختبار حراس الكمبيوتر v3 (fmt: تحقق من رقم 13135)</li>
+<li>080df28a6d دمج dev في الإصلاح/cu-v3-13118-contract-hardening (خذ dev، ادمج فقط)</li>
+<li>8ed322ccfd دمج dev في الإصلاح/13099-guards-lstat-parent (خذ dev، ادمج فقط)</li>
+<li>4fccde4fdd دمج dev 4a26ea1181 في ci/computer-live-macos-tier</li>
+<li>إصلاح dbf96deb44 (الكمبيوتر): يقرأ حارس المصدر المزيف الواردات القياسية المجمعة عبر الخطوط؛ أسماء تعليق الالتقاط التي تحمل نصفي الرفض</li>
+<li>اختبار 856b7329aa (الكمبيوتر): يجب على حارس المصدر المزيف التقاط تقسيم استيراد env المجمع عبر الخطوط</li>
+<li>781dd7df0a دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في omo-13120-take-dev</li>
+<li>إصلاح 4b4b6eb4a7 (الذاكرة الأساسية): أضعاف المستويات المنخفضة على مسار تبديل رفض الخدمة (#13335 @ 9b1f3c9f، #13337 @ 6e726034)</li>
+<li>cb93057a80 دمج الفرع &quot;a3-pr2a&quot; في a3-pr2b</li>
+<li>b9c13ac2d7 دمج الفرع &quot;a3-pr2a&quot; في a3-pr2b</li>
+<li>اختبار 9b1f3c9fba (الذاكرة الأساسية): قم بقيادة صف رفض القبول عبر جسر العبارة</li>
+<li>إصلاح 4c886355f0 (الذاكرة الأساسية): أضعاف # 13335 مراجعة LOWs (تبديل الحساب فقط على سلسلة فارغة، رفض القبول، انتظار الاختبار)</li>
+<li>91cabffeff دمج الفرع 'a3-pr2a' في a3-pr2b</li>
+<li>إصلاح 9f9734a872 (الذاكرة الأساسية): مراجعة الطية رقم 13336 (التسجيل/التدوير المعترف به، التحقق من معرف التدوير، الجسر القابل للإجهاض)</li>
+<li>0125449afd دمج الفرع 'a3-pr2a' في a3-pr2b</li>
+<li>75f47e1145 دمج الالتزام &quot;b4f98dadf7863e6ac62cbff028c7365ec3845baa&quot; في a3-13336</li>
+<li>إصلاح b4f98dadf7 (الذاكرة الأساسية): قراءة أرضية الخدمة من Accepts_phrase_keys (omo-service # 1070 rename)</li>
+<li>7aff56268e دمج الالتزام '364bbf7cced5d1b6494647b138158acf761a7a9d' في a3-pr2a</li>
+<li>364bbf7cce refactor (الذاكرة الأساسية): أضعاف # 13330 مراجعة LOWs (معرف rp_id واحد، بادئة محجوزة مشتركة)</li>
+<li>مستندات 9950492e93 (التغييرات): جزء لـ #13336</li>
+<li>8027ad8f3b دمج فرع التتبع عن بعد &quot;الأصل/الإصلاح/13325-رفض-القراءة-تسجيل الخروج&quot; في الإصلاح/13325-التمرير المنخفض</li>
+<li>663531d97f دمج فرع التتبع عن بعد &quot;الأصل/الإصلاح/13325-الحساب-التمرير-القناة الحية&quot; في الإصلاح/13325-التمرير المنخفض</li>
+<li>9e9325b2b9 الفذ (الذاكرة الأساسية): استعادة العبارة والتسجيل والتدوير والإزالة (A3 الجزء 2ب)</li>
+<li>مستندات 3441e5de99 (التغييرات): انقل إدخال سجل الحزمة #13334 إلى كتلة سجل التغييرات الخاصة بالجزء الخاص به</li>
+<li>مستندات c4f043e42c (التغييرات): جزء لـ #13335</li>
+<li>مستندات e76fee4e13 (التغييرات): جزء لـ #13334</li>
+<li>نمط 1ae227f121 (مزامنة الذاكرة): كعكة fmt اختبار التمديد (#13327 مراجعة LOWs)</li>
+<li>71c0338cb5 دمج فرع التتبع عن بعد &quot;Origin/feat/a3-phrase-parse-derive&quot; في feat/memsync-phrase-genesis-core</li>
+<li>اختبار 6702c4c673 (الذاكرة الأساسية): تطابق جزر الكناري المتسربة مع الكلمات بأكملها؛ قراءة رفض العضو القديم في سلسلة المزامنة (A3 الجزء 2 أ)</li>
+<li>إصلاح b3b06aac5c (مزامنة الذاكرة): ينتهي حساب سطح المكتب المستبدل؛ بداية العامل الذي يتجاوز التقاعد لا يملك شيئًا (#13327 مراجعة LOWs)</li>
+<li>اختبار 75fa8dc994 (مزامنة الذاكرة): أحمر - الوصف المرفوض فارغ في كلا الخيطين، وينتهي الحساب المستبدل، ويبدأ التقاعد في العبور لا يمتلك شيئًا (#13327 مراجعة LOWs)</li>
+<li>ad2ee67d08 دمج فرع التتبع عن بعد &quot;الأصل/الإصلاح/13325-رفض-القراءات-تسجيل الخروج&quot; في الإصلاح/13325-التمرير المنخفض</li>
+<li>اختبار 08ec33aa91 (الذاكرة الأساسية): استخدم PHRASE_RECOVERY_RP_ID الأساسي في دعم اختبار العبارة (knip)</li>
+<li>e4149fca23 الفذ (الذاكرة الأساسية): تم تمكين تكوين عبارة الاسترداد، مع علامة فارغة متينة (A3 الجزء 2 أ)</li>
+<li>مستندات 2cd0221b9f (التغييرات): جزء لـ #13330</li>
+<li>5e648627d2 الفذ (الذاكرة الأساسية): تحليل واشتقاق وتنقيح مفاتيح عبارة الاسترداد (A3 الجزء 1)</li>
+<li>اختبار 2cf7e2d465 (عن بعد): الإجابة على مربع حوار لم يتم عرضه أو تسويته لا تحتوي على uiRequestId (مراجعة الأمان رقم 12750)</li>
+<li>bbafd8274e دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في t5-13101</li>
+<li>51a4e1b268 دمج فرع التتبع عن بعد &quot;الأصل/المطور&quot; في الموافقات الفذة/عن بعد</li>
+<li>7edae09f57 دمج dev في ci/computer-live-macos-tier (خذ dev، 97 خلفًا؛ knip.jsonc يحتفظ بكلا سطري دخول الأخوة)</li>
+<li>20c8781945 مستندًا (كمبيوتر): قم بتسجيل وظائف تسمية الضيف للطبقة المباشرة لنظام التشغيل macOS كهدية في الوقت الحالي</li>
+<li>88db1cbdb3 ci (كمبيوتر): مجموعة ضيوف macOS مملوكة للطبقة المباشرة (الجزء 1)</li>
+<li>58a7df355c دمج فرع التتبع عن بعد &quot;الأصل/المطور&quot; في الموافقات الفذة/عن بعد</li>
+<li>اختبار 4f85a441e3 (eq): إعادة تسجيل خط الأساس linux-x64 E21-E24 بعد دمج dev 8b2916e152 (الصف 33، #12807)</li>
+<li>ad767f4485 الرجوع إلى &quot;اختبار (eq): إعادة تسجيل linux-x64 E21-E24 بعد دمج dev 8b2916e152 (ملخص المهارات)&quot;</li>
+<li>نمط de4952a356: قم بتطبيق Bun FMT على الملفات التي تركها دمج المطورين بدون تنسيق</li>
+<li>نمط 71590d02e2: قم بتطبيق كعكة fmt على الملفات التي تركها دمج المطورين بدون تنسيق</li>
+<li>3f88fc35f5 الصف 38: دمج القاعدة رقم 12849 (طي fmt) بحيث تحمل المكدس رأسها</li>
+<li>نمط 31eb4a8607: قم بتطبيق كعكة FMT على الملفات التي تركها دمج المطورين بدون تنسيق</li>
+<li>نمط 99fd1963c2: قم بتطبيق كعكة FMT على الملفات التي تركها دمج المطورين بدون تنسيق</li>
+<li>إصلاح 6843059b5b (كمبيوتر): SP-T تأتي كل قيمة خروج من EXIT، ويتم فحصها هيكليًا؛ مستندات README --قياس/--أكواد خروج الصف</li>
+<li>اختبار 8c790ee0f3 (الكمبيوتر): طفرات كود الخروج SP-T لكل نموذج وREADME - قياس / - رموز خروج الصف (أحمر)</li>
+<li>إصلاح e44cf6dd44 (الكمبيوتر): يجب أن تكون خطوط النقر SP-T كائنات JSON؛ يقوم README بتوثيق رموز الخروج --cleanup، والتحقق منها مقابل الكود</li>
+<li>اختبار 4378bf09b5 (الكمبيوتر): اختبار ذاتي على مستوى فئة SP-T لخطوط النقر غير الكائنية وأكواد خروج README (أحمر)</li>
+<li>اختبار a3647cf375 (الكمبيوتر): SP-B كامل - تجديد الكتابة؛ تم تعزيز BunshinSrc ومهلة المساعد</li>
+<li>إصلاح bdb3103cab (الكمبيوتر): يقرأ SP-T ملف النقر فقط عند اكتماله، ويخرج --cleanup 1 عند إيصال فاشل</li>
+<li>اختبار 1759ea2ae8 (الكمبيوتر): اختبار ذاتي على مستوى فئة SP-T لملفات النقر غير المكتملة ورمز الخروج --cleanup (أحمر)</li>
+<li>اختبار b19c743af0 (الكمبيوتر): يثبت مسبار SP-B النتائج من القيم التي تم إرجاعها فقط</li>
+<li>إصلاح 6cc55f9eba (الكمبيوتر): ملفات النقر غير المقروءة لـ SP-T، وفحوصات المنح غير المبلغ عنها وقراءات التنظيف الفاشلة ليست سلبية أبدًا</li>
+<li>اختبار b5735ecd9a (الكمبيوتر): حالات الاختبار الذاتي لـ SP-T لملفات النقر غير المقروءة، وفحوصات المنح غير المبلغ عنها، والتنظيف الذي يتوقف مبكرًا (أحمر)</li>
+<li>إصلاح bee80230f9 (الكمبيوتر): لا يقوم قارئو SP-T أبدًا بتحويل أمر فاشل إلى أمر سلبي (tccLog، tccDb، pgrep، helpers)</li>
+<li>اختبار f9152d792e (الكمبيوتر): حالات الاختبار الذاتي لـ SP-T لأخطاء tccLog وtccDb وpgrep (الأحمر)</li>
+<li>اختبار c7ef5296da (الكمبيوتر): لا يحول مسبار SP-B الخطأ إلى حكم أبدًا</li>
+<li>إصلاح 4b38bd5d52 (الكمبيوتر): إصلاحات مراجعة دلتا SP-T - شروط التحقيق السريع، وأدلة التحقق المنفصلة، وإعادة تعيين tccutil المحددة، والطريق قبل الشخص، والنتائج المملوكة لـ QA، وعدم وجود تقييم في قسم واجهة المستخدم الرسومية، والاستقصاء الفوري المحدود و-الاختبار الذاتي</li>
+<li>اختبار 340ce84b8a (الكمبيوتر): يقيس مسبار SP-B كل ساعة موت مضيف بمفرده ويحتفظ بالأحكام في الريبو</li>
+<li>اختبار a7cbf72c3d (الكمبيوتر): مسح الإيصالات غير المعروفة/غير المعروفة؛ جزء يوضح القاعدة الكاملة (#13147)</li>
+<li>dbef14e26e docs(changes): جزء لـ #13156</li>
+<li>a16f1f8982 الصف 38: دمج القاعدة رقم 12849 (السيارة 35) - احتفظ بإصلاح الاستعادة/التفكيك وتقسيم run.mjs مع إضافات الصف 38</li>
+<li>18fdac8295 عمل روتيني (changelog): قم بمحاذاة الجزء #12849 مع فرعه الأساسي (بوابة المكدس)</li>
+<li>4b6ddb98b0 الصف 33: دمج dev cabdb895e6</li>
+<li>0a22fbd539 الصف 32: دمج dev cabdb895e6</li>
+<li>9a3c81a54f الصف 38: دمج dev cabdb895e6</li>
+<li>اختبار be5ade71cf (الكمبيوتر): قم بتشغيل مسبار SP-B كمدخل</li>
+<li>7726943a00 الصف 35: دمج dev cabdb895e6</li>
+<li>إصلاح 2d1295a494 (الكمبيوتر): رفض إيصال تحت عنوان غير معروف/غير معروف (حكم LEAD R13، #13147)</li>
+<li>اختبار 6187dd9d7b (الكمبيوتر): تم رفض إيصال تحت عنوان غير معروف/غير معروف (RED، LEAD Ruler R13، #13147)</li>
+<li>اختبار 93d305a6f9 (الكمبيوتر): قم بطي #13137 شمعة مراجعة دلتا؛ تثبيت إيصالات غير معروفة/غير معروفة معلقة رقم 13147</li>
+<li>إصلاح ff923f8205 (الكمبيوتر): إصلاحات مراجعة SP-T - إطلاق بوابة الشخص والمسار الجانبي للنقر، وإبقاء سلسلة المفاتيح T3 خارج قائمة البحث، وإعادة ضبط صفوف المطالبة أخيرًا</li>
+<li>7ddad082f8 docs (نموذج التهديد): تعطل سبب خطأ تشغيل العامل، وهو مطابق للكود (العثور على CI قبل الرحلة)</li>
+<li>إصلاح 2fb19d192e (الكمبيوتر): يرفض الالتقاط مقياسًا غير إيجابي أو حجمًا سلبيًا قبل الضرب؛ يلتقط حارس المصدر واردات البيئة المجمعة</li>
+<li>اختبار 21ab5ba9f1 (كمبيوتر): أحمر - نطاقات التقاط المقياس السلبي والبكسل الفرعي، وواردات البيئة المجمعة في حارس المصدر</li>
+<li>مستندات 78398b67fc (التغييرات): قم بطي #13133 في الجزء #13120</li>
+<li>العمل الروتيني a049b460ee (التغييرات): جزء لـ #13143</li>
+<li>اختبار cc95f96eeb (الكمبيوتر): تنتظر صفوف دفتر الأستاذ SP-T مضيف macOS 26 مع حساب ضمان الجودة</li>
+<li>a3df36a9e0 دمج طلب السحب رقم 13133 من code-yeongyu/fix/cu-v3-13121-fake-followups</li>
+<li>إصلاح ce12ee0026 (الذاكرة): قم بتسمية التحديث الموضعي وإعادة تشغيل العلاج عندما يحمل إصدار omo الأقدم الموفر (#13101 مراجعة منخفضة)</li>
+<li>301b33f503 الصف 34: دمج dev 29847d45c6</li>
+<li>bf434f1435 دمج الأصل/ديف في الإصلاح/12777-remote-view-double-delta</li>
+<li>اختبار a48ab6873d (الكمبيوتر): صفوف SP-T التي تحتاج إلى شخص يقرأ WAITING-PERSON</li>
+<li>اختبار bb846f3550 (الكمبيوتر): دفتر الأستاذ الخاص بـ SP-T</li>
+<li>اختبار 474a2feb00 (نص برمجي): تم الإبلاغ عن مسار إزالة غير قابل للقراءة (ELOOP) باعتباره نتيجة تسميه (#13135 مراجعة LOW)</li>
+<li>07fe926e4d دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في feat/cu-v3-row14-fake-backend</li>
+<li>اختبار c2b8990e8f (الكمبيوتر): دفتر الأستاذ المسبار لـ SP-B</li>
+<li>4d99fae9dc الصف 33: دمج dev 29847d45c6</li>
+<li>اختبار 9ff759e398 (الكمبيوتر): تظل إيصالات الوحدات الأرضية تحت تقرير جزئي غير مؤكد (حكم LEAD 2026-11-11، #13118)</li>
+<li>مستندات 49ce61b7a3 (التغييرات): جزء لـ #13137</li>
+<li>مستندات cfa102703c(تغييرات): الجزء رقم 13133 يغطي الرفض الفارغ</li>
+<li>اختبار e09b1c0612 (الكمبيوتر): انقل الاختبارين المزيفين الجديدين من وحدة الاختبار المنقولة</li>
+<li>إصلاح 5bbc9b3628 (الكمبيوتر): يرفض الالتقاط المزيف النطاق الصفري أو السلبي، مثل المدى غير المحدود</li>
+<li>اختبار 894fccc8fb (كمبيوتر): يجب أن يرفض الالتقاط المزيف مدى صفر أو سلبي</li>
+<li>إصلاح 17532e73ad (البرنامج النصي): --residue يعامل مسار الإزالة ضمن أصل الملف على أنه غائب (# 13099 متابعة)</li>
+<li>مستندات 4923a763ec (التغييرات): جزء لـ #13133</li>
+<li>إصلاح a9d7bceeda (الكمبيوتر): اكتب Refusal.reason مع مفردات السبب المغلقة (#13118)</li>
+<li>a141eb5b37 دمج فرع التتبع عن بعد &quot;origin/feat/cu-v3-row14-fake-backend&quot; في الإصلاح/cu-v3-13121-fake-followups</li>
+<li>اختبار ceea65b550 (الكمبيوتر): لا يتم تجميع سبب الرفض خارج المفردات المغلقة (RED، #13118)</li>
+<li>إصلاح f6cfcd0b94 (الكمبيوتر): رفض إيصال تحت عنوان &quot;لم يتم التسليم&quot; أو &quot;تم التسليم_لم يتم التحقق منه&quot; (#13118)</li>
+<li>إصلاح 0848acd960 (الكمبيوتر): يحظر حارس المصدر المزيف قراءة البيئة</li>
+<li>اختبار f0e0c4a757 (الكمبيوتر): يجب أن يلتقط حارس المصدر المزيف قراءات البيئة</li>
+<li>إصلاح 8cef02f516 (الكمبيوتر): يرفض Fake inject() زوجًا فاشلاً بدون صف جدول أخطاء، كما يفعل المُحمل</li>
+<li>اختبار 13a3b37e0e (الكمبيوتر): تم رفض الإيصال تحت عنوان &quot;لم يتم التسليم&quot; أو &quot;تم التسليم_لم يتم التحقق منه&quot; (RED، #13118)</li>
+<li>اختبار f0fb135141 (الكمبيوتر): يجب أن يرفض الحقن زوجًا فاشلاً بدون صف جدول أخطاء</li>
+<li>eda4c5fb73 الصف 38: دمج dev 04e22c0b6b (نشر كعكة fmt)</li>
+<li>الصف be48ad7d1c 35: دمج dev 04e22c0b6b (نشر كعكة fmt)</li>
+<li>832f58d7b7 الصف 34: دمج dev 04e22c0b6b (نشر كعكة fmt؛ إعادة تنسيق مصادر السيارة)</li>
+<li>10e2c94dea الصف 33: دمج dev 04e22c0b6b (نشر كعكة fmt؛ إعادة تنسيق مصادر السيارة)</li>
+<li>اختبار a8bc42ef03 (خدمة سطح المكتب): تنتهي حالة الحد الأقصى للمكالمة الموصولة بواسطة الحد الأقصى، وليس ساعة التشغيل 5 ثوانٍ</li>
+<li>55b9054e37 الصف 32: دمج dev 04e22c0b6b (نشر كعكة fmt؛ إعادة تنسيق مصادر السيارة)</li>
+<li>f6a7f12069 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في الموافقات الفذة/عن بعد</li>
+<li>إصلاح fb4689a3db (الكمبيوتر): رفض الالتقاط المزيف غير المحدود والاحتفاظ بمعرفات سجل التركيز</li>
+<li>إصلاح e183279e43 (ci): احتفظ بـ PrivateDir الخاص بجهاز الاختبار المرفق غير مُصدَّر</li>
+<li>86460083c5 دمج فرع التتبع عن بعد &quot;الأصل/المطور&quot; في الموافقات الفذة/عن بعد</li>
+<li>إصلاح 81daf8160e (ci): التصدير - تحقق من جهاز اختبار حوار الإرفاق واكتب ملخص وظيفة العقد الأصلي</li>
+<li>اختبار 614b640865 (الكمبيوتر): تغطي قيم الإصدار الثاني الهوية 101 وقائمة التأثيرات الكاملة؛ تم استبدال تسجيل التركيز والقراءة بـ AC-70</li>
+<li>اختبار a577202f84 (الكمبيوتر): يُبلغ اختبار الالتقاط كبير الحجم فقط عن حجم الإطار</li>
+<li>إصلاح 3bc219ca91 (الكمبيوتر): يرفض الالتقاط المزيف مركبًا زائدًا قبل التخصيص</li>
+<li>اختبار 6a2dfbbf9e (الكمبيوتر): تشير خطوط التكافؤ المنقولة إلى الاختبارات التي تفشل في السلوك القديم</li>
+<li>مستندات 6f66e5dbd3 (التغييرات): أضف الجزء 14 من الصف</li>
+<li>868372c47f دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في feat/cu-v3-row14-fake-backend</li>
+<li>5c21dcf160 الصف 38: دمج dev 8b2916e152</li>
+<li>اختبار 51dc257efb (eq): إعادة تسجيل linux-x64 E21-E24 بعد دمج dev 8b2916e152 (ملخص المهارات)</li>
+<li>7407de76b7 الصف 33: دمج dev 8b2916e152</li>
+<li>ef0eb90784 الصف 34: دمج dev 8b2916e152</li>
+<li>b4e72190b4 الصف 34: دمج dev ade9aa69f3</li>
+<li>9e073b79fd الصف 33: دمج dev ade9aa69f3</li>
+<li>308944e388 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في feat/cu-v3-row14-fake-backend</li>
+<li>d12cb4ed2f الصف 35: دمج dev ade9aa69f3</li>
+<li>626e994a73 الصف 35: دمج dev c70f66f84a</li>
+<li>fb767bb14f refactor(computer): يستخدم Fake جوهر الرفض::bare وrow(); إسقاط الحل المعقول</li>
+<li>b7ae338a17 دمج الفرع &quot;feat/cu-v3-row13-core-contract&quot; في الواجهة الخلفية feat/cu-v3-row14-fake-backend</li>
+<li>832b596c97 الفذ (الكمبيوتر): حالات الرفض الوهمية من خلال جدول EngineCode المغلق؛ كتابات AX التي لم يتم الرد عليها هي AxUnconfirmed</li>
+<li>0aa2360599 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في Fix/10519-assets</li>
+<li>607b336676 دمج الفرع &quot;feat/cu-v3-row13-core-contract&quot; في الواجهة الخلفية feat/cu-v3-row14-fake</li>
+<li>65ef2b374f دمج الفرع &quot;feat/cu-v3-row12-core-protocol&quot; في الواجهة الخلفية feat/cu-v3-row14-fake</li>
+<li>6fdbd8cd92 عمل روتيني (omo-native): إعادة إنشاء حزمة مصادقة الخدمة لمرآة حوار الإرفاق</li>
+<li>اختبار 3ee57c1e38 (الكمبيوتر): نقل اختبارات الواجهة الخلفية المزيفة القديمة إلى بيان التكافؤ؛ رفض المرجع دبوس</li>
+<li>628d018a9b دمج الفرع &quot;feat/cu-v3-row12-core-protocol&quot; في الواجهة الخلفية feat/cu-v3-row14-fake</li>
+<li>اختبار c02049357c (eq): أعد تسجيل linux-x64 E21-E24 بعد دمج dev 89deb5358e (ملخص المهارات)</li>
+<li>39f016942b docs(changes): لاحظ مربعات الحوار عن بعد لكل إرفاق (#12750)</li>
+<li>c4f1cb9d0c feat(remote): يُظهر omo Remote Attach مربع حوار تم رفعه بواسطة client آخر ويجيب عليه بواسطة uiRequestId (#12749)</li>
+<li>اختبار c58907b5fd (عن بعد): المشاهد الذي لم يقم برفع مربع حوار يراه ويجيب عليه في إرفاق omo عن بعد (أحمر)</li>
+<li>f05f27c358 الصف 32: دمج dev 89deb5358e</li>
+<li>مستندات af80df8e68 (changelog): قم بوصف إصلاح دلتا المكرر فقط في الجزء رقم 13075</li>
+<li>6d59090611 الصف 32: دمج dev ff3097f21d</li>
+<li>إصلاح a1658f2d9c (الكمبيوتر): يجب أن يكون جذر السيناريو المزيف كائنًا؛ مدينون بإعادة التشغيل للصف 28</li>
+<li>71366a0dac عمل روتيني (changelog): قم بإسقاط الجزء رقم 12737 الذي تم شحنه بالفعل في v5.1.69 (القطار F)</li>
+<li>مستندات ebb6bc95dd (التغييرات): لاحظ إصلاح تسجيل إعادة التحميل السريع للذاكرة (#13101)</li>
+<li>c41cad1b96 الصف 34: دمج dev 6dca74badd</li>
+<li>إصلاح a393fd921d (الذاكرة): احتفظ بحماية موفر مزامنة الذاكرة على مستوى العملية عبر عمليات إعادة التحميل الساخنة (#13098)</li>
+<li>464782021f عمل روتيني (كمبيوتر): قم بإسقاط خط الساق C1 المعاد تأجيله (الصف 12 يمتلكه)</li>
+<li>8456d3bcce الصف 33: دمج dev 6dca74badd</li>
+<li>558ee0479f الفذ (الكمبيوتر): واجهة خلفية وهمية قابلة للبرمجة v3</li>
+<li>الصف e0d44dd56f 35: دمج dev 6dca74badd</li>
+<li>اختبار a49f693894 (الكمبيوتر): RED - اختبارات الواجهة الخلفية المزيفة v3 (بذرة التوقيع فقط)</li>
+<li>إصلاح aca0e27b63(cu-eval): استعادة المهام المباشرة وتدميرها في كل مسار خروج (مراجعة رقم 12849)</li>
+<li>1f25d28042 الصف 32: دمج dev 6dca74badd</li>
+<li>إصلاح 90703680b0 (خدمة سطح المكتب): قم بإسقاط الوسائط غير المحددة الزائدة عند حدود وضع الحماية بحيث يتطابق Quickjs مع الجهاز الظاهري (#12779 مراجعة)</li>
+<li>إصلاح 60262c8e07 (عن بعد): احتفظ باتصال خدمة الجهاز المشترك لـ CLI مفتوحًا عبر open_session</li>
+<li>23085ff0cc الصف 35: دمج dev c40c98690d</li>
+<li>dae30bf94c الصف 32: دمج dev 17f633cb43</li>
+<li>fede5bea23 الصف 32: دمج dev a68fc1b0dd</li>
+<li>b65429ca71 الصف 33: دمج dev a68fc1b0dd</li>
+<li>b530e2b446 مستندات (changelog): جزء لـ #13075</li>
+<li>إصلاح c5503548ea (الخيط): إرسال جلسة مفتوحة عن بعد على اتصال قصير الأمد (#12777)</li>
+<li>992c5e739d الصف 35: دمج dev f177a773b1</li>
+<li>28629ed003 الصف 33: دمج dev e0fc0ff4f3</li>
+<li>c3490e68a8 الصف 38: دمج dev e0fc0ff4f3</li>
+<li>6edcd23bae الصف 38: دمج dev def0749b63</li>
+<li>b28779965e الصف 34: دمج dev def0749b63</li>
+<li>f318539887 الصف 32: دمج ديف def0749b63</li>
+<li>7c37d1476c الصف 33: دمج dev def0749b63</li>
+<li>0b4887cbcc الصف 35: دمج dev def0749b63</li>
+<li>العمل الرتيب 10afe96d1e (التغييرات): قم بإسقاط 4 أجزاء من إصدار v5.1.66 الذي تم استهلاكه بالفعل على المطور</li>
+<li>51ca5a1574 الصف 35: محاذاة 4 مسارات مع الرأس الذي تمت مراجعته 1e4cf94e56 (تم إنشاؤه + ذهبيات + جزء)</li>
+<li>686a4e2684 الصف 35: إعادة إنشاء الحزم على قاعدة التطوير الأصلية</li>
+<li>اختبار e8efe1005f (eq): أعد تسجيل linux-x64 E21-E24 بعد دمج dev a96a51d8fc (ملخص المهارات)</li>
+<li>إصلاح 97a4fafa65 (cu-eval): إثبات عدم تمس الحالة الحقيقية بملخص sha256، وليس الطول (الصف 35)</li>
+<li>إصلاح f9b30a000b (تقييم Cu): لاحظ حالة أوراكل قبل أن يستعيد التفكيك السطح (الصف 35)</li>
+<li>مستندات 8d7db3c534 (التغييرات): قم بتسمية الجزء رقم 12849</li>
+<li>إصلاح b8eb5160d0 (qa): قم بتوجيه قاذفة التقييم cu-eval وتوليد المحرك من خلال TelemetryOptOut</li>
+<li>3ff545d3d7 docs(changes): جزء من صف الخطة 35 (رقم العنصر النائب؛ تمت إعادة تسميته إلى رقم PR بمجرد وجوده)</li>
+<li>00e5057d8e الصف 38: دمج dev 5a582a49e1</li>
+<li>01f4c8facc الصف 34: دمج dev 5a582a49e1</li>
+<li>اختبار 9833415b9e (eq): أعد تسجيل linux-x64 E21-E24 بعد دمج dev a96a51d8fc (ملخص المهارات)</li>
+<li>0e5a6e85ee الصف 32: دمج dev a96a51d8fc</li>
+<li>cd7b7715ac الصف 33: دمج dev a96a51d8fc</li>
+<li>1dbaf6c56e دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في HEAD</li>
+<li>مستندات e131e1fb96 (التغييرات): قم بتسمية الجزء رقم 12876</li>
+<li>72c60057f4 الصف 38: دمج الصف 35 80668d320c (أضعاف + قطار E)</li>
+<li>4da93248f8 الصف 38: دمج القطار E 7461ea5f23 (نقل امتداد جنوم، إصلاح الموضع، العناصر النائبة للتركيبات)</li>
+<li>d8226b55af الصف 33: الحزم التي تم إنشاؤها بعد دمج القطار E</li>
+<li>95cb26521c الصف 33: دمج القطار E 7461ea5f23 (نقل امتداد جنوم، إصلاح الموضع، العناصر النائبة للتركيبات)</li>
+<li>4716a95884 الصف 32: دمج القطار E 7461ea5f23 (نقل امتداد جنوم، إصلاح الموضع، العناصر النائبة للتركيبات)</li>
+<li>62a570efd9 الصف 34: دمج القطار E 7461ea5f23 (نقل امتداد جنوم، إصلاح الموضع، العناصر النائبة للتركيبات)</li>
+<li>6de9a53a15 الصف 35: دمج القطار E 7461ea5f23 (نقل امتداد جنوم، إصلاح الموضع، العناصر النائبة للتركيبات)</li>
+<li>0b406607d9 عمل روتيني (regen): إعادة بناء الحزم التي تم إنشاؤها لمراجعة الصف 32</li>
+<li>اختبار e337d08388 (خدمة سطح المكتب): يغطي حالات جسر الصف 32 المتبقية (الصف 32)</li>
+<li>إصلاح 87e2400bc2 (خدمة سطح المكتب): تحمل الأخطاء الجسرية التعليمات البرمجية وإعادة تشغيل المحرك والطريقة في نص Quickjs (الصف 32)</li>
+<li>c48e801abc docs(sandbox): أسماء نماذج التهديد resultSize وجدول المقبض لكل تشغيل (الصف 32)</li>
+<li>إصلاح bcfdf3eafa (خدمة سطح المكتب): تصل المكالمة الموصولة التي تُرجع غير محددة إلى نص Quickjs على أنها غير محددة (الصف 32)</li>
+<li>إصلاح a7b3c2669d (جلسة سطح المكتب): استثناء جلسات الإصدار 1 من الحد الأقصى للإطار، كما يفعل التدفق الخامل (الصف 33)</li>
+<li>إصلاح 66e50ebe43 (محرك سطح المكتب): أجب request_too_large بمعرف الطلب حتى يراه clients (الصف 33)</li>
+<li>إصلاح 818e86dd15 (تقييم cu): إثبات أن الحالة الحقيقية لم تمس بملخص sha256، وليس الطول (الصف 35)</li>
+<li>f27a4e67befix(cu-eval): لاحظ حالة أوراكل قبل أن يستعيد التفكيك السطح (الصف 35)</li>
+<li>مستندات 224a8f217e (التغييرات): قم بتسمية الجزء رقم 12807</li>
+<li>c1f39a495d docs(changes): قم بتسمية الجزء رقم 12779</li>
+<li>مستندات f353203501 (التغييرات): قم بإضافة جزء الصف 38 (عنصر نائب جديد للعلاقات العامة)</li>
+<li>efc076c054 ci (سطح المكتب): سير عمل انحدار مقاعد البدلاء لاستخدام الكمبيوتر (مسار مسور، القاعدة مقابل الرأس)</li>
+<li>4886b06250 مستند (تغييرات): قم بتسمية الجزء رقم 12849</li>
+<li>30e38b3738 مستند (تغييرات): جزء من الحدود القصوى للموارد P12b والتدفق الخامل</li>
+<li>64ea701c7d الفذ (محرك سطح المكتب): أغطية الطلب والإطار والمرجع مع تدفق خامل</li>
+<li>العمل الروتيني 7d180ea9fc(regen): إعادة بناء الحزم التي تم إنشاؤها في القطار E لـ P5b-ii</li>
+<li>3749333b92 مستند (تغييرات): جزء لجهاز الكمبيوتر/تأكيد جسر المضيف P5b-ii</li>
+<li>إصلاح aae2e9c5f2 (خدمة سطح المكتب): يظل SANDBOX_MAX_HANDLES خاصًا بالوحدة النمطية</li>
+<li>02b378c5bd feat(desktop-service): قم بتوصيل الكمبيوتر والتأكيد في خلية تشغيل QuickJS</li>
+<li>مستندات 7e43522b3e (التغييرات): قم بتسمية جزء الصف 35 باستخدام العنصر النائب الجديد للعلاقات العامة</li>
+<li>477675a756 الصف 35: استقل القطار E وأعد تسمية cbd44b9736</li>
+<li>إصلاح 40fb3e8be9 (qa): قم بتعريف سطح المكتب sdk بجانب حزم سطح المكتب الشقيقة (الصف 34)</li>
+<li>1d5bc73694 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; 8af3fae188 في الصف 35 المكدس</li>
+<li>8c8c28293b الصف 35: كومة في القطار E 7314d7fc6f</li>
+<li>a50a256a67 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; 8af3fae188 في الصف 34 المكدس</li>
+<li>b99fe53692 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; 1954eabe87 في الصف 34 المكدس</li>
+<li>إصلاح a0b97833c0 (qa): قم بطي وحدات المراجعة في سيناريوهات macOS المباشرة (الصف 34)</li>
+<li>a63241e782 الصف 34: المكدس على #12737 c453e40928</li>
+<li>c54219ee05 الصف 34: كومة في القطار E 7314d7fc6f</li>
+<li>29157a555f دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>مستندات f865f21be1 (التغييرات): قم بتسمية الجزء رقم 12823</li>
+<li>9801654657 عمل روتيني (كنيب): قم بإسقاط صفوف سيناريوهات التحكم بالكمبيوتر التي تستخدمها هذه السيارة الآن</li>
+<li>712d113540 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bea1bb798c دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>مستندات bd69caea43 (استخدام الكمبيوتر): توقيع رفض X11 الصحيح وإكراه macOS الصحيح-click</li>
+<li>اختبار 49f6b88709 (مكافئ): أعد تسجيل darwin-arm64 E21-E24 Goldens لملخص المهارات المنقولة</li>
+<li>إصلاح 95371e8682 (سطح المكتب-macos): ربط وتصنيف قراءات التركيز الأولية، طبقة السجل 1</li>
+<li>اختبار 974ba0e51b (eq): أعد تسجيل EQ.omo linux Goldens لتجزئة مهارات استخدام الكمبيوتر</li>
+<li>مستندات 005d9018d9 (التغييرات): قم بتسمية الجزء رقم 12737</li>
+<li>318f73ebd6 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8</li>
+<li>إصلاح 797769c533 (qa): قم بتوجيه قاذفة التقييم cu-eval وتوليد المحرك من خلال TelemetryOptOut</li>
+<li>إصلاح 0abc2cf237 (qa): قم بتوجيه مسبار موافقة الالتقاط وسيناريو خارج الفضاء من خلال TelemetryOptOut</li>
+<li>إصلاح 40af05deae(qa): قم بتوجيه مسبار موافقة الالتقاط وسيناريو خارج الفضاء من خلال TelemetryOptOut</li>
+<li>إصلاح 83cc52e2a4 (qa): قم بتوجيه مسبار موافقة الالتقاط وسيناريو خارج الفضاء من خلال TelemetryOptOut</li>
+<li>0485d70601 المستندات (التغييرات): جزء من صف الخطة 35 (رقم العنصر النائب؛ تمت إعادة تسميته إلى رقم العلاقات العامة بمجرد وجوده)</li>
+<li>fb142084d8 docs(changes): جزء من صف الخطة 34 (رقم العنصر النائب؛ تمت إعادة تسميته إلى رقم PR بمجرد وجوده)</li>
+<li>7d0dcfa434 docs(changes): جزء من صف الخطة 16 (رقم العنصر النائب؛ تمت إعادة تسميته إلى رقم PR بمجرد وجوده)</li>
+<li>مستندات 5945057d9a (استخدام الكمبيوتر): إضافة نطاق النظام الأساسي Windows/X11، ولاحظ رفض click الأيمن لنظام macOS، وأعد إنشاء الأصول</li>
+<li>اختبار 0aee1df3a7 (استخدام الكمبيوتر): تحديث جهاز COMPUTER_DOCUMENTATION sha256 لـ #10410</li>
+<li>بناء be3d2a91be (استخدام الكمبيوتر): مزامنة أصول المكونات الإضافية المرحلية وإزالة المهارات المشتركة المكررة</li>
+<li>مستندات c846a314ab (استخدام الكمبيوتر): وثيقة رفض إدخال خلفية الكروم (#10410)</li>
+<li>c732f00319 عمل روتيني (حزمة): إعادة إنشاء ملحق O12 بعد مزامنة المطورين</li>
+<li>مزامنة eff2db93d6 dev: دمج dev f2a520fff5 في تقرير feat/o12-computer-use-hand-permission-report</li>
+<li>0d0a023ebf عمل روتيني (حزمة): إعادة إنشاء ملحق O12 بعد مزامنة التطوير رقم 12598</li>
+<li>مزامنة 5e2fcd4bfa dev: دمج dev efd4734e48 في تقرير feat/o12-computer-use-hand-permission-report</li>
+<li>العمل الرتيب 65ee58164d (الحزمة): إعادة إنشاء ملحق O12 بعد مزامنة المطورين</li>
+<li>مزامنة 061ea8dac6 dev: دمج dev b4e373cd0a في تقرير feat/o12-computer-use-hand-permission-report</li>
+<li>29576a3980 دمج الأصل/ديف في التركيب الفذ/o14-loopless</li>
+<li>8e85cfe874 دمج الأصل/المطور في التركيب الفذ/o14-loopless</li>
+<li>اختبار 9f9294692d (التدقيق): القائمة المسموح بها لتركيبات العملية الفرعية لوضع المستعرض اليدوي (#12329)</li>
+<li>16c00f3d44 دمج الأصل/المطور في التركيب الفذ/o14-loopless</li>
+<li>366b1e9256 عمل روتيني (حزمة): إعادة إنشاء امتداد O12 بعد مزامنة المطورين</li>
+<li>e8cbee7ad2 دمج فرع التتبع عن بعد &quot;Origin/dev&quot; في تقرير feat/o12-computer-use-hand-permission-report</li>
+<li>1b169b9402 العمل الرتيب (التغييرات): جزء لـ #12450</li>
+<li>1fd4562fd0 الفذ (استخدام الكمبيوتر): الإبلاغ عن حالات رفض إذن نظام التشغيل من نطاق تنفيذ اليد (O12)</li>
+<li>اختبار 2dd0429c8c (استخدام الكمبيوتر): حالات رفض إذن نظام التشغيل التي تم الإبلاغ عنها من نطاق تنفيذ اليد (O12، RED)</li>
+<li>العمل الرتيب 83d12fdfd5 (التغييرات): جزء لـ #12339</li>
+<li>4b2b8ce568 العمل الرتيب (التغييرات): جزء لـ #12337</li>
+<li>اختبار 91c3e2f9d9 (خدمة سطح المكتب): علامة شاشة محرك وهمية تتغير بين اللقطات (O1d، W3)</li>
+<li>اختبار 0253d5adfa (استخدام الكمبيوتر): لقطة شاشة واحدة لكل مكالمة تنجو من سلك اليد، تحت الحدود القصوى اليوم (O1d، RED)</li>
+<li>85e620ba97 عمل روتيني (تغييرات): جزء لـ #12332</li>
+<li>944d66c047 عمل روتيني (تغييرات): جزء لـ #12329</li>
+<li>8007c7968a عمل روتيني (تغييرات): جزء لـ #12328</li>
+<li>7bf1f3ab2b الفذ (استخدام الكمبيوتر): عقد إيجار أمامي مرتبط بـ (المصدر، النطاق) للجلسات الموضوعة يدويًا (O1c)</li>
+<li>اختبار 93b6d5f58a (استخدام الكمبيوتر): عقد إيجار أمامي واحد بين الجلسات على الجهاز (O1c، RED)</li>
+<li>816b21eeab feat(استخدام الكمبيوتر): تحدد سياسة exec للجهاز التحكم الأمامي في اليد (O1b, C3(b))</li>
+<li>اختبار 9267973a37 (استخدام الكمبيوتر): التحكم في مقدمة اليد يتبع إعداد exec للجهاز (O1b، RED)</li>
+<li>5601b71001 الفذ (استخدام الكمبيوتر): الإلغاء والإغلاق من خلال مصدر دورة حياة الجلسة (O1a)</li>
+<li>اختبار 323ffbde1b (استخدام الكمبيوتر): يتبع إلغاء المنحة دورة حياة جلسة التثبيت، بما في ذلك نطاقات اليد (O1a، RED)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.73</code> · 16/11/2026 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74"> <span class="k">← التالي</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72"> <span class="k">سابق →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class="lv3">تم التغيير</a><a href="#" class="lv3">ثابت</a><a href="#" class="lv3">أضيفت</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/ar/releases/oh-my-openagent" class="mono rail-all"> عرض الكل 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

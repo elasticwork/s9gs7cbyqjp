@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>goose v1.46.0 — STAGS NextStack</title><meta name="description" content="Unrolled agent loop #9574 · Cache-safe request assembly with append-only turn context and declared cache semantics #11022 · Streaming shell output while commands run #10808"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/goose/1.46.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="goose v1.46.0 — STAGS NextStack"><meta property="og:description" content="Unrolled agent loop #9574 · Cache-safe request assembly with append-only turn context and declared cache semantics #11022 · Streaming shell output while commands run #10808"><meta property="og:url" content="https://www.stags.cn/ca/releases/goose/1.46.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/goose/1.46.0/#article","headline":"goose v1.46.0 release notes","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/aaif-goose/goose"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/goose/1.46.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/goose/goose_v1.46.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/goose/1.46.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/goose/1.46.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/goose/1.46.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/goose/1.46.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/goose/1.46.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/goose/1.46.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/goose/1.46.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/goose/1.46.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/goose/1.46.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/goose/1.46.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/goose/1.46.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/goose/1.46.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/goose/1.46.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/goose/1.46.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/goose/1.46.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/goose/1.46.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/goose/1.46.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/goose/1.46.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/goose/1.46.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/goose/1.46.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/goose/1.46.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/goose/1.46.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/goose/1.46.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/goose/1.46.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/goose/1.46.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/goose/1.46.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/goose/1.46.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/goose/1.46.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/goose/1.46.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/goose/1.46.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/goose/1.46.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/goose/1.46.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/goose/1.46.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/goose">goose</a> </nav> <h1 class="detail-title"> <span class="p">goose</span> v1.46.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>4446 paraules · 21 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Aug 12, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener"> <span class="k">Font</span>aaif-goose/goose </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/goose/1.46.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/goose/1.46.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oca v1.46.0</h1>
+<h2>Destacats</h2>
+<ul>
+<li><strong>Execució de l'agent i emmagatzematge a la memòria cau</strong>: el bucle d'agent desenrotllat i segur per a la memòria cau, només per a afegir-hi s'orienta a una memòria cau d'avís més fiable, inclosos els models de pila de respostes OpenAI. Això és important per a les sessions llargues i els costos que depenen de la memòria cau, tot i que no es quantifiquen els guanys de rendiment i no s'enumeren els passos de migració.</li>
+<li><strong>Comentaris en directe i visibilitat dels costos</strong>: la sortida de l'intèrpret de comandaments en temps real, els fitxes/cost/TTFT/tok/s per missatge, el seguiment de testimonis de memòria cau i els totals de sessions derivats fan que el treball de llarga durada sigui més fàcil de controlar i pressupostar. Els usuaris que depuren la latència o controlen la despesa tenen una raó concreta per actualitzar.</li>
+<li><strong>Controls de seguretat i flux de treball</strong>: els ganxos de denegació <code>PreToolUse</code> afegeixen baranes d'eines aplicables, mentre que <code>/goal</code>, <code>/status</code>, <code>/model</code>, <code>--edit</code>, <code>goose review</code>, les habilitats configurables i el context de ganxo més ric milloren els fluxos de treball interactius i automatitzats. Aquests són els més valuosos per als equips que estandarditzen el comportament dels agents o que revisen el codi localment.</li>
+<li><strong>Proveïdors, models i inferència local</strong>: el suport s'amplia substancialment entre els proveïdors allotjats i els models més nous, amb suport MLX i Linux Vulkan per a la inferència local. Actualitzeu si necessiteu una d'aquestes integracions; en cas contrari, la disponibilitat del proveïdor per si sola no hauria de guiar la decisió.</li>
+<li><strong>Actualització i migració</strong>: aquesta és una versió àmplia de funcions, no una reetiqueta o actualització només de metadades. No apareixen canvis d'interrupció explícits ni migracions necessàries al changelog subministrat; els usuaris de fluxos de treball estables i no afectats poden saltar-lo raonablement, mentre que els usuaris d'ACP, MCP, d'importació/exportació de sessions, enllaços SDK o els nous controls haurien de revisar aquests canvis abans d'actualitzar-los.</li>
+</ul>
+<h2>✨ Característiques</h2>
+<ul>
+<li>Bucle d'agent desenrotllat <a href="https://github.com/aaif-goose/goose/pull/9574">#9574</a></li>
+<li>Conjunt de sol·licituds segurs per a la memòria cau amb context de torn només per afegir i semàntica de memòria cau declarada <a href="https://github.com/aaif-goose/goose/pull/11022">#11022</a></li>
+<li>Sortida de l'intèrpret d'ordres en streaming mentre s'executen les ordres <a href="https://github.com/aaif-goose/goose/pull/10808">#10808</a></li>
+<li>Interfície d'usuari d'estadístiques d'ús per missatge (fitxes, cost, TTFT, tok/s) <a href="https://github.com/aaif-goose/goose/pull/10210">#10210</a></li>
+<li>Seguiment de costos/ús per missatge amb totals de sessions derivats <a href="https://github.com/aaif-goose/goose/pull/10172">#10172</a></li>
+<li>Feu un seguiment de fitxes de memòria cau per obtenir informes de costos precisos <a href="https://github.com/aaif-goose/goose/pull/9752">#9752</a></li>
+<li>Opció de format de reducció per exportar la sessió <a href="https://github.com/aaif-goose/goose/pull/10703">#10703</a></li>
+<li>Barra lateral redimensionable amb nansa d'arrossegament i amplada persistent <a href="https://github.com/aaif-goose/goose/pull/10795">#10795</a></li>
+<li>Menú interactiu per a elicitacions de selecció única <a href="https://github.com/aaif-goose/goose/pull/10327">#10327</a></li>
+<li>Metadades de la sessió al ratolí del xat de la barra lateral <a href="https://github.com/aaif-goose/goose/pull/10663">#10663</a></li>
+<li>LOCAL_WHISPER_LANGUAGE configurable per a la transcripció local multilingüe <a href="https://github.com/aaif-goose/goose/pull/10634">#10634</a></li>
+<li>Permet desactivar les habilitats integrades <a href="https://github.com/aaif-goose/goose/pull/10600">#10600</a></li>
+<li>Sortida de resum estructurada amb representació de plantilla per a la compactació <a href="https://github.com/aaif-goose/goose/pull/10471">#10471</a></li>
+<li>Passeu working_dir al context Stop hook <a href="https://github.com/aaif-goose/goose/pull/10296">#10296</a></li>
+<li>Informació del límit de senyal de sortida de superfície <a href="https://github.com/aaif-goose/goose/pull/10831">#10831</a></li>
+<li>Finalització de la pestanya i canvi de proveïdor per a l'ordre <code>model</code> <a href="https://github.com/aaif-goose/goose/pull/10585">#10585</a></li>
+<li>Replega les enumeracions de const-union als esquemes d'eines <a href="https://github.com/aaif-goose/goose/pull/10577">#10577</a></li>
+<li>Atributs de convenció semàntica GenAI per a OTEL <a href="https://github.com/aaif-goose/goose/pull/10700">#10700</a></li>
+<li>Enriquiu l'abast de l'arrel amb els atributs gen_ai i milloreu el format de sortida OTEL <a href="https://github.com/aaif-goose/goose/pull/10816">#10816</a></li>
+<li>Reenvia imatges i blobs de recursos incrustats MCP en formats Anthropic i Google <a href="https://github.com/aaif-goose/goose/pull/10340">#10340</a></li>
+<li>Sessió ACP/nova admet sessió oculta mitjançant _meta.hidden <a href="https://github.com/aaif-goose/goose/pull/10811">#10811</a></li>
+<li>Identitat del missatge d'esdeveniment d'agent estable <a href="https://github.com/aaif-goose/goose/pull/10716">#10716</a></li>
+<li>OAuth logo_uri als documents de metadades d'identificació client <a href="https://github.com/aaif-goose/goose/pull/10727">#10727</a></li>
+<li>Detecció de Termux a l'instal·lador per seleccionar la compilació portàtil musl <a href="https://github.com/aaif-goose/goose/pull/10568">#10568</a></li>
+<li>Funció de ganxos amb denegació de PreToolUse <a href="https://github.com/aaif-goose/goose/pull/9093">#9093</a>, <a href="https://github.com/aaif-goose/goose/pull/9304">#9304</a></li>
+<li>Ordre <code>/goal</code> per a l'autoavaluació de l'agent abans d'acabar <a href="https://github.com/aaif-goose/goose/pull/9069">#9069</a></li>
+<li>Ordre de barra inclinada <code>/status</code> <a href="https://github.com/aaif-goose/goose/pull/9845">#9845</a></li>
+<li>Ordre de barra inclinada <code>/model</code> per canviar el model de sessió <a href="https://github.com/aaif-goose/goose/pull/8747">#8747</a></li>
+<li>Marcador de sessió <code>--edit</code> per editar la conversa abans de bifurcar <a href="https://github.com/aaif-goose/goose/pull/9799">#9799</a></li>
+<li>Ordre de revisió del codi local <code>goose review</code> <a href="https://github.com/aaif-goose/goose/pull/9114">#9114</a></li>
+<li>Generalització de connectors oberts amb suport d'habilitats <a href="https://github.com/aaif-goose/goose/pull/9112">#9112</a></li>
+<li>Extensió de convocatòria: mode de visualització per a tasques de fons asíncrones <a href="https://github.com/aaif-goose/goose/pull/9519">#9519</a></li>
+<li>Extensió de convocatòria: paràmetres context i working_dir per a tasques de delegats <a href="https://github.com/aaif-goose/goose/pull/9518">#9518</a>, <a href="https://github.com/aaif-goose/goose/pull/9520">#9520</a></li>
+<li>Carregueu suggeriments globals des de ~/.agents/AGENTS.md <a href="https://github.com/aaif-goose/goose/pull/9736">#9736</a></li>
+<li>Actualització proactiva del testimoni d'OAuth per evitar la nova autorització en cada sessió <a href="https://github.com/aaif-goose/goose/pull/8386">#8386</a></li>
+<li>GOOSE_OAUTH_CALLBACK_PORT per a OAuth redirect_uri estable <a href="https://github.com/aaif-goose/goose/pull/9209">#9209</a></li>
+<li>Control de l'esforç de pensament unificat entre tots els proveïdors <a href="https://github.com/aaif-goose/goose/pull/9242">#9242</a></li>
+<li>Projectes com a fonts de fons amb injecció d'indicadors del sistema <a href="https://github.com/aaif-goose/goose/pull/8739">#8739</a></li>
+<li>Sessions de xat grupals per projecte al tauler de navegació <a href="https://github.com/aaif-goose/goose/pull/10212">#10212</a></li>
+<li>Capçaleres de grup de projectes plegables al tauler de navegació <a href="https://github.com/aaif-goose/goose/pull/10278">#10278</a></li>
+<li>Commutador de directoris compatible amb l'arbre de treball <a href="https://github.com/aaif-goose/goose/pull/8450">#8450</a></li>
+<li>Funció de cerca de l'historial de xat al tauler de navegació <a href="https://github.com/aaif-goose/goose/pull/8448">#8448</a></li>
+<li>Filtre de cerca a la graella del proveïdor <a href="https://github.com/aaif-goose/goose/pull/10437">#10437</a></li>
+<li>Opció per desactivar les baixades d'actualitzacions automàtiques <a href="https://github.com/aaif-goose/goose/pull/9872">#9872</a></li>
+<li>Visor de diferències TUI <a href="https://github.com/aaif-goose/goose/pull/9260">#9260</a></li>
+<li>MAX_CODE_BLOCK_LINES configurables mitjançant env vars <a href="https://github.com/aaif-goose/goose/pull/9301">#9301</a></li>
+<li>GOOSE_MAX_TOOL_RESPONSE_SIZE per configurar el límit de mida de sortida de l'eina <a href="https://github.com/aaif-goose/goose/pull/9256">#9256</a></li>
+<li>GOOSE_FAST_MODEL env var a ModelConfig::with_fast <a href="https://github.com/aaif-goose/goose/pull/9296">#9296</a></li>
+<li>GOOSE_DOCS_ROOT per a l'accés a documents sense aire <a href="https://github.com/aaif-goose/goose/pull/10294">#10294</a></li>
+<li>Opció trimestral per al programador <a href="https://github.com/aaif-goose/goose/pull/9076">#9076</a></li>
+<li>Corredor d'avaluació del port <a href="https://github.com/aaif-goose/goose/pull/9138">#9138</a></li>
+<li>goose://new-session i goose://resume enllaços profunds <a href="https://github.com/aaif-goose/goose/pull/9196">#9196</a>, <a href="https://github.com/aaif-goose/goose/pull/9343">#9343</a></li>
+<li>Sol·licitud inicial amb goose://new-session <a href="https://github.com/aaif-goose/goose/pull/9427">#9427</a></li>
+<li>Compartició de sessions Nostr xifrada <a href="https://github.com/aaif-goose/goose/pull/8922">#8922</a></li>
+<li>Importa sessions <a href="https://github.com/aaif-goose/goose/pull/9474">#9474</a></li>
+<li>Compatibilitat amb OAuth Hugging Face amb la pestanya d'autenticació a la configuració <a href="https://github.com/aaif-goose/goose/pull/9552">#9552</a></li>
+<li>Suport dels models MLX al proveïdor d'inferència local <a href="https://github.com/aaif-goose/goose/pull/9154">#9154</a></li>
+<li>Suport Linux Vulkan per a inferència local <a href="https://github.com/aaif-goose/goose/pull/9038">#9038</a></li>
+<li>Torneu a connectar les sessions ACP d'escriptori després d'haver dormit i perdre la connexió <a href="https://github.com/aaif-goose/goose/pull/10411">#10411</a></li>
+<li>Suport TLS per a la publicació ACP <a href="https://github.com/aaif-goose/goose/pull/10088">#10088</a></li>
+<li>Agrupeu les trucades consecutives d'eines en una targeta de cadena resumida <a href="https://github.com/aaif-goose/goose/pull/8995">#8995</a></li>
+<li>Enllaçar aplicacions MCP a metadades de propietat trust <a href="https://github.com/aaif-goose/goose/pull/10747">#10747</a></li>
+<li>Extensions MCP en connectors oberts <a href="https://github.com/aaif-goose/goose/pull/9471">#9471</a></li>
+<li>Habilitats per al compositor del xat <a href="https://github.com/aaif-goose/goose/pull/8881">#8881</a></li>
+<li>Actualitza dinàmicament les instruccions d'habilitat cada torn <a href="https://github.com/aaif-goose/goose/pull/9217">#9217</a></li>
+<li>CLI per llistar les habilitats amb el recompte de fitxes <a href="https://github.com/aaif-goose/goose/pull/9326">#9326</a></li>
+<li>Eina de lectura d'imatges <a href="https://github.com/aaif-goose/goose/pull/9607">#9607</a></li>
+<li>Mostra les interaccions del model <a href="https://github.com/aaif-goose/goose/pull/9806">#9806</a></li>
+<li>UniFFI SDK per a enquadernacions entre idiomes <a href="https://github.com/aaif-goose/goose/pull/9593">#9593</a></li>
+<li>El proveïdor vincula MVP a goose-sdk amb publicació de rodes Python <a href="https://github.com/aaif-goose/goose/pull/10208">#10208</a></li>
+<li>Kotlin FFI amb compilació i publicació de Maven <a href="https://github.com/aaif-goose/goose/pull/10375">#10375</a></li>
+<li>Crea un arxiu font com a artefacte de llançament <a href="https://github.com/aaif-goose/goose/pull/10786">#10786</a></li>
+</ul>
+<h3>Nous proveïdors</h3>
+<ul>
+<li>Proveïdor de Celeris <a href="https://github.com/aaif-goose/goose/pull/10714">#10714</a></li>
+<li>Proveïdor declaratiu Friendli <a href="https://github.com/aaif-goose/goose/pull/10762">#10762</a></li>
+<li>Proveïdor de múltiples LLM d'Azure AI Foundry <a href="https://github.com/aaif-goose/goose/pull/10622">#10622</a></li>
+<li>Proveïdor d'OllamaCloud amb descobriment de models dinàmics <a href="https://github.com/aaif-goose/goose/pull/10264">#10264</a></li>
+<li>Proveïdor de Sakana AI per a Fugu API compatible amb OpenAI <a href="https://github.com/aaif-goose/goose/pull/10357">#10357</a></li>
+<li>Proveïdors d'iFlytek Spark i Astron MaaS <a href="https://github.com/aaif-goose/goose/pull/9837">#9837</a></li>
+<li>Proveïdor declaratiu de Fireworks AI <a href="https://github.com/aaif-goose/goose/pull/9990">#9990</a></li>
+<li>Compatibilitat amb els paràmetres de sol·licitud d'OpenRouter <a href="https://github.com/aaif-goose/goose/pull/9276">#9276</a></li>
+<li>Proveïdor declaratiu d'IA Together <a href="https://github.com/aaif-goose/goose/pull/9545">#9545</a></li>
+<li>Proveïdor declaratiu d'OrcaRouter <a href="https://github.com/aaif-goose/goose/pull/9515">#9515</a></li>
+<li>Proveïdor declaratiu de perplexitat <a href="https://github.com/aaif-goose/goose/pull/9324">#9324</a></li>
+<li>Proveïdor declaratiu d'Alibaba (Qwen via DashScope) <a href="https://github.com/aaif-goose/goose/pull/9443">#9443</a></li>
+<li>Proveïdor de Databricks AI Gateway <a href="https://github.com/aaif-goose/goose/pull/9274">#9274</a></li>
+<li>Proveïdor de Scaleway <a href="https://github.com/aaif-goose/goose/pull/9254">#9254</a></li>
+<li>Proveïdor de NEAR AI Cloud <a href="https://github.com/aaif-goose/goose/pull/9352">#9352</a></li>
+<li>Proveïdor declaratiu d'EmpirioLabs <a href="https://github.com/aaif-goose/goose/pull/9771">#9771</a></li>
+<li>Proveïdor de subscripció a xAI SuperGrok OAuth <a href="https://github.com/aaif-goose/goose/pull/9420">#9420</a></li>
+<li>Vercel AI Gateway <a href="https://github.com/aaif-goose/goose/pull/9144">#9144</a></li>
+<li>Proveïdor declaratiu Routstr <a href="https://github.com/aaif-goose/goose/pull/9175">#9175</a></li>
+<li>Proveïdor de FuturMix <a href="https://github.com/aaif-goose/goose/pull/8840">#8840</a></li>
+<li>Proveïdor declaratiu oMLX <a href="https://github.com/aaif-goose/goose/pull/9177">#9177</a></li>
+<li>Proveïdor declaratiu d'Atomic Chat <a href="https://github.com/aaif-goose/goose/pull/9210">#9210</a></li>
+<li>Muse Spark 1.1 mitjançant Meta Models API <a href="https://github.com/aaif-goose/goose/pull/10432">#10432</a></li>
+<li>Suport AWS Bedrock per a models OpenAI GPT mitjançant el punt final del mantell <a href="https://github.com/aaif-goose/goose/pull/9707">#9707</a></li>
+<li>Autenticació del testimoni del portador d'Azure AD (ID d'Entra) mitjançant AZURE_OPENAI_AD_TOKEN <a href="https://github.com/aaif-goose/goose/pull/9716">#9716</a></li>
+</ul>
+<h3>Nous models</h3>
+<ul>
+<li>Compatibilitat amb GPT-5.6 <a href="https://github.com/aaif-goose/goose/pull/10384">#10384</a>, <a href="https://github.com/aaif-goose/goose/pull/10349">#10349</a></li>
+<li>Models coneguts de GPT-5.5 a ChatGPT Codex <a href="https://github.com/aaif-goose/goose/pull/9292">#9292</a></li>
+<li>Compatibilitat amb GLM-5.2 <a href="https://github.com/aaif-goose/goose/pull/9967">#9967</a></li>
+<li>Suport Opus5 amb pensament adaptatiu <a href="https://github.com/aaif-goose/goose/pull/10686">#10686</a></li>
+<li>Claude-sonnet-5 i claude-fable-5 als models coneguts <a href="https://github.com/aaif-goose/goose/pull/10865">#10865</a>, <a href="https://github.com/aaif-goose/goose/pull/10183">#10183</a></li>
+<li>Cursor compositor-models 2.5 <a href="https://github.com/aaif-goose/goose/pull/10618">#10618</a></li>
+<li>Models d'agent de cursor de CLI <a href="https://github.com/aaif-goose/goose/pull/10367">#10367</a></li>
+<li>Els últims models Gemini <a href="https://github.com/aaif-goose/goose/pull/10630">#10630</a></li>
+<li>Ubicacions conegudes de Gemini 3.x i entrades KNOWN_MODELS <a href="https://github.com/aaif-goose/goose/pull/9142">#9142</a></li>
+<li>Variants MiniMax-M3 i M2.7 <a href="https://github.com/aaif-goose/goose/pull/10431">#10431</a></li>
+<li>Model OVHcloud Qwen3.6-27B <a href="https://github.com/aaif-goose/goose/pull/10339">#10339</a></li>
+</ul>
+<h3>Internacionalització</h3>
+<ul>
+<li>Francès, alemany, italià, portuguès, indonesi, malai, vietnamita, entorns regionals d'escriptori zh-TW <a href="https://github.com/aaif-goose/goose/pull/10072">#10072</a></li>
+<li>Localització coreana <a href="https://github.com/aaif-goose/goose/pull/9856">#9856</a>, <a href="https://github.com/aaif-goose/goose/pull/10667">#10667</a></li>
+<li>Localització espanyola (es) <a href="https://github.com/aaif-goose/goose/pull/9833">#9833</a></li>
+<li>Localització japonesa <a href="https://github.com/aaif-goose/goose/pull/9768">#9768</a></li>
+<li>Configuració regional de l'escriptori hindi <a href="https://github.com/aaif-goose/goose/pull/9733">#9733</a></li>
+<li>Compatibilitat amb l'idioma rus <a href="https://github.com/aaif-goose/goose/pull/9406">#9406</a></li>
+<li>Localització d'escriptori turca <a href="https://github.com/aaif-goose/goose/pull/9392">#9392</a></li>
+<li>Traducció al xinès simplificat (zh-CN) <a href="https://github.com/aaif-goose/goose/pull/8765">#8765</a></li>
+<li>Funció de selecció d'idioma <a href="https://github.com/aaif-goose/goose/pull/9405">#9405</a></li>
+</ul>
+<h2>🐛 Correccions d'errors</h2>
+<ul>
+<li>Rebutja el contingut de la subrecepta no vàlid <a href="https://github.com/aaif-goose/goose/pull/10994">#10994</a></li>
+<li>Mantingueu el context de torn al seu lloc per als models de pila de respostes d'OpenAI per a la memòria cau ràpida <a href="https://github.com/aaif-goose/goose/pull/10993">#10993</a></li>
+<li>La previsualització del truncament de l'intèrpret d'ordres limitada per bytes <a href="https://github.com/aaif-goose/goose/pull/10992">#10992</a></li>
+<li>Deixeu d'ignorar en silenci l'esforç de pensament desactivat per a OpenRouter <a href="https://github.com/aaif-goose/goose/pull/10991">#10991</a></li>
+<li>Envia missatges editats a la cua <a href="https://github.com/aaif-goose/goose/pull/10933">#10933</a></li>
+<li>Conté camins de plantilla de receptes <a href="https://github.com/aaif-goose/goose/pull/10930">#10930</a></li>
+<li>Fes que els títols d'aprovació d'intèrprets siguin fidels <a href="https://github.com/aaif-goose/goose/pull/10986">#10986</a></li>
+<li>Bloqueja els enviaments de formularis de l'aplicació MCP <a href="https://github.com/aaif-goose/goose/pull/10985">#10985</a></li>
+<li>Errors de l'eina de desinfecció Bedrock <a href="https://github.com/aaif-goose/goose/pull/10934">#10934</a></li>
+<li>OAuth implícita durant el descobriment del model <a href="https://github.com/aaif-goose/goose/pull/10929">#10929</a></li>
+<li>Mantenir els noms de sessions ACP fora de les converses en directe <a href="https://github.com/aaif-goose/goose/pull/10963">#10963</a></li>
+<li>Desinfecteu les etiquetes Unicode als recursos MCP <a href="https://github.com/aaif-goose/goose/pull/10746">#10746</a></li>
+<li>Conservar RFC 9207 iss de la devolució de trucada MCP OAuth <a href="https://github.com/aaif-goose/goose/pull/10678">#10678</a></li>
+<li>Proveïdors de Shell ACP a l'escriptori <a href="https://github.com/aaif-goose/goose/pull/10907">#10907</a></li>
+<li>Deixeu de matar les respostes en temps real en el temps d'espera total de la sol·licitud <a href="https://github.com/aaif-goose/goose/pull/10620">#10620</a></li>
+<li>Restaura final_output_tool quan es recrea l'agent després del desallotjament de LRU <a href="https://github.com/aaif-goose/goose/pull/10793">#10793</a></li>
+<li>Eviteu la clonació d'O(n²) durant la càrrega de la sessió <a href="https://github.com/aaif-goose/goose/pull/10665">#10665</a></li>
+<li>Prefix child stderr log target perquè passi el filtre predeterminat goose=info <a href="https://github.com/aaif-goose/goose/pull/10901">#10901</a></li>
+<li>Tornar a la llista de models estàtica només per a càrregues útils que no siguin models <a href="https://github.com/aaif-goose/goose/pull/10189">#10189</a></li>
+<li>Les extensions Stdio s'han saltat en silenci quan falta el nom o env: s'utilitza a la configuració <a href="https://github.com/aaif-goose/goose/pull/10773">#10773</a></li>
+<li>Inicieu el planificador a l'inici en lloc de la primera connexió ACP <a href="https://github.com/aaif-goose/goose/pull/10766">#10766</a></li>
+<li>Respecteu les extensions integrades desactivades (desenvolupador) a l'inici de la sessió <a href="https://github.com/aaif-goose/goose/pull/10223">#10223</a></li>
+<li>Analitzar els requisits de PyPI per a comprovacions OSV <a href="https://github.com/aaif-goose/goose/pull/10510">#10510</a></li>
+<li>Conté extensions de fitxers de veu al telegrama <a href="https://github.com/aaif-goose/goose/pull/10456">#10456</a></li>
+<li>Conserva la precedència de sol·licitud d'eina denegada <a href="https://github.com/aaif-goose/goose/pull/10612">#10612</a></li>
+<li>Conté el descobriment de pistes de subdirectori <a href="https://github.com/aaif-goose/goose/pull/10545">#10545</a></li>
+<li>Esborra l'error de validació obsolet en tornar a obrir el modal de programació <a href="https://github.com/aaif-goose/goose/pull/10627">#10627</a></li>
+<li>Desinfecteu la trucada d'intèrpret d'ordres/subprocés a linux.rs <a href="https://github.com/aaif-goose/goose/pull/10748">#10748</a></li>
+<li>Desenllaça la destinació abans de copiar els binaris <a href="https://github.com/aaif-goose/goose/pull/10705">#10705</a></li>
+<li>Respecteu el temps d'espera_segons al proveïdor declaratiu antròpic <a href="https://github.com/aaif-goose/goose/pull/10440">#10440</a></li>
+<li>Permet eliminar imatges en editar missatges d'usuari <a href="https://github.com/aaif-goose/goose/pull/9979">#9979</a></li>
+<li>Preserva el pensament en línia per als models Cerebras que rebutgen el contingut_raonament <a href="https://github.com/aaif-goose/goose/pull/10774">#10774</a></li>
+<li>Feu que CLI es mostri de manera incremental en comptes d'O(n^2) <a href="https://github.com/aaif-goose/goose/pull/10487">#10487</a></li>
+<li>Proveïdor conjuntament: analitzar la resposta de la llista de models <a href="https://github.com/aaif-goose/goose/pull/10576">#10576</a></li>
+<li>Noms dels models DeepSeek a la v4 API <a href="https://github.com/aaif-goose/goose/pull/10729">#10729</a></li>
+<li>Reenvieu la selecció del codi Claude i el selector de models Pi a l'adaptador <a href="https://github.com/aaif-goose/goose/pull/10675">#10675</a>, <a href="https://github.com/aaif-goose/goose/pull/10707">#10707</a></li>
+<li>Conserva la marca activada quan es migra les extensions de plataforma <a href="https://github.com/aaif-goose/goose/pull/10690">#10690</a></li>
+<li>Passeu el work_dir de la sessió a on_call_tool <a href="https://github.com/aaif-goose/goose/pull/10689">#10689</a></li>
+<li>Conservar els arguments de l'eina de l'adversari <a href="https://github.com/aaif-goose/goose/pull/10529">#10529</a></li>
+<li>Manteniu els fragments XML dins de JSON com a dades per a la inferència local <a href="https://github.com/aaif-goose/goose/pull/10606">#10606</a></li>
+<li>Sincronitza el títol del xat generat a la capçalera <a href="https://github.com/aaif-goose/goose/pull/10578">#10578</a></li>
+<li>Sol·licitar l'aprovació de l'eina a les sessions de la passarel·la de Telegram <a href="https://github.com/aaif-goose/goose/pull/10613">#10613</a></li>
+<li>Mantenir les sol·licituds del proveïdor CLI fora dels arguments del procés <a href="https://github.com/aaif-goose/goose/pull/10547">#10547</a></li>
+<li>Ignora l'inventari obsolet per a llistes de models estàtics <a href="https://github.com/aaif-goose/goose/pull/10591">#10591</a></li>
+<li>Conservar la mida del model destacat en suprimir i omplir les mides que falten <a href="https://github.com/aaif-goose/goose/pull/10422">#10422</a></li>
+<li>Creeu taules d'inventari atòmicament amb la versió d'esquema <a href="https://github.com/aaif-goose/goose/pull/10586">#10586</a></li>
+<li>Torneu a escriure oneOf a anyOf als esquemes d'eines per a backends compatibles amb OpenAI <a href="https://github.com/aaif-goose/goose/pull/10571">#10571</a></li>
+<li>Permet el model personalitzat com a predeterminat per a proveïdors no locals <a href="https://github.com/aaif-goose/goose/pull/10438">#10438</a></li>
+<li>Requereix arrels absolutes del camí de l'oca <a href="https://github.com/aaif-goose/goose/pull/10454">#10454</a></li>
+<li>Aprovació intel·ligent d'abast a petició <a href="https://github.com/aaif-goose/goose/pull/10457">#10457</a></li>
+<li>Conserva els valors de subreceptes fixos <a href="https://github.com/aaif-goose/goose/pull/10452">#10452</a></li>
+<li>Empaqueta git perquè l'ermita pugui clonar el seu registre de paquets a Flatpak <a href="https://github.com/aaif-goose/goose/pull/10511">#10511</a></li>
+<li>Reenvia fragments de contingut d'imatge a client durant la sessió ACP en directe <a href="https://github.com/aaif-goose/goose/pull/10485">#10485</a></li>
+<li>Devolució de trucades del mode de codi d'enviament al temps d'execució principal per evitar bloquejos <a href="https://github.com/aaif-goose/goose/pull/10484">#10484</a></li>
+<li>Protegiu les memòries cau de testimoni OAuth <a href="https://github.com/aaif-goose/goose/pull/10516">#10516</a></li>
+<li>Preservar els límits del públic de contingut <a href="https://github.com/aaif-goose/goose/pull/10493">#10493</a></li>
+<li>Validació de receptes programada lligada <a href="https://github.com/aaif-goose/goose/pull/10509">#10509</a></li>
+<li>Retorna els errors JSON-RPC dels gestors d'enviament en lloc de matar la connexió <a href="https://github.com/aaif-goose/goose/pull/10499">#10499</a></li>
+<li>Eviteu l'error de desmuntatge de metall per inferència local <a href="https://github.com/aaif-goose/goose/pull/10508">#10508</a></li>
+<li>Habilita el suport indexmap serde per a les compilacions musl <a href="https://github.com/aaif-goose/goose/pull/10507">#10507</a></li>
+<li>Desplaceu-vos pel xat fins a la darrera resposta al currículum de la sessió <a href="https://github.com/aaif-goose/goose/pull/10501">#10501</a></li>
+<li>Protegiu els fitxers de vessament de respostes grans <a href="https://github.com/aaif-goose/goose/pull/10482">#10482</a></li>
+<li>Registreu LiteLLM amb l'inventari refresh_only perquè el selector de models enumere els models <a href="https://github.com/aaif-goose/goose/pull/10489">#10489</a></li>
+<li>Limiteu l'alçada del selector del proveïdor a CLI <a href="https://github.com/aaif-goose/goose/pull/10420">#10420</a></li>
+<li>Reforceu els permisos existents dels fitxers de secrets <a href="https://github.com/aaif-goose/goose/pull/10453">#10453</a></li>
+<li>Classifica les capacitats d'accés a la imatge a l'extensió de desenvolupador <a href="https://github.com/aaif-goose/goose/pull/10451">#10451</a></li>
+<li>Conservar l'àmbit del permís únic <a href="https://github.com/aaif-goose/goose/pull/10450">#10450</a></li>
+<li>Registreu el gestor d'esquemes goose:// a l'entrada d'escriptori Flatpak <a href="https://github.com/aaif-goose/goose/pull/10461">#10461</a></li>
+<li>Rebutja les claus de paràmetre de recepta duplicades <a href="https://github.com/aaif-goose/goose/pull/10448">#10448</a></li>
+<li>Mata de forma sincrònica els backends de servei d'oca orfes al tancament de la GUI <a href="https://github.com/aaif-goose/goose/pull/10292">#10292</a></li>
+<li>Trenqueu els cicles $ref autorreferencials abans de l'esquema del mode de codi <a href="https://github.com/aaif-goose/goose/pull/10469">#10469</a></li>
+<li>Atureu l'enviament automàtic d'enganxar multilínia línia per línia a Windows <a href="https://github.com/aaif-goose/goose/pull/10326">#10326</a></li>
+<li>Amaga els valors de configuració imbricats a l'Editor de configuració <a href="https://github.com/aaif-goose/goose/pull/10390">#10390</a></li>
+<li>Deixeu de resoldre els scripts TUI des de cwd <a href="https://github.com/aaif-goose/goose/pull/10449">#10449</a></li>
+<li>Exclou les eines de l'aplicació MCP de les devolucions de trucada del mode de codi <a href="https://github.com/aaif-goose/goose/pull/10290">#10290</a></li>
+<li>Apliqueu el temps d'espera d'extensió predeterminat a les trucades de l'eina d'intèrpret d'ordres del desenvolupador <a href="https://github.com/aaif-goose/goose/pull/10348">#10348</a></li>
+<li>Preservar el contingut_raonament per al mode de pensament DeepSeek a les trucades d'eines de diversos girs <a href="https://github.com/aaif-goose/goose/pull/10366">#10366</a></li>
+<li>Feu que les marques de temps de sol·licitud siguin explícites per a la zona horària <a href="https://github.com/aaif-goose/goose/pull/10209">#10209</a></li>
+<li>Compacte desactivat durant l'aprovació <a href="https://github.com/aaif-goose/goose/pull/10089">#10089</a></li>
+<li>Tracteu la cadena buida finish_reason com a no terminal a la transmissió en temps real <a href="https://github.com/aaif-goose/goose/pull/10258">#10258</a></li>
+<li>Incorporació de Gemini OAuth <a href="https://github.com/aaif-goose/goose/pull/10363">#10363</a>, <a href="https://github.com/aaif-goose/goose/pull/8905">#8905</a></li>
+<li>Torneu a provar de girar el proveïdor buit en lloc d'aturar-se en silenci <a href="https://github.com/aaif-goose/goose/pull/10360">#10360</a></li>
+<li>Guardeu l'inici del backend llama.cpp contra SIGILL a les CPU x86_64 sense FMA/AVX2 <a href="https://github.com/aaif-goose/goose/pull/10105">#10105</a></li>
+<li>Desinfecta els noms de trucades de la funció de respostes <a href="https://github.com/aaif-goose/goose/pull/10344">#10344</a></li>
+<li>Trieu el mode de sessió dels identificadors que ofereix l'agent <a href="https://github.com/aaif-goose/goose/pull/10320">#10320</a></li>
+<li>Deduplica els blocs de pensament signats duplicats per arreglar Anthropic 400 <a href="https://github.com/aaif-goose/goose/pull/10083">#10083</a></li>
+<li>Resol el model predeterminat del proveïdor en lloc de filtrar el &quot;actual&quot; sentinel <a href="https://github.com/aaif-goose/goose/pull/10305">#10305</a></li>
+<li>Retorna el límit de context efectiu de /model-info <a href="https://github.com/aaif-goose/goose/pull/10165">#10165</a></li>
+<li>Funció de Gate rcgen aws_lc_rs darrere de rustls-tls <a href="https://github.com/aaif-goose/goose/pull/10116">#10116</a></li>
+<li>Tolerar elements de sortida de Respostes parcials <a href="https://github.com/aaif-goose/goose/pull/10108">#10108</a></li>
+<li>Feu servir sempre &quot;paràmetres&quot; compatibles amb OpenAI per a les eines de Databricks <a href="https://github.com/aaif-goose/goose/pull/10101">#10101</a></li>
+<li>Desescape dels camins d'imatge amb escape de shell <a href="https://github.com/aaif-goose/goose/pull/10098">#10098</a></li>
+<li>Configuració d'actualització automàtica de Seed Mac <a href="https://github.com/aaif-goose/goose/pull/10132">#10132</a></li>
+<li>Envia la configuració d'inferència (max_tokens, temperatura) a Bedrock Converse <a href="https://github.com/aaif-goose/goose/pull/9889">#9889</a></li>
+<li>Desduplica les importacions d'enllaços profunds de la sessió Nostr <a href="https://github.com/aaif-goose/goose/pull/9918">#9918</a></li>
+<li>No torneu a provar 400s determinísticament permanents (immutabilitat de bloqueig de pensament) <a href="https://github.com/aaif-goose/goose/pull/10005">#10005</a></li>
+<li>Utilitzeu reqwest async client perquè l'exportació OTLP funcioni en mode <code>goose serve</code> <a href="https://github.com/aaif-goose/goose/pull/10100">#10100</a></li>
+<li>Rebutja els arguments de trucada d'eina que no són objecte en lloc d'entrar en pànic <a href="https://github.com/aaif-goose/goose/pull/9832">#9832</a></li>
+<li>Desa/edita les sol·licituds a l'historial <a href="https://github.com/aaif-goose/goose/pull/10011">#10011</a></li>
+<li>Utilitzeu session.message_count per programar la llista de sessions <a href="https://github.com/aaif-goose/goose/pull/10026">#10026</a></li>
+<li>Admet trucades d'eines en streaming sense índexs <a href="https://github.com/aaif-goose/goose/pull/10023">#10023</a></li>
+<li>Desactiva el pensament ampliat per a operacions de model ràpid <a href="https://github.com/aaif-goose/goose/pull/9815">#9815</a></li>
+<li>Pensament de memòria intermèdia en fragments de flux per a les trucades a l'eina DeepSeek/Kimi <a href="https://github.com/aaif-goose/goose/pull/9704">#9704</a></li>
+<li>Errors accionables de superfície per a arguments de trucada d'eina truncats <a href="https://github.com/aaif-goose/goose/pull/9946">#9946</a></li>
+<li>Mostra un estat de commutació optimista quan es desactiva una extensió <a href="https://github.com/aaif-goose/goose/pull/9882">#9882</a></li>
+<li>Resoldre els preus de databricks_v2 i el cost superficial a l'actualització d'ús estàndard <a href="https://github.com/aaif-goose/goose/pull/9925">#9925</a></li>
+<li>Publicar metadades de l'actualització de Mac <a href="https://github.com/aaif-goose/goose/pull/9945">#9945</a></li>
+<li>Activa l'ermita a macOS perquè les extensions STDIO resolguin el node <a href="https://github.com/aaif-goose/goose/pull/9482">#9482</a></li>
+<li>Accepteu la cadena codificada amb JSON per al paràmetre de dades del visualitzador automàtic <a href="https://github.com/aaif-goose/goose/pull/9838">#9838</a></li>
+<li>Envieu l'agent d'usuari a les imatges d'URL a la imatge del desenvolupador/lectura <a href="https://github.com/aaif-goose/goose/pull/9927">#9927</a></li>
+<li>No passeu temperatura al proveïdor de ChatGPT Codex <a href="https://github.com/aaif-goose/goose/pull/9931">#9931</a></li>
+<li>Desinfecteu els mapes de l'entorn d'extensió <a href="https://github.com/aaif-goose/goose/pull/9884">#9884</a></li>
+<li>GCP: utilitzeu el testimoni de gcloud actualitzat després de tornar a autenticar (torneu a provar Vertex AI a 401/403) <a href="https://github.com/aaif-goose/goose/pull/9849">#9849</a></li>
+<li>Començar un gir quan estigui configurat /goal o /grind <a href="https://github.com/aaif-goose/goose/pull/9801">#9801</a></li>
+<li>Passeu la configuració de pensament als models Bedrock Anthropic <a href="https://github.com/aaif-goose/goose/pull/9794">#9794</a></li>
+<li>Mantén la icona d'extensions visible després de canviar de sessió <a href="https://github.com/aaif-goose/goose/pull/9787">#9787</a></li>
+<li>Omet els fitxers de configuració del projecte que no són receptes a la convocatòria <a href="https://github.com/aaif-goose/goose/pull/9808">#9808</a></li>
+<li>Elimina els identificadors de trucada d'eines duplicats en un torn <a href="https://github.com/aaif-goose/goose/pull/9792">#9792</a></li>
+<li>Resoldre les extensions agrupades des del descobriment <a href="https://github.com/aaif-goose/goose/pull/9759">#9759</a></li>
+<li>El proveïdor d'OpenAI personalitzat deixa anar el port quan s'omet l'esquema d'URL <a href="https://github.com/aaif-goose/goose/pull/9730">#9730</a></li>
+<li>Conserva els camins de barra invertida de Windows a l'ordre d'extensió personalitzada <a href="https://github.com/aaif-goose/goose/pull/9741">#9741</a></li>
+<li>Inclou agentInfo a la resposta d'inicialització ACP <a href="https://github.com/aaif-goose/goose/pull/9765">#9765</a></li>
+<li>Condició de cancel·lació de la carrera ACP <a href="https://github.com/aaif-goose/goose/pull/9804">#9804</a></li>
+<li>Hereta el PATH del shell d'inici de sessió als subagents generats <a href="https://github.com/aaif-goose/goose/pull/9737">#9737</a></li>
+<li>Accepteu valors de cadena per a GOOSE_CONTEXT_LIMIT <a href="https://github.com/aaif-goose/goose/pull/9738">#9738</a></li>
+<li>Esborra les credencials d'OAuth rebutjades després de l'actualització <a href="https://github.com/aaif-goose/goose/pull/9694">#9694</a></li>
+<li>Mantingueu el pensament ampli dins del límit de sortida antròpic <a href="https://github.com/aaif-goose/goose/pull/9814">#9814</a></li>
+<li>Desactiva els enllaços d'ID de compilació RPM <a href="https://github.com/aaif-goose/goose/pull/9671">#9671</a></li>
+<li>Conserva la ruta personalitzada de API a la derivació base_url per a OpenAI <a href="https://github.com/aaif-goose/goose/pull/9649">#9649</a></li>
+<li>Gestionar els enllaços profunds del currículum <a href="https://github.com/aaif-goose/goose/pull/9298">#9298</a></li>
+<li>Repara PATH per a les ordres de ganxo del connector <a href="https://github.com/aaif-goose/goose/pull/9615">#9615</a></li>
+<li>Restaura la nova drecera de xat Cmd/Ctrl+T <a href="https://github.com/aaif-goose/goose/pull/9614">#9614</a></li>
+<li>Presentació amb descripció de l'extensió, escurçar l'etiqueta de transport HTTP/SSE <a href="https://github.com/aaif-goose/goose/pull/9653">#9653</a></li>
+<li>Esmenta la icona del menú per obrir la barra lateral <a href="https://github.com/aaif-goose/goose/pull/9643">#9643</a></li>
+<li>Desduplica React per evitar múltiples instàncies al renderitzador <a href="https://github.com/aaif-goose/goose/pull/9631">#9631</a></li>
+<li>Afegiu la neteja d'ermità als scripts uvx i jbang <a href="https://github.com/aaif-goose/goose/pull/9616">#9616</a></li>
+<li>Utilitzeu l'exportador HTTP OTLP de bloqueig <a href="https://github.com/aaif-goose/goose/pull/9599">#9599</a></li>
+<li>Tornar al proveïdor predeterminat quan es reprèn la sessió amb un proveïdor no disponible <a href="https://github.com/aaif-goose/goose/pull/9547">#9547</a></li>
+<li>Proporcioneu el temps d'execució de Tokio per al fil per lots de l'exportador HTTP OTLP <a href="https://github.com/aaif-goose/goose/pull/9541">#9541</a></li>
+<li>Llegiu meta.n_ctx de /v1/models per corregir el límit de context per als servidors locals <a href="https://github.com/aaif-goose/goose/pull/9530">#9530</a></li>
+<li>Alineeu la barra de desplaçament de l'historial de sessions amb la vora de la finestra <a href="https://github.com/aaif-goose/goose/pull/9601">#9601</a></li>
+<li>Actualitza el nom de la sessió a la barra lateral després de canviar el nom <a href="https://github.com/aaif-goose/goose/pull/9543">#9543</a></li>
+<li>Mostra les habilitats resoltes que admeten les rutes dels fitxers <a href="https://github.com/aaif-goose/goose/pull/9584">#9584</a></li>
+<li>Implementeu la transmissió real de Bedrock mitjançant ConverseStream API <a href="https://github.com/aaif-goose/goose/pull/9579">#9579</a></li>
+<li>Enregistreu cached_tokens nadius d'OpenAI a la mesura d'ús <a href="https://github.com/aaif-goose/goose/pull/9829">#9829</a></li>
+<li>Afegiu una opció per anul·lar l'URL de API per al proveïdor de Moonshot <a href="https://github.com/aaif-goose/goose/pull/9819">#9819</a></li>
+<li>Detectar camins d'imatge amb espais <a href="https://github.com/aaif-goose/goose/pull/9387">#9387</a></li>
+<li>Restaura la navegació de drecera de xat nova <a href="https://github.com/aaif-goose/goose/pull/9528">#9528</a></li>
+<li>Desallotja les tasques acabades obsoletes per evitar el creixement il·limitat de la memòria a la convocatòria <a href="https://github.com/aaif-goose/goose/pull/9514">#9514</a></li>
+<li>OAuth: esgota el temps d'espera de devolució de trucada MCP en lloc de penjar-se a WSL <a href="https://github.com/aaif-goose/goose/pull/9536">#9536</a></li>
+<li>Aviseu sobre noms d'extensions no coincidents a la convocatòria del delegat <a href="https://github.com/aaif-goose/goose/pull/9513">#9513</a></li>
+<li>Si suprimiu una sessió creada recentment i, a continuació, en crear-ne una nova, es mostra el contingut de la sessió suprimida <a href="https://github.com/aaif-goose/goose/pull/9351">#9351</a></li>
+<li>Propaga l'obtenció de cline i cancel·la les accions d'extrem a extrem <a href="https://github.com/aaif-goose/goose/pull/9437">#9437</a></li>
+<li>Tanca el modal en cancel·lar el formulari de paràmetres de recepta <a href="https://github.com/aaif-goose/goose/pull/9195">#9195</a></li>
+<li>Assegureu-vos que la marca de temps de la sol·licitud d'eina precedeix la marca de temps de la resposta de l'eina <a href="https://github.com/aaif-goose/goose/pull/9462">#9462</a></li>
+<li>Assigna correctament ollama_cloud al proveïdor canònic <a href="https://github.com/aaif-goose/goose/pull/9639">#9639</a></li>
+<li>Valors màxims de fitxes incorrectes per al proveïdor groq <a href="https://github.com/aaif-goose/goose/pull/9790">#9790</a></li>
+<li>Marca els errors de descodificació del flux que es poden tornar a provar <a href="https://github.com/aaif-goose/goose/pull/9723">#9723</a></li>
+<li>Classificar Bedrock ValidationException com a ExecutionError <a href="https://github.com/aaif-goose/goose/pull/9735">#9735</a></li>
+<li>Feu una ullada a tots els punts finals de Databricks AI Gateway v2 quan enumereu els models <a href="https://github.com/aaif-goose/goose/pull/9753">#9753</a></li>
+<li>Conserva les entrades d'extensions no analitzables durant l'actualització de la configuració <a href="https://github.com/aaif-goose/goose/pull/9439">#9439</a></li>
+<li>Sincronitza l'ajuda de barra inclinada amb els elements integrats a CLI <a href="https://github.com/aaif-goose/goose/pull/10173">#10173</a></li>
+<li>Tracteu la puntuació Unicode com a terminadors del camí d'imatge <a href="https://github.com/aaif-goose/goose/pull/10106">#10106</a></li>
+<li>No introduïu els request_params específics del proveïdor a les sessions delegate() <a href="https://github.com/aaif-goose/goose/pull/9906">#9906</a></li>
+<li>Elimina les sessions fantasma buides a l'inici <a href="https://github.com/aaif-goose/goose/pull/9651">#9651</a></li>
+<li>Inclou contingut estructurat de la resposta de l'eina MCP <a href="https://github.com/aaif-goose/goose/pull/10128">#10128</a></li>
+<li>Propaga els errors de neteja de l'agent en suprimir la sessió <a href="https://github.com/aaif-goose/goose/pull/10112">#10112</a></li>
+<li>Eviteu que la sonda PATH de l'intèrpret d'inici de sessió suspengui l'oca a l'inici <a href="https://github.com/aaif-goose/goose/pull/8804">#8804</a></li>
+<li>Exclou la sol·licitud prèvia de la generació del títol de la sessió <a href="https://github.com/aaif-goose/goose/pull/8793">#8793</a></li>
+<li>Anul·lar la programació d'una recepta no hauria d'eliminar-les <a href="https://github.com/aaif-goose/goose/pull/8978">#8978</a></li>
+<li>Historial de lliurament del proveïdor de llavors a ACP <a href="https://github.com/aaif-goose/goose/pull/8941">#8941</a></li>
+<li>Respecteu la configuració de densitat de la interfície goose2 <a href="https://github.com/aaif-goose/goose/pull/8953">#8953</a></li>
+<li>Feu que goose2 respecti el color d'accent <a href="https://github.com/aaif-goose/goose/pull/8952">#8952</a></li>
+<li>Conserva les marques de temps dels missatges de reproducció <a href="https://github.com/aaif-goose/goose/pull/8942">#8942</a></li>
+<li>Mida mínima de la finestra Goose2 <a href="https://github.com/aaif-goose/goose/pull/8946">#8946</a></li>
+<li>Eviteu el text de diàleg rasteritzat per transformació a goose2 <a href="https://github.com/aaif-goose/goose/pull/8937">#8937</a></li>
+<li>Mantén obertes les habilitats rebatejades a la vista detallada <a href="https://github.com/aaif-goose/goose/pull/8935">#8935</a></li>
+<li>El selector de models es manté utilitzable durant la càrrega del proveïdor <a href="https://github.com/aaif-goose/goose/pull/8900">#8900</a></li>
+<li>Gestionar les sol·licituds ACP simultàniament <a href="https://github.com/aaif-goose/goose/pull/8781">#8781</a></li>
+<li>Apliqueu l'env d'ermita directament a les calces de nodes perquè un shell d'inici de sessió de peix no trenqui l'inici de MCP <a href="https://github.com/aaif-goose/goose/pull/10028">#10028</a></li>
+<li>Conserveu els arguments de l'ordre mitjançant formularis d'extensió <a href="https://github.com/aaif-goose/goose/pull/10527">#10527</a></li>
+<li>Aplicar l'aprovació manual per al mode de codi <a href="https://github.com/aaif-goose/goose/pull/10528">#10528</a></li>
+<li>Limitar les operacions dels fitxers d'aplicacions <a href="https://github.com/aaif-goose/goose/pull/10481">#10481</a></li>
+<li>Preserva els tipus d'esquemes recursius amb pctx 0.4.1 en mode codi <a href="https://github.com/aaif-goose/goose/pull/10572">#10572</a></li>
+<li>Utilitzeu el directori de treball de l'intèrpret d'ordres en el llançament inicial <a href="https://github.com/aaif-goose/goose/pull/10655">#10655</a></li>
+<li>Activa l'actualització d'inventari per al selector de models d'OpenRouter <a href="https://github.com/aaif-goose/goose/pull/10641">#10641</a></li>
+<li>Conserva les línies de lectura i torna a carregar la sortida de l'eina a ACP <a href="https://github.com/aaif-goose/goose/pull/10662">#10662</a></li>
+<li>Sortida de trucades d'eina de superfície a CLI i escriptori <a href="https://github.com/aaif-goose/goose/pull/10654">#10654</a></li>
+<li>Noms de funcions excessivament llargs a les sol·licituds del proveïdor <a href="https://github.com/aaif-goose/goose/pull/10659">#10659</a></li>
+<li>Conserva els camps d'actualització de trucades de l'eina ACP <a href="https://github.com/aaif-goose/goose/pull/10653">#10653</a></li>
+<li>Omet el raonament d'OpenRouter desactivat <a href="https://github.com/aaif-goose/goose/pull/10517">#10517</a></li>
+<li>Esborra la connexió ACP obsoleta pendent després d'un error de recuperació del terminal <a href="https://github.com/aaif-goose/goose/pull/10552">#10552</a></li>
+<li>Confirmeu el missatge de direcció pendent a la notificació queuedSteer <a href="https://github.com/aaif-goose/goose/pull/10532">#10532</a></li>
+<li>Restaura el descobriment de models dinàmics i el suport actual de Grok <a href="https://github.com/aaif-goose/goose/pull/10756">#10756</a></li>
+<li>Reutilitza el proveïdor principal per convocar delegats <a href="https://github.com/aaif-goose/goose/pull/10754">#10754</a></li>
+<li>Omet la negociació del mode de permís per a Pi <a href="https://github.com/aaif-goose/goose/pull/10701">#10701</a></li>
+<li>Congela la marca de temps del context del torn a l'inici del torn per conservar la memòria cau de prefix <a href="https://github.com/aaif-goose/goose/pull/10734">#10734</a></li>
+<li>Actualitza la llista de models de Moonshot amb la línia actual de Kimi <a href="https://github.com/aaif-goose/goose/pull/10696">#10696</a></li>
+<li>Actualitza les metadades dels models coneguts del codi Kimi amb la línia actual de la plataforma <a href="https://github.com/aaif-goose/goose/pull/10713">#10713</a></li>
+<li>Eviteu la càrrega doble de la conversa completa quan la sessió estigui oberta <a href="https://github.com/aaif-goose/goose/pull/10794">#10794</a></li>
+<li>Recupereu les trucades d'eines malformades dels models GLM/Minimax en lloc de rebutjar-les <a href="https://github.com/aaif-goose/goose/pull/10230">#10230</a></li>
+<li>Restaura el cursor quan es configura les sortides <a href="https://github.com/aaif-goose/goose/pull/4889">#4889</a></li>
+</ul>
+<h2>🔧 Millores</h2>
+<ul>
+<li>Manteniu el context de torn fora de la memòria cau de prefix compatible amb OpenAI <a href="https://github.com/aaif-goose/goose/pull/10937">#10937</a></li>
+<li>Manteniu el context de torn fora de la memòria cau del prefix antròpic <a href="https://github.com/aaif-goose/goose/pull/10030">#10030</a></li>
+<li>Paral·lelitzeu la resolució del proveïdor i inicieu amb ànsia el grup SQLite <a href="https://github.com/aaif-goose/goose/pull/8899">#8899</a></li>
+<li>Deduplica la trucada RPC _goose/providers/list a l'inici <a href="https://github.com/aaif-goose/goose/pull/8873">#8873</a></li>
+<li>Esquema d'eina compacte JSON <a href="https://github.com/aaif-goose/goose/pull/10409">#10409</a></li>
+<li>Elimina la informació de depuració de les dependències al perfil de desenvolupament <a href="https://github.com/aaif-goose/goose/pull/9843">#9843</a></li>
+<li>Utilitzeu la memòria cau LRU per al recompte de testimonis <a href="https://github.com/aaif-goose/goose/pull/9586">#9586</a></li>
+<li>Configuracions combinables amb neteja <a href="https://github.com/aaif-goose/goose/pull/8378">#8378</a></li>
+<li>Bloc de configuració estructurat per proveïdor amb canvi de proveïdor no destructiu <a href="https://github.com/aaif-goose/goose/pull/8977">#8977</a></li>
+<li>Linux musl CLI compila <a href="https://github.com/aaif-goose/goose/pull/9240">#9240</a></li>
+<li>Artefactes de llançament de Windows CUDA <a href="https://github.com/aaif-goose/goose/pull/8750">#8750</a></li>
+<li>Paquets Vulkan d'escriptori Linux <a href="https://github.com/aaif-goose/goose/pull/9323">#9323</a></li>
+<li>Migra l'encaminament d'escriptori a React Router 8.3.0 <a href="https://github.com/aaif-goose/goose/pull/10971">#10971</a></li>
+<li>Actualitza a rmcp 3.0 <a href="https://github.com/aaif-goose/goose/pull/10789">#10789</a></li>
+<li>Gestionar les notificacions de canvi de la llista d'eines MCP <a href="https://github.com/aaif-goose/goose/commit/e7088ee">#e7088ee</a></li>
+<li>Redisseny de la pàgina d'extensions <a href="https://github.com/aaif-goose/goose/pull/8940">#8940</a></li>
+<li>Redisseny de la biblioteca d'habilitats <a href="https://github.com/aaif-goose/goose/pull/8868">#8868</a></li>
+<li>Estil de codi en línia en mode fosc per a les bombolles de missatges <a href="https://github.com/aaif-goose/goose/pull/10861">#10861</a></li>
+<li>Refina les superfícies dels missatges de tema fosc <a href="https://github.com/aaif-goose/goose/pull/10693">#10693</a></li>
+<li>Millora del contrast del codi en línia en el tema clar <a href="https://github.com/aaif-goose/goose/pull/9058">#9058</a></li>
+<li>Icones de navegació i projecte de la barra lateral polonesa <a href="https://github.com/aaif-goose/goose/pull/8896">#8896</a></li>
+<li>Simplifica la personalització de la interfície d'usuari <a href="https://github.com/aaif-goose/goose/pull/9353">#9353</a></li>
+<li>Millor anàlisi de l'HTML enganxat com a reducció perquè els agents entenguin <a href="https://github.com/aaif-goose/goose/pull/9190">#9190</a></li>
+<li>Elimina el suport del projecte CLI <a href="https://github.com/aaif-goose/goose/pull/10838">#10838</a></li>
+<li>Obsoleta i elimina la interfície d'usuari/text TUI <a href="https://github.com/aaif-goose/goose/pull/10799">#10799</a></li>
+<li>Eliminar la compatibilitat amb el mostreig MCP <a href="https://github.com/aaif-goose/goose/pull/10087">#10087</a></li>
+<li>Feu que el verificador de context superat sigui més precís <a href="https://github.com/aaif-goose/goose/pull/9831">#9831</a></li>
+<li>Actualitza l'inventari de models canònics <a href="https://github.com/aaif-goose/goose/pull/10352">#10352</a>, <a href="https://github.com/aaif-goose/goose/pull/9709">#9709</a>, <a href="https://github.com/aaif-goose/goose/pull/9551">#9551</a>, <a href="https://github.com/aaif-goose/goose/pull/9331">#9331</a></li>
+<li>Afegiu modes de pensament canònic <a href="https://github.com/aaif-goose/goose/pull/9743">#9743</a></li>
+<li>Suport de finalització i terminal Nushell <a href="https://github.com/aaif-goose/goose/pull/8628">#8628</a></li>
+<li>Migra els diagnòstics a l'informe JSON <a href="https://github.com/aaif-goose/goose/pull/9964">#9964</a></li>
+<li>Encamina les obtencions MCP a través de fluxos d'eines <a href="https://github.com/aaif-goose/goose/pull/9943">#9943</a></li>
+<li>Permet models ocults a la cerca <a href="https://github.com/aaif-goose/goose/pull/9933">#9933</a></li>
+<li>Llista de sessions de paginació ACP <a href="https://github.com/aaif-goose/goose/pull/9199">#9199</a></li>
+<li>Esborra les traces OTLP de manera fiable a la sortida amb temps d'espera configurable <a href="https://github.com/aaif-goose/goose/pull/9228">#9228</a></li>
+<li>Augmenta el límit de cos de /mcp-app-guest per a aplicacions MCP d'un sol fitxer més grans <a href="https://github.com/aaif-goose/goose/pull/10324">#10324</a></li>
+<li>Utilitzeu current_exe() en comptes de la cerca PATH quan genereu l'oca <a href="https://github.com/aaif-goose/goose/pull/9236">#9236</a></li>
+<li>Establiu TCP_USER_TIMEOUT en HTTP clients que es poden transmetre a extension_manager <a href="https://github.com/aaif-goose/goose/pull/9207">#9207</a></li>
+<li>Error tancat per la procedència de l'actualització no verificable <a href="https://github.com/aaif-goose/goose/pull/10168">#10168</a></li>
+<li>Retalla els drets d'escriptori de macOS <a href="https://github.com/aaif-goose/goose/pull/10490">#10490</a></li>
+<li>Consolideu i enduriu els fluxos de treball de llançament <a href="https://github.com/aaif-goose/goose/pull/10447">#10447</a></li>
+<li>Actualitza la cadena d'eines Rust i augmenta el límit de recursivitat <a href="https://github.com/aaif-goose/goose/pull/10303">#10303</a></li>
+<li>Millora la capa uniffi API <a href="https://github.com/aaif-goose/goose/pull/10427">#10427</a></li>
+<li>Execució en mode de codi lligat amb temps d'espera i cancel·lació <a href="https://github.com/aaif-goose/goose/pull/10214">#10214</a></li>
+<li>Canvieu el backend MLX d'inferència local per utilitzar la caixa safemlx <a href="https://github.com/aaif-goose/goose/pull/10304">#10304</a></li>
+<li>Preserva el contingut de pensament per als proveïdors que ho requereixin <a href="https://github.com/aaif-goose/goose/pull/8857">#8857</a>, <a href="https://github.com/aaif-goose/goose/pull/9314">#9314</a></li>
+<li>Crea instruccions de convocatòria per torn <a href="https://github.com/aaif-goose/goose/pull/9329">#9329</a></li>
+<li>Refactoritza la inferència local al voltant dels backends <a href="https://github.com/aaif-goose/goose/pull/9137">#9137</a></li>
+<li>Requisits GGUF més estrictes amb detecció automàtica del suport de trucades d'eines i anàlisi de resultats de pensament fix <a href="https://github.com/aaif-goose/goose/pull/9442">#9442</a></li>
+<li>Preferiu els àlies d'oca per a l'inventari de Databricks v2 <a href="https://github.com/aaif-goose/goose/pull/9430">#9430</a></li>
+<li>Migració d'ACP: la interfície d'usuari es connecta directament a l'ACP en lloc de fer-ho amb goosed <a href="https://github.com/aaif-goose/goose/pull/10081">#10081</a></li>
+<li>Esquema de registre OTLP unificat per a la detecció entre eines <a href="https://github.com/aaif-goose/goose/pull/9713">#9713</a></li>
+<li>Actualitzacions de detecció basades en patrons per a la injecció ràpida <a href="https://github.com/aaif-goose/goose/pull/9350">#9350</a>, <a href="https://github.com/aaif-goose/goose/pull/9198">#9198</a>, <a href="https://github.com/aaif-goose/goose/pull/9690">#9690</a>, <a href="https://github.com/aaif-goose/goose/pull/8546">#8546</a></li>
+<li>Activa la mitigació d'injecció ràpida de manera predeterminada per als usuaris interns <a href="https://github.com/aaif-goose/goose/pull/9612">#9612</a></li>
+<li>Paràmetres de la botiga OpenAI Responses API configurables <a href="https://github.com/aaif-goose/goose/pull/10040">#10040</a></li>
+<li>GitHub Copilot /respostes API <a href="https://github.com/aaif-goose/goose/pull/9043">#9043</a></li>
+<li>Comproveu si hi ha respostes de compatibilitat amb API a Databricks <a href="https://github.com/aaif-goose/goose/pull/9347">#9347</a></li>
+<li>Reintentar-ho d'honor després de 429 respostes <a href="https://github.com/aaif-goose/goose/pull/9161">#9161</a></li>
+<li>Agrupeu els deltes de pensament en transmissió i enumereu les eines disponibles a les no trobades <a href="https://github.com/aaif-goose/goose/pull/9162">#9162</a></li>
+<li>Elimina els marcadors de cadena de pensament de la sortida personalitzada del proveïdor <a href="https://github.com/aaif-goose/goose/pull/8635">#8635</a></li>
+<li>Uneix fragments de transmissió sota un identificador de missatge a ACP <a href="https://github.com/aaif-goose/goose/pull/8788">#8788</a></li>
+</ul>
+<h2>📚 Documentació</h2>
+<ul>
+<li>Documentar les marques GOOSE_SHELL injectades automàticament <a href="https://github.com/aaif-goose/goose/pull/10759">#10759</a></li>
+<li>Aclarir que la funció sandbox de macOS s'ha eliminat a la neteja posterior a v1.25.0 <a href="https://github.com/aaif-goose/goose/pull/10900">#10900</a></li>
+<li>Actualitza la invitació de Discord <a href="https://github.com/aaif-goose/goose/pull/10863">#10863</a></li>
+<li>Actualitzar l'entorn i les referències de configuració <a href="https://github.com/aaif-goose/goose/pull/10203">#10203</a></li>
+<li>Contracte de denegació de ganxo de document, expressió regular de coincidencia, claus d'entrada d'eina i configuració del proveïdor <a href="https://github.com/aaif-goose/goose/pull/10467">#10467</a></li>
+<li>Afegeix el codi de conducta <a href="https://github.com/aaif-goose/goose/pull/10424">#10424</a></li>
+<li>Adopta el flux de treball de contribució del primer problema <a href="https://github.com/aaif-goose/goose/pull/10819">#10819</a></li>
+<li>Actualitza els documents per a ACP clients <a href="https://github.com/aaif-goose/goose/pull/9772">#9772</a></li>
+<li>Guia de ganxos <a href="https://github.com/aaif-goose/goose/pull/9288">#9288</a></li>
+<li>Guia d'agents personalitzats <a href="https://github.com/aaif-goose/goose/pull/9293">#9293</a></li>
+<li>Guia per connectar Goose Desktop a un servidor Goosed remot <a href="https://github.com/aaif-goose/goose/pull/9275">#9275</a></li>
+<li>Requisit d'extensió de convocatòria de document per a eines de delegat i càrrega <a href="https://github.com/aaif-goose/goose/pull/9231">#9231</a></li>
+<li>Actualitza la pàgina d'extensió d'Ophis (llista d'eines, cadenes, enllaç d'habilitats) <a href="https://github.com/aaif-goose/goose/pull/10681">#10681</a></li>
+<li>Netegeu les conclusions d'auditoria de documentació obsoleta <a href="https://github.com/aaif-goose/goose/pull/10114">#10114</a></li>
+<li>Reorganitza els documents <a href="https://github.com/aaif-goose/goose/pull/9310">#9310</a></li>
+<li>Bloc: Goose with Peekaboo <a href="https://github.com/aaif-goose/goose/pull/8884">#8884</a></li>
+<li>Bloc: inferència local integrada <a href="https://github.com/aaif-goose/goose/pull/8808">#8808</a></li>
+<li>Bloc: orquestrant amb Goose <a href="https://github.com/aaif-goose/goose/pull/9104">#9104</a></li>
+<li>Bloc: agents de millora personal <a href="https://github.com/aaif-goose/goose/pull/9846">#9846</a></li>
+<li>Bloc: migració AAIF <a href="https://github.com/aaif-goose/goose/pull/9866">#9866</a></li>
+<li>Bloc: troballes de referència del control de qualitat de MiniMax i Office <a href="https://github.com/aaif-goose/goose/pull/8984">#8984</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/aaif-goose/goose">aaif-goose/goose</a> · <code>v1.46.0</code> · 2026-08-12 · <a href="https://github.com/aaif-goose/goose/releases/tag/v1.46.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/goose/1.47.0"> <span class="k">← A continuació</span> <span class="t">v1.47.0</span> </a> <a href="/releases/goose/1.45.0"> <span class="k">Anterior →</span> <span class="t">v1.45.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/aaif-goose/goose/releases/tag/v1.46.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener"> <span>aaif-goose/goose</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Destacats</a><a href="#" class>✨ Característiques</a><a href="#" class="lv3">Nous proveïdors</a><a href="#" class="lv3">Nous models</a><a href="#" class="lv3">Internacionalització</a><a href="#" class>🐛 Correccions d&#39;errors</a><a href="#" class>🔧 Millores</a><a href="#" class>📚 Documentació</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/goose/1.60.2"> <span class="v">v1.60.2</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/goose/1.60.1"> <span class="v">v1.60.1</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/goose/1.60.0"> <span class="v">v1.60.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/goose/1.59.2"> <span class="v">v1.59.2</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/goose/1.59.0"> <span class="v">v1.59.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/goose/1.58.1"> <span class="v">v1.58.1</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/goose/1.58.0"> <span class="v">v1.58.0</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/goose/1.57.0"> <span class="v">v1.57.0</span> <span class="d">26-10-28</span> </a> </li> </ul> <a href="/ca/releases/goose" class="mono rail-all"> Veure-ho tot 77 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

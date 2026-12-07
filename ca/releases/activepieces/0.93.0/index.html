@@ -1,0 +1,1116 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>activepieces 0.93.0 — STAGS NextStack</title><meta name="description" content="fix(dev): dev-piece rebuild clears the cache without scanning every piece folder (#17221) @kishanprmr · fix(engine): raise the disk-pressure threshold to 90% and the idle wi… (#17232) @MrChaker"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/activepieces/0.93.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="activepieces 0.93.0 — STAGS NextStack"><meta property="og:description" content="fix(dev): dev-piece rebuild clears the cache without scanning every piece folder (#17221) @kishanprmr · fix(engine): raise the disk-pressure threshold to 90% and the idle wi… (#17232) @MrChaker"><meta property="og:url" content="https://www.stags.cn/ca/releases/activepieces/0.93.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/activepieces/0.93.0/#article","headline":"activepieces 0.93.0 release notes","datePublished":"2026-11-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/activepieces/activepieces"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/activepieces/0.93.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/activepieces/activepieces_0.93.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/activepieces/0.93.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/activepieces/0.93.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/activepieces/0.93.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/activepieces/0.93.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/activepieces/0.93.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/activepieces/0.93.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/activepieces/0.93.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/activepieces/0.93.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/activepieces/0.93.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/activepieces/0.93.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/activepieces/0.93.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/activepieces/0.93.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/activepieces/0.93.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/activepieces/0.93.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/activepieces/0.93.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/activepieces/0.93.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/activepieces/0.93.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/activepieces/0.93.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/activepieces/0.93.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/activepieces/0.93.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/activepieces/0.93.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/activepieces/0.93.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/activepieces/0.93.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/activepieces/0.93.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/activepieces/0.93.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/activepieces/0.93.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/activepieces/0.93.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/activepieces/0.93.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/activepieces/0.93.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/activepieces/0.93.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/activepieces/0.93.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/activepieces/0.93.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/activepieces/0.93.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/activepieces">activepieces</a> </nav> <h1 class="detail-title"> <span class="p">activepieces</span> 0.93.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>16939 paraules · 77 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Nov 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/activepieces/activepieces" target="_blank" rel="noopener"> <span class="k">Font</span>activepieces/activepieces </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/activepieces/0.93.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/activepieces/0.93.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>peces actives 0.93.0</h1>
+<h2>Destacats</h2>
+<ul>
+<li><strong>Eines de l'agent i MCP autenticat</strong>: ara moltes peces exposen accions d'IA amb esquemes de sortida escrits, reduint el mapeig aigües avall fràgils. Postgres, MySQL i SQL Server obtenen eines d'exploració d'esquemes, consulta i escriptura de files per als agents (#17072–#17075); utilitzeu les credencials de base de dades amb menys privilegis i les portes de revisió per a fluxos amb capacitat d'escriptura. Els MCP clients també obtenen compatibilitat amb OAuth2 (núm. 15699), de manera que els desplegaments autoallotjats haurien de validar les devolucions de trucada, els secrets i el cicle de vida del testimoni d'OAuth.</li>
+<li><strong>Conductes de missatgeria de baixa latència</strong>: Kafka afegeix activadors de menys de segons i publicació per lots en una sol·licitud (núm. 16732), juntament amb una peça de publicació/consum dedicada (núm. 16291). RabbitMQ aconsegueix la descoberta/inspecció de cua i intercanvi (núm. 16927), mentre que SQS admet la recepció, la supressió i l'enviament de missatges per lots (núm. 16766), reduint la latència i la sobrecàrrega de sol·licituds per als fluxos de treball basats en esdeveniments.</li>
+<li><strong>Actualitzacions i actualitzacions parcials més segures</strong>: l'estat de la votació ara sobreviu a les actualitzacions i a les republicacions de peces (núm. 16719, #16694, #16695), reduint les sorpreses de repetició i d'ompliment després de les actualitzacions. Les actualitzacions parcials impulsades per l'agent també deixen d'esborrar els camps omesos a Zoom, Notion i Discord (#17000), mentre que Trello i Todoist conserven els estats arxivats i favorits (#17078, #17079).</li>
+<li><strong>Resiliència en temps d'execució</strong>: una resposta de retorn fallida ja no bloqueja el procés API (núm. 17063) i els noms de la capçalera de la resposta del webhook es desinfecten (n. El llindar de pressió del disc augmenta fins al 90% (#17232); els operadors haurien de tenir en compte el punt d'intervenció posterior en la planificació de la capacitat i l'alerta.</li>
+<li><strong>Deprecacions i compatibilitat de models</strong>: Gistly està obsolet a favor de Supadata (#17127), de manera que els fluxos existents necessiten un pla de migració. Les accions de Claude i Groq es van reparar després de les retirades dels models aigües amunt (núm. 17107, #17123), subratllant la importància de mantenir configurables els ID del model de producció.</li>
+<li><strong>Canvis de ruptura</strong> — Cap cridat al changelog.</li>
+</ul>
+<ul>
+<li>fix(dev): la reconstrucció de la peça de desenvolupament esborra la memòria cau sense escanejar totes les carpetes de peces (#17221) @kishanprmr</li>
+<li>arreglar (motor): augmentar el llindar de pressió del disc al 90% i el ralentí amb... (#17232) @MrChaker</li>
+<li>correcció (webhook): impedeix que una resposta de retorn fallida interrompi el procés API (#17063) @fabio-kozlowski, @claude</li>
+<li>correcció (web): el botó d'afegir un projecte bloquejat a la barra lateral mostra un avantatge, no una joia (#17176) @moaaz-ae</li>
+<li>feat(workers): mostra la pàgina dels grups de treballadors als usuaris que no la poden utilitzar, amb com aconseguir-la (#17151) @moaaz-ae</li>
+<li>correcció (authn): rebutjar ZeroBounce do_not_mail/inscripcions bloquejades (#16994) @AhmadTash, @claude</li>
+<li>correcció (servidor): grups de treballadors de codi dur desactivats a l'edició en núvol (#16745) @MrChaker</li>
+<li>proesa(apache-kafka): afegeix una peça per publicar i consumir missatges (#16291) @eliseukadesh67, @OdaiAhmed99</li>
+<li>fet: MCP client OAuth2 (#15699) @danielpoonwj</li>
+<li>correcció (web): resoleu les accions audience:'ai' en renderitzar els passos col·locats (#15598) @ibrahim-abuznaid, @claude</li>
+<li>docs(pieces): verificador interactiu de quines versions de peces rep una versió autoallotjada (#16213) @Code-a-Genie, @AbdulTheActivePiecer, @claude</li>
+<li>docs: afegiu fabio-kozlowski com a col·laborador del connector (#16333) <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a>, @kishanprmr</li>
+<li>docs: afegeix james-novino com a col·laborador del codi (#16328) <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a></li>
+<li>docs: afegiu JuampiHernandez com a col·laborador del codi (#16195) <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a></li>
+<li>tasca (deps): servidor de bump i dependències de peces (#16096) @KhaledR57</li>
+<li>docs(pieces): recomana l'habilitat de creador de peces per construir peces (#15997) <a href="https://github.com/apps/mintlify">@mintlify[bot]</a></li>
+</ul>
+<h2>🔌 Peces</h2>
+<ul>
+<li>fet (rendex): renderitza pàgines, extreu contingut i pàgines de visualització per als canvis dels agents (#17237) @OdaiAhmed99</li>
+<li>feat(letmepost): publica, programa i gestiona publicacions dels agents (#17236) @OdaiAhmed99</li>
+<li>fet (photoroom): corregir l'eliminació de fons i afegir accions d'edició, generació i compte amb esquemes de sortida (#17207) @OdaiAhmed99, @claude</li>
+<li>fet (goodmem): afegeix accions d'IA amb esquemes de sortida, llista espais i corregeix els paràmetres de filtre (#17206) @OdaiAhmed99, @claude</li>
+<li>fet (quickzu): creeu descomptes i codis promocionals d'agents d'IA, actualitzeu productes parcialment i obteniu la comanda des del disparador (#16932) @OdaiAhmed99</li>
+<li>fet (letta): afegiu 28 eines d'agent d'IA, esquemes de sortida i solucioneu l'activador de missatges nous (#17032) @OdaiAhmed99</li>
+<li>correcció (trello): manté les targetes arxivades quan la targeta d'actualització (agent) surt arxivada (#17078) @OdaiAhmed99</li>
+<li>fet (bigin-by-zoho): permet que els agents d'IA cerquin, creïn, actualitzin i suprimeixin registres Bigin (#17091) @OdaiAhmed99</li>
+<li>feat(gender-api): detecteu el gènere dels correus electrònics, trobeu el país d'origen d'un nom i respecteu la pista del país (#17125) @OdaiAhmed99</li>
+<li>correcció (claude): manteniu funcionant Ask Claude i Extract Structured Data després que Anthropic retiri els models antics (#17107) @OdaiAhmed99</li>
+<li>fet (pdf): ompliu formularis PDF i inspeccioneu els seus camps (#17112) @ibrahim-abuznaid, @claude</li>
+<li>fet (bucles): permet que els agents d'IA trobin contactes, gestionen llistes i propietats i enviïn esdeveniments i correus electrònics (#17164) @OdaiAhmed99</li>
+<li>feat(mem): permet que els agents d'IA cerquin, llegeixin i organitzin notes i col·leccions Mem (#17165) @OdaiAhmed99</li>
+<li>fet (leexi): permet que els agents d'IA cerquin trucades, llegiu transcripcions i notes i gestionen esdeveniments de reunió (#17158) @OdaiAhmed99</li>
+<li>fet (help-scout): permet que els agents d'IA gestionen les converses i els clients, i arreglen les signatures de webhook (#17129) @OdaiAhmed99</li>
+<li>proesa (knack): permet que els agents d'IA llegeixin, cerquin, creïn i actualitzin els registres de Knack (#17157) @OdaiAhmed99</li>
+<li>fet (base44): permet que els agents d'IA obtinguin, actualitzin, suprimiran i enumeren registres d'entitats (#17102) @OdaiAhmed99</li>
+<li>feat(podio): permet que els agents d'IA treballin amb elements, aplicacions, tasques, fitxers i espais (#17222) @kishanprmr, @claude</li>
+<li>Feat(twitch): afegeix 51 accions per als canals, xat, moderació i programació, i corregeix el flux iniciat (#17031) @OdaiAhmed99</li>
+<li>correcció (gistly): peça obsoleta, Gistly ara és Supadata (#17127) @OdaiAhmed99</li>
+<li>proesa (pushbullet): permet que els agents d'IA enviïn, enumeren, descartin i esborrin pushs i s'activen en nous pushs (#16991) @OdaiAhmed99</li>
+<li>proesa (ratxa): permet que els agents d'IA actualitzin caixes i cerquin canalitzacions, etapes, camps, equips i tasques (#16993) @OdaiAhmed99</li>
+<li>fet (bexio): afegeix 103 eines d'agent d'IA i esquemes de sortida, corregeix les actualitzacions de contactes i l'activació del producte (#17034) @OdaiAhmed99</li>
+<li>fix(todoist): manté els projectes i les etiquetes com a preferits quan Is Favorite es deixa sense canvis (#17079) @OdaiAhmed99</li>
+<li>correcció (discord): expliqueu quan el canal de cerca no pot veure un canal perquè falta el permís de visualització del canal (#17090) @OdaiAhmed99</li>
+<li>fet (doctly): permet als agents d'IA convertir documents, executar extractors i comprovar l'ús (#17220) @kishanprmr</li>
+<li>fet (analitzador): permet que els agents d'IA gestionen documents, bústies de correu i plantilles de Parseur (#17219) @kishanprmr</li>
+<li>fet (millionverifier): permet que els agents d'IA verifiquin correus electrònics, executin verificacions massives i comprovi els crèdits (#17218) @kishanprmr</li>
+<li>fet (base de butxaca): permet que els agents d'IA gestionen col·leccions, configuracions, registres, còpies de seguretat i crons (#17217) @kishanprmr</li>
+<li>fet (filetopdf): permet als agents d'IA convertir fitxers, HTML i Markdown a PDF (#17216) @kishanprmr</li>
+<li>correcció (google-slides): permet als agents canviar un estil de text sense esborrar negreta, cursiva, subratllat o ratllat (#17080) @OdaiAhmed99</li>
+<li>fet (microsoft-sharepoint): permet que els agents d'IA gestionen fitxers, llistes, pàgines i permisos (#17058) @kishanprmr</li>
+<li>fet (folk): permet que els agents d'IA gestionen persones, empreses, notes, tasques i ofertes en folk (#16725) @OdaiAhmed99</li>
+<li>fet (formbricks): permet que els agents d'IA gestionen enquestes, respostes i contactes, amb activadors de webhook signats (#16671) @OdaiAhmed99</li>
+<li>fet (caçador): afegeix accions d'IA, esquemes de sortida i accions de lideratge/llista/campanya (#16902) @OdaiAhmed99</li>
+<li>fet (chargekeep): permet que els agents d'IA gestionen els contactes, les factures i els productes de ChargeKeep (#16726) @OdaiAhmed99</li>
+<li>fet (quickbooks-sandbox): permet que els agents d'IA gestionen transaccions, llistes i informes de QuickBooks (núm. 17170) @kishanprmr</li>
+<li>fet (zoho-books): permet que els agents d'IA gestionen els contactes, els pagaments dels clients i les factures (#17166) @kishanprmr</li>
+<li>proesa (amazon-bedrock): permet que els agents d'IA truquin models, gestionen indicacions i sessions (#17190) @kishanprmr</li>
+<li>fet (figma): llegir els contorns de fitxers, exportar imatges, gestionar les reaccions de comentaris i activar esdeveniments de fitxer, versió i biblioteca (#16826) @OdaiAhmed99</li>
+<li>fet (actualbudget): afegeix accions d'IA, esquemes de sortida i activador de transaccions noves (#16870) @OdaiAhmed99</li>
+<li>corregir (incrustar): els enllaços d'aprovació utilitzen el subdomini incrustat de la plataforma (GIT-2025) (#17153) @lina-alomari, @claude</li>
+<li>correcció (deps): pegat undici, MCP SDK, informació del sistema, tiptap i vite, i limitar les sol·licituds MCP (#17163) @KhaledR57</li>
+<li>fet (mattermost): permet que els agents d'IA gestionen publicacions, canals, equips, usuaris i bots de Mattermost (#17162) @kishanprmr</li>
+<li>fet (webflow): permet que els agents d'IA gestionen llocs web, CMS, pàgines, actius i formularis (#17069) @kishanprmr</li>
+<li>fet (amazon-redshift): afegeix la peça d'Amazon Redshift (#17140) @kishanprmr</li>
+<li>correcció (gmail): digueu a la descripció de l'IA de Reenvia el missatge que els fitxers adjunts es reenvien (#17120) @kishanprmr, @claude</li>
+<li>feat(groq): permet que els agents d'IA xerren, parlin, transcriguin i tradueixin l'àudio i cerquin models (#17048) @kishanprmr</li>
+<li>fet (microsoft-teams): permet que els agents d'IA treballin amb equips, canals, xats i missatges (#17051) @kishanprmr</li>
+<li>fet (microsoft-sql-server): permet als agents d'IA explorar esquemes, consultar i escriure files de manera segura (#17075) @kishanprmr</li>
+<li>fet (postgres): permet que els agents d'IA explorin esquemes, consulten i escriguin files de manera segura (#17073) @kishanprmr</li>
+<li>proesa (mysql): permet als agents d'IA explorar esquemes, consultar i escriure files de manera segura (#17072) @kishanprmr</li>
+<li>fet (perplexity-ai): permet que els agents d'IA executin respostes d'agents, cerca web, habilitats i lots (#17047) @kishanprmr</li>
+<li>feat(gravityforms): permet que els agents d'IA gestionen formularis, entrades, enviaments i fonts (#17046) @kishanprmr</li>
+<li>fet (duckdb): permet que els agents d'IA consultin, perfilin i comparen conjunts de dades JSON (#17074) @kishanprmr, @claude</li>
+<li>feat(mongodb): permet que els agents d'IA consultin, escriguin i gestionen col·leccions i índexs (#17070) @kishanprmr</li>
+<li>fet (surrealdb): permet que els agents d'IA explorin, consultin, escriguin i enllaçin registres de SurrealDB (#17076) @kishanprmr</li>
+<li>fet (sendfox): permet que els agents d'IA gestionen els contactes i llegeixin llistes, campanyes i formularis (#17071) @kishanprmr</li>
+<li>fix(groq): torneu a executar els fluxos Ask AI que utilitzen models Groq tancats (#17123) @sanket-a11y, @claude</li>
+<li>tasca (docker): actualitza bun a 1.4.4 (#17064) @KhaledR57</li>
+<li>fet (ai-providers): afegeix meta i nvidia com a proveïdors d'ai (#17037) @Louai-Zokerburg</li>
+<li>feat(rabbitmq): publica, inspecciona i descobreix cues i intercanvis de fluxos i agents d'IA (#16927) @OdaiAhmed99</li>
+<li>fet (microsoft-outlook-calendar): permet que els agents d'IA gestionen calendaris, esdeveniments i invitacions (#17009) @kishanprmr</li>
+<li>fet (microsoft-onenote): permet que els agents d'IA gestionen quaderns, seccions i pàgines de OneNote (núm. 16999) @kishanprmr, @claude</li>
+<li>correcció (webhook): desinfecteu els noms de les capçaleres de resposta per evitar l'error del procés (#17003) @MrChaker</li>
+<li>correcció (zoom, noció, discordia): atura les accions d'actualització de l'IA per restablir la configuració que l'agent no va esmentar (#17000) @OdaiAhmed99</li>
+<li>fet (gota de pluja): permet que els agents d'IA gestionen els marcadors, els elements destacats, les col·leccions, l'ús compartit i les etiquetes (#16980) @kishanprmr</li>
+<li>proesa (viable): gestioneu els candidats i reaccioneu als canvis d'etapa dels fluxos i els agents d'IA (#16825) @OdaiAhmed99</li>
+<li>fet (iloveapi): editar, convertir i marcar imatges i deixar que els agents executin eines i signatures PDF (#16827) @OdaiAhmed99</li>
+<li>fet (envia-ho): afegeix accions d'IA, esquemes de sortida i comprovacions de signatura de webhook (#16869) @OdaiAhmed99</li>
+<li>fet (pastefy): afegeix accions d'IA, esquemes de sortida i accions de llista/cerca (#16903) @OdaiAhmed99</li>
+<li>proesa(smartlead): gestioneu campanyes i clients potencials de fluxos i agents d'IA, i activeu fluxos en esdeveniments de campanya (#16928) @OdaiAhmed99</li>
+<li>feat(canva): crea, exporta i importa dissenys i gestiona actius i carpetes des de fluxos i agents d'IA (#16956) @OdaiAhmed99</li>
+<li>fet (ninjapipe): permet que els agents d'IA treballin amb contactes, ofertes i tasques de NinjaPipe, amb sortides escrites a cada pas (#16860) @OdaiAhmed99</li>
+<li>feat(campaign-monitor): gestiona llistes, subscriptors, informes de campanya i correus electrònics transaccionals intel·ligents (#16771) @OdaiAhmed99</li>
+<li>feat(bannerbear): renderitza les imatges de manera fiable amb tecles V5, explora plantilles i imatges i activa les imatges completades (#16772) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fix(millionverifier): retorna el resultat de la verificació de Verifica el correu electrònic en lloc de la pàgina del lloc web (#16914) @majewskibartosz, @kishanprmr</li>
+<li>proesa (vendes noves): gestioneu contactes, comptes, ofertes, tasques i cites i activeu fluxos en registres nous i actualitzats (#16770) @OdaiAhmed99</li>
+<li>fet (amazon-sqs): rebre, suprimir i enviar missatges de cua per lots i activar fluxos de missatges nous (#16766) @OdaiAhmed99</li>
+<li>fet (apache-kafka): reacciona als nous missatges de Kafka en un segon i publica lots en una sol·licitud (#16732) @OdaiAhmed99</li>
+<li>fet (pandadoc): permet que els agents d'IA creïn, enviïn i facin un seguiment de documents, amb activadors webhook signats (#16691) @OdaiAhmed99</li>
+<li>proesa (cognito-forms): permet que els agents d'IA creïn, llegeixin, actualitzin i esborrin entrades i recuperin documents (#16673) @OdaiAhmed99</li>
+<li>proesa (mindee): executeu l'extracció de Mindee v2, OCR, classificar, retallar i dividir de fluxos i agents d'IA (#16690) @OdaiAhmed99</li>
+<li>fet (alai): permet als agents llistar, crear, exportar i anotar maquetes d'Alai (#16728) @OdaiAhmed99</li>
+<li>fet (tarvent): permet als agents gestionar els contactes de Tarvent de manera segura i fallar els passos dels errors de Tarvent (#16730) @OdaiAhmed99</li>
+<li>fet (peces): mira a quin compte pertany cada connexió en 7 peces més (#16897) @kishanprmr, @OdaiAhmed99</li>
+<li>fet (google-workspace): afegeix la peça de Google Workspace (#16295) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>correcció (activadors): manté l'estat de la votació mitjançant republicacions d'actualització de peces (#16719) @amrdb, amr, @claude, @kishanprmr</li>
+<li>feat(databricks): consulteu i carregueu taules del catàleg d'Unity, pengeu fitxers als volums i pregunteu a Genie des dels fluxos (#16750) @kishanprmr</li>
+<li>fet (zoho-invoice): afegeix accions d'IA i esquemes de sortida (#16815) @kishanprmr</li>
+<li>fet (campanyes zoho): afegeix accions d'IA i esquemes de sortida (#16811) @kishanprmr</li>
+<li>fet (emailoctopus): afegeix accions d'IA i esquemes de sortida (#16803) @kishanprmr</li>
+<li>fet (twenty): afegeix accions d'IA i esquemes de sortida (#16807) @kishanprmr</li>
+<li>fet (qdrant): afegeix accions d'IA i esquemes de sortida (#16812) @kishanprmr</li>
+<li>fet (zoho-bookings): afegeix accions d'IA i esquemes de sortida (#16813) @kishanprmr</li>
+<li>fet (metabase): afegiu accions d'IA i esquemes de sortida (#16814) @kishanprmr</li>
+<li>fet (zoho-desk): afegeix accions d'IA i esquemes de sortida (#16817) @kishanprmr</li>
+<li>fix(pieces): passa tot el context a pollingHelper en cada activador de sondeig (#16695) @amrdb, amr, @claude, @kishanprmr</li>
+<li>correcció (peces): restaura les traduccions japoneses i franceses que falten a Gemini, Excel 365, Tally, Airtable i més (#16795) @majewskibartosz, @AhmadTash</li>
+<li>fet (google-contacts): millora de la interfície d'usuari (#16595) @Talaljaber</li>
+<li>correcció (google-docs): escapar de les cerques de Drive i deixar de carregar totes les carpetes (#16450) @Talaljaber</li>
+<li>fet (dropbox): millora de la interfície d'usuari (#16805) @Talaljaber</li>
+<li>feat(mistral-ai): ui improvement (#16704) @Talaljaber</li>
+<li>proesa (asana): millora de la ui (#16710) @Talaljaber</li>
+<li>fet (línia): millora de la interfície d'usuari (#16706) @Talaljaber</li>
+<li>feat(cal-com): millora de la ui (#16781) @Talaljaber</li>
+<li>proesa (aprovació): millora de la ui (#16790) @Talaljaber</li>
+<li>fet (qrcode): millora de la ui (#16791) @Talaljaber</li>
+<li>feat(mastodon): millora de la ui (#16793) @Talaljaber</li>
+<li>gesta(perplexity-ai): millora de la interfície d'usuari (#16752) @Talaljaber</li>
+<li>fet (google-my-business): millora de la interfície d'usuari (#16755) @Talaljaber</li>
+<li>fet (apitable): millora de la interfície d'usuari (#16756) @Talaljaber</li>
+<li>fet (salesforce): millora de la interfície d'usuari (#16804) @Talaljaber</li>
+<li>fet (http-oauth2): millora de la interfície d'usuari (#16802) @Talaljaber</li>
+<li>fet (claude): millora de la ui (#16757) @Talaljaber</li>
+<li>proesa (mysql): millora de la ui (#16801) @Talaljaber</li>
+<li>fet (sendfox): millora de la interfície d'usuari (#16784) @Talaljaber</li>
+<li>feat(postgres): millora de la interfície d'usuari (#16783) @Talaljaber</li>
+<li>correcció (peces): manté l'estat de la votació en tornar a publicar per a gmail, google-contacts i wonderchat (#16694) @amrdb, amr, @claude, @kishanprmr</li>
+<li>feat(word-documents): ompliu les plantilles de Word (#16779) @kishanprmr</li>
+<li>feat(word-documents): extreu text dels documents de Word (#16778) @kishanprmr</li>
+<li>correcció (sendinblue): manté els contactes a la llista negra i les plantilles actives quan un agent els actualitza (#16741) @kishanprmr</li>
+<li>correcció (clickup): manteniu els elements resolts, el temps facturable i els assignats múltiples activats quan un agent els edita (#16737) @kishanprmr</li>
+<li>fix(nocodb): manté les columnes visibles quan un agent les reordena en una vista (#16736) @kishanprmr</li>
+<li>correcció (google-drive): manté els fitxers destacats quan un agent els canvia el nom (#16735) @kishanprmr</li>
+<li>fix(google-sheets): manteniu amagades les files, columnes i fulls de treball quan un agent els canvia la mida o els canvia d'estil (#16734) @kishanprmr</li>
+<li>correcció (github): atura el repositori d'actualització (agent) fent públics els repositoris privats (#16727) @ibrahim-abuznaid, @claude</li>
+<li>proesa (microsoft-365-planner): permet que els agents d'IA gestionen plans, cubs, tasques i assignats (#16720) @kishanprmr</li>
+<li>correcció (taules): desactivar un flux ara elimina el seu activador de taules fins i tot quan s'ha importat una còpia de la taula (#16465) @majewskibartosz, @hazemadelkhalel</li>
+<li>fet (ai): ai passos de text seleccionats del selector de models compartit, nivells inclosos (#16603) @Louai-Zokerburg</li>
+<li>correcció (shopify): estat del producte, canvis de client i fiabilitat de l'activació (#16507) @Talaljaber</li>
+<li>feat(pastebin): permet que els agents d'IA llistin i suprimeixin enganxos i llegiu els detalls del compte (#16711) @kishanprmr</li>
+<li>fet (youform): permet que els agents d'IA llegeixin formularis i llistes d'enviaments (#16703) @kishanprmr</li>
+<li>fet (remitent): afegeix accions d'IA i esquemes de sortida (#16674) @kishanprmr</li>
+<li>fet (clockify): permet que els agents d'IA facin un seguiment del temps i gestionen projectes, tasques, clients i informes (#16699) @kishanprmr</li>
+<li>fet (posthog): permet que els agents consultin informació, banderes, cohorts i enquestes (#16628) @OdaiAhmed99</li>
+<li>correcció (peces): el nou fitxer FTP ja no inicia una execució per al mateix fitxer a cada enquesta (#16669) @hazemadelkhalel</li>
+<li>fet (pdfmonkey): permet que els agents d'IA generin, trobin i gestionen documents PDF (#16570) @OdaiAhmed99</li>
+<li>fet (netlify): permet que els agents d'IA gestionen llocs, desplegaments, formularis i variables d'entorn (#16567) @OdaiAhmed99</li>
+<li>Correcció (peces): FTP/SFTP L'activador de nou fitxer ara informa d'un inici de sessió fallit en lloc de no trobar cap fitxer en silenci (#16467) @majewskibartosz, Hazem Adel</li>
+<li>fet (invoiceninja): permet que els agents d'IA gestionen factures, clients, pagaments i informes (#16523) @OdaiAhmed99</li>
+<li>fet (gotify): permet als agents gestionar missatges, aplicacions i clients (#16522) @OdaiAhmed99</li>
+<li>fet (discurs): gestioneu temes, publicacions, usuaris i grups de fluxos i agents d'IA, amb activadors de webhook i correccions SSRF (#16460) @OdaiAhmed99</li>
+<li>proesa (matriu): permet que els agents d'IA missatgen, reaccionin i gestionen sales i membres (#16524) @OdaiAhmed99</li>
+<li>fet (foreplay-co): permet que els agents cerquin anuncis, marques, taulers i dades de Spyder (#16633) @OdaiAhmed99</li>
+<li>fet (tancar): permetre als agents gestionar clients potencials, ofertes, tasques, activitats i seqüències (#16629) @OdaiAhmed99</li>
+<li>feat(lemlist): gestiona campanyes, clients potencials, contactes, empreses i tasques des de fluxos i agents d'IA (#16459) @OdaiAhmed99</li>
+<li>fet (floc de neu): consultar, gestionar i carregar dades de fluxos i agents d'IA, amb solucions de seguretat SQL (#16458) @OdaiAhmed99</li>
+<li>fet (bettermode): gestiona publicacions, respostes, membres, espais i insígnies de fluxos i agents d'IA (#16461) @OdaiAhmed99</li>
+<li>fet (google-ads): afegiu la peça de Google Ads (núm. 16294) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>fet (pinecone): afegiu accions d'IA i esquemes de sortida (#16665) @kishanprmr</li>
+<li>fet (pdfcrowd): permet que els agents d'IA converteixin, fusionin i divideixin PDF (#16565) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (retell-ai): executa trucades de veu, xats, agents i bases de coneixement des de fluxos i agents d'IA, amb activadors de webhook signats (#16462) @OdaiAhmed99</li>
+<li>fet (magical-api): obteniu treballs amb temps d'espera d'agents d'IA i comproveu les connexions de forma gratuïta (#16521) @OdaiAhmed99</li>
+<li>fet (stripe): millora de la interfície d'usuari (#16636) @Talaljaber</li>
+<li>fet (open-router): millora de la interfície d'usuari (#16614) @Talaljaber</li>
+<li>feat(groq): millora de la ui (#16615) @Talaljaber</li>
+<li>fet (hubspot): millora de la interfície d'usuari (#16641) @Talaljaber</li>
+<li>fet (youtube): millora de la ui (#16631) @Talaljaber</li>
+<li>proesa (tally): millora de la interfície d'usuari (#16634) @Talaljaber</li>
+<li>feat(linkedin): millora de la ui (#16637) @Talaljaber</li>
+<li>fet (taules): millora de la interfície d'usuari (#16448) @Talaljaber</li>
+<li>feat(typeform): millora de la interfície d'usuari (#16500) @Talaljaber</li>
+<li>correcció (wordpress): manteniu les categories i les etiquetes a la publicació d'actualització quan el camp estigui buit (#16622) @Talaljaber</li>
+<li>fet (wordpress): millora de la ui (#16618) @Talaljaber</li>
+<li>fet (shopify): millora de la interfície d'usuari (#16499) @Talaljaber</li>
+<li>fet (calendly): millora de la interfície d'usuari (#16441) @Talaljaber</li>
+<li>proesa (noció): millora de la ui (#16454) @Talaljaber</li>
+<li>fet (jira-cloud): millora de la interfície d'usuari (#16597) @Talaljaber</li>
+<li>gesta (discòrdia): millora de la ui (#16453) @Talaljaber</li>
+<li>fet (google-calendar): millora de la ui (#16455) @Talaljaber</li>
+<li>fet (instagram-business): millora de la interfície d'usuari (#16600) @Talaljaber</li>
+<li>feat(flow-helper): millora de la interfície d'usuari (#16438) @Talaljaber</li>
+<li>feat(tidycal): millora de la ui (#16498) @Talaljaber</li>
+<li>proesa(facebook-leads): millora de la ui (#16598) @Talaljaber</li>
+<li>feat(pushover): millora de la interfície d'usuari (#16594) @Talaljaber</li>
+<li>feat(crypto): millora de la interfície d'usuari (#16440) @Talaljaber</li>
+<li>feat(trello): millora de la ui (#16596) @Talaljaber</li>
+<li>fet (connexions): millora de la interfície d'usuari (#16607) @Talaljaber</li>
+<li>fet (apify): millora de la interfície d'usuari (#16503) @Talaljaber</li>
+<li>fet (serp-api): millora de la interfície d'usuari (#16599) @Talaljaber</li>
+<li>fet (reenviar): millora de la interfície d'usuari (#16610) @Talaljaber</li>
+<li>fet (mailer-lite): millora de la interfície d'usuari (#16608) @Talaljaber</li>
+<li>fet (ajudant de matemàtiques): millora de la interfície d'usuari (#16624) @Talaljaber</li>
+<li>fet (firecrawl): millora de la interfície d'usuari (#16601) @Talaljaber</li>
+<li>feat(file-helper): millora de la interfície d'usuari (#16613) @Talaljaber</li>
+<li>fet (twitter): millora de la ui (#16623) @Talaljaber</li>
+<li>gesta (fila base): millora de la interfície d'usuari (#16609) @Talaljaber</li>
+<li>fet (pdf): millora de la ui (#16625) @Talaljaber</li>
+<li>proesa(peces): ara els noms de les peces bàsiques com Text Helper es mostren al vostre idioma (#16653) @hazemadelkhalel</li>
+<li>fet (woocommerce): millora de la interfície d'usuari (#16442) @Talaljaber</li>
+<li>fet (confluència): afegiu accions d'IA i esquemes de sortida (#16649) @kishanprmr</li>
+<li>fet (amazon-lambda): afegiu una peça AWS Lambda (#16286) @eliseukadesh67, @claude, @cursoragent, @OdaiAhmed99</li>
+<li>feat(workday): cerca, busca i mira 15 objectes de Workday mitjançant els serveis web de Workday (#16564) @kishanprmr</li>
+<li>correcció (peces): les càrregues de fitxers i les publicacions de formularis en 22 peces arriben de nou al API intacte (#16582) @kishanprmr</li>
+<li>fet (amazon-text): connecteu AWS Texttract amb un rol IAM en lloc de claus d'accés (#16555) @majewskibartosz, @kishanprmr</li>
+<li>correcció (taules): Create Record(s) ja no desa les mateixes files dues vegades després d'un singlot de xarxa (#16464) @majewskibartosz, @AbdulTheActivePiecer</li>
+<li>fet (peces): mira a quin compte de Canva, SurveyMonkey, Typeform o Facebook pertany cada connexió (#16551) @kishanprmr</li>
+<li>correcció (google-drive): els activadors de fitxers nous i carpetes noves ja no perden elements després de tornar a publicar (#16550) @kishanprmr</li>
+<li>fet (scrapegraphai): afegeix accions d'IA i esquemes de sortida (#16360) @kishanprmr</li>
+<li>correcció (dia laboral): executeu Get Report a través de RaaS, afegiu una connexió d'usuari del sistema d'integració, solucioneu accions trencades (#16526) @kishanprmr, @claude</li>
+<li>correcció (amazon-text): carregueu fitxers PDF i TIFF d'una sola pàgina directament, no cal S3 (#16538) @OdaiAhmed99</li>
+<li>fet (firecrawl): captura les sortides de l'acció del navegador i afegeix la commutació storeInCache (#15258) @chiadayy, @OdaiAhmed99</li>
+<li>fet (smartsuite): accions preparades per a agents, registres massius, membres i comentaris; arregla el bucle d'activació del webhook (#16426) @OdaiAhmed99</li>
+<li>fet (emailit): permet que els agents d'IA enviïn, facin un seguiment i gestionen correus electrònics, audiències i supressió (#16429) @OdaiAhmed99</li>
+<li>feat(agents): el pas d'execució de l'agent seleccionat del selector de models compartit, nivells inclosos (#16444) @Louai-Zokerburg</li>
+<li>fet (google-document-ai): afegiu la peça d'IA del document de Google (#16251) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>fet (lemon-squeezy): gestionar clients, subscripcions, descomptes i claus de llicència; verificar els webhooks (#16423) @OdaiAhmed99</li>
+<li>fet (short-io): enllaç preparat per a l'agent, carpeta, QR i accions d'estadístiques; arreglar TTL i activar la fuga de contrasenya (#16420) @OdaiAhmed99</li>
+<li>fet (jumpcloud): afegeix una peça de JumpCloud per gestionar usuaris, dispositius, grups i aplicacions (#16292) @eliseukadesh67, @OdaiAhmed99</li>
+<li>feat (slack): afegeix l'entrada de blocs opcional a l'acció de sol·licitud (#16418) @AdamSelene, @claude, @kishanprmr</li>
+<li>feat(openai): millora de la ui (#16366) @Talaljaber</li>
+<li>fet (google-drive): millora de la interfície d'usuari (#16367) @Talaljaber</li>
+<li>fet (retard): millora de la interfície d'usuari (#16403) @Talaljaber</li>
+<li>fet (peces-comú): agrupa el formulari de trucada personalitzat API a Sol·licitud i dades per enviar targetes (núm. 16383) @Talaljaber</li>
+<li>fet (google-gemini): millora de la ui (#16406) @Talaljaber</li>
+<li>proesa (slack): millora de la ui (#16405) @Talaljaber</li>
+<li>feat(date-helper): millora de la interfície d'usuari (#16364) @Talaljaber</li>
+<li>fet (telegram-bot): millora de la interfície d'usuari (#16365) @Talaljaber</li>
+<li>proesa(todoist): millora de la ui (#16372) @Talaljaber</li>
+<li>fet (google-docs): millora de la interfície d'usuari (#16404) @Talaljaber</li>
+<li>fet (sendinblue): millora de la interfície d'usuari (#16375) @Talaljaber</li>
+<li>proesa (gitlab): gestiona projectes, grups, etiquetes, webhooks i pipelines CI/CD des de fluxos i agents d'IA (#16396) @OdaiAhmed99</li>
+<li>feat(vtiger): gestiona registres, relacions, etiquetes i clients potencials de fluxos i agents d'IA (#16399) @OdaiAhmed99</li>
+<li>feat(pieces-common): opció per mantenir el cos de la sol·licitud fora dels registres d'errors http (#16419) @OdaiAhmed99</li>
+<li>fet (gitlab): gestiona problemes, sol·licituds de combinació, fitxers de dipòsit i usuaris de fluxos i agents d'IA (#16395) @OdaiAhmed99</li>
+<li>feat(nuelink): gestiona publicacions, col·leccions i automatitzacions de fluxos i agents d'IA (#16386) @OdaiAhmed99</li>
+<li>fet (intercomunicador): permet que els agents d'IA gestionen contactes, converses i entrades (#16385) @OdaiAhmed99</li>
+<li>fet (deepgram): transcriure, analitzar text i generar veu a partir de fluxos i agents d'IA (#16384) @OdaiAhmed99</li>
+<li>fet (gmail): millora de la ui (#16359) @Talaljaber</li>
+<li>fet (google-sheets): millora de la interfície d'usuari (#16361) @Talaljaber</li>
+<li>fet (google-tasks): millora de la interfície d'usuari (#16377) @Talaljaber</li>
+<li>feat(ai): millora de la ui (#16362) @Talaljaber</li>
+<li>fet (http): millora de la ui (#16358) @Talaljaber</li>
+<li>fet (github): millora de la interfície d'usuari (#16379) @Talaljaber</li>
+<li>correcció (chaindesk): URL de base de punts a app.askli.co després del canvi de marca de Chaindesk (#16413) @sanket-a11y, @claude</li>
+<li>feat(twilio): millora de la ui (#16357) @Talaljaber</li>
+<li>feat(teable): gestioneu taules, camps i registres per lots, amb accions d'agent d'IA i activadors de sondeig (#16319) @OdaiAhmed99</li>
+<li>fet (webscraping-ai): afegeix accions d'IA i esquemes de sortida (#16349) @kishanprmr</li>
+<li>fet (flowise): afegeix accions d'IA i esquemes de sortida (#16340) @kishanprmr</li>
+<li>fet (opnform): afegeix accions d'IA i esquemes de sortida (#16339) @kishanprmr</li>
+<li>fet (google-translate): afegiu la peça de Google Translate (#16232) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>correcció (google): mostra el 401/403 real de Google en lloc de &quot;No s'ha pogut determinar l'identificador de client&quot; (#16314) @james-novino, @claude, @kishanprmr</li>
+<li>fet (mailjet): afegeix accions d'IA i esquemes de sortida (#16324) @kishanprmr</li>
+<li>fet (toggl-track): temps de seguiment a Toggl Track i Toggl 2.0 des de fluxos i agents d'IA (#16318) @OdaiAhmed99</li>
+<li>feat(softr): gestiona bases de dades, taules, camps, registres i usuaris d'aplicacions des de fluxos i agents d'IA (#16300) @OdaiAhmed99</li>
+<li>fet (localai): llista de models, crea incrustacions, genera veu i transcriu àudio al teu servidor LocalAI (#16296) @OdaiAhmed99</li>
+<li>fet (encaminador d'imatge): afegiu accions d'IA i esquemes de sortida (#16293) @kishanprmr</li>
+<li>fet (robolly): afegeix accions d'IA i esquemes de sortida (#16297) @kishanprmr</li>
+<li>fet (mautic): afegeix accions d'IA i esquemes de sortida (#16316) @kishanprmr, @claude</li>
+<li>fet (quadrat): gestiona clients, catàleg, inventari, comandes i pagaments de fluxos i agents d'IA (#16219) @OdaiAhmed99, @odai-commits</li>
+<li>fet (totalcms): connecteu els llocs de Total CMS 3 i gestioneu col·leccions i objectes des de fluxos i agents d'IA (#16212) @OdaiAhmed99, @odai-commits</li>
+<li>fet (google-search-console): consulteu el rendiment, inspeccioneu URL i gestioneu mapes del lloc dels agents d'IA (#16227) @OdaiAhmed99, @odai-commits</li>
+<li>fet (taskade): gestiona projectes, tasques i agents d'IA des de fluxos i agents d'IA, i activa els esdeveniments de tasques i projectes (#16172) @OdaiAhmed99</li>
+<li>fet (sense navegador): raspa, cerca, rastreja i captura pàgines de fluxos i agents d'IA (#16215) @OdaiAhmed99, @odai-commits</li>
+<li>fet (bika): trobar, crear i actualitzar registres de fluxos i agents d'IA (#16217) @OdaiAhmed99, @odai-commits</li>
+<li>fet (goteig): permet que els agents d'IA gestionen els subscriptors, les etiquetes, les comandes i les sèries de correu electrònic i desencadenen els esdeveniments dels subscriptors (#16180) @OdaiAhmed99</li>
+<li>feat(heartbeat): gestiona membres, grups, canals, fils i esdeveniments de fluxos i agents d'IA (#16169) @OdaiAhmed99</li>
+<li>fet (coda): gestioneu documents, pàgines, files i compartició de fluxos i agents d'IA (#16160) @OdaiAhmed99</li>
+<li>correcció (microsoft-copilot): les connexions de Microsoft 365 Copilot ja no deixen de funcionar després d'uns 90 minuts (#16221) @majewskibartosz</li>
+<li>correcció (openai): marca Ask Assistant com a obsolet i dirigeix els usuaris a Ask ChatGPT (#16263) @kishanprmr</li>
+<li>fet (zoom): llistar, obtenir, actualitzar i suprimir reunions i llistar enregistraments al núvol dels fluxos (#16137) @OdaiAhmed99</li>
+<li>fet (facebook-leads): afegiu accions d'IA i esquemes de sortida (#16209) @kishanprmr</li>
+<li>correcció (microsoft-excel-365): resol l'URL no vàlid a la fila nova i actualitzat... (#16206) @sanket-a11y, @claude</li>
+<li>fet (amazon-s3): afegeix accions d'IA i esquemes de sortida (#16204) @kishanprmr</li>
+<li>fet (rss): afegeix accions d'IA i esquemes de sortida (#16202) @kishanprmr</li>
+<li>fet (firecrawl): retorna el contingut de la pàgina des de la cerca web, afegeix fonts de notícies/imatges i filtre de temps (#16173) @JuampiHernandez, @kishanprmr</li>
+<li>fet (microsoft-outlook): mostra les subcarpetes al menú desplegable de la carpeta de correu (#16192) @kishanprmr</li>
+<li>fet (peces): vegeu a quin compte GitLab, Salesforce o QuickBooks pertany cada connexió (#16041) @ibrahim-abuznaid, @claude</li>
+<li>fet (xero): connecteu noves aplicacions de Xero i afegiu accions d'IA, informes i eines de facturació (#16136) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen màrqueting, operacions massives, mercats i analítiques (#16091) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen blocs, pàgines, temes, metacamps i metaobjectes (#16090) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen el compliment, l'enviament, els descomptes i les targetes de regal (#16089) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen productes, col·leccions, inventari i ubicacions (#16088) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen comandes, reemborsaments, esborranys de comandes i clients (#16087) @OdaiAhmed99</li>
+<li>fet (asana): afegiu 59 accions d'agent d'IA per a usuaris, equips, fitxers adjunts i funcions de pla de pagament (#16072) @OdaiAhmed99</li>
+<li>feat(fathom): enumera els tipus de reunions i usuaris, descarrega enregistraments i ofereix eines de reunió d'agents d'IA (#16133) @OdaiAhmed99</li>
+<li>feat(nifty): gestiona tasques, projectes i fites, i activa fluxos en tasques noves o acabades (#16128) @OdaiAhmed99</li>
+<li>gesta (bluesky): segueix, silencia i llista persones, llegeix notificacions i activa les mencions (#16125) @OdaiAhmed99</li>
+<li>proesa (hugging-face): permet als agents llegir conjunts de dades, escriure al Hub i gestionar webhooks i notificacions (#16074) @OdaiAhmed99</li>
+<li>fet (mastodon): afegeix activadors i un estat de publicació més ric per als creadors de flux (#16073) @OdaiAhmed99</li>
+<li>fet (odoo): permet que els agents d'IA cerquin, creïn i actualitzin registres, clients potencials, comandes, factures i tasques d'Odoo (#16070) @OdaiAhmed99</li>
+<li>fet (pdf-co): combinar, dividir, comprimir, protegir i convertir PDF i desar els resultats com a fitxers (#16134) @OdaiAhmed99</li>
+<li>fix(pieces-common): carregueu les dades del formulari només quan una trucada personalitzada API envia un cos del formulari (#16135) @OdaiAhmed99</li>
+<li>fet (0codekit): afegiu PDF, codi QR, emmagatzematge de fitxers, codi, text AI, cripto i accions d'enllaç curt (#16071) @OdaiAhmed99</li>
+<li>fet (microsoft-outlook): pestanyes A/Cc/Bcc, targetes de format corporal i selectors de correu electrònic i carpetes més clars (#15829) @Talaljaber</li>
+<li>fet (connector de plom): millora de la interfície d'usuari (#16104) @Talaljaber</li>
+<li>correcció (microsoft-outlook): fes que els filtres de nous fitxers adjunts siguin fiables i afegiu un filtre d'extensió de fitxers (#16108) @alexandronic, @claude, @kishanprmr</li>
+<li>fet (google-forms): millora de la interfície d'usuari (#16078) @Talaljaber</li>
+<li>fet (smtp): millora de la interfície d'usuari (#16080) @Talaljaber</li>
+<li>fet (telegram-bot): millora de la ui (#16083) @Talaljaber</li>
+<li>fet (clickup): millora de la interfície d'usuari (#16112) @Talaljaber</li>
+<li>fet (facebook-pages): millora de la ui (#16101) @Talaljaber</li>
+<li>feat(linkedin): millora de la ui (#16081) @Talaljaber</li>
+<li>fet (hackernews): permet que els agents d'IA naveguin històries, articles i perfils d'usuari (#16129) @kishanprmr</li>
+<li>fet (supabase): millora de la interfície d'usuari (#16103) @Talaljaber</li>
+<li>proesa(peces): mireu a quin compte pertany cada connexió en 20 peces més (#16025) @ibrahim-abuznaid, @claude</li>
+<li>fet (moxie-crm): permet que els agents d'IA gestionen clients, projectes, tasques, factures i molt més (#16097) @OdaiAhmed99</li>
+<li>proesa (lineal): permet que els agents d'IA gestionen problemes lineals, comentaris, projectes i equips (#16069) @OdaiAhmed99</li>
+<li>fet (cua): mirar i comptar els elements a la cua, amb sortides de passos escrites (#16002) @OdaiAhmed99</li>
+<li>fet (attio): afegeix accions d'IA i esquemes de sortida (#16105) @kishanprmr</li>
+<li>fet (reddit): afegeix accions d'IA i esquemes de sortida (#16100) @kishanprmr</li>
+<li>fet (ai): executeu passos de flux de nivell de plataforma amb models de reserva classificats (núm. 16003) @Louai-Zokerburg</li>
+<li>fet (núvol): afegeix accions d'IA i esquemes de sortida (#16077) @kishanprmr</li>
+<li>fet (presentació): afegeix accions d'IA i esquemes de sortida (#16045) @kishanprmr</li>
+<li>fet (supadata): afegeix accions d'IA i esquemes de sortida (#16044) @kishanprmr</li>
+<li>fet (grist): afegeix accions d'IA i esquemes de sortida (#16047) @kishanprmr</li>
+<li>fet (ticktick): afegeix accions d'IA i esquemes de sortida (#16049) @kishanprmr</li>
+<li>fet (zendesk): afegeix accions d'IA i esquemes de sortida (#16079) @kishanprmr</li>
+<li>fet (microsoft-todo): afegeix accions d'IA i esquemes de sortida (#16099) @kishanprmr</li>
+<li>fet (google-my-business): millora de la interfície d'usuari (#16062) @Talaljaber</li>
+<li>fet (stripe): millora de la interfície d'usuari (#16063) @Talaljaber</li>
+<li>fet (apitable): millora de la interfície d'usuari (#16061) @Talaljaber</li>
+<li>gesta(perplexity-ai): millora de la interfície d'usuari (#16060) @Talaljaber</li>
+<li>gesta (lineal): millora de la interfície d'usuari (#16052) @Talaljaber</li>
+<li>feat(ai): millora de la ui (#16032) @Talaljaber</li>
+<li>fet (claude): millora de la interfície d'usuari (#16031) @Talaljaber</li>
+<li>fet (rss): millora de la interfície d'usuari (#16029) @Talaljaber</li>
+<li>fet (google-gemini): formes més clares, targetes de relació d'aspecte i un pas de creació de vídeo més curt (#15826) @Talaljaber</li>
+<li>fet (imap): configuració de connexió més clara, camins de carpetes complets i un avís d'eliminació (#15822) @Talaljaber</li>
+<li>fet (hubspot): notes de propietat llegibles, etiquetes en llenguatge senzill i camps opcionals a Avançat (#15814) @Talaljaber</li>
+<li>fet (youtube): formulari de cerca més curt, cerques de canals amb pestanyes i llistes de reproducció i ajuda de camp senzill (#15813) @Talaljaber</li>
+<li>feat(groq): millora de la ui (#16048) @Talaljaber</li>
+<li>feat(twilio): millora de la ui (#16030) @Talaljaber</li>
+<li>fet (twitter): millora de la ui (#16050) @Talaljaber</li>
+<li>feat(openai): millora de la ui (#16051) @Talaljaber</li>
+<li>feat(flowlu): gestiona els comptes, les oportunitats, les tasques i els projectes de CRM, amb activadors de registres nous (#16015) @OdaiAhmed99</li>
+<li>fet (google-slides): crea i edita diapositives, text, formes, taules i imatges i exporta maquetes (#16007) @OdaiAhmed99</li>
+<li>proesa (binance): afegir preus, estadístiques de 24 hores, llibreta de comandes, operacions, espelmes i parells comercials (#16006) @OdaiAhmed99</li>
+<li>fet (asana): mira a quin compte Asana pertany cada connexió (#16020) @ibrahim-abuznaid, @claude</li>
+<li>fet (jina-ai): afegeix accions d'IA i esquemes de sortida (#16011) @kishanprmr</li>
+<li>fet (maileroo): afegeix accions d'IA i esquemes de sortida (#16005) @kishanprmr</li>
+<li>fet (odoo): nous registres, activadors de comandes de client potencial i de vendes, a més d'accions per a clients potencials, cotitzacions, factures i xerrades (#15949) @OdaiAhmed99</li>
+<li>proesa (lineal): afegir cerca de problemes, cerca, etiquetes, suprimir, enllaços i actualitzacions d'estat del projecte (#15944) @OdaiAhmed99</li>
+<li>fet (csv): llegir, crear, filtrar, ordenar, desduplicar, combinar i dividir fitxers CSV i convertir CSV a Excel (#15942) @OdaiAhmed99</li>
+<li>feat(systeme-io): gestionar cursos, comunitats i subscripcions; reaccionar a les subscripcions i les vendes cancel·lades (#15979) @OdaiAhmed99</li>
+<li>fet (zoho-crm): treballeu amb registres en qualsevol mòdul, mireu registres nous i actualitzats i afegiu accions d'agent (#15982) @OdaiAhmed99</li>
+<li>fet (exa): executeu agents Exa, mireu les cerques amb un activador del monitor i doneu als agents d'IA cerca, contingut i accions de resposta (#15983) @OdaiAhmed99</li>
+<li>fet (jsm-operations): afegeix la peça d'operacions de gestió de serveis de Jira (successor d'Opsgenie) (#15900) @OdaiAhmed99</li>
+<li>correcció (xml): manteniu els zeros inicials a Converteix XML a JSON (#15856) @OdaiAhmed99</li>
+<li>fet (convertkit): permet que els agents d'IA gestionen els subscriptors, les etiquetes, els formularis, les seqüències i les emissions del Kit (#15902) @OdaiAhmed99</li>
+<li>feat(customer-io): afegeix filtratge Activador del webhook d'informes (#15658) @AdamSelene, @claude, @kishanprmr</li>
+<li>fet (ghostcms): permet que els agents d'IA gestionen publicacions, pàgines, membres, butlletins de notícies i més de Ghost (#15901) @OdaiAhmed99</li>
+<li>fet (0codekit): validar les dades empresarials i treballar amb dates i conversions (part 1/3) (#15857) @OdaiAhmed99</li>
+<li>fet (convertapi): combinar, dividir i convertir fitxers amb ConvertAPI (#15855) @OdaiAhmed99</li>
+<li>fet (ntfy): actualitzar, esborrar i suprimir notificacions, enviar fitxers i activar missatges nous (#15969) @OdaiAhmed99</li>
+<li>fet (xml): afegeix l'acció Crea XML (#15884) @OdaiAhmed99</li>
+<li>fet (elevenlabs): afegeix accions d'IA i esquemes de sortida (#15981) @kishanprmr</li>
+<li>fet (duckdb): Millores d'usabilitat (#15584) @danielpoonwj, @kishanprmr</li>
+<li>fet (peces): afegiu Insereix diverses files a Postgres, MySQL i SQL Server (#15946) @kishanprmr</li>
+<li>fet (ai): els passos d'IA gestionats segueixen el seu nivell quan es mou a un model més nou (#15866) @Louai-Zokerburg</li>
+<li>feat(slack): llista només els canals del bot als menús desplegables de canals (#15907) @kishanprmr</li>
+<li>fet (google-slides): afegir l'autenticació del compte de servei (#15648) @OdaiAhmed99</li>
+<li>proesa (peces): classificació d'acció de reemplaçament per a 226 peces més per ús real (#15848) @ibrahim-abuznaid, @claude</li>
+<li>fet (forms): formularis de pas d'entrada humana més clars, a més de formularis allotjats i solucions de xat (#15256) @Talaljaber</li>
+<li>fet (jotform): afegeix accions d'IA i esquemes de sortida (#15879) @kishanprmr</li>
+<li>correcció (ai): els menús desplegables de models ofereixen només models que un pas pot trucar (#15497) @othmanemad</li>
+<li>correcció (noció): resol els errors de pelusa (#15880) @kishanprmr</li>
+<li>fix(straico): peça obsoleta, el servei està tancat (#15875) @kishanprmr</li>
+<li>fet (tavily): afegeix accions d'IA i esquemes de sortida (#15870) @kishanprmr</li>
+<li>fet (nocodb): afegeix accions d'IA i esquemes de sortida (#15865) @kishanprmr</li>
+<li>correcció (reoon-verifier): aturar les accions de verificació del correu electrònic que s'etiquetin incorrectament com a Escriure al selector d'eines de l'agent (#15863) @kishanprmr</li>
+<li>fet (apitemplate-io): afegeix accions d'IA i esquemes de sortida (#15862) @kishanprmr</li>
+<li>fet (cal-com): afegeix accions d'IA i esquemes de sortida (#15816) @kishanprmr</li>
+<li>gesta(instagram-business): reviu a Graph v23.0 amb 27 accions verificades (#15618) @OdaiAhmed99</li>
+<li>fet (dropbox): afegiu accions atòmiques preparades per a IA per a fitxers i treballs per lots (#15661) @OdaiAhmed99</li>
+<li>fet (asana): afegeix 65 accions d'agent d'IA per a tasques, projectes, seccions i etiquetes (#15757) @OdaiAhmed99</li>
+<li>fet (whatsapp): 19 accions noves, 4 activadors de webhook, esquemes de sortida i gràfic v23.0 (#15585) @OdaiAhmed99, @claude</li>
+<li>fet (peces): afegiu atòmics de l'agent d'IA a pipedrive i mailer-lite (#15725) @OdaiAhmed99</li>
+<li>fet (microsoft-outlook): permet als agents llegir, enviar i organitzar el correu (#15696) @OdaiAhmed99</li>
+<li>feat(date-helper): reconstrueix els formularis de pas al voltant de la còpia en llenguatge senzill (#15281) @Talaljaber</li>
+<li>fet (noció): millorar les formes de pas (#15397) @Talaljaber</li>
+<li>fet (whatsapp): configuració de missatges més clara, vista prèvia de la plantilla i menús desplegables paginats (#15752) @Talaljaber</li>
+<li>feat(tally): millora la connexió i els nous formularis de pas d'enviament (#15396) @Talaljaber</li>
+<li>fet (OpenRouter): forma de pas (#15484) @Talaljaber</li>
+<li>proesa (hugging-face): permet que els agents cerquin al Hub, llegiu repositoris i documents i executen xat i incrustacions (núm. 15793) @OdaiAhmed99</li>
+<li>proesa (peces): afegiu atòmics de l'agent d'IA al mastodon i esquemes de sortida a cripto (#15756) @OdaiAhmed99</li>
+<li>fet (dilluns): afegeix accions d'IA i esquemes de sortida (#15798) @kishanprmr</li>
+<li>fet (fila base): afegiu accions d'IA i esquemes de sortida (#15797) @kishanprmr</li>
+<li>fet (gmail): pestanyes de destinataris, cossos de text enriquit, selector de missatges i un creador de filtres per a la cerca de correu electrònic (#15753) @Talaljaber</li>
+<li>fet (microsoft-onedrive): permet als agents gestionar fitxers, compartir, versions i àlbums (#15781) @OdaiAhmed99</li>
+</ul>
+<h2>⛓️‍💥 Canvis de ruptura</h2>
+<ul>
+<li>fet (rendex): renderitza pàgines, extreu contingut i pàgines de visualització per als canvis dels agents (#17237) @OdaiAhmed99</li>
+<li>feat(letmepost): publica, programa i gestiona publicacions dels agents (#17236) @OdaiAhmed99</li>
+<li>fet (goodmem): afegeix accions d'IA amb esquemes de sortida, llista espais i corregeix els paràmetres de filtre (#17206) @OdaiAhmed99, @claude</li>
+<li>fet (quickzu): creeu descomptes i codis promocionals d'agents d'IA, actualitzeu productes parcialment i obteniu la comanda des del disparador (#16932) @OdaiAhmed99</li>
+<li>fet (letta): afegiu 28 eines d'agent d'IA, esquemes de sortida i solucioneu l'activador de missatges nous (#17032) @OdaiAhmed99</li>
+<li>correcció (trello): manté les targetes arxivades quan la targeta d'actualització (agent) surt arxivada (#17078) @OdaiAhmed99</li>
+<li>fet (bigin-by-zoho): permet que els agents d'IA cerquin, creïn, actualitzin i suprimeixin registres Bigin (#17091) @OdaiAhmed99</li>
+<li>feat(gender-api): detecteu el gènere dels correus electrònics, trobeu el país d'origen d'un nom i respecteu la pista del país (#17125) @OdaiAhmed99</li>
+<li>correcció (claude): manteniu funcionant Ask Claude i Extract Structured Data després que Anthropic retiri els models antics (#17107) @OdaiAhmed99</li>
+<li>fet (bucles): permet que els agents d'IA trobin contactes, gestionen llistes i propietats i enviïn esdeveniments i correus electrònics (#17164) @OdaiAhmed99</li>
+<li>fet (leexi): permet que els agents d'IA cerquin trucades, llegiu transcripcions i notes i gestionen esdeveniments de reunió (#17158) @OdaiAhmed99</li>
+<li>fet (help-scout): permet que els agents d'IA gestionen les converses i els clients, i arreglen les signatures de webhook (#17129) @OdaiAhmed99</li>
+<li>proesa (knack): permet que els agents d'IA llegeixin, cerquin, creïn i actualitzin els registres de Knack (#17157) @OdaiAhmed99</li>
+<li>fet (base44): permet que els agents d'IA obtinguin, actualitzin, suprimiran i enumeren registres d'entitats (#17102) @OdaiAhmed99</li>
+<li>Feat(twitch): afegeix 51 accions per als canals, xat, moderació i programació, i corregeix el flux iniciat (#17031) @OdaiAhmed99</li>
+<li>proesa (pushbullet): permet que els agents d'IA enviïn, enumeren, descartin i esborrin pushs i s'activen en nous pushs (#16991) @OdaiAhmed99</li>
+<li>proesa (ratxa): permet que els agents d'IA actualitzin caixes i cerquin canalitzacions, etapes, camps, equips i tasques (#16993) @OdaiAhmed99</li>
+<li>fet (bexio): afegeix 103 eines d'agent d'IA i esquemes de sortida, corregeix les actualitzacions de contactes i l'activació del producte (#17034) @OdaiAhmed99</li>
+<li>fet (folk): permet que els agents d'IA gestionen persones, empreses, notes, tasques i ofertes en folk (#16725) @OdaiAhmed99</li>
+<li>fet (formbricks): permet que els agents d'IA gestionen enquestes, respostes i contactes, amb activadors de webhook signats (#16671) @OdaiAhmed99</li>
+<li>fet (caçador): afegeix accions d'IA, esquemes de sortida i accions de lideratge/llista/campanya (#16902) @OdaiAhmed99</li>
+<li>fet (chargekeep): permet que els agents d'IA gestionen els contactes, les factures i els productes de ChargeKeep (#16726) @OdaiAhmed99</li>
+<li>fet (figma): llegir els contorns de fitxers, exportar imatges, gestionar les reaccions de comentaris i activar esdeveniments de fitxer, versió i biblioteca (#16826) @OdaiAhmed99</li>
+<li>fet (actualbudget): afegeix accions d'IA, esquemes de sortida i activador de transaccions noves (#16870) @OdaiAhmed99</li>
+<li>correcció (deps): pegat undici, MCP SDK, informació del sistema, tiptap i vite, i limitar les sol·licituds MCP (#17163) @KhaledR57</li>
+<li>fet (webflow): permet que els agents d'IA gestionen llocs web, CMS, pàgines, actius i formularis (#17069) @kishanprmr</li>
+<li>feat(audit-logs): registreu cada inici de sessió amb el mètode utilitzat (#17061) @lina-alomari, @claude, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(rabbitmq): publica, inspecciona i descobreix cues i intercanvis de fluxos i agents d'IA (#16927) @OdaiAhmed99</li>
+<li>proesa (viable): gestioneu els candidats i reaccioneu als canvis d'etapa dels fluxos i els agents d'IA (#16825) @OdaiAhmed99</li>
+<li>fet (iloveapi): editar, convertir i marcar imatges i deixar que els agents executin eines i signatures PDF (#16827) @OdaiAhmed99</li>
+<li>fet (envia-ho): afegeix accions d'IA, esquemes de sortida i comprovacions de signatura de webhook (#16869) @OdaiAhmed99</li>
+<li>fet (pastefy): afegeix accions d'IA, esquemes de sortida i accions de llista/cerca (#16903) @OdaiAhmed99</li>
+<li>proesa(smartlead): gestioneu campanyes i clients potencials de fluxos i agents d'IA, i activeu fluxos en esdeveniments de campanya (#16928) @OdaiAhmed99</li>
+<li>feat(canva): crea, exporta i importa dissenys i gestiona actius i carpetes des de fluxos i agents d'IA (#16956) @OdaiAhmed99</li>
+<li>fet (ninjapipe): permet que els agents d'IA treballin amb contactes, ofertes i tasques de NinjaPipe, amb sortides escrites a cada pas (#16860) @OdaiAhmed99</li>
+<li>feat(campaign-monitor): gestiona llistes, subscriptors, informes de campanya i correus electrònics transaccionals intel·ligents (#16771) @OdaiAhmed99</li>
+<li>feat(bannerbear): renderitza les imatges de manera fiable amb tecles V5, explora plantilles i imatges i activa les imatges completades (#16772) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (apache-kafka): reacciona als nous missatges de Kafka en un segon i publica lots en una sol·licitud (#16732) @OdaiAhmed99</li>
+<li>fet (pandadoc): permet que els agents d'IA creïn, enviïn i facin un seguiment de documents, amb activadors webhook signats (#16691) @OdaiAhmed99</li>
+<li>proesa (cognito-forms): permet que els agents d'IA creïn, llegeixin, actualitzin i esborrin entrades i recuperin documents (#16673) @OdaiAhmed99</li>
+<li>proesa (mindee): executeu l'extracció de Mindee v2, OCR, classificar, retallar i dividir de fluxos i agents d'IA (#16690) @OdaiAhmed99</li>
+<li>fet (alai): permet als agents llistar, crear, exportar i anotar maquetes d'Alai (#16728) @OdaiAhmed99</li>
+<li>fet (tarvent): permet als agents gestionar els contactes de Tarvent de manera segura i fallar els passos dels errors de Tarvent (#16730) @OdaiAhmed99</li>
+<li>proesa (asana): millora de la ui (#16710) @Talaljaber</li>
+<li>fet (web): redissenyar la pàgina dels grups de treballador (#16672) @moaaz-ae, @claude, @MrChaker, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>correcció (github): atura el repositori d'actualització (agent) fent públics els repositoris privats (#16727) @ibrahim-abuznaid, @claude</li>
+<li>correcció (shopify): estat del producte, canvis de client i fiabilitat de l'activació (#16507) @Talaljaber</li>
+<li>fet (posthog): permet que els agents consultin informació, banderes, cohorts i enquestes (#16628) @OdaiAhmed99</li>
+<li>fet (pdfmonkey): permet que els agents d'IA generin, trobin i gestionen documents PDF (#16570) @OdaiAhmed99</li>
+<li>fet (netlify): permet que els agents d'IA gestionen llocs, desplegaments, formularis i variables d'entorn (#16567) @OdaiAhmed99</li>
+<li>fet (invoiceninja): permet que els agents d'IA gestionen factures, clients, pagaments i informes (#16523) @OdaiAhmed99</li>
+<li>fet (gotify): permet als agents gestionar missatges, aplicacions i clients (#16522) @OdaiAhmed99</li>
+<li>fet (discurs): gestioneu temes, publicacions, usuaris i grups de fluxos i agents d'IA, amb activadors de webhook i correccions SSRF (#16460) @OdaiAhmed99</li>
+<li>proesa (matriu): permet que els agents d'IA missatgen, reaccionin i gestionen sales i membres (#16524) @OdaiAhmed99</li>
+<li>fet (tancar): permetre als agents gestionar clients potencials, ofertes, tasques, activitats i seqüències (#16629) @OdaiAhmed99</li>
+<li>fet (floc de neu): consultar, gestionar i carregar dades de fluxos i agents d'IA, amb solucions de seguretat SQL (#16458) @OdaiAhmed99</li>
+<li>fet (pdfcrowd): permet que els agents d'IA converteixin, fusionin i divideixin PDF (#16565) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (retell-ai): executa trucades de veu, xats, agents i bases de coneixement des de fluxos i agents d'IA, amb activadors de webhook signats (#16462) @OdaiAhmed99</li>
+<li>correcció (wordpress): manteniu les categories i les etiquetes a la publicació d'actualització quan el camp estigui buit (#16622) @Talaljaber</li>
+<li>correcció (migracions): POSTGRES_MIGRATION_URL dedicat per a migracions en segon pla (#16531) @amrdb</li>
+<li>feat(engine): executeu els passos del codi a deno per defecte i registreu els passos del codi fallits (#16573) @MrChaker</li>
+<li>proesa (agents): cada xat tria el seu propi model i clau, sense una sola clau de xat (#16474) @Louai-Zokerburg</li>
+<li>fet (firecrawl): captura les sortides de l'acció del navegador i afegeix la commutació storeInCache (#15258) @chiadayy, @OdaiAhmed99</li>
+<li>fet (smartsuite): accions preparades per a agents, registres massius, membres i comentaris; arregla el bucle d'activació del webhook (#16426) @OdaiAhmed99</li>
+<li>fet (sendinblue): millora de la interfície d'usuari (#16375) @Talaljaber</li>
+<li>fet (quadrat): gestiona clients, catàleg, inventari, comandes i pagaments de fluxos i agents d'IA (#16219) @OdaiAhmed99, @odai-commits</li>
+<li>fet (totalcms): connecteu els llocs de Total CMS 3 i gestioneu col·leccions i objectes des de fluxos i agents d'IA (#16212) @OdaiAhmed99, @odai-commits</li>
+<li>fix(ai): aplica la llista de models d'una clau en temps d'execució i la capacitat de protecció i les claus de model introduïdes (#16207) @Louai-Zokerburg</li>
+<li>fet (xero): connecteu noves aplicacions de Xero i afegiu accions d'IA, informes i eines de facturació (#16136) @OdaiAhmed99</li>
+<li>fet (telegram-bot): millora de la ui (#16083) @Talaljaber</li>
+<li>fix(helm): superposició d'OpenShift i la classe d'emmagatzematge predeterminada del clúster quan no hi ha cap definida (#16033) @amrdb, amr, @claude</li>
+<li>fet (zoho-crm): treballeu amb registres en qualsevol mòdul, mireu registres nous i actualitzats i afegiu accions d'agent (#15982) @OdaiAhmed99</li>
+<li>gesta(instagram-business): reviu a Graph v23.0 amb 27 accions verificades (#15618) @OdaiAhmed99</li>
+<li>fet (whatsapp): 19 accions noves, 4 activadors de webhook, esquemes de sortida i gràfic v23.0 (#15585) @OdaiAhmed99, @claude</li>
+</ul>
+<h2>✨ Noves funcions emocionants</h2>
+<ul>
+<li>fet (registrs d'auditoria): registre d'invitacions enviades, acceptades i suprimides (#17241) @lina-alomari, @claude</li>
+<li>feat(auth): aplica els mètodes d'inici de sessió d'una plataforma de govern al núvol (ENG-492) (#17227) @lina-alomari, @claude</li>
+<li>fet (mcp): ordena la pàgina Connect i afegeix cinc AI clients (#17197) @moaaz-ae, @claude, @othmanemad</li>
+<li>fet (rendex): renderitza pàgines, extreu contingut i pàgines de visualització per als canvis dels agents (#17237) @OdaiAhmed99</li>
+<li>feat(letmepost): publica, programa i gestiona publicacions dels agents (#17236) @OdaiAhmed99</li>
+<li>fet (photoroom): corregir l'eliminació de fons i afegir accions d'edició, generació i compte amb esquemes de sortida (#17207) @OdaiAhmed99, @claude</li>
+<li>fet (goodmem): afegeix accions d'IA amb esquemes de sortida, llista espais i corregeix els paràmetres de filtre (#17206) @OdaiAhmed99, @claude</li>
+<li>fet (quickzu): creeu descomptes i codis promocionals d'agents d'IA, actualitzeu productes parcialment i obteniu la comanda des del disparador (#16932) @OdaiAhmed99</li>
+<li>fet (letta): afegiu 28 eines d'agent d'IA, esquemes de sortida i solucioneu l'activador de missatges nous (#17032) @OdaiAhmed99</li>
+<li>fet (bigin-by-zoho): permet que els agents d'IA cerquin, creïn, actualitzin i suprimeixin registres Bigin (#17091) @OdaiAhmed99</li>
+<li>feat(gender-api): detecteu el gènere dels correus electrònics, trobeu el país d'origen d'un nom i respecteu la pista del país (#17125) @OdaiAhmed99</li>
+<li>fet (pdf): ompliu formularis PDF i inspeccioneu els seus camps (#17112) @ibrahim-abuznaid, @claude</li>
+<li>fet (bucles): permet que els agents d'IA trobin contactes, gestionen llistes i propietats i enviïn esdeveniments i correus electrònics (#17164) @OdaiAhmed99</li>
+<li>feat(mem): permet que els agents d'IA cerquin, llegeixin i organitzin notes i col·leccions Mem (#17165) @OdaiAhmed99</li>
+<li>fet (leexi): permet que els agents d'IA cerquin trucades, llegiu transcripcions i notes i gestionen esdeveniments de reunió (#17158) @OdaiAhmed99</li>
+<li>fet (help-scout): permet que els agents d'IA gestionen les converses i els clients, i arreglen les signatures de webhook (#17129) @OdaiAhmed99</li>
+<li>proesa (knack): permet que els agents d'IA llegeixin, cerquin, creïn i actualitzin els registres de Knack (#17157) @OdaiAhmed99</li>
+<li>fet (base44): permet que els agents d'IA obtinguin, actualitzin, suprimiran i enumeren registres d'entitats (#17102) @OdaiAhmed99</li>
+<li>fet (web): pàgina de claus ai on cada casilla de verificació de model funciona (#17240) @Louai-Zokerburg</li>
+<li>Feat(twitch): afegeix 51 accions per als canals, xat, moderació i programació, i corregeix el flux iniciat (#17031) @OdaiAhmed99</li>
+<li>proesa (pushbullet): permet que els agents d'IA enviïn, enumeren, descartin i esborrin pushs i s'activen en nous pushs (#16991) @OdaiAhmed99</li>
+<li>proesa (ratxa): permet que els agents d'IA actualitzin caixes i cerquin canalitzacions, etapes, camps, equips i tasques (#16993) @OdaiAhmed99</li>
+<li>fet (bexio): afegeix 103 eines d'agent d'IA i esquemes de sortida, corregeix les actualitzacions de contactes i l'activació del producte (#17034) @OdaiAhmed99</li>
+<li>feat(ai-providers): afegeix cohere com a proveïdor d'AI (#17209) @Louai-Zokerburg</li>
+<li>gesta (xat): les tasques puntuals arriben a la seva primera acció un pas abans (#17203) @hazemadelkhalel</li>
+<li>feat(xat): el xat pregunta què significa &quot;vell&quot; abans de suprimir i selecciona les accions amb més cura (#17204) @hazemadelkhalel</li>
+<li>feat(mcp): la recerca de peces marca quines accions s'escriuen per a IA (#17202) @hazemadelkhalel</li>
+<li>fet (folk): permet que els agents d'IA gestionen persones, empreses, notes, tasques i ofertes en folk (#16725) @OdaiAhmed99</li>
+<li>fet (formbricks): permet que els agents d'IA gestionen enquestes, respostes i contactes, amb activadors de webhook signats (#16671) @OdaiAhmed99</li>
+<li>fet (caçador): afegeix accions d'IA, esquemes de sortida i accions de lideratge/llista/campanya (#16902) @OdaiAhmed99</li>
+<li>fet (chargekeep): permet que els agents d'IA gestionen els contactes, les factures i els productes de ChargeKeep (#16726) @OdaiAhmed99</li>
+<li>fet (figma): llegir els contorns de fitxers, exportar imatges, gestionar les reaccions de comentaris i activar esdeveniments de fitxer, versió i biblioteca (#16826) @OdaiAhmed99</li>
+<li>fet (actualbudget): afegeix accions d'IA, esquemes de sortida i activador de transaccions noves (#16870) @OdaiAhmed99</li>
+<li>feat(builder): confirmeu abans que un interruptor de connexió esborri les entrades d'un pas (#17132) @AbdulTheActivePiecer, @claude</li>
+<li>feat(builder): substitueix les connexions d'un botó de connexions a la capçalera del constructor (#17106) @AbdulTheActivePiecer, @claude</li>
+<li>feat(embed): afegeix hideReplaceConnection per ocultar les connexions de substitució a les aplicacions incrustades (#16878) @AbdulTheActivePiecer, @claude</li>
+<li>feat(connections): afegeix un permís dedicat per substituir connexions (#16846) @AbdulTheActivePiecer, @claude</li>
+<li>fet (connexions): substituir una connexió en un flux del constructor (#16765) @AbdulTheActivePiecer, @claude</li>
+<li>feat(connections): reconstrueix el diàleg de connexió de substitució del projecte (#16875) @AbdulTheActivePiecer, @claude</li>
+<li>feat(connections): substitueix una connexió als fluxos escollits i corregeix el projecte substitueix (#16874) @AbdulTheActivePiecer, @claude</li>
+<li>fet (connexions): substituir les connexions d'eines de peces als passos de l'agent (#16873) @AbdulTheActivePiecer, @claude</li>
+<li>fet (migracions): les migracions en segon pla informen sobre el progrés en directe i la pàgina de trucada quan es donen per vençudes (#17016) @amrdb, Amr Elmohamady, @claude</li>
+<li>feat(audit-logs): registre cada sessió amb el mètode utilitzat (#17061) @lina-alomari, @claude, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (ai): les rutes del centre d'ai accepten una clau de plataforma api (#17040) @Louai-Zokerburg</li>
+<li>fet (web): pàgina de capacitats del centre d'IA més clara i comentaris d'acció (#17039) @Louai-Zokerburg</li>
+<li>fet (web): pàgina de proveïdors que s'escala a 18 proveïdors (#17038) @Louai-Zokerburg</li>
+<li>fet (ai-providers): afegeix meta i nvidia com a proveïdors d'ai (#17037) @Louai-Zokerburg</li>
+<li>feat(rabbitmq): publica, inspecciona i descobreix cues i intercanvis de fluxos i agents d'IA (#16927) @OdaiAhmed99</li>
+<li>fet (web): pàgina d'ús ai, amagada fins al llançament (#16988) @Louai-Zokerburg</li>
+<li>feat(ai): l'ús d'ai llegeix api per a la pàgina d'ús (#16981) @Louai-Zokerburg</li>
+<li>fet (ai): anàlisi d'ús d'AI, copieu l'ús de cada trucada d'IA de la tardor als nostres paquets (núm. 16974) @Louai-Zokerburg</li>
+<li>correcció (invitacions): tornar a convidar a nivell de plataforma actualitza la invitació i el diàleg diu per què (#16320) @lina-alomari, @claude</li>
+<li>proesa(projectes): ningú pot ser eliminat del seu darrer projecte (#15975) @lina-alomari, @claude</li>
+<li>proesa (projectes): desactivar els projectes personals és un control empresarial (#15974) @lina-alomari, @claude</li>
+<li>proesa(projectes): convida a posar un nom a un projecte i els projectes personals es mouen a Rols i accés (#15973) @lina-alomari, @claude</li>
+<li>proesa(projectes): nous membres s'uneixen als projectes predeterminats com a editors (#15976) @lina-alomari, @claude</li>
+<li>proesa (projectes): permet que els administradors escullin projectes predeterminats en rols i accés (#15972) @lina-alomari, @claude</li>
+<li>proesa (viable): gestioneu els candidats i reaccioneu als canvis d'etapa dels fluxos i els agents d'IA (#16825) @OdaiAhmed99</li>
+<li>feat(auth): trobeu la plataforma del propietari d'un domini i els seus mètodes d'inici de sessió (ENG-491) (#16973) @lina-alomari</li>
+<li>fet (iloveapi): editeu, convertiu i imatges de filigrana i deixeu que els agents executin eines i signatures PDF (#16827) @OdaiAhmed99</li>
+<li>fet (envia-ho): afegeix accions d'IA, esquemes de sortida i comprovacions de signatura de webhook (#16869) @OdaiAhmed99</li>
+<li>fet (pastefy): afegeix accions d'IA, esquemes de sortida i accions de llista/cerca (#16903) @OdaiAhmed99</li>
+<li>proesa(smartlead): gestioneu campanyes i clients potencials de fluxos i agents d'IA, i activeu fluxos en esdeveniments de campanya (#16928) @OdaiAhmed99</li>
+<li>feat(canva): crea, exporta i importa dissenys i gestiona actius i carpetes des de fluxos i agents d'IA (#16956) @OdaiAhmed99</li>
+<li>fet (ninjapipe): permet que els agents d'IA treballin amb contactes, ofertes i tasques de NinjaPipe, amb sortides escrites a cada pas (#16860) @OdaiAhmed99</li>
+<li>feat(campaign-monitor): gestiona llistes, subscriptors, informes de campanya i correus electrònics transaccionals intel·ligents (#16771) @OdaiAhmed99</li>
+<li>feat(bannerbear): renderitza les imatges de manera fiable amb tecles V5, explora plantilles i imatges i activa les imatges completades (#16772) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(audit-logs): registre qui ha canviat una configuració d'autenticació (ENG-495) (#16867) @lina-alomari, @claude</li>
+<li>feat(sso): donar un domini pendent 7 dies per verificar en lloc de 3 hores (#16844) @lina-alomari, @claude</li>
+<li>proesa (vendes noves): gestioneu contactes, comptes, ofertes, tasques i cites i activeu fluxos en registres nous i actualitzats (#16770) @OdaiAhmed99</li>
+<li>fet (amazon-sqs): rebre, suprimir i enviar missatges de cua per lots i activar fluxos de missatges nous (#16766) @OdaiAhmed99</li>
+<li>fet (apache-kafka): reacciona als nous missatges de Kafka en un segon i publica lots en una sol·licitud (#16732) @OdaiAhmed99</li>
+<li>fet (pandadoc): permet que els agents d'IA creïn, enviïn i facin un seguiment de documents, amb activadors webhook signats (#16691) @OdaiAhmed99</li>
+<li>proesa (cognito-forms): permet que els agents d'IA creïn, llegeixin, actualitzin i esborrin entrades i recuperin documents (#16673) @OdaiAhmed99</li>
+<li>proesa (mindee): executeu l'extracció de Mindee v2, OCR, classificar, retallar i dividir de fluxos i agents d'IA (#16690) @OdaiAhmed99</li>
+<li>fet (alai): permet als agents llistar, crear, exportar i anotar maquetes d'Alai (#16728) @OdaiAhmed99</li>
+<li>fet (tarvent): permet als agents gestionar els contactes de Tarvent de manera segura i fallar els passos dels errors de Tarvent (#16730) @OdaiAhmed99</li>
+<li>fet (web): els administradors al núvol troben la pàgina de nivells d'ai a la barra lateral i cerquen (#16889) @Louai-Zokerburg</li>
+<li>fet (mcp): els agents d'IA poden actualitzar un pas de peça a una versió més recent (#16843) @ziyadev</li>
+<li>fet (web): mode fosc neutre més suau a l'escala de grisos de Radix (#16701) @moaaz-ae</li>
+<li>fet (google-contacts): millora de la interfície d'usuari (#16595) @Talaljaber</li>
+<li>feat(flow-runs): envia els fills d'una barrera des d'una tasca de cua del costat del servidor (#14890) @othmanemad</li>
+<li>fet (dropbox): millora de la interfície d'usuari (#16805) @Talaljaber</li>
+<li>feat(mistral-ai): ui improvement (#16704) @Talaljaber</li>
+<li>proesa (asana): millora de la ui (#16710) @Talaljaber</li>
+<li>fet (línia): millora de la interfície d'usuari (#16706) @Talaljaber</li>
+<li>feat(cal-com): millora de la ui (#16781) @Talaljaber</li>
+<li>proesa (aprovació): millora de la ui (#16790) @Talaljaber</li>
+<li>fet (qrcode): millora de la ui (#16791) @Talaljaber</li>
+<li>feat(mastodon): millora de la ui (#16793) @Talaljaber</li>
+<li>gesta(perplexity-ai): millora de la interfície d'usuari (#16752) @Talaljaber</li>
+<li>fet (google-my-business): millora de la interfície d'usuari (#16755) @Talaljaber</li>
+<li>fet (apitable): millora de la interfície d'usuari (#16756) @Talaljaber</li>
+<li>fet (salesforce): millora de la interfície d'usuari (#16804) @Talaljaber</li>
+<li>fet (http-oauth2): millora de la interfície d'usuari (#16802) @Talaljaber</li>
+<li>fet (claude): millora de la ui (#16757) @Talaljaber</li>
+<li>fet (mysql): millora de la interfície d'usuari (#16801) @Talaljaber</li>
+<li>fet (sendfox): millora de la interfície d'usuari (#16784) @Talaljaber</li>
+<li>feat(postgres): millora de la interfície d'usuari (#16783) @Talaljaber</li>
+<li>feat (job-broker): registre de la mètrica de recollida-espera a la sortida de cua (#16794) @lina-alomari, @AdamSelene, @claude</li>
+<li>feat (builder): actualitzeu les pestanyes obertes al seu lloc i doneu el bloqueig de recursos a una pestanya (#16497) @othmanemad, @claude</li>
+<li>feat(flows): notifica les pestanyes obertes del constructor quan canvia un esborrany de flux (#16496) @othmanemad, @claude</li>
+<li>gesta(xat): veure el pensament de l'agent en directe, en l'ordre en què passa (#16705) @ziyadev, @hazemadelkhalel</li>
+<li>fet (web): redissenyar la pàgina dels grups de treballadors (#16672) @moaaz-ae, @claude, @MrChaker, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (web): vista d'assignació de grups de treballadors per flux (#16547) @MrChaker</li>
+<li>fet (servidor): grups de treball a nivell de flux (#16483) @MrChaker, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (web): redissenyar la pestanya MCP (#16616) @moaaz-ae, @othmanemad</li>
+<li>fet (ai): ai passos de text seleccionats del selector de models compartit, nivells inclosos (#16603) @Louai-Zokerburg</li>
+<li>fet (posthog): permet que els agents consultin informació, banderes, cohorts i enquestes (#16628) @OdaiAhmed99</li>
+<li>fet (pdfmonkey): permet que els agents d'IA generin, trobin i gestionen documents PDF (#16570) @OdaiAhmed99</li>
+<li>fet (netlify): permet que els agents d'IA gestionen llocs, desplegaments, formularis i variables d'entorn (#16567) @OdaiAhmed99</li>
+<li>fet (invoiceninja): permet que els agents d'IA gestionen factures, clients, pagaments i informes (#16523) @OdaiAhmed99</li>
+<li>fet (gotify): permet als agents gestionar missatges, aplicacions i clients (#16522) @OdaiAhmed99</li>
+<li>fet (discurs): gestioneu temes, publicacions, usuaris i grups de fluxos i agents d'IA, amb activadors de webhook i correccions SSRF (#16460) @OdaiAhmed99</li>
+<li>proesa (matriu): permet que els agents d'IA missatgen, reaccionin i gestionen sales i membres (#16524) @OdaiAhmed99</li>
+<li>fet (foreplay-co): permet que els agents cerquin anuncis, marques, taulers i dades de Spyder (#16633) @OdaiAhmed99</li>
+<li>fet (tancar): permetre als agents gestionar clients potencials, ofertes, tasques, activitats i seqüències (#16629) @OdaiAhmed99</li>
+<li>feat(lemlist): gestiona campanyes, clients potencials, contactes, empreses i tasques des de fluxos i agents d'IA (#16459) @OdaiAhmed99</li>
+<li>fet (floc de neu): consultar, gestionar i carregar dades de fluxos i agents d'IA, amb solucions de seguretat SQL (#16458) @OdaiAhmed99</li>
+<li>fet (bettermode): gestiona publicacions, respostes, membres, espais i insígnies de fluxos i agents d'IA (#16461) @OdaiAhmed99</li>
+<li>feat(xat): seleccions de xat del selector de models compartit, a més de la clau AI predeterminada i la clau d'incrustacions + model (#16533) @Louai-Zokerburg</li>
+<li>fet (pdfcrowd): permet que els agents d'IA converteixin, fusionin i divideixin PDF (#16565) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fet (retell-ai): executa trucades de veu, xats, agents i bases de coneixement des de fluxos i agents d'IA, amb activadors de webhook signats (#16462) @OdaiAhmed99</li>
+<li>fet (magical-api): obteniu treballs amb temps d'espera d'agents d'IA i comproveu les connexions de forma gratuïta (#16521) @OdaiAhmed99</li>
+<li>fet (web): redissenyar SSO com a autenticació amb una guia de configuració de SAML (#16557) @lina-alomari, @claude</li>
+<li>fet (stripe): millora de la interfície d'usuari (#16636) @Talaljaber</li>
+<li>fet (open-router): millora de la interfície d'usuari (#16614) @Talaljaber</li>
+<li>feat(groq): millora de la ui (#16615) @Talaljaber</li>
+<li>fet (hubspot): millora de la interfície d'usuari (#16641) @Talaljaber</li>
+<li>fet (youtube): millora de la ui (#16631) @Talaljaber</li>
+<li>proesa (tally): millora de la interfície d'usuari (#16634) @Talaljaber</li>
+<li>feat(linkedin): millora de la ui (#16637) @Talaljaber</li>
+<li>fet (taules): millora de la interfície d'usuari (#16448) @Talaljaber</li>
+<li>feat(typeform): millora de la interfície d'usuari (#16500) @Talaljaber</li>
+<li>fet (wordpress): millora de la ui (#16618) @Talaljaber</li>
+<li>fet (shopify): millora de la interfície d'usuari (#16499) @Talaljaber</li>
+<li>fet (calendly): millora de la interfície d'usuari (#16441) @Talaljaber</li>
+<li>proesa (noció): millora de la ui (#16454) @Talaljaber</li>
+<li>fet (jira-cloud): millora de la interfície d'usuari (#16597) @Talaljaber</li>
+<li>gesta (discòrdia): millora de la ui (#16453) @Talaljaber</li>
+<li>fet (google-calendar): millora de la ui (#16455) @Talaljaber</li>
+<li>fet (instagram-business): millora de la interfície d'usuari (#16600) @Talaljaber</li>
+<li>feat(flow-helper): millora de la interfície d'usuari (#16438) @Talaljaber</li>
+<li>feat(tidycal): millora de la ui (#16498) @Talaljaber</li>
+<li>proesa(facebook-leads): millora de la ui (#16598) @Talaljaber</li>
+<li>feat(pushover): millora de la interfície d'usuari (#16594) @Talaljaber</li>
+<li>feat(crypto): millora de la interfície d'usuari (#16440) @Talaljaber</li>
+<li>feat(trello): millora de la ui (#16596) @Talaljaber</li>
+<li>fet (connexions): millora de la interfície d'usuari (#16607) @Talaljaber</li>
+<li>fet (apify): millora de la interfície d'usuari (#16503) @Talaljaber</li>
+<li>fet (serp-api): millora de la interfície d'usuari (#16599) @Talaljaber</li>
+<li>fet (reenviar): millora de la interfície d'usuari (#16610) @Talaljaber</li>
+<li>fet (mailer-lite): millora de la interfície d'usuari (#16608) @Talaljaber</li>
+<li>fet (ajudant de matemàtiques): millora de la interfície d'usuari (#16624) @Talaljaber</li>
+<li>fet (firecrawl): millora de la interfície d'usuari (#16601) @Talaljaber</li>
+<li>feat(file-helper): millora de la interfície d'usuari (#16613) @Talaljaber</li>
+<li>fet (twitter): millora de la ui (#16623) @Talaljaber</li>
+<li>gesta (fila base): millora de la interfície d'usuari (#16609) @Talaljaber</li>
+<li>fet (pdf): millora de la ui (#16625) @Talaljaber</li>
+<li>proesa(peces): ara els noms de les peces bàsiques com Text Helper es mostren al vostre idioma (#16653) @hazemadelkhalel</li>
+<li>fet (woocommerce): millora de la interfície d'usuari (#16442) @Talaljaber</li>
+<li>feat(flow-runs): atribueix una carrera infantil a la barrera que l'espera (#14888) @othmanemad</li>
+<li>fet (amazon-lambda): afegiu una peça AWS Lambda (#16286) @eliseukadesh67, @claude, @cursoragent, @OdaiAhmed99</li>
+<li>feat(engine): executeu els passos del codi a deno per defecte i registreu els passos del codi fallits (#16573) @MrChaker</li>
+<li>proesa (agents): cada xat tria el seu propi model i clau, sense una sola clau de xat (#16474) @Louai-Zokerburg</li>
+<li>fet (amazon-text): connecteu AWS Texttract amb un rol IAM en lloc de claus d'accés (#16555) @majewskibartosz, @kishanprmr</li>
+<li>fet (xat): investigació profunda amb un investigador per tema (#16171) @hazemadelkhalel</li>
+<li>fet (xat): veure els agents de tasques treballant en un panell lateral (#16170) @hazemadelkhalel</li>
+<li>fet (xat): objectius enfocats a mà als agents de tasques (#16130) @hazemadelkhalel, @ziyadev</li>
+<li>fet (firecrawl): captura les sortides de l'acció del navegador i afegeix la commutació storeInCache (#15258) @chiadayy, @OdaiAhmed99</li>
+<li>fet (web): renovació de la pàgina de claus del proveïdor (#16485) @Louai-Zokerburg</li>
+<li>fet (smartsuite): accions preparades per a agents, registres massius, membres i comentaris; arregla el bucle d'activació del webhook (#16426) @OdaiAhmed99</li>
+<li>fet (emailit): permet que els agents d'IA enviïn, facin un seguiment i gestionen correus electrònics, audiències i supressió (#16429) @OdaiAhmed99</li>
+<li>feat(agents): el pas d'execució de l'agent seleccionat del selector de models compartit, nivells inclosos (#16444) @Louai-Zokerburg</li>
+<li>feat(migrations): bloqueig de coordinació de retrocés per a migracions en segon pla (re-land #16469) (#16493) @othmanemad, @amrdb</li>
+<li>fet (web): crea totes les pàgines d'administració a partir de blocs de construcció d'administració compartida (#16198) @moaaz-ae, @claude</li>
+<li>fet (lemon-squeezy): gestionar clients, subscripcions, descomptes i claus de llicència; verificar els webhooks (#16423) @OdaiAhmed99</li>
+<li>feat(ai): suggeriu models en afegir una clau compatible amb OpenAI (#16382) @Louai-Zokerburg</li>
+<li>fet (short-io): enllaç preparat per a l'agent, carpeta, QR i accions d'estadístiques; arreglar TTL i activar la fuga de contrasenya (#16420) @OdaiAhmed99</li>
+<li>fet (jumpcloud): afegeix una peça de JumpCloud per gestionar usuaris, dispositius, grups i aplicacions (#16292) @eliseukadesh67, @OdaiAhmed99</li>
+<li>fet (web): unifica les barres laterals de l'aplicació i l'administració en un component (#16200) @moaaz-ae, @claude</li>
+<li>fet (web): un tipus, alçada, radi i escala d'espai a l'aplicació (#16196) @moaaz-ae, @claude</li>
+<li>feat(mcp): llista les carpetes i mou un flux en un (#16327) @alexandronic, @claude, @hazemadelkhalel, @ziyadev</li>
+<li>feat(openai): millora de la ui (#16366) @Talaljaber</li>
+<li>fet (google-drive): millora de la interfície d'usuari (#16367) @Talaljaber</li>
+<li>fet (retard): millora de la interfície d'usuari (#16403) @Talaljaber</li>
+<li>fet (peces-comú): agrupa el formulari de trucada personalitzat API a Sol·licitud i dades per enviar targetes (#16383) @Talaljaber</li>
+<li>fet (google-gemini): millora de la ui (#16406) @Talaljaber</li>
+<li>proesa (slack): millora de la ui (#16405) @Talaljaber</li>
+<li>feat(date-helper): millora de la interfície d'usuari (#16364) @Talaljaber</li>
+<li>fet (telegram-bot): millora de la interfície d'usuari (#16365) @Talaljaber</li>
+<li>proesa(todoist): millora de la ui (#16372) @Talaljaber</li>
+<li>fet (google-docs): millora de la interfície d'usuari (#16404) @Talaljaber</li>
+<li>fet (sendinblue): millora de la interfície d'usuari (#16375) @Talaljaber</li>
+<li>proesa (gitlab): gestiona projectes, grups, etiquetes, webhooks i pipelines CI/CD des de fluxos i agents d'IA (#16396) @OdaiAhmed99</li>
+<li>feat(vtiger): gestiona registres, relacions, etiquetes i clients potencials de fluxos i agents d'IA (#16399) @OdaiAhmed99</li>
+<li>feat(pieces-common): opció per mantenir el cos de la sol·licitud fora dels registres d'errors http (#16419) @OdaiAhmed99</li>
+<li>feat(ai): selector de models compartit amb nivells, crèdits i claus (#16264) @Louai-Zokerburg</li>
+<li>fet (gitlab): gestiona problemes, sol·licituds de combinació, fitxers de dipòsit i usuaris de fluxos i agents d'IA (#16395) @OdaiAhmed99</li>
+<li>feat(nuelink): gestiona publicacions, col·leccions i automatitzacions de fluxos i agents d'IA (#16386) @OdaiAhmed99</li>
+<li>fet (intercomunicador): permet que els agents d'IA gestionen contactes, converses i entrades (#16385) @OdaiAhmed99</li>
+<li>fet (deepgram): transcriure, analitzar text i generar veu a partir de fluxos i agents d'IA (#16384) @OdaiAhmed99</li>
+<li>fet (gmail): millora de la ui (#16359) @Talaljaber</li>
+<li>fet (google-sheets): millora de la interfície d'usuari (#16361) @Talaljaber</li>
+<li>fet (google-tasks): millora de la interfície d'usuari (#16377) @Talaljaber</li>
+<li>feat(ai): millora de la ui (#16362) @Talaljaber</li>
+<li>fet (http): millora de la ui (#16358) @Talaljaber</li>
+<li>proesa (github): millora de la interfície d'usuari (#16379) @Talaljaber</li>
+<li>fet (migracions): pista de migració de fons sense bloqueig (#15903) @amrdb, @claude</li>
+<li>feat(twilio): millora de la ui (#16357) @Talaljaber</li>
+<li>feat(teable): gestioneu taules, camps i registres per lots, amb accions d'agent d'IA i activadors de sondeig (#16319) @OdaiAhmed99</li>
+<li>fet (toggl-track): temps de seguiment a Toggl Track i Toggl 2.0 de fluxos i agents d'IA (#16318) @OdaiAhmed99</li>
+<li>feat(softr): gestiona bases de dades, taules, camps, registres i usuaris d'aplicacions des de fluxos i agents d'IA (#16300) @OdaiAhmed99</li>
+<li>fet (localai): llista de models, crea incrustacions, genera veu i transcriu àudio al teu servidor LocalAI (#16296) @OdaiAhmed99</li>
+<li>fet (web): pestanya de nivells d'administració al centre ai (#16116) @Louai-Zokerburg</li>
+<li>fet (quadrat): gestiona clients, catàleg, inventari, comandes i pagaments de fluxos i agents d'IA (#16219) @OdaiAhmed99, @odai-commits</li>
+<li>feat(xat): les respostes es llegeixen com una persona les ha escrit (#16132) @hazemadelkhalel</li>
+<li>fet (totalcms): connecteu els llocs de Total CMS 3 i gestioneu col·leccions i objectes des de fluxos i agents d'IA (#16212) @OdaiAhmed99, @odai-commits</li>
+<li>fet (google-search-console): consulteu el rendiment, inspeccioneu URL i gestioneu mapes del lloc dels agents d'IA (#16227) @OdaiAhmed99, @odai-commits</li>
+<li>fet (taskade): gestiona projectes, tasques i agents d'IA des de fluxos i agents d'IA, i activa els esdeveniments de tasques i projectes (#16172) @OdaiAhmed99</li>
+<li>proesa (agents): guies d'indicació del sistema de xat i de creació de flux més prims (#16167) @ziyadev, @hazemadelkhalel</li>
+<li>feat(agents): els agents de xat i desats carreguen eines mitjançant habilitats amb una llista d'eines bàsiques fixa (#16166) @ziyadev, @hazemadelkhalel</li>
+<li>fet (sense navegador): raspa, cerca, rastreja i captura pàgines de fluxos i agents d'IA (#16215) @OdaiAhmed99, @odai-commits</li>
+<li>fet (bika): trobar, crear i actualitzar registres de fluxos i agents d'IA (#16217) @OdaiAhmed99, @odai-commits</li>
+<li>fet (goteig): permet que els agents d'IA gestionen els subscriptors, les etiquetes, les comandes i les sèries de correu electrònic i desencadenen els esdeveniments dels subscriptors (#16180) @OdaiAhmed99</li>
+<li>feat(heartbeat): gestiona membres, grups, canals, fils i esdeveniments de fluxos i agents d'IA (#16169) @OdaiAhmed99</li>
+<li>fet (coda): gestioneu documents, pàgines, files i compartició de fluxos i agents d'IA (#16160) @OdaiAhmed99</li>
+<li>fet (registrs d'auditoria): registre tots els canvis de retenció del registre d'auditoria com a esdeveniment d'auditoria (#16076) @othmanemad, @claude</li>
+<li>fet (registrs d'auditoria): mantenir els esdeveniments d'auditoria durant un període determinat, amb una neteja per hora (#16004) @othmanemad, @claude</li>
+<li>fet (ai): els nivells de plataforma segueixen l'abast clau del projecte (#16197) @Louai-Zokerburg</li>
+<li>fet (zoom): llistar, obtenir, actualitzar i suprimir reunions i llistar enregistraments al núvol dels fluxos (#16137) @OdaiAhmed99</li>
+<li>fet (ai): executeu l'agent i activeu el xat en nivells de plataforma amb una alternativa de límit de pas (#16093) @Louai-Zokerburg</li>
+<li>feat(worker): permet que un treballador anul·li SANDBOX_MEMORY_LIMIT localment (#16165) @amrdb, amr</li>
+<li>fet (peces): vegeu a quin compte GitLab, Salesforce o QuickBooks pertany cada connexió (#16041) @ibrahim-abuznaid, @claude</li>
+<li>fet (xero): connecteu noves aplicacions de Xero i afegiu accions d'IA, informes i eines de facturació (#16136) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen màrqueting, operacions massives, mercats i analítiques (#16091) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen blocs, pàgines, temes, metacamps i metaobjectes (#16090) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen el compliment, l'enviament, els descomptes i les targetes de regal (#16089) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen productes, col·leccions, inventari i ubicacions (#16088) @OdaiAhmed99</li>
+<li>fet (shopify): permet que els agents d'IA gestionen comandes, reemborsaments, esborranys de comandes i clients (#16087) @OdaiAhmed99</li>
+<li>fet (asana): afegiu 59 accions d'agent d'IA per a usuaris, equips, fitxers adjunts i funcions de pla de pagament (#16072) @OdaiAhmed99</li>
+<li>feat(fathom): enumera els tipus de reunions i usuaris, descarrega enregistraments i ofereix eines de reunió d'agents d'IA (#16133) @OdaiAhmed99</li>
+<li>feat(nifty): gestiona tasques, projectes i fites, i activa fluxos en tasques noves o acabades (#16128) @OdaiAhmed99</li>
+<li>gesta (bluesky): segueix, silencia i llista persones, llegeix notificacions i activa les mencions (#16125) @OdaiAhmed99</li>
+<li>proesa (hugging-face): permet als agents llegir conjunts de dades, escriure al Hub i gestionar webhooks i notificacions (#16074) @OdaiAhmed99</li>
+<li>fet (mastodon): afegeix activadors i un estat de publicació més ric per als creadors de flux (#16073) @OdaiAhmed99</li>
+<li>fet (odoo): permet que els agents d'IA cerquin, creïn i actualitzin registres, clients potencials, comandes, factures i tasques d'Odoo (#16070) @OdaiAhmed99</li>
+<li>fet (pdf-co): combinar, dividir, comprimir, protegir i convertir PDF i desar els resultats com a fitxers (#16134) @OdaiAhmed99</li>
+<li>fet (0codekit): afegiu PDF, codi QR, emmagatzematge de fitxers, codi, text AI, cripto i accions d'enllaç curt (#16071) @OdaiAhmed99</li>
+<li>fet (microsoft-outlook): pestanyes A/Cc/Bcc, targetes de format corporal i selectors de correu electrònic i carpetes més clars (#15829) @Talaljaber</li>
+<li>fet (connector de plom): millora de la interfície d'usuari (#16104) @Talaljaber</li>
+<li>fet (google-forms): millora de la interfície d'usuari (#16078) @Talaljaber</li>
+<li>fet (smtp): millora de la interfície d'usuari (#16080) @Talaljaber</li>
+<li>fet (telegram-bot): millora de la ui (#16083) @Talaljaber</li>
+<li>fet (clickup): millora de la interfície d'usuari (#16112) @Talaljaber</li>
+<li>fet (facebook-pages): millora de la ui (#16101) @Talaljaber</li>
+<li>feat(linkedin): millora de la ui (#16081) @Talaljaber</li>
+<li>fet (supabase): millora de la interfície d'usuari (#16103) @Talaljaber</li>
+<li>proesa(peces): mireu a quin compte pertany cada connexió en 20 peces més (#16025) @ibrahim-abuznaid, @claude</li>
+<li>fet (moxie-crm): permet que els agents d'IA gestionen clients, projectes, tasques, factures i més (#16097) @OdaiAhmed99</li>
+<li>proesa (lineal): permet que els agents d'IA gestionen problemes lineals, comentaris, projectes i equips (#16069) @OdaiAhmed99</li>
+<li>fet (cua): mirar i comptar els elements a la cua, amb sortides de passos escrites (#16002) @OdaiAhmed99</li>
+<li>fet (transmissió d'esdeveniments): pàgina de configuració de la primera destinació per a les eines i els webhooks OpenTelemetry (#15874) @othmanemad, @claude</li>
+<li>fet (transmissió d'esdeveniments): capçaleres personalitzades xifrades i un punt final de prova que informa del resultat (#15873) @othmanemad, @claude</li>
+<li>fet (transmissió d'esdeveniments): lliurament de la porta al pla, afegiu una bandera activada i formats de registre OTLP (#15872) @othmanemad, @claude</li>
+<li>feat(xat): crea sol·licituds amb diverses feines com a carpeta de petits fluxos (#16115) @hazemadelkhalel</li>
+<li>feat(builder): demaneu les accions necessàries abans de publicar (#15954) @AbdulTheActivePiecer, @claude</li>
+<li>fet (conjunts de peces): IU d'administració per a les accions necessàries (#15953) @AbdulTheActivePiecer, @claude</li>
+<li>feat(pieces-sets): accions necessàries que un flux ha de contenir per publicar (#15952) @AbdulTheActivePiecer, @claude</li>
+<li>fet (web): sistema de color més fresc i neutre amb rampes de color generades (#16098) @moaaz-ae</li>
+<li>feat(xat): comproveu que els fluxos i les taules d'una solució encaixen (#16102) @hazemadelkhalel</li>
+<li>feat(xat): posa els fluxos i les taules d'una solució en una carpeta (#16095) @hazemadelkhalel</li>
+<li>fet (ai): executeu passos de flux de nivell de plataforma amb models de reserva classificats (núm. 16003) @Louai-Zokerburg</li>
+<li>feat(web): informa de quines pàgines i botons d'administració de la plataforma utilitzen els administradors i on els atura el seu pla (#15640) @AhmadTash</li>
+<li>fet (web): redissenyar les pàgines d'administració de MCP al voltant de quatre nivells d'eines (#15908) @moaaz-ae</li>
+<li>refactor (web): el color és els passos numerats i tots els llocs de trucades s'hi traslladen (#15839) @moaaz-ae</li>
+<li>fet (ai): dades de nivells de model de plataforma i api (#15995) @Louai-Zokerburg</li>
+<li>fet (google-my-business): millora de la interfície d'usuari (#16062) @Talaljaber</li>
+<li>fet (stripe): millora de la interfície d'usuari (#16063) @Talaljaber</li>
+<li>fet (apitable): millora de la interfície d'usuari (#16061) @Talaljaber</li>
+<li>gesta(perplexity-ai): millora de la interfície d'usuari (#16060) @Talaljaber</li>
+<li>gesta (lineal): millora de la interfície d'usuari (#16052) @Talaljaber</li>
+<li>feat(ai): millora de la ui (#16032) @Talaljaber</li>
+<li>fet (claude): millora de la interfície d'usuari (#16031) @Talaljaber</li>
+<li>fet (rss): millora de la interfície d'usuari (#16029) @Talaljaber</li>
+<li>fet (google-gemini): formes més clares, targetes de relació d'aspecte i un pas de creació de vídeo més curt (#15826) @Talaljaber</li>
+<li>fet (imap): configuració de connexió més clara, camins de carpetes complets i un avís d'eliminació (#15822) @Talaljaber</li>
+<li>fet (hubspot): notes de propietat llegibles, etiquetes en llenguatge senzill i camps opcionals a Avançat (#15814) @Talaljaber</li>
+<li>feat(csv): formularis de pas en llenguatge senzill i JSON a CSV manté totes les columnes (#15821) @Talaljaber</li>
+<li>fet (youtube): formulari de cerca més curt, cerques de canals amb pestanyes i llistes de reproducció i ajuda de camp senzill (#15813) @Talaljaber</li>
+<li>feat(groq): millora de la ui (#16048) @Talaljaber</li>
+<li>feat(twilio): millora de la ui (#16030) @Talaljaber</li>
+<li>fet (twitter): millora de la ui (#16050) @Talaljaber</li>
+<li>feat(openai): millora de la ui (#16051) @Talaljaber</li>
+<li>fet (agents): els panells d'execució i configuració s'obren i es tanquen sense problemes, amb botons que es mantenen al seu lloc (#16035) @hazemadelkhalel</li>
+<li>feat(flowlu): gestiona els comptes, les oportunitats, les tasques i els projectes de CRM, amb activadors de registres nous (#16015) @OdaiAhmed99</li>
+<li>fet (google-slides): crea i edita diapositives, text, formes, taules i imatges i exporta maquetes (#16007) @OdaiAhmed99</li>
+<li>proesa (binance): afegir preus, estadístiques de 24 hores, llibreta de comandes, operacions, espelmes i parells comercials (#16006) @OdaiAhmed99</li>
+<li>proesa(agents): les carreres d'un agent obertes en un panell lateral al costat del xat, com el creador de flux (#16034) @hazemadelkhalel</li>
+<li>fet (xat): el xat al núvol segueix el pla en lloc d'un límit beta de 200 usuaris (núm. 16016) @hazemadelkhalel</li>
+<li>fet (asana): mira a quin compte Asana pertany cada connexió (#16020) @ibrahim-abuznaid, @claude</li>
+<li>proesa (sandbox): transpileu els passos del codi deno a CommonJS descuidat amb sacarasa (#16009) @MrChaker</li>
+<li>feat(agents): enllaça els fluxos que encara fan servir un agent quan intentes suprimir-lo o moure'l (#16010) @hazemadelkhalel</li>
+<li>fet (odoo): nous registres, activadors de comandes de client potencial i de vendes, a més d'accions per a clients potencials, cotitzacions, factures i xerrades (#15949) @OdaiAhmed99</li>
+<li>feat(agents): vegeu i organitzeu els vostres agents a la pàgina Automatitzacions, al costat de fluxos i taules (#15994) @hazemadelkhalel</li>
+<li>proesa (lineal): afegir cerca de problemes, cerca, etiquetes, suprimir, enllaços i actualitzacions d'estat del projecte (#15944) @OdaiAhmed99</li>
+<li>fet (csv): llegir, crear, filtrar, ordenar, desduplicar, combinar i dividir fitxers CSV i convertir CSV a Excel (#15942) @OdaiAhmed99</li>
+<li>feat(systeme-io): gestionar cursos, comunitats i subscripcions; reaccionar a les subscripcions i les vendes cancel·lades (#15979) @OdaiAhmed99</li>
+<li>fet (treballador): AP_SKIP_PREWARM_CODES exclou els passos del codi de l'àmbit de preescalfament (#15836) @MrChaker</li>
+<li>fet (zoho-crm): treballeu amb registres en qualsevol mòdul, mireu registres nous i actualitzats i afegiu accions d'agent (#15982) @OdaiAhmed99</li>
+<li>fet (exa): executeu agents Exa, mireu les cerques amb un activador del monitor i doneu als agents d'IA cerca, contingut i accions de resposta (#15983) @OdaiAhmed99</li>
+<li>fet (jsm-operations): afegeix la peça d'operacions de gestió de serveis de Jira (successor d'Opsgenie) (#15900) @OdaiAhmed99</li>
+<li>fet (convertkit): permet que els agents d'IA gestionen els subscriptors, les etiquetes, els formularis, les seqüències i les emissions del Kit (#15902) @OdaiAhmed99</li>
+<li>fet (ghostcms): permet que els agents d'IA gestionen publicacions, pàgines, membres, butlletins de notícies i més de Ghost (#15901) @OdaiAhmed99</li>
+<li>fet (0codekit): validar les dades empresarials i treballar amb dates i conversions (part 1/3) (#15857) @OdaiAhmed99</li>
+<li>fet (convertapi): combinar, dividir i convertir fitxers amb ConvertAPI (#15855) @OdaiAhmed99</li>
+<li>fet (ntfy): actualitzar, esborrar i suprimir notificacions, enviar fitxers i activar missatges nous (#15969) @OdaiAhmed99</li>
+<li>fet (xml): afegeix l'acció Crea XML (#15884) @OdaiAhmed99</li>
+<li>fet (duckdb): Millores d'usabilitat (#15584) @danielpoonwj, @kishanprmr</li>
+<li>proesa (plataforma): bloqueja AI Center darrere del pla Plus com SSO (#15958) @Louai-Zokerburg</li>
+<li>fet (ai): els agents segueixen el seu nivell quan es mou a un model més nou (#15871) @Louai-Zokerburg</li>
+<li>feat(ai): tria quin proveïdor d'IA i model de xat d'imatge utilitza per a la cerca i les imatges (#15886) @hazemadelkhalel</li>
+<li>fet (ai): els passos d'IA gestionats segueixen el seu nivell quan es mou a un model més nou (#15866) @Louai-Zokerburg</li>
+<li>feat(ai): ofereix els nivells de models publicats als seleccionadors de xat i d'agents (#15838) @Louai-Zokerburg</li>
+<li>fet (google-slides): afegir l'autenticació del compte de servei (#15648) @OdaiAhmed99</li>
+<li>proesa (peces): classificació d'acció de reemplaçament per a 226 peces més per ús real (#15848) @ibrahim-abuznaid, @claude</li>
+<li>fet (forms): formularis de pas d'entrada humana més clars, a més de formularis allotjats i solucions de xat (#15256) @Talaljaber</li>
+<li>feat(mcp): executeu MCP amb el seu propi nom d'amfitrió i arregleu SSO perdent l'inici de sessió MCP (#15376) @othmanemad</li>
+<li>fet (ai): el xat i els agents resolen nivells de model a partir del fitxer publicat (#15825) @Louai-Zokerburg</li>
+<li>gesta(instagram-business): reviu al Graph v23.0 amb 27 accions verificades (#15618) @OdaiAhmed99</li>
+<li>fet (dropbox): afegiu accions atòmiques preparades per a IA per a fitxers i treballs per lots (#15661) @OdaiAhmed99</li>
+<li>fet (asana): afegeix 65 accions d'agent d'IA per a tasques, projectes, seccions i etiquetes (#15757) @OdaiAhmed99</li>
+<li>fet (xat): edita les imatges que ja estan a la conversa (#15845) @hazemadelkhalel</li>
+<li>feat(ai): llegiu els nivells del model d'un fitxer publicat, amb una llista de xat i una llista de flux (#15823) @Louai-Zokerburg</li>
+<li>fet (whatsapp): 19 accions noves, 4 activadors de webhook, esquemes de sortida i gràfic v23.0 (#15585) @OdaiAhmed99, @claude</li>
+<li>fet (peces): afegiu atòmics de l'agent d'IA a pipedrive i mailer-lite (#15725) @OdaiAhmed99</li>
+<li>fet (microsoft-outlook): permet als agents llegir, enviar i organitzar el correu (#15696) @OdaiAhmed99</li>
+<li>feat(mcp): apunta la pàgina MCP al servidor de la plataforma i plega les peces a Eines (#15652) @othmanemad, @claude</li>
+<li>feat(mcp): permet que els membres del projecte utilitzin el servidor MCP de la plataforma, tancat a READ_MCP (#15649) @othmanemad, @claude</li>
+<li>fet (xat): genera imatges amb el teu proveïdor d'IA, no cal cap clau addicional (#15841) @hazemadelkhalel</li>
+<li>fet (xat): cerqueu al web a tots els proveïdors d'IA (#15837) @hazemadelkhalel</li>
+<li>fet (web): reconstrueix el diàleg de rols al voltant de permisos de visualització/edició i persones (#15698) @lina-alomari, @claude</li>
+<li>fet (web): canvieu el nom de la pestanya de rols i reconstruïu la targeta de rols (#15697) @lina-alomari, @claude</li>
+<li>feat(date-helper): reconstrueix els formularis de pas al voltant de la còpia en llenguatge senzill (#15281) @Talaljaber</li>
+<li>fet (noció): millorar les formes de pas (#15397) @Talaljaber</li>
+<li>fet (whatsapp): configuració de missatges més clara, vista prèvia de la plantilla i menús desplegables paginats (#15752) @Talaljaber</li>
+<li>feat(tally): millora la connexió i els nous formularis de pas d'enviament (#15396) @Talaljaber</li>
+<li>fet (OpenRouter): forma de pas (#15484) @Talaljaber</li>
+<li>proesa (hugging-face): permet que els agents cerquin al Hub, llegiu repositoris i documents i executen xat i incrustacions (núm. 15793) @OdaiAhmed99</li>
+<li>proesa (peces): afegiu atòmics de l'agent d'IA al mastodon i esquemes de sortida a cripto (#15756) @OdaiAhmed99</li>
+<li>fet (gmail): pestanyes de destinataris, cossos de text enriquit, selector de missatges i un creador de filtres per a la cerca de correu electrònic (#15753) @Talaljaber</li>
+<li>fet (microsoft-onedrive): permet als agents gestionar fitxers, compartir, versions i àlbums (#15781) @OdaiAhmed99</li>
+</ul>
+<h2>🐞 Correccions d'errors</h2>
+<ul>
+<li>correcció (ai): extreu dades i els agents tornen a treballar a Claude Opus 5.5, Sonnet 5.5 i Fable 5.1 (#17295) @hazemadelkhalel, @james-novino</li>
+<li>correcció (plataforma): limitar cada persona a tenir una plataforma al núvol (#17242) @lina-alomari, @claude</li>
+<li>correcció (trello): manté les targetes arxivades quan la targeta d'actualització (agent) surt arxivada (#17078) @OdaiAhmed99</li>
+<li>correcció (claude): manteniu funcionant Ask Claude i Extract Structured Data després que Anthropic retiri els models antics (#17107) @OdaiAhmed99</li>
+<li>correcció (taules): l'edició de les cel·les d'un registre ara mou l'hora actualitzada del registre (#16527) @majewskibartosz, @MrChaker</li>
+<li>correcció (taules): Registre actualitzat ja no executa fluxos quan una actualització no canvia res (#16468) @majewskibartosz</li>
+<li>correcció (api): impedir que les feines reclamades repetidament es tornin a lliurar per sempre (#17187) @MrChaker</li>
+<li>correcció (web): manteniu els camps de la targeta d'incorporació en una línia (#17084) @AhmadTash</li>
+<li>correcció (ai): manteniu les claus i fitxes API fora de les traces d'IA (#17244) @hazemadelkhalel</li>
+<li>correcció (app-webhooks): manteniu els oients d'esdeveniments de l'aplicació que una altra font d'activació encara utilitza (#17212) @othmanemad, @claude</li>
+<li>correcció (test-trigger): comença a escoltar de nou a cada prova d'activació click (#17211) @othmanemad, @claude</li>
+<li>correcció (gistly): peça obsoleta, Gistly ara és Supadata (#17127) @OdaiAhmed99</li>
+<li>fix(todoist): manté els projectes i les etiquetes com a preferits quan Is Favorite es deixa sense canvis (#17079) @OdaiAhmed99</li>
+<li>correcció (discord): expliqueu quan el canal de cerca no pot veure un canal perquè falta el permís de visualització del canal (#17090) @OdaiAhmed99</li>
+<li>correcció (connexions): actualització d'una connexió global suprimida o desconeguda que no s'ha trobat en lloc d'un error del servidor (#16489) @majewskibartosz</li>
+<li>fix(web): executeu el polyfill crypto.randomUUID abans de qualsevol fragment de mòdul (#17233) @MrChaker, @claude</li>
+<li>correcció (auth): col·loqueu els convidats amb codi per correu electrònic a la plataforma de invitació després del pas del nom (#17225) @lina-alomari, @claude</li>
+<li>correcció (google-slides): permet als agents canviar un estil de text sense esborrar negreta, cursiva, subratllat o ratllat (#17080) @OdaiAhmed99</li>
+<li>correcció (treballadors): agrupa els errors del motor en forma de JSON per codi a job.failed signatures (#16777) @abuaboud, @amrdb, @claude, Mo AbuAboud</li>
+<li>correcció (motor): desallotja la memòria cau de pas de codi obsoleta un cop l'ús del disc superi el 80% (#17196) @MrChaker</li>
+<li>correcció (mcp): els accessoris de peces mantenen les entrades que la persona que truca ja ha passat (#17201) @hazemadelkhalel</li>
+<li>fix(xat): l'usuari fundador rep les targetes de l'empresa quan finalitza la investigació de l'empresa (#17199) @hazemadelkhalel</li>
+<li>correcció (membres): afegeix els usuaris de la plataforma existents a un projecte quan s'utilitzen tots els seients (#17198) @othmanemad</li>
+<li>corregir (incrustar): els enllaços d'aprovació utilitzen el subdomini incrustat de la plataforma (GIT-2025) (#17153) @lina-alomari, @claude</li>
+<li>correcció (execució): reintentar i arxivar massivament ja no falla quan es filtra pel pas fallit (#15909) @majewskibartosz, @othmanemad</li>
+<li>correcció (constructor): deixeu la vista d'execució quan el flux d'edició sigui cli incrustat en una inserció (#17181) @othmanemad, @claude</li>
+<li>correcció (xat): les converses més antigues es carreguen mentre desplaceu la barra lateral del xat (#17178) @hazemadelkhalel</li>
+<li>correcció (xat): canviar el vostre rol actualitza els vostres casos d'ús suggerits (#17167) @hazemadelkhalel</li>
+<li>arreglar (connexions): manteniu els bloqueigs de flux per a tota la connexió substituïu (#16972) @AbdulTheActivePiecer, @claude</li>
+<li>fix(flows): filtre connectionExternalIds a la versió publicada quan versionState està BLOQUEAT (#16856) @AbdulTheActivePiecer, @claude</li>
+<li>correcció (agents): l'edició d'una eina de peça manté la seva versió de peça (#17175) @hazemadelkhalel</li>
+<li>correcció (xat): una resposta fallida mostra el seu error una vegada, amb un botó de tornar a intentar (#17174) @hazemadelkhalel</li>
+<li>fix(xat): un xat acabat d'una altra pestanya es mostra com a no llegit (#17172) @hazemadelkhalel</li>
+<li>fix(agents): les trucades a eines fallides es marquen com a fallides a la línia de temps de l'agent (#17171) @hazemadelkhalel</li>
+<li>correcció (xat): tornar a connectar un servidor MCP obre una finestra d'inici de sessió, no dues (#17169) @hazemadelkhalel</li>
+<li>correcció (xat): la personalització esborrada queda esborrada quan s'acaba la investigació antiga (#17168) @hazemadelkhalel</li>
+<li>correcció (agents): un pas d'agent d'IA ja no falla quan el seu treballador es desconnecta breument (#16896) @ziyadev, @claude, @hazemadelkhalel</li>
+<li>correcció (deps): pegat undici, MCP SDK, informació del sistema, tiptap i vite, i limitar les sol·licituds MCP (#17163) @KhaledR57</li>
+<li>correcció (taules): el text llarg d'una cel·la seleccionada es manté dins de la seva cel·la (#16655) @majewskibartosz, Bartosz Majewski, @MrChaker</li>
+<li>correcció (api): evita les execucions d'activació de sondeig superposades per versió de flux (#17150) @MrChaker</li>
+<li>fix(pieces): les instàncies autoallotjades tornen a obtenir traduccions de peces del registre del núvol (#16968) @amrdb, Amr Elmohamady, @claude</li>
+<li>arreglar (xat): prémer Intro per triar una paraula xinesa, japonesa o coreana ja no envia el missatge (#17134) @hazemadelkhalel</li>
+<li>correcció (xat): saltar un control lliscant o una pregunta de color ja no envia la seva resposta predeterminada (#17135) @hazemadelkhalel</li>
+<li>correcció (xat): les preguntes d'elecció que es mostren com a icones d'aplicació us permeten escriure la vostra pròpia resposta o saltar-la de nou (#17136) @hazemadelkhalel</li>
+<li>correcció (xat): els blocs de codi a les respostes de xat ja no tenen una línia en blanc abans de cada # comentari (#17137) @hazemadelkhalel</li>
+<li>fix(platform-admin): feu que les pàgines d'administració s'ajustin a les pantalles del telèfon (#17138) @othmanemad</li>
+<li>correcció (sandbox): deixa de matar les curses el motor dels quals està ocupat durant 45 segons (#16698) @abuaboud, @amrdb, @claude, mo</li>
+<li>fix(builder): feu que el nom del flux sigui només de lectura sempre que el constructor sigui només de lectura (#17085) @lina-alomari, @claude</li>
+<li>correcció (traduccions): les actualitzacions de traducció ja no s'enganxen ni es perden quan es fan canvis principals durant la sincronització (#16796) @majewskibartosz</li>
+<li>correcció (gmail): digueu a la descripció de l'IA de Reenvia el missatge que els fitxers adjunts es reenvien (#17120) @kishanprmr, @claude</li>
+<li>correcció (automatitzacions): feu que la pàgina d'automatitzacions s'adapti a pantalles petites (#17083) @othmanemad</li>
+<li>fix(groq): torneu a executar els fluxos Ask AI que utilitzen models Groq tancats (#17123) @sanket-a11y, @claude</li>
+<li>correcció (plataforma): obriu el projecte, no el xat, des de les taules de projectes de la plataforma (#17082) @lina-alomari, @claude</li>
+<li>fix(agents): mostra un nou intent a la pàgina d'agents quan els agents no es carreguen (#15938) @majewskibartosz, @hazemadelkhalel</li>
+<li>arreglar (xat): el botó de tornar a intentar en un missatge de xat fallit ara el torna a enviar (#15899) @majewskibartosz</li>
+<li>arreglar (xat): torna-ho a provar després que un torn fallit envia els fitxers adjunts de nou (#17095) @hazemadelkhalel</li>
+<li>correcció (xat): un enllaç de xat públic ja no envia els visitants anteriors a iniciar sessió (#17097) @hazemadelkhalel</li>
+<li>correcció (agents): eliminar una eina de flux la manté eliminada després d'afegir un altre flux (#17089) @hazemadelkhalel</li>
+<li>correcció (agents): els nous agents poden respondre amb un compte nou al núvol (#17087) @hazemadelkhalel</li>
+<li>correcció (auth): mostra &quot;L'inici de sessió per correu electrònic està desactivat&quot; quan es rebutja un codi enviat per correu electrònic (#17081) @lina-alomari, @claude</li>
+<li>correcció (web): feu que els elements en línia funcionin a la vista amigable del selector de dades (#15971) @AhmadTash, @claude</li>
+<li>tasca (docker): actualitza bun a 1.4.4 (#17064) @KhaledR57</li>
+<li>correcció (xat): eliminar ràpidament els records ja no retorna els suprimits (#16989) @hazemadelkhalel</li>
+<li>correcció (auth): rebutjar desactivar l'últim mètode d'inici de sessió de treball al servidor (ENG-1053) (#17008) @lina-alomari, @claude</li>
+<li>fix(agents): desar un agent ja no desfer un canvi que algú va fer al mateix temps (#16990) @hazemadelkhalel</li>
+<li>fix(núvol): inicieu l'aprovació quan les comprovacions passen en una execució normal (#17017) @othmanemad</li>
+<li>correcció (webhook): desinfecteu els noms de les capçaleres de resposta per evitar l'error del procés (#17003) @MrChaker</li>
+<li>correcció (zoom, noció, discordia): atura les accions d'actualització de l'IA per restablir la configuració que l'agent no va esmentar (#17000) @OdaiAhmed99</li>
+<li>fix(xat): una trucada a l'eina que falla es mostra com a fallida i ja no es cobra (#16952) @hazemadelkhalel</li>
+<li>fix(xat): el xat segueix l'etiqueta de lectura o escriptura d'una peça abans d'executar una acció (#16962) @hazemadelkhalel</li>
+<li>fix(xat): el xat pregunta abans que un lot d'accions canviï les teves dades (#16951) @hazemadelkhalel</li>
+<li>fix(ai): la primera trucada d'IA d'una plataforma nova ja no falla amb &quot;Usuari no trobat&quot; (#16935) @hazemadelkhalel</li>
+<li>fix(millionverifier): retorna el resultat de la verificació de Verifica el correu electrònic en lloc de la pàgina del lloc web (#16914) @majewskibartosz, @kishanprmr</li>
+<li>correcció (agents): un agent d'IA ja no s'executa dues vegades quan la seva feina s'entrega tard (#16898) @hazemadelkhalel</li>
+<li>arreglar (treballadors): les feines ja no s'encallen després que un treballador es torni a connectar (#16893) @hazemadelkhalel</li>
+<li>correcció (agents): els passos de l'agent d'IA ja no fallen després que un treballador es torni a connectar (#16880) @hazemadelkhalel, @claude, mo</li>
+<li>correcció (web): els camps ja no semblen desactivats, informació sobre eines llegibles, anell de cua visible, targeta de pla calent (#16714) @moaaz-ae, @claude</li>
+<li>correcció (treballador): tractar un AP_SANDBOX_MEMORY_LIMIT buit com a no configurat (#16887) @othmanemad</li>
+<li>correcció (activadors): manté l'estat de la votació mitjançant republicacions d'actualització de peces (#16719) @amrdb, amr, @claude, @kishanprmr</li>
+<li>fix(agent): elimina els fitxers adjunts d'imatges per als models que no poden llegir imatges (#16816) @abuaboud, @claude, Mo AbuAboud, @ziyadev</li>
+<li>correcció (agents): els errors del vostre propi punt final d'IA ja no fallen l'execució com a error del sistema (#16821) @abuaboud, @claude, @hazemadelkhalel, Mo AbuAboud</li>
+<li>fix(pieces): passa tot el context a pollingHelper en cada activador de sondeig (#16695) @amrdb, amr, @claude, @kishanprmr</li>
+<li>fix(triggers): deixeu un activador d'enquesta sense canvis en execució en tornar a publicar (#16543) @amrdb, amr, @claude</li>
+<li>correcció (xat): esborrar la personalització amaga les targetes d'empresa (#16859) @hazemadelkhalel</li>
+<li>fix(xat): pregunta abans d'una prova en directe quan la comprovació d'escriptura no es pot executar (#16855) @hazemadelkhalel</li>
+<li>correcció (mcp): editar un pas omès a través del xat el manté omès (#16858) @hazemadelkhalel</li>
+<li>Fix(xat): un gir de xat en bucle ara s'atura al seu límit d'ús (#16838) @hazemadelkhalel</li>
+<li>correcció (peces): restaura les traduccions japoneses i franceses que falten a Gemini, Excel 365, Tally, Airtable i més (#16795) @majewskibartosz, @AhmadTash</li>
+<li>fix(flow-runs): rebutja el reintent del pas fallit per a les execucions que no han fallat (ENG-949) (#16707) @lina-alomari, @claude</li>
+<li>correcció (google-docs): escapar de les cerques de Drive i deixar de carregar totes les carpetes (#16450) @Talaljaber</li>
+<li>corregir (incrustar): crea formularis d'entrada humana i enllaços de xat des del subdomini incrustat de la plataforma (#16744) @lina-alomari, @claude</li>
+<li>correcció (peces): manté l'estat de la votació en tornar a publicar per a gmail, google-contacts i wonderchat (#16694) @amrdb, amr, @claude, @kishanprmr</li>
+<li>fix(agents): els usuaris no van poder establir valors per a les eines de peces als agents manualment (#16722) @ziyadev, @AbdulTheActivePiecer, @claude</li>
+<li>correcció (fluxos): els activadors de sondeja ja no salten nous elements després d'una republicació (#16742) @hazemadelkhalel</li>
+<li>correcció (constructor): deixeu de perdre edicions en desats fallits, publicació ràpida o abandonament (#16495) @othmanemad, @claude</li>
+<li>correcció (connexions): una resposta de testimoni OAuth2 buida ja no trenca l'actualització de la connexió (#16490) @majewskibartosz, @claude, @lina-alomari</li>
+<li>fix(core-utils): digueu a l'usuari que només os.tmpdir() es pot escriure quan s'activa una denegació de permís /tmp (#16718) @MrChaker</li>
+<li>correcció (sendinblue): manté els contactes a la llista negra i les plantilles actives quan un agent els actualitza (#16741) @kishanprmr</li>
+<li>correcció (fluxos): els activadors d'enquesta mantenen el seu lloc quan s'aprova una republicació (#16717) @hazemadelkhalel</li>
+<li>correcció (clickup): manteniu els elements resolts, el temps facturable i els diversos assignats quan un agent els edita (#16737) @kishanprmr</li>
+<li>fix(nocodb): manté les columnes visibles quan un agent les reordena en una vista (#16736) @kishanprmr</li>
+<li>correcció (google-drive): manté els fitxers destacats quan un agent els canvia el nom (#16735) @kishanprmr</li>
+<li>fix(google-sheets): manteniu amagades les files, columnes i fulls de treball quan un agent els canvia la mida o els canvia d'estil (#16734) @kishanprmr</li>
+<li>correcció (github): atura el repositori d'actualització (agent) fent públics els repositoris privats (#16727) @ibrahim-abuznaid, @claude</li>
+<li>arreglar (xat): el xat prova un altre model quan un proveïdor falla estranyament (#16668) @hazemadelkhalel</li>
+<li>correcció (fluxos): l'activació d'un flux sense activador ara falla clarament en lloc de publicar-lo a la meitat (#16514) @majewskibartosz, @claude, @lina-alomari</li>
+<li>correcció (taules): desactivar un flux ara elimina el seu activador de taules fins i tot quan s'ha importat una còpia de la taula (#16465) @majewskibartosz, @hazemadelkhalel</li>
+<li>fix(flows): mostra un error de temps d'espera quan es penja un disparador mentre s'activa o es prova un flux (#16482) @majewskibartosz, @lina-alomari</li>
+<li>correcció (shopify): estat del producte, canvis de client i fiabilitat de l'activació (#16507) @Talaljaber</li>
+<li>fix(core-utils): no falleu un pas de codi sobre un rebuig que arriba després del seu resultat (#16688) @MrChaker</li>
+<li>correcció (peces): el nou fitxer FTP ja no inicia una execució per al mateix fitxer a cada enquesta (#16669) @hazemadelkhalel</li>
+<li>Correcció (peces): FTP/SFTP L'activador de nou fitxer ara informa d'un inici de sessió fallit en lloc de no trobar cap fitxer en silenci (#16467) @majewskibartosz, Hazem Adel</li>
+<li>correcció (treballador): llegiu la memòria sandbox amb pidtree + pidusage (#16562) @AbdulTheActivePiecer, @claude</li>
+<li>arreglar (treballador): executeu tini com a PID 1 perquè els zombis de la caixa de sorra siguin collits (#16561) @AbdulTheActivePiecer, @claude</li>
+<li>correcció (wordpress): manteniu les categories i les etiquetes a la publicació d'actualització quan el camp estigui buit (#16622) @Talaljaber</li>
+<li>correcció (connexions): les connexions OAuth2 gestionades fallides ara fallen ràpidament i registren el motiu real (#16040) @ibrahim-abuznaid, @claude</li>
+<li>correcció (plantilles): l'exploració i les automatitzacions es carreguen en instàncies autoallotjades sense accés a Internet (#16480) @majewskibartosz, @hazemadelkhalel</li>
+<li>correcció (impacte): el tauler d'impacte ja no perd les execucions que es desen tard o provenen de projectes en pausa (#16657) @hazemadelkhalel</li>
+<li>correcció (impacte): els recomptes d'execucions al tauler de control d'impacte ja no es divideixen ni baixen després de l'actualització (#16466) @majewskibartosz</li>
+<li>fix(pieces): el selector de peces en altres idiomes ara es carrega gairebé tan ràpid com l'anglès (#16626) @hazemadelkhalel</li>
+<li>correcció (flux): la informació sobre eines de la icona d'activador diu què significa la programació (#16571) @AbdulTheActivePiecer, @claude</li>
+<li>correcció (migracions): POSTGRES_MIGRATION_URL dedicat per a migracions en segon pla (#16531) @amrdb</li>
+<li>fix(pieces): el selector de peces es carrega més ràpidament en idiomes diferents de l'anglès (#16620) @hazemadelkhalel</li>
+<li>correcció (fluxos): les edicions fetes al mateix temps ja no es perden (#16518) @hazemadelkhalel</li>
+<li>arreglar (xat): el xat espera la teva resposta abans de fer altres canvis (#16519) @hazemadelkhalel</li>
+<li>arreglar (xat): el xat sempre acaba el seu torn amb una resposta (#16517) @hazemadelkhalel</li>
+<li>fix(pieces-sets): el filtre Set Name cerca tots els conjunts, no només la pàgina carregada (#16612) @lina-alomari, @claude</li>
+<li>correcció (constructor): punts d'etiquetes de branca, arrossega-selecciona i afegeix el botó per passar el cursor a Safari (#16611) @AbdulTheActivePiecer, @claude</li>
+<li>correcció (peces): les càrregues de fitxers i les publicacions de formularis en 22 peces arriben de nou al API intacte (#16582) @kishanprmr</li>
+<li>correcció (fluxos): activar un flux que no s'ha publicat mai ara diu que el publiqueu primer (#16481) @majewskibartosz, @AbdulTheActivePiecer, @claude</li>
+<li>correcció (taules): Create Record(s) ja no desa les mateixes files dues vegades després d'un singlot de xarxa (#16464) @majewskibartosz, @AbdulTheActivePiecer</li>
+<li>correcció (xat): els passos de la tasca fallida es mostren com a fallits al tauler de tasques (#16556) @hazemadelkhalel</li>
+<li>correcció (google-drive): els activadors de fitxers nous i carpetes noves ja no perden elements després de tornar a publicar (#16550) @kishanprmr</li>
+<li>correcció (dia laboral): executeu Get Report a través de RaaS, afegiu una connexió d'usuari del sistema d'integració, solucioneu accions trencades (#16526) @kishanprmr, @claude</li>
+<li>correcció (aplicació): registre el senyal de tancament rebut i pausa entre iteracions de neteja de fitxers (#16516) @MrChaker</li>
+<li>correcció (amazon-text): carregueu fitxers PDF i TIFF d'una sola pàgina directament, no cal S3 (#16538) @OdaiAhmed99</li>
+<li>correcció (core-utils): missatges de resultat deno restringits amb comparacions discriminants explícites (#16515) @MrChaker</li>
+<li>correcció (plantilles): la cerca a la galeria de plantilles ara filtra les targetes de plantilles (#15897) @majewskibartosz, @Louai-Zokerburg</li>
+<li>correcció (fluxos): els activadors de webhook i d'enquesta que no poden iniciar una execució ara registren el motiu (#15450) @majewskibartosz, @Louai-Zokerburg</li>
+<li>correcció (constructor): doneu a la configuració del pas l'alçada completa del panell quan no es mostri cap panell de prova (#16506) @othmanemad</li>
+<li>correcció (xat): una breu caiguda de connexió ja no falla la resposta amb &quot;Ja s'està executant un agent&quot; (#16492) @hazemadelkhalel</li>
+<li>correcció (motor): rendiment entre iteracions de bucle i aturar la sortida del bucle per tornar a caminar per a la mida del registre (#16431) @amrdb, amr</li>
+<li>correcció (agents): l'agent executa el servidor s'allunya ja no apareix com a errors del sistema (#16452) @hazemadelkhalel</li>
+<li>correcció (agents): els agents de Claude Opus 5.5 i altres models Claude més nous ja no fallen (#16451) @hazemadelkhalel</li>
+<li>correcció (mcp): passos creats per xat amb una referència sencera en una llista o un camp JSON ara obert (#16341) @alexandronic, @claude, @hazemadelkhalel, @ziyadev</li>
+<li>correcció (peces): errors del motor de superfície de POST /v1/pieces/options (#14711) @amrdb, @claude, @Louai-Zokerburg</li>
+<li>fix(flows): els xips ja no amaguen la resta d'una expressió després de la variable (#14937) @majewskibartosz, @Louai-Zokerburg</li>
+<li>correcció (sandbox): reconstrueix els passos del codi al seu lloc amb una instal·lació de dependència forçada i bloquejada en disc (#16435) @MrChaker</li>
+<li>correcció (ai): gpt-5.6 ara funciona als agents i al xat, i OpenAI i Azure ja no emmagatzemen converses (#16381) @Louai-Zokerburg</li>
+<li>correcció (plantilles): editar els detalls d'una plantilla personalitzada ja no n'esborra el flux de treball (#16415) @Louai-Zokerburg</li>
+<li>correcció (motor): coincideix amb la semàntica de memòria heretada per mode per als passos del codi de deno (#16400) @MrChaker</li>
+<li>fix(ai): els usuaris que cancel·lin el seu sub poden suprimir les seves claus AI BYOK, però no afegir-les ni editar-les (#15948) @majewskibartosz, @AbdulTheActivePiecer, @claude</li>
+<li>fix(mcp): no rebutgeu ap_run_action quan només s'esgotin els crèdits d'AppSumo (#16168) @AbdulTheActivePiecer, @claude</li>
+<li>correcció (auth): executeu la porta d'abús de registre també a les inscripcions de Google i rebutgeu dominis morts (#15591) @AhmadTash</li>
+<li>correcció (taules): importar el fitxer JSON incorrecte ja no buida la vostra taula (#15711) @majewskibartosz, @AbdulTheActivePiecer, @claude</li>
+<li>correcció (xat): un nom d'acció mal escrit troba l'acció correcta (#16390) @hazemadelkhalel</li>
+<li>arreglar(xatejar): el xat pregunta una vegada quan deixes una targeta sense resposta (#16394) @hazemadelkhalel</li>
+<li>correcció (xat): els xats llargs mantenen les seves eines (#16393) @hazemadelkhalel</li>
+<li>correcció (xat): les cerques d'aplicacions només descriuen completament les accions que coincideixen (#16389) @hazemadelkhalel</li>
+<li>correcció (xat): un flux nou diu per què cada pas no és vàlid (#16388) @hazemadelkhalel</li>
+<li>fix(xat): les fórmules dels fluxos creats per xat ja no apareixen com a passos que falten (#16387) @hazemadelkhalel</li>
+<li>fix(xat): un argument addicional ja no falla una trucada a l'eina de xat (#16391) @hazemadelkhalel</li>
+<li>fix(xat): el xat carrega les habilitats quan les necessita i crea la carpeta primer (#16392) @hazemadelkhalel</li>
+<li>correcció (caixa de sorra): torna a provar la transpilació de sucrase amb una declaració buida inicial quan es bloqueja (#16376) @MrChaker</li>
+<li>correcció (treballador): la instal·lació de peces ja no depèn que el treballador arribi a l'URL públic (#16037) @AhmadTash, @amrdb, @claude</li>
+<li>correcció (google): mostra el 401/403 real de Google en lloc de &quot;No s'ha pogut determinar l'identificador de client&quot; (#16314) @james-novino, @claude, @kishanprmr</li>
+<li>correcció (constructor): els enllaços llargs dels panells d'informació de pas ja no es tallen (#14933) @majewskibartosz, @MrChaker</li>
+<li>correcció (observabilitat): els registres enviats a Loki es tornen a intentar en lloc de perdre's durant breus interrupcions de Loki (#15913) @majewskibartosz</li>
+<li>correcció (facturació): les files per pàgina ara canvien quants projectes mostra la taula d'ús (#15915) @majewskibartosz, @MrChaker</li>
+<li>Correcció (agents): reparació de trucades d'eines amb compte d'esquemes, nota d'incorporació a la memòria cau, protecció de la targeta de connexió (núm. 16162) @ziyadev, @hazemadelkhalel</li>
+<li>correcció (microsoft-copilot): les connexions de Microsoft 365 Copilot ja no deixen de funcionar després d'uns 90 minuts (#16221) @majewskibartosz</li>
+<li>perf(motor): executeu la sessió de script compartida en un procés Deno persistent (#16208) @MrChaker</li>
+<li>fix(ai): aplica la llista de models d'una clau en temps d'execució i la capacitat de protecció i les claus de model introduïdes (#16207) @Louai-Zokerburg</li>
+<li>correcció (openai): marca Ask Assistant com a obsolet i dirigeix els usuaris a Ask ChatGPT (#16263) @kishanprmr</li>
+<li>fix(dev-pieces): les edicions de peces tenen efecte al següent pas de prova sense reiniciar el servidor de desenvolupament (#16043) @kishanprmr</li>
+<li>correcció (constructor): enviar dades de mostra a un activador de webhook ja no gira per sempre (#16139) @majewskibartosz</li>
+<li>correcció (motor): una prova de pas en una branca d'error resol el missatge d'error dels pares (#16216) @othmanemad</li>
+<li>correcció (flux): canviar el nom d'un pas ja no el marca com a necessitat de tornar a provar (#15443) @majewskibartosz, @MrChaker</li>
+<li>correcció (motor): forçar la reinstal·lació de la peça quan es requereix un error (#16106) @MrChaker</li>
+<li>correcció (fluxos): una importació integrada al constructor purga totes les consultes emmagatzemades a la memòria cau del flux, incloses les seves dades de mostra (#15381) @majewskibartosz, @Louai-Zokerburg, @othmanemad</li>
+<li>correcció (web): la pàgina de bloqueig torna a mostrar els detalls de l'error (#15778) @majewskibartosz, @MrChaker</li>
+<li>correcció (projectes): mostra l'identificador extern del projecte a la configuració del projecte (#15776) @majewskibartosz</li>
+<li>correcció (flux): l'activador de prova es manté clickable mentre s'executa una prova i torna a obrir el tauler de prova (#15475) @majewskibartosz, @MrChaker</li>
+<li>correcció (constructor): ara funciona la prova d'un webhook d'autenticació bàsica des de Enviar dades de mostra (#16138) @majewskibartosz, @MrChaker</li>
+<li>correcció (projectes): la substitució del projecte ja no informa d'èxit per als fluxos que no s'han pogut publicar (#15769) @majewskibartosz</li>
+<li>correcció (constructor): &quot;Error de còpia per a IA&quot; ja no copia les claus API conservades als URL del pas (#15706) @majewskibartosz</li>
+<li>docs(variables): afegiu els punts finals de les variables a la referència API (#16161) @othmanemad</li>
+<li>fix(git-sync): connecteu els noms de git per què ha fallat la connexió ssh (#16155) @othmanemad</li>
+<li>correcció (ai): evita que les claus de crèdit d'IA gestionades es filtrin a OpenRouter (#15704) @majewskibartosz, @othmanemad</li>
+<li>correcció (timó): els pods només informen a punt quan Activepieces pugui arribar a la seva base de dades (#15947) @majewskibartosz, @MrChaker</li>
+<li>fix(pieces-common): carregueu les dades del formulari només quan una trucada personalitzada API envia un cos del formulari (#16135) @OdaiAhmed99</li>
+<li>correcció (registres): atura la inundació d'avís posterior a l'emissió i mantén els errors tardans (#14955) @majewskibartosz</li>
+<li>correcció (constructor): obrir un pas importat amb una connexió que falta ja no n'esborra els valors (#16131) @othmanemad</li>
+<li>correcció (web): manteniu els anells d'enfocament i l'estat d'execució neutrals en lloc del color de la marca (#16117) @moaaz-ae</li>
+<li>correcció (xat): els passos creats per xat executen els seus camps dinàmics amb valors reals (#16120) @hazemadelkhalel</li>
+<li>correcció (fluxos): els passos dins d'un pare omès ja no bloquegen la publicació (#15951) @AbdulTheActivePiecer, @claude</li>
+<li>arreglar (xat): evita que el xat s'enganxi en una configuració que ja s'ha eliminat (#16111) @hazemadelkhalel</li>
+<li>correcció (fitxers): envieu els noms dels fitxers de càrrega com a capçaleres segures per ASCII (#15959) @amrdb, @claude, @Copilot</li>
+<li>fix(helm): superposició d'OpenShift i la classe d'emmagatzematge predeterminada del clúster quan no hi ha cap definida (#16033) @amrdb, amr, @claude</li>
+<li>correcció (connexions): la cerca de permisos OAuth2 torna a filtrar la llista (#15811) @majewskibartosz, @othmanemad</li>
+<li>correcció (connexions): substituir una connexió manté les edicions d'esborranys i deixa desactivats els fluxos (#15812) @majewskibartosz, @othmanemad</li>
+<li>arreglar(xat): els xats llargs ja no fallen un torn mentre es resumeixen els missatges més antics (#16085) @hazemadelkhalel</li>
+<li>correcció (agents): una interrupció del vostre propi proveïdor d'IA ja no es mostra com a fallada de la plataforma (#16086) @hazemadelkhalel</li>
+<li>correcció (web): enduriu la còpia de rols i accés (#16082) @lina-alomari, @claude</li>
+<li>correcció (treballador): registre l'estat d'execució i l'error del motor a l'esdeveniment job.execute (#15960) @amrdb, @claude</li>
+<li>fix(ai): deixa d'oferir models de Google que els nous projectes de Google no poden utilitzar (#16022) @hazemadelkhalel</li>
+<li>correcció (constructor): un pas mostra el seu valor desplegable desat quan aquest valor ja no s'ofereix (#16018) @hazemadelkhalel</li>
+<li>arreglar (xat): manté les trucades d'eines de cada torn a l'historial, de manera que el xat mai reclama un canvi que no ha fet (#16021) @hazemadelkhalel</li>
+<li>correcció (mcp): l'AI cli veu etiquetes de seguretat precises a les eines d'edició i publicació de flux (#16014) @hazemadelkhalel</li>
+<li>fix(agents): suprimir un agent mentre es publica un flux que l'utilitza ja no trenca aquest flux (#15932) @hazemadelkhalel</li>
+<li>correcció (base de coneixement): els agents ara poden cercar els fitxers penjats (#15930) @hazemadelkhalel</li>
+<li>correcció (transmissió d'esdeveniments): mostra un error en lloc d'èxit quan es produeix un error en desar o suprimir una destinació (#15893) @majewskibartosz</li>
+<li>correcció (fluxos): migra la base de dades Oracle 0.1.11/0.1.12 a 0.1.15 (esquema de flux v28) (#15957) @AhmadTash</li>
+<li>correcció (xml): manteniu els zeros inicials a Converteix XML a JSON (#15856) @OdaiAhmed99</li>
+<li>correcció (xat): canviar un agent desat després que el xat llegeixi les vostres dades ara demana la vostra aprovació (#15927) @hazemadelkhalel</li>
+<li>correcció (sandbox): els passos del codi poden importar node: incorporats de nou (#15980) @MrChaker</li>
+<li>Correcció: els crèdits d'IA d'Activepieces ara només funcionen amb els models que s'ofereixen al selector (#15928) @hazemadelkhalel</li>
+<li>arreglar (xat): el xat acaba els treballs llargs en lloc d'aturar-se a mig camí (#15925) @hazemadelkhalel</li>
+<li>fix(xat): mostra per què ha fallat una resposta i permet que els usuaris tornin a intentar-ho (#15931) @hazemadelkhalel</li>
+<li>correcció (xat): les converses llargues ja no fallen amb un error de longitud de context (#15923) @hazemadelkhalel</li>
+<li>Correcció: rebeu una alerta quan falla l'actualització setmanal del catàleg de models d'IA (#15929) @hazemadelkhalel</li>
+<li>arreglar (xat): preguntar abans d'activar les automatitzacions que construeix (#15926) @hazemadelkhalel</li>
+<li>correcció (motor): classifiqueu una línia de resultats truncada per la mort del procés com a sortida, no un resultat amb format incorrecte (#15918) @MrChaker</li>
+<li>correcció (agents): els passos de l'agent creat per IA només utilitzen models que els crèdits d'IA es poden executar i expliquen els errors quan no poden (#15885) @hazemadelkhalel</li>
+<li>correcció (xat): les dades llegides en un missatge encara protegeixen el següent i la memòria es desa després d'una pregunta de lectura primer (#15883) @hazemadelkhalel</li>
+<li>correcció (motor): executeu els passos del codi CommonJS heretats a Deno mitjançant Requerir una reserva (#15877) @MrChaker</li>
+<li>correcció (docker): elimina les dependències de la peça central del motor abans de la instal·lació de poda (#15882) @Louai-Zokerburg</li>
+<li>correcció (xat): l'eina de codi només llegeix fitxers de la seva pròpia conversa (#15878) @hazemadelkhalel</li>
+<li>correcció (ai): els menús desplegables de models ofereixen només models que un pas pot trucar (#15497) @othmanemad</li>
+<li>corregir (xat): preguntar abans d'esborrar taules, registres, camps o fluxos (#15881) @hazemadelkhalel</li>
+<li>fix(xat): atura un missatge quan la plataforma s'esgota els crèdits (#15869) @hazemadelkhalel</li>
+<li>correcció (web): mostra la insígnia d'acció destructiva amb el mateix estil neutre que les altres (#15843) @ibrahim-abuznaid, @claude</li>
+<li>fix(mcp): els interruptors d'eina ara s'uneixen a tots els servidors MCP, en ambdós sentits (#15651) @othmanemad, @claude</li>
+<li>correcció (servidor): el nom del rol del projecte és únic per plataforma (#15705) @lina-alomari, @claude</li>
+<li>correcció (constructor): es poden tornar a afegir notes i arrossegar les previsualitzacions seguint el cursor (#15760) @AhmadTash</li>
+<li>correcció (motor): traieu la peça LRU per sandbox (#15786) @amrdb, @claude</li>
+</ul>
+<blockquote>
+<p>📌 <strong>Voleu actualitzar una instància autoallotjada?</strong> Reviseu la pàgina <a href="https://www.activepieces.com/docs/install/reference/breaking-changes">Breaking Changes</a> per veure les accions necessàries abans d'actualitzar.</p>
+</blockquote>
+<h2>Gràcies ❤️</h2>
+<h2>@AbdulTheActivePiecer, @abuaboud, @AdamSelene, @AhmadTash, @alexandronic, @amrdb, @chiadayy, @Code-a-Genie, @danielpoonwj, @eliseukadesh67, @fabio-kozlowski, @hazemadelkhalel, @hazemadelkhalel, @buzinoidhimjalel, @JuampiHernandez, @KhaledR57, @kishanprmr, @lina-alomari, @Louai-Zokerburg, @majewskibartosz, @moaaz-ae, @MrChaker, @OdaiAhmed99, @othmanemad, @sanket-a11y, @Taladeljaber, @ZZ1(ZZ1) <a href="https://github.com/apps/mintlify">@mintlify[bot]</a>, amr, Amr Elmohamady, Bartosz Majewski, @claude, @Copilot, @cursoragent, Hazem Adel, mo, Mo AbuAboud, @odai-commits i <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></h2>
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/activepieces/activepieces">peces actives/peces actives</a> · <code>0.93.0</code> · 2026-11-08 · <a href="https://github.com/activepieces/activepieces/releases/tag/0.93.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/activepieces/0.87.3-hotfix.1"> <span class="k">Anterior →</span> <span class="t">0.87.3-hotfix.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/activepieces/activepieces/releases/tag/0.93.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/activepieces/activepieces" target="_blank" rel="noopener"> <span>activepieces/activepieces</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Destacats</a><a href="#" class>🔌 Peces</a><a href="#" class>⛓️‍💥 Canvis de ruptura</a><a href="#" class>✨ Noves funcions emocionants</a><a href="#" class>🐞 Correccions d&#39;errors</a><a href="#" class>Gràcies ❤️</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/activepieces/0.93.0" aria-current="true"> <span class="v">0.93.0</span> <span class="d">26-11-08</span> </a> </li><li> <a href="/releases/activepieces/0.87.3-hotfix.1"> <span class="v">0.87.3-hotfix.1</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/activepieces/0.86.3-hotfix.3"> <span class="v">0.86.3-hotfix.3</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/activepieces/0.82.0-hotfix.2"> <span class="v">0.82.0-hotfix.2</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/activepieces/0.92.3-hotfix.2"> <span class="v">0.92.3-hotfix.2</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/activepieces/0.90.4-hotfix.1"> <span class="v">0.90.4-hotfix.1</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/activepieces/0.89.0-hotfix.1"> <span class="v">0.89.0-hotfix.1</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/activepieces/0.91.4-hotfix.1"> <span class="v">0.91.4-hotfix.1</span> <span class="d">26-10-27</span> </a> </li> </ul> <a href="/ca/releases/activepieces" class="mono rail-all"> Veure-ho tot 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

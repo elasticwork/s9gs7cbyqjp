@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>seatunnel 2.3.8 — STAGS NextStack</title><meta name="description" content="[Hotfix][Core] Fix concurrency exceptions when MultiTableSink#PrepareCommit (#7686) · [hotfix][zeta] conf property is null, print log bug fix (#7487)"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/seatunnel/2.3.8/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="seatunnel 2.3.8 — STAGS NextStack"><meta property="og:description" content="[Hotfix][Core] Fix concurrency exceptions when MultiTableSink#PrepareCommit (#7686) · [hotfix][zeta] conf property is null, print log bug fix (#7487)"><meta property="og:url" content="https://www.stags.cn/ca/releases/seatunnel/2.3.8/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/seatunnel/2.3.8/#article","headline":"seatunnel 2.3.8 release notes","datePublished":"2024-10-14","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/seatunnel"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/seatunnel/2.3.8/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/seatunnel/seatunnel_2.3.8" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/seatunnel/2.3.8/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/seatunnel/2.3.8/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/seatunnel/2.3.8/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/seatunnel/2.3.8/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/seatunnel/2.3.8/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/seatunnel/2.3.8/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/seatunnel/2.3.8/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/seatunnel/2.3.8/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/seatunnel/2.3.8/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/seatunnel/2.3.8/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/seatunnel/2.3.8/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/seatunnel/2.3.8/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/seatunnel/2.3.8/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/seatunnel/2.3.8/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/seatunnel/2.3.8/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/seatunnel/2.3.8/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/seatunnel/2.3.8/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/seatunnel/2.3.8/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/seatunnel/2.3.8/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/seatunnel/2.3.8/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/seatunnel/2.3.8/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/seatunnel/2.3.8/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/seatunnel/2.3.8/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/seatunnel/2.3.8/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/seatunnel/2.3.8/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/seatunnel/2.3.8/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/seatunnel/2.3.8/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/seatunnel/2.3.8/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/seatunnel/2.3.8/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/seatunnel/2.3.8/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/seatunnel/2.3.8/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/seatunnel/2.3.8/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/seatunnel/2.3.8/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/seatunnel">seatunnel</a> </nav> <h1 class="detail-title"> <span class="p">seatunnel</span> 2.3.8 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>1744 paraules · 8 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--patch">pe</span> <span><span class="k">Publicat</span>Oct 14, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span class="k">Font</span>apache/seatunnel </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/seatunnel/2.3.8/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/seatunnel/2.3.8/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>setunnel 2.3.8</h1>
+<h1>2.3.8 Release Note</h1>
+<h2>Correcció d'errors</h2>
+<h3>Nucli</h3>
+<ul>
+<li>[Hotfix][Core] Corregiu les excepcions de concurrència quan MultiTableSink#PrepareCommit (#7686)</li>
+<li>[reparació ràpida][zeta] la propietat conf és nul·la, la correcció d'error d'impressió del registre (#7487)</li>
+<li>[Fix][Seatunnel-core]Corregir l'error de sintaxi a l'script d'execució a Windows (#7423)</li>
+</ul>
+<h3>Connectors</h3>
+<ul>
+<li>[Correcció][Connecotr-V2] Arreglar el conte dinàmic de paimon a la clau primària no és el primer (#7728)</li>
+<li>[Fix][Connector-V2] Arregla el llançament d'iceberg java: el paquet sun.security.krb5 no existeix quan s'utilitza jdk 11 (#7734)</li>
+<li>[Correcció][Connector-V2] Allibera recursos quan es tanca la tasca per a iceberg sinkwriter (#7729)</li>
+<li>[Fix][Connector-V2] Allibera recursos fins i tot la tasca s'ha bloquejat per a la pica de paimon (#7726)</li>
+<li>[Fix][Connector-V2] Arregla l'error de paimon e2e (#7721)</li>
+<li>[Fix][Connector-V2] Arregla els problemes d'ignorar la creació i la supressió del directori conegut (#7700)</li>
+<li>[Fix][Connector-V2] S'ha solucionat l'embornal de l'iceberg que no pot gestionar camps en majúscules (#7660)</li>
+<li>[Hotfix][CDC] Corregiu l'error d'execució duplicada de ddl quan es configurava multi_table_sink_replica (#7634)</li>
+<li>[Fix][Connector-V2] Solucioneu algun error llançable que no es detecta (#7657)</li>
+<li>[Fix][Connector-V2] S'ha fallat la correcció del cas de prova jdbc (#7690)</li>
+<li>[Fix][Connector-v2] Llenceu una excepció a la consulta sql per a JdbcCatalog a la taula o la consulta db exists (#7651)</li>
+<li>[Arreglar][JDBC] Arreglar el conflicte del catàleg de dialectes jdbc de starrocks amb el connector de Starrocks (#7578)</li>
+<li>[correcció d'errors] corregir la longitud de la taula de consultes d'oracle (#7627)</li>
+<li>[Resolució] Corregiu el comentari de columna que faltava a l'iceberg quan es crea la taula en mode de desament (#7608)</li>
+<li>[Hotfix][Seatunnel-common] Corregiu el missatge d'error comú per a la pica Paimon (#7591)</li>
+<li>[Hotfix][Connector-v2] Corregiu l'excepció ClassCastException per al connector-mongodb (#7586)</li>
+<li>[Hotfix][Connector-v2] Corregiu l'excepció NullPointerException per a l'oracle jdbc que utilitzava la llista table_list (#7544)</li>
+<li>[Error][e2e][jdbc-gbase] El certificat de l'adreça del controlador gbase ha caducat (#7531)</li>
+<li>[Hotfix][Connector-V2] S'ha corregit la pèrdua de precisió de dades per als tipus de dades decimals (#7527)</li>
+<li>[Fix][Connector-V2] Arreglar la consulta jdbc sql no pot obtenir el camí de la taula (#7484)</li>
+<li>[Hotfix][Connector-V2] Correcció de null no inserit a es (#7493)</li>
+<li>[Fixbug] treball sql personalitzat de doris (#7464)</li>
+<li>[Correcció] Corregiu les dades d'exemple d'oracle de l'error de columna (#7340)</li>
+<li>[Hotifx][Jdbc] Arreglar MySQL que no admet el tipus de columna &quot;ZEROFILL&quot; (#7407)</li>
+<li>[Reparació] [CDC] Corregiu l'error ortogràfic del nom del paquet (#7415)</li>
+<li>[Hotfix][Zeta] Fix hazelcast client hauria de sobreescriure l'adreça del clúster per l'env del sistema (#7790)</li>
+</ul>
+<h3>Zeta (motor ST)</h3>
+<ul>
+<li>[Core][Zeta] Si Zeta no és un descobriment TCP, no pot trobar altres membres (#7757)</li>
+<li>[Arreglar][Zeta] Arreglar l'aïllament dels recursos que no funcionava en diversos nodes (#7471)</li>
+</ul>
+<h3>Transformador</h3>
+<ul>
+<li>[Error][Transforms-V2] Arreglar la transformació LLM no pot analitzar el tipus de valor booleà (#7620)</li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li>[Arreglar][CI] Arreglar la comprovació de documents de pèrdua de CI quan augmenta la PR (#7749)</li>
+<li>[Reparació ràpida][ci] Corregiu l'error de la capçalera de la llicència de github ci (#7738)</li>
+<li>[Corregir][CI] Afegeix la sincronització de documents per corregir l'error ci (#7720)</li>
+<li>[correcció ràpida] solucioneu el problema inestable de FixSlotResourceTest (#7577)</li>
+<li>El controlador de càrrega remota [Fix][e2e] ignora el certificat per evitar la caducitat de l'adreça del certificat (#7547)</li>
+<li>[Correcció] Corregiu l'error de creació del document (#7546)</li>
+<li>[Arreglar][doc] corregir l'enllaç mort (#7508)</li>
+<li>[Arreglar] actualització de l'enllaç mort de paimon.apache.org (#7504)</li>
+<li>[Reparació] [Mètrica] corregeix les mètriques múltiples esporàdiques ci (#7468)</li>
+<li>[Solucionar] Arreglar l'enllaç mort a l'URL de la llista de connectors de seatunnel (#7453)</li>
+<li>[FIX][E2E]Modifica el cas de prova d'OceanBase a la darrera imatge de canvi d'image (#7452)</li>
+</ul>
+<h2>Millora</h2>
+<h3>Nucli</h3>
+<ul>
+<li>[Millora][Spark] Converteix el tipus de matriu al tipus exacte (#7758)</li>
+<li>[Millora][Zeta] Divideix el carregador de classes del grup de tasques (#7580)</li>
+<li>[Millora][Core] Les variables de configuració actualitzen el document i afegeixen un cas de prova (#7709)</li>
+<li>[Millora][Zeta] Afegeix el registre per a tryTriggerPendingCheckpoint perquè l'hora del servidor és incorrecta (#7717)</li>
+<li>[Millora][EventService] millora el codi d'esdeveniment i extreu el codi d'esdeveniment a EventService (#7153)</li>
+<li>[Chore] Ajustos a l'especificació del codi (#7572)</li>
+<li>[Chore] Actualitza l'exemple de zeta log4j2.properties (#7563)</li>
+<li>[Millora] Actualitza el document docker i crea l'etiqueta (#7486)</li>
+<li>[Millora][Zeta] Gestioneu la privadesa de l'usuari quan envieu els registres de configuració d'impressió d'una tasca (#7247)</li>
+<li>[Millora][API] Afegeix el tipus de mode de desat IGNORE (#7443)</li>
+<li>[Millora][API] Mou el catàleg obert a SaveModeHandler (#7439)</li>
+<li>[Millora] Omet la descàrrega de dependència transitiva quan instal·leu connectors (#7374)</li>
+<li>[Millora] Transformació d'inserció de suport de Flink (#7592)</li>
+</ul>
+<h3>Connector-V2</h3>
+<ul>
+<li>[Millora][Connector-v2] Traieu el codi inútil i afegiu el document changelog per a la pica Paimon (#7748)</li>
+<li>[Millora][Connector-V2] Optimitza l'estructura del paquet sqlserver (#7715)</li>
+<li>[Millora][Connector-V2] Optimitza el codi milvus (#7691)</li>
+<li>[Millora][Redis]L'ordre d'escaneig Redis admet les versions 5, 6, 7 (#7666)</li>
+<li>[Millora][Connector-V2] Admet el fitxer comprimit de lectura de l'arxiu (#7633)</li>
+<li>[Millora][Jdbc] La taula truncada Jdbc hauria de comprovar la taula no la base de dades (#7654)</li>
+<li>[Millora] [Connector-V2] Optimitza el codi de configuració del connector milvus (#7658)</li>
+<li>[Millora][Connector-V2] El temps admet el valor predeterminat (#7639)</li>
+<li>[Millora][Iceberg] Afegeix el mode de desat per crear una taula de prova de clau principal (núm. 7641)</li>
+<li>[Millora][Kafka] la font kafka ha refactoritzat una mica de lògica de lectura del lector (#6408)</li>
+<li>[Millora][Connector-V2][MongoDB] Un BsonInt32 es convertirà en un tipus llarg (#7567)</li>
+<li>[Millora][Connector-v2] Millora el missatge d'excepció en majúscules i minúscules per al lavabo de Paimon (#7549)</li>
+<li>[Millora][Connector-v2] Admet mysql 8.1/8.2/8.3 per a jdbc (#7530)</li>
+<li>[Millora][Connector-v2] Allibera el recurs a closeStatements, fins i tot una excepció a executeBatch (#7533)</li>
+<li>[Millora][Connector-V2] Elimina la versió de format de taula d'iceberg de codi dur (#7500)</li>
+<li>[Millora][Connector-V2] Fake admet la configuració de columnes (#7503)</li>
+<li>[Millora][Connector-V2] actualitza vectorType (#7446)</li>
+<li>[Millora] Millora alguns connectors, prepara el missatge d'error de comprovació (#7465)</li>
+<li>[Millora] Refactor S3FileCatalog i la seva fàbrica (#7457)</li>
+<li>[Millora] S'ha afegit OSSFileCatalog i la seva fàbrica (#7458)</li>
+<li>[Millora][Connector-V2] Reutilitza la connexió al StarRocksCatalog (#7342)</li>
+<li>[Millora][Connector-V2] Elimina el límit de la taula del sistema (#7391)</li>
+<li>[Millora][Connector-V2]Compatible amb la funció d'aigües multitaules per al correu electrònic (#7368)</li>
+<li>[Millora] Actualitza la plantilla de sol·licitud d'extracció i la guia d'acció github (#7376)</li>
+<li>[Millora][Connector-V2] Tanca tot el conjunt de resultats després d'utilitzar-lo (#7389)</li>
+<li>[Millora] afegeix dialecte starrocks jdbc (#7294)</li>
+</ul>
+<h3>Transformar</h3>
+<ul>
+<li>[Millora][Transforma] Millora la consulta sql interna per al tipus de camp de mapa (#7718)</li>
+<li>[Millora][Transforma] Admet errorHandleWay a la transformació jsonpath (#7524)</li>
+<li>[Millora][Transform-v2] Refactoritza una transformRow de FilterFieldTransform (#7598)</li>
+<li>[Millora][Transforma] Afegeix el proveïdor de models LLM Microsoft #7778</li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li>[Millora][CI] Mou paimon a una tasca única (#7719)</li>
+<li>[Millora][Prova][Connector-V2][MongoDB] Afegeix alguns casos de prova per a BsonToRowDataConverters (#7579)</li>
+<li>[Millora][Prova] Elimina el codi inútil de S3Utils. (#7515)</li>
+<li>[Millora][E2E] actualitza la imatge de Doris a la versió oficial #7773</li>
+</ul>
+<h2>Característica</h2>
+<h3>Nucli</h3>
+<ul>
+<li>[Funció][Flink] Admet diverses taules de lectura i escriptura (#7713)</li>
+<li>[Funció][Zeta][Core] Admet el fitxer de registre de sortida de la feina (#7712)</li>
+<li>[Característica][REST-API] Afegeix un descans de descàrrega de fil api (#7615)</li>
+<li>[Feature][rest-api] Afegeix si l'identificador del node mestre (#7603)</li>
+<li>Tasca de cancel·lació de lots d'intèrpret d'ordres [Feature][Core] (núm. 7612)</li>
+<li>[Funció] Admet la substitució de variables de configuració amb el valor predeterminat (#7562)</li>
+<li>[Funció][zeta]Compatibilitat amb l'exposició de mètriques de supervisió mitjançant el protocol d'exportació prometheus (núm. 7564)</li>
+<li>[Funció][Zeta] afegeix la resta api per actualitzar les etiquetes de nodes (#7542)</li>
+<li>[Funció][Zeta] Optimitzat llm doc &amp;&amp; afegeix DOUBAO LLM (#7584)</li>
+<li>[Funció][Zeta] Admet la sortida de l'identificador del treball de traça slf4j mdc als registres (#7491)</li>
+<li>[Característica][Nucli] S'ha afegit rest-api per a l'inici i l'aturada del lot (#7522)</li>
+<li>[Funció][Core] Afegeix una notificació d'esdeveniments per a tots els connectors (#7501)</li>
+<li>[Funció] afegeix el fitxer docker (#7346)</li>
+<li>[Funció][Zeta] S'ha afegit altres mètriques d'informació de taules múltiples (#7338)</li>
+<li>[Funció][Spark] Admet diverses taules de lectura i escriptura (#7283)</li>
+</ul>
+<h3>Connector-V2</h3>
+<ul>
+<li>[Característica][Connector-V2] Assert suport comprovació de taules múltiples (#7687)</li>
+<li>[Funció][Connector-Paimon] Admet la divisió dinàmica de cubs millora l'eficiència d'escriptura de Paimon (#7335)</li>
+<li>[Funció][Connector-v2] Admet la lectura en temps real per a paimon (#7681)</li>
+<li>[Característica][Connector-V2] Optimitza la pica hudi (#7662)</li>
+<li>[Feature][Connector-V2] jdbc saphana source tablepath suport visual i sinònim (#7670)</li>
+<li>[Característica][Connector-V2] La pica de fitxers Ftp admet taules múltiples i mode de desar (#7665)</li>
+<li>[Funció] Admet la font del connector tidb cdc #7199 (#7477)</li>
+<li>[Funció][kafka] Afegeix arg poll.timeout per als missatges d'enquesta d'interval (#7606)</li>
+<li>[Feature][Connector-V2][Hbase] implementa el catàleg hbase (#7516)</li>
+<li>[Característica][Cerca elàstica] Admet la funció d'origen multitaules (#7502)</li>
+<li>[Característica][CONNECTORS-V2-Paimon] Taula truncada compatible amb Paimon Sink (núm. 7560)</li>
+<li>[Característica][Connector-V2] Admet el connector de font i pica Qdrant (#7299)</li>
+<li>[Característica][Connector-V2] Admet la funció d'aigüera multitaula per a HBase (#7169)</li>
+<li>[Característica][Connector-V2] Admet connector tipus sentit (#7450)</li>
+<li>[Feature][Rabbitmq] Permet la configuració de la durabilitat de la cua i la política d'eliminació (#7365)</li>
+<li>[Característica][Connector-V2] Afegeix l'opció <code>decimal_type_narrowing</code> a jdbc (#7461)</li>
+<li>[Característica][connector-v2]Afegiu suport per a l'anàlisi de dades Kafka Protobuf (#7361)</li>
+<li>[Feature][Connector-V2][Tablestore] Connector de font de suport per a Tablestore #7448 (#7467)</li>
+<li>[Característica][Connector-V2] Admet opengauss-cdc (#7433)</li>
+<li>[Feature][Connector-V2] Admet triar la pàgina d'inici a la paginació http (#7180)</li>
+<li>[Feature][Connector-V2][OceanBase] Admet tipus de vectors a OceanBase (#7375)</li>
+<li>[Feature][Connector-V2] El suport de la font falsa produeix dades vectorials (#7401)</li>
+<li>[Funció][Connector-V2][Iceberg] Compatibilitat amb Iceberg Kerberos (#7246)</li>
+<li>[Feature][Connector-V2] SqlServer admet el tipus definit per l'usuari (#7706)</li>
+<li>[Característica][Connector-V2] dipòsit de fitxers sftp suporta múltiples taules i mode de desar (#7668)</li>
+</ul>
+<h3>Transformar</h3>
+<ul>
+<li>[Feature][Transforms-V2] LLM transforms Admet nom de camp personalitzat (#7640)</li>
+<li>[Funció][Transforms-V2] Suport a les transformacions de LLM KimiAI (#7630)</li>
+<li>[Futur][Transforms-V2] projecció de camp de suport llm trans (#7621)</li>
+<li>[Funció][Transformar] Afegeix una transformació d'inserció (#7534)</li>
+</ul>
+<h2>Documents</h2>
+<ul>
+<li>[Documents] Spark use doc update (#7722)</li>
+<li>[Docs] Millora el document d'enfonsament de startrocks (núm. 7744)</li>
+<li>[Docs] Afegeix la sessió a sidebars.js (#7742)</li>
+<li>[Documents] Afegeix una guia de sintonització per a doris sink en mode de reproducció en temps real (#7732)</li>
+<li>[Docs] Actualitza el document de compilació dinàmica (#7730)</li>
+<li>[Docs] Millora el document de desplegament del motor per ometre el desplegament client (#7723)</li>
+<li>[Docs] Afegeix algunes icones de connector (#7710)</li>
+<li>[Docs] S'ha corregit el document de la pica del rusc (núm. 7696)</li>
+<li>[Docs] Refactor del document de configuració de l'entorn de la feina (#7631)</li>
+<li>[Docs] Afegeix un document per a l'evolució de l'esquema mysql-cdc (#7626)</li>
+<li>[Docs] Documentació addicional sobre api. (#7645)</li>
+<li>[Docs] Afegiu un mètode d'ús per a una paraula clau a sql-config (#7594)</li>
+<li>[Docs] afegeix la guia del clúster docker (núm. 7532)</li>
+<li>[Documents] Afegeix un recordatori per al sufix del fitxer de configuració de la feina (#7625)</li>
+<li>[Docs] Document de telemetria fixa (#7623)</li>
+<li>[Documents] Corregiu l'error d'escapada del símbol del document (#7611)</li>
+<li>Enllaç d'aïllament de recursos [Docs] per afegir etiquetes de nodes d'actualització (núm. 7607)</li>
+<li>[Docs] Actualització PostgreSQL-CDC.md (#7601)</li>
+<li>[Documents] Millora l'inici ràpid i la creació a partir del codi font (#7548)</li>
+<li>[Documents] Actualitza l'enllaç de descàrrega del jar i la barra lateral de formats (#7569)</li>
+<li>[Docs]afegiu el document kafka (#7553)</li>
+<li>[Docs] Eliminar una opció <code>fs.oss.credentials.provider</code> (#7507)</li>
+<li>[Docs] Actualitza l'estructura del document (#7425)</li>
+<li>[Docs] Actualitzeu la guia i afegiu un exemple (#7388)</li>
+<li>[ASF] Afegeix un nou col·laborador (#7399)</li>
+<li>[Docs] Millora el document font de startrocks #7777</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/apache/seatunnel">apache/seatunel</a> · <code>2.3.8</code> · 2024-10-14 · <a href="https://github.com/apache/seatunnel/releases/tag/2.3.8">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/seatunnel/2.3.9"> <span class="k">← A continuació</span> <span class="t">2.3.9</span> </a> <a href="/releases/seatunnel/2.3.7"> <span class="k">Anterior →</span> <span class="t">2.3.7</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/seatunnel/releases/tag/2.3.8" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span>apache/seatunnel</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Correcció d&#39;errors</a><a href="#" class="lv3">Nucli</a><a href="#" class="lv3">Connectors</a><a href="#" class="lv3">Zeta (motor ST)</a><a href="#" class="lv3">Transformador</a><a href="#" class="lv3">CI</a><a href="#" class>Millora</a><a href="#" class="lv3">Nucli</a><a href="#" class="lv3">Connector-V2</a><a href="#" class="lv3">Transformar</a><a href="#" class="lv3">CI</a><a href="#" class>Característica</a><a href="#" class="lv3">Nucli</a><a href="#" class="lv3">Connector-V2</a><a href="#" class="lv3">Transformar</a><a href="#" class>Documents</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/seatunnel/3.1.0"> <span class="v">3.1.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/seatunnel/3.0.0"> <span class="v">v3.0.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/seatunnel/2.3.13"> <span class="v">2.3.13</span> <span class="d">26-03-14</span> </a> </li><li> <a href="/releases/seatunnel/2.3.12"> <span class="v">2.3.12</span> <span class="d">25-09-12</span> </a> </li><li> <a href="/releases/seatunnel/2.3.11"> <span class="v">2.3.11</span> <span class="d">25-05-27</span> </a> </li><li> <a href="/releases/seatunnel/2.3.10"> <span class="v">2.3.10</span> <span class="d">25-03-26</span> </a> </li><li> <a href="/releases/seatunnel/2.3.9"> <span class="v">2.3.9</span> <span class="d">25-01-19</span> </a> </li><li> <a href="/releases/seatunnel/2.3.8" aria-current="true"> <span class="v">2.3.8</span> <span class="d">24-10-14</span> </a> </li> </ul> <a href="/ca/releases/seatunnel" class="mono rail-all"> Veure-ho tot 51 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

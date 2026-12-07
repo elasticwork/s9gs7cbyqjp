@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.11.0 — STAGS NextStack</title><meta name="description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/netdata/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.11.0 — STAGS NextStack"><meta property="og:description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta property="og:url" content="https://www.stags.cn/ar/releases/netdata/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/netdata/2.11.0/#article","headline":"netdata v2.11.0 release notes","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/netdata/2.11.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_2.11.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/netdata/2.11.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/netdata/2.11.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/netdata/2.11.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/netdata/2.11.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/netdata/2.11.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/netdata/2.11.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/netdata/2.11.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/netdata/2.11.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/netdata/2.11.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/netdata/2.11.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/netdata/2.11.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/netdata/2.11.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/netdata/2.11.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/netdata/2.11.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/netdata/2.11.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/netdata/2.11.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/netdata/2.11.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/netdata/2.11.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/netdata/2.11.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/netdata/2.11.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/netdata/2.11.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/netdata/2.11.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/netdata/2.11.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/netdata/2.11.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/netdata/2.11.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/netdata/2.11.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/netdata/2.11.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/netdata/2.11.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/netdata/2.11.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/netdata/2.11.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/netdata/2.11.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/netdata/2.11.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/netdata/2.11.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/netdata">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.11.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>12129 كلمات · 56 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>١٢ أغسطس ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span class="k">مصدر</span>netdata/netdata </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/netdata/2.11.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/netdata/2.11.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>نت داتا v2.11.0</h1>
+<h2>أبرز</h2>
+<ul>
+<li><strong>توسيع Netdata من &quot;داخل الجهاز&quot; إلى الشبكة</strong> - يقدم v2.11.0 مراقب الشبكة، وتدفقات الشبكة (NetFlow v5/v9، IPFIX، sFlow)، وطوبولوجيا الشبكة وتعيين تبعيات التطبيقات كـ <em>معاينات تقنية</em>، بالإضافة إلى فك تشفير SNMP Trap Lister لأكثر من 800 ملف تعريف للبائع وتغطية جهاز SNMP تنمو من 229 إلى 273 ملفًا شخصيًا. وهذا أمر مهم لأن رؤية الشبكة تقع الآن على نفس النموذج لكل ثانية، والمستضاف ذاتيًا، والتكوين صفر مثل مقاييس المضيف - ولكن المعاينات لا تزال تتحرك بشكل واضح من حيث النطاق والتعبئة والدعم، لذا تعامل معها على أنها قابلة للتقييم بدلاً من الإنتاج التعاقدي.</li>
+<li><strong>تصبح السجلات ركيزة من الدرجة الأولى على محرك واحد</strong> — تتم إضافة استيعاب سجل OTLP وتخزينه والاستعلام عنه إلى علامة التبويب <strong>السجلات</strong> الحالية جنبًا إلى جنب مع أجهزة الاستقبال <code>journald</code> و<code>filelog</code> و<code>syslog</code>، مع الاحتفاظ القابل للتكوين وتحويل السجل إلى القياس. التغيير الرئيسي ذو طابع معماري: يدعم الآن محرك واحد عالي الأوجه ومسجل النظام وأحداث Windows وسجلات OpenTelemetry ومصائد SNMP وتدفقات الشبكة - خمسة أنواع من الإشارات على سطح استعلام واحد، وكلها مخزنة على البنية الأساسية الخاصة بك.</li>
+<li><strong>تغييرات Collector وAPI مع آثار الترحيل</strong> — يُكمل مُجمع AWS CloudWatch الجديد (47 ملف تعريف خدمة، وأكثر من 800 مقياس، واكتشاف تمت تصفيته بالعلامات، وسياسات الاستعلام للحد من تكلفة API) مجموعة السحابة الرئيسية؛ تمت إعادة بناء مُجمع Prometheus باستخدام محرك إعادة تسمية كامل، وإعادة تسمية مترية على مستوى الوظيفة ومحلل مروري أحادي تم ترحيله إلى إطار عمل مُجمع V2، لذلك يجب على أي شخص لديه ملفات تعريف Prometheus مخصصة إعادة التحقق منها مقابل <code>prometheus-profile-format</code> الجديد. يكتسب الاستعلام API <code>limit</code> لاستعلامات البعد الأعلى N وتجميع الوقت <code>latest</code> مع مسار سريع للتخزين المؤقت للمجمع، بالإضافة إلى إصلاحات صحة العلاقة الأساسية/المجموعة حسب.</li>
+<li><strong>التوسيع والذكاء الاصطناعي وتعزيز الأمان في السحابة والوكيل</strong> - يمكنك ربط خوادم MCP الخاصة بك (GitHub، PagerDuty، Atlassian Cloud، مخصص) بمساحة لـ Netdata AI (أدوات للقراءة فقط، يتم فرضها بواسطة Netdata)، مع طرق عرض إدارة الأسطول الجديدة والعقد/التنبيهات التي تم إعادة بنائها لغرف مكونة من 50000 عقدة، وقواعد إسكات مرتبطة بالمنطقة الزمنية الآمنة للتوقيت الصيفي، و تم فتح تطبيق الهاتف المحمول للخطط المجانية. تحت ذلك، تحصل نقاط نهاية MCP على ACL ورموز حاملة مخصصة، ويمتد جهد الاستقرار/أمان الذاكرة المكون من 87 جزءًا إلى محرك قاعدة البيانات، والبث، وACLK، والصحة، وML، وlibnetdata - وهو أمر مناسب إذا كنت تقوم بتشغيل عمليات نشر كبيرة أو حساسة للأمان.</li>
+<li><strong>إرشادات الترقية: قوية بالنسبة لمعظم الأشخاص، مع تحذيرات صريحة للنظام الأساسي</strong> — تستحق الترقية لمستخدمي الشبكة/SNMP أو مستخدمي السجلات وأي شخص على مسار الأسطول الكبير أو المسار متعدد السحابات. استدعاء تغيير الدعم: يمثل v2.11.0 <strong>نهاية الدعم الكامل لـ RHEL 7.x وCentOS 7.x وAmazon Linux 2</strong> (بالإضافة إلى إشعار الإيقاف)، لذلك يجب على هؤلاء المستخدمين التخطيط للترحيل قبل اعتماده. إن إعادة بناء نظام التشغيل macOS الأصلي وإعادة صياغة طبقة perflib لنظام التشغيل Windows تعني أيضًا أنه يجب على مستخدمي نقطة النهاية على أنظمة التشغيل تلك التحقق من جامعيهم. لا يوجد شيء هنا يشير إلى إصدار غير متاح أو إصدار بيانات التعريف فقط.</li>
+</ul>
+<h2>جدول المحتويات</h2>
+<ul>
+<li><a href="#v2110-release-summary">ملخص</a></li>
+<li><a href="#v2110-release-highlights">الإضاءات</a>
+<ul>
+<li><a href="#v2110-highlight-network-monitor">لوحة معلومات مراقبة الشبكة (معاينة فنية)</a></li>
+<li><a href="#v2110-highlight-network-flows">تدفقات الشبكة: NetFlow وIPFIX وsFlow (معاينة فنية)</a></li>
+<li><a href="#v2110-highlight-topology">طوبولوجيا الشبكة وتبعيات التطبيقات (معاينة فنية)</a></li>
+<li><a href="#v2110-highlight-snmp-traps">مستمع SNMP</a></li>
+</ul>
+</li>
+<li><a href="#v2110-highlight-snmp-coverage">تغطية جهاز SNMP الموسعة</a>
+<ul>
+<li><a href="#v2110-highlight-otel-logs">السجلات: استيعاب OpenTelemetry ومحرك السجل الموحد</a></li>
+<li><a href="#v2110-highlight-cloudwatch">AWS CloudWatch Collector</a></li>
+<li><a href="#v2110-highlight-new-collectors">المجمعات الجديدة</a></li>
+<li><a href="#v2110-highlight-endpoints">مراقبة نقطة النهاية: macOS وWindows وFreeBSD وLinux</a></li>
+<li><a href="#v2110-highlight-prometheus">إصلاح شامل لأداة التجميع Prometheus</a></li>
+<li><a href="#v2110-highlight-queries">محرك الاستعلام وAPI</a></li>
+<li><a href="#v2110-highlight-cloud-ai">Netdata Cloud: استكشاف أخطاء الذكاء الاصطناعي وإصلاحها وMCP</a></li>
+<li><a href="#v2110-highlight-cloud-alerts">Netdata Cloud: التنبيهات والإشعارات</a></li>
+<li><a href="#v2110-highlight-cloud-nav">Netdata Cloud: إدارة الأسطول وتوسيع نطاقه</a></li>
+<li><a href="#v2110-highlight-cloud-dashboards">Netdata Cloud: لوحات المعلومات والمخططات</a></li>
+<li><a href="#v2110-highlight-security">تعزيز الأمان</a></li>
+<li><a href="#v2110-highlight-rhel7-eol">انتهاء الدعم الكامل لـ RHEL 7.x وCentOS 7.x وAmazon Linux 2</a></li>
+</ul>
+</li>
+<li><a href="#v2110-acknowledgements">شكر وتقدير</a></li>
+<li><a href="#v2110-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A7%D8%AA">المساهمات</a>
+<ul>
+<li><a href="#v2110-contributions-collectors">المجمعون</a></li>
+<li><a href="#v2110-contributions-packaging">التغليف/التثبيت</a></li>
+<li><a href="#v2110-contributions-documentation">التوثيق</a></li>
+<li><a href="#v2110-contributions-other">التغييرات الملحوظة الأخرى</a></li>
+</ul>
+</li>
+<li><a href="#v2110-deprecation-notice">إشعار الإهمال</a></li>
+<li><a href="#v2110-support-options">خيارات الدعم</a></li>
+</ul>
+<h2>ملخص الإصدار &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</h2>
+<p>لقد كانت Netdata دائمًا جيدة بشكل استثنائي في شيء واحد محدد: إخبارك، في كل ثانية وبدون أي تكوين،
+ما الذي يحدث ** داخل ** الآلة. v2.11.0 هو الإصدار حيث يتوقف ذلك عن كونه الحدود.
+يحدث هنا شيئان، ويغيران معًا ماهية Netdata.
+<strong>أولاً، يتعرف Netdata على الشبكة.</strong> توفر لوحة المعلومات الجديدة <strong>مراقبة الشبكة</strong> مخزون الأجهزة والمقاييس والهيكل،
+التدفقات والفخاخ والتنبيهات في مكان واحد. وخلفه، تتلقى <strong>تدفقات الشبكة</strong> NetFlow وIPFIX وsFlow من أجهزة التوجيه لديك،
+التبديل وجدران الحماية وتحويل السجلات الأولية إلى عرض متعدد الأوجه لمن يتحدث إلى من. ** طوبولوجيا الشبكة ** يمشي
+أجهزتك عبر SNMP وترسم خريطة الطبقة الثانية والطبقة الثالثة - جيران LLDP، وإعادة توجيه قواعد البيانات، وOSPF وBGP
+التقاربات - في حين أن <strong>تعيين تبعيات التطبيق</strong> يفعل الشيء نفسه بالنسبة لبرنامجك، حيث يقرأ بيانات مضيفي Linux
+kernels لتعيين ما تتحدث إليه كل عملية وحاوية وعبء عمل Kubernetes، دون أي أداة يمكن استخدامها. ** فخ SNMP
+المستمع ** يجعل Netdata جهاز استقبال اعتراض يقوم بفك تشفير الاعتراضات من أكثر من 800 ملف تعريف للبائع إلى
+المخططات والرسائل القابلة للقراءة بدلاً من معرفات الكائنات الخام. وبتغذية كل ذلك، زادت تغطية جهاز SNMP من **229 إلى 273
+الملفات الشخصية <strong>. لا تزال قواعد Netdata المعتادة سارية: ملفات التعريف مكتوبة بالفعل، ويظل التجميع والتخزين بمفردك
+البنية التحتية، ولا يوجد الكثير مما يمكن تكوينه بخلاف إخبار Netdata بمكان وجود الأجهزة. مراقب الشبكة، الشبكة
+يتم تقديم التدفقات وطوبولوجيا الشبكة في شكل <strong>معاينات فنية</strong> — كاملة بما يكفي للتشغيل اليوم، ومفتوحة لكل مستخدم Netdata
+أثناء المعاينة، وما زال يتحرك بسرعة.
+<strong>ثانيًا، وبنفس القدر من الأهمية، تصبح السجلات ركيزة من الدرجة الأولى للنظام الأساسي.</strong> يضيف هذا الإصدار <strong>OpenTelemetry
+السجلات</strong> — يتم استيعاب سجلات سجل OTLP وتخزينها والاستعلام عنها من نفس علامة التبويب <strong>السجلات</strong> التي تخدم مجلة systemd بالفعل
+وأحداث Windows، مع أجهزة الاستقبال <code>journald</code> و<code>filelog</code> و<code>syslog</code>، والاحتفاظ القابل للتكوين، وتحويل السجل إلى القياس
+وتحليل للخطوط غير المنظمة. التغيير الأعمق هو معماري: نفس محرك السجل ذو الأوجه العالية والعناصر الأساسية الآن
+يدعم ** مجلة systemd وأحداث Windows وسجلات OpenTelemetry ومصائد SNMP وتدفقات الشبكة ** على حد سواء. خمسة مختلفة جدا
+أنواع الإشارات، وسطح استعلام واحد، وكلها مخزنة على البنية التحتية الخاصة بك.
+حول هذين الاثنين، يكمل هذا الإصدار مجموعة السحابة الرئيسية باستخدام <strong>AWS CloudWatch Collector</strong> الجديد - وهو النظير لـ
+تمت إضافة مُجمع Azure Monitor في v2.10.0 - ويعيد بناء ** مُجمع Prometheus ** حول محرك إعادة تسمية حقيقي
+مع ملفات تعريف التطبيق. تحت كل ذلك يوجد أكبر جهد قمنا بشحنه لتحقيق الاستقرار وأمان الذاكرة على الإطلاق
+في إصدار واحد: 87 جزءًا إضافيًا عبر محرك قاعدة البيانات، والتدفق، وACLK، والصحة، وML، وlibnetdata.
+تم تعزيز قدرات مراقبة نقطة النهاية القوية لـ Netdata. ** تمت إعادة بناء مراقبة نظام التشغيل MacOS محليًا <strong>: موحد
+تسجل من خلال إطار عمل Apple OSLog وأجهزة استشعار GPU وSMC وIOHID والمراوح والطاقة والبطارية والضغط الحراري وNVMe
+الصحة، والتي لم يكن من الممكن الوصول إلى أي منها من قبل دون النزول إلى <code>log show</code> و<code>powermetrics</code> باليد. وأضاف ويندوز
+<strong>مراقبة Active Directory</strong> و</strong>SMB</strong> على طبقة perflib مُعاد صياغتها، أضاف FreeBSD <strong>مراقبة مكالمات النظام</strong>، و
+أضاف Linux <strong>مراقبة النظام الفرعي للتدقيق</strong>. وكيل واحد، وأربعة أنظمة تشغيل لنقاط النهاية، بدقة في الثانية لكل منها.
+في <strong>Netdata Cloud</strong>، أصبح استكشاف أخطاء الذكاء الاصطناعي وإصلاحها أكثر دقة وأكثر صلة: يمكنك الآن الاتصال بخوادم MCP الخاصة بك
+إلى Netdata Space — GitHub وPagerDuty وAtlassian، والخوادم المخصصة الخاصة بك — وسيستخدمها Netdata AI أثناء
+التحقيق. إلى جانب ذلك، تعرض طرق عرض <strong>إدارة الأسطول</strong> الجديدة العقد على أنها أشكال سداسية للحالة، كما كانت طرق عرض العقد والتنبيهات
+أعيد تصميمها لتظل بطلاقة في <strong>الغرف التي تحتوي على 50000 عقدة</strong>، واكتسبت قواعد الصمت جدولة مرتبطة بالمنطقة الزمنية، كما أصبح تطبيق الهاتف المحمول
+مفتوح للجميع على الخطط المجانية.
+| ميزة | أبرز الأحداث | التفاصيل |
+|:--------------------------------------------------------------------------------------------------------------||:----------------------------------------------------------------------------------------------------------------------------------------------------------||
+| لوحة تحكم مراقبة الشبكة | مكان واحد للشبكة بأكملها&lt;br/&gt;<em>المعاينة الفنية</em> | • نظرة سريعة على جرد الأجهزة والموردين والصحة وأفضل المتحدثين&lt;br/&gt;• نظرة عامة، والأجهزة، والمقاييس، والطوبولوجيا، وNetFlow، وعلامات التبويب الفرعية للاعتراضات والتنبيهات&lt;br/&gt;• حركة المرور والسرعة ومعدلات الخطأ لكل جهاز ولكل واجهة |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">تدفقات الشبكة</a> | NetFlow v5/v9، IPFIX، sFlow&lt;br/&gt;<em>معاينة فنية</em> | • مكون إضافي جديد عالي الإنتاجية لتحليل التدفق مع مجلة خاصة به من أربع طبقات&lt;br/&gt;• محاسبة Cisco ASA NSEL&lt;br/&gt;• الإثراء بنطاقات IP لموفر الخدمة السحابية، وبيانات BGP/RIPE RIS، ووضع علامات IP الخاصة |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">طوبولوجيا الشبكة</a> | اكتشاف طوبولوجيا L2 وL3&lt;br/&gt;<em>معاينة فنية</em> | • طبولوجيا الطبقة الثانية المستندة إلى LLDP وFDB وSTP&lt;br/&gt;• قطاعات الشبكة الفرعية L3 بالإضافة إلى تقارب OSPF وBGP&lt;br/&gt;• البحث عن بائع MAC OUI وإثراء DNS العكسي |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">تعيين تبعية التطبيق</a> | خرائط الخدمة لكل مضيف، بدون أدوات&lt;br/&gt;<em>معاينة فنية</em> | • ما تتحدث عنه كل عملية، اقرأه من جدول مقبس kernel&lt;br/&gt;• يتم إسناده لكل حاوية وصورة ووحدة نظام وكبسولة/حمل عمل Kubernetes (Linux)&lt;br/&gt;• أعد تجميع الخريطة حسب اسم العملية أو الحاوية أو PID |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">مستمع فخ SNMP</a> | أكثر من 800 ملف تعريف لمصيدة البائعين | • فك تشفير الملاءمة المستندة إلى الملف الشخصي في المخططات وإدخالات السجل&lt;br/&gt; • إثراء الملاءمة وإعادة توجيهها إلى SIEM&lt;br/&gt; • قابل للتكوين عبر واجهة مستخدم التكوين الديناميكي |
+| تغطية جهاز SNMP الموسعة | 273 ملفًا تعريفيًا للجهاز، ارتفاعًا من 229 | • تحسينات Cisco Catalyst وCisco Nexus وFortiGate وCheck Point&lt;br/&gt;• مراقبة جلسة BGP ومراقبة ترخيص جهاز الشبكة&lt;br/&gt;• أسماء سياقات SNMPv3، وتعيينات قيمة القناع النقطي، ووضع <code>ping_only</code> |
+| سجلات | محرك واحد، خمسة أنواع إشارة | • استيعاب سجل OpenTelemetry (OTLP) والاستعلام والاحتفاظ به&lt;br/&gt; • أجهزة استقبال دفتر اليومية وسجل الملفات وسجل النظام؛ تحويل السجل إلى المقياس&lt;br/&gt;• نفس المحرك ذو الأوجه يدعم الآن دفتر اليومية وأحداث Windows والفخاخ والتدفقات |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">AWS CloudWatch Collector</a> | 47 ملفًا تعريفيًا للخدمة، وأكثر من 800 مقياس | • الاكتشاف التلقائي للموارد من خلال تصفية العلامات ودعم الحسابات المتعددة&lt;br/&gt;• تنبيهات صحة المخزون، بما في ذلك. صحة الهدف لموازنة التحميل وMSK&lt;br/&gt;• سياسات الاستعلام للتحكم في تكلفة API على مقاييس متفرقة |
+| جامعي جديد | شبكات كاتو ونظام التشغيل PAN-OS والمزيد | • مراقبة SASE وجدار الحماية لشبكات Cato Networks وPalo Alto PAN-OS&lt;br/&gt;• أدوات تجميع نقاط النهاية الجديدة لنظام التشغيل macOS وWindows وLinux وFreeBSD&lt;br/&gt;• اكتشاف خدمة HTTP وخرائط التمثيل اللوني للنطاق وتجميع سلاسل الرسوم البيانية |
+| مراقبة نقطة النهاية | ماك، ويندوز، فري بي إس دي، لينكس | • سجلات macOS الأصلية، ووحدة معالجة الرسومات، وأجهزة الاستشعار، والمراوح، والطاقة، والصحة الحرارية وصحة NVMe&lt;br/&gt;• Windows Active Directory وSMB على طبقة perflib مُعاد صياغتها&lt;br/&gt;• مكالمات نظام FreeBSD؛ نظام تدقيق Linux الفرعي ومراقبة <code>nfds</code> |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">إصلاح شامل لوحدة التجميع Prometheus</a> | إعادة التسمية وملفات تعريف التطبيق | • محرك إعادة تسمية كامل مع إعادة تسمية مترية على مستوى الوظيفة&lt;br/&gt; • اكتشاف التطبيقات المستندة إلى ملف التعريف لسياقات المخطط&lt;br/&gt; • محلل دفق أحادي التمرير، تم ترحيله إلى إطار عمل جامع V2 |
+| محرك الاستعلام وAPI | استعلامات Top-N وصحتها | • معلمة <code>limit</code> جديدة لاستعلامات البعد العلوي &lt;br/&gt; • تجميع زمني جديد <code>latest</code> مع مسار سريع لذاكرة التخزين المؤقت للمجمع &lt;br/&gt; • تحديد العلاقة الأساسية الحتمية وإصلاحات التجميع حسب التجميع |
+| Netdata Cloud: استكشاف أخطاء الذكاء الاصطناعي وإصلاحها وMCP | أحضر خوادم MCP الخاصة بك | • ربط GitHub وPagerDuty وAtlassian Cloud بمساحة عبر OAuth&lt;br/&gt;• يستخدم Netdata AI أدوات متصلة في المحادثات والتقارير&lt;br/&gt;• أدوات للقراءة فقط، يتم فرضها بواسطة Netdata&lt;br/&gt;• التنبؤ بسعة الخوارزميات المتعددة مع التحديد التلقائي |
+| Netdata Cloud: التنبيهات والإشعارات | إسكات، تسميات، التكوين الخاطئ | • قواعد إسكات مثبتة على المنطقة الزمنية وآمنة للتوقيت الصيفي مع انتهاء الصلاحية تلقائيًا&lt;br/&gt;• تم تضمين تسميات المضيف في كل قناة إعلام&lt;br/&gt;• تم إخطار مسؤولي الفضاء بشأن التنبيهات التي تم تكوينها بشكل خاطئ&lt;br/&gt;• تكامل البريد الإلكتروني الجديد للمجموعة للقوائم البريدية المشتركة&lt;br/&gt;• تطبيق الهاتف المحمول الآن مجاني للجميع |
+| Netdata Cloud: إدارة الأسطول وتوسيع نطاقه | 50000 غرفة عقدة | • طرق عرض جديدة لإدارة أسطول العقد باستخدام الأشكال السداسية لمجموعة العقد&lt;br/&gt;• إعادة إنشاء الصفحة الرئيسية باستخدام خريطة الأسطول الجغرافي&lt;br/&gt;• تظل العقد والتنبيهات متقنة عند مستوى عالٍ جدًا من الأهمية |
+| Netdata Cloud: لوحات المعلومات والرسوم البيانية | بطاقات وتجميعات جديدة | • المخطط الزمني للحالة، والخريطة الحرارية، وعدد التنبيهات، وتقسيم العقد، وبطاقات المخزون&lt;br/&gt;• قوائم تشغيل لوحة المعلومات، بالإضافة إلى الاستيراد والتصدير&lt;br/&gt;• النسبة المئوية للمجموعة وتجميع الوقت <code>latest</code> |
+| الاستقرار والأمن والأداء | موثوقية الإنتاج | • بدء تشغيل أسرع للوكيل من خلال التحميل الأمثل لسياق المضيف&lt;br/&gt;• نقاط نهاية MCP محمية بواسطة قائمة ACL مخصصة ورموز حاملة&lt;br/&gt;• جهد كبير لسلامة الذاكرة عبر محرك قاعدة البيانات والبث وACLK |</p>
+<h2>أبرز الإصدار &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</h2>
+<h3>لوحة تحكم مراقبة الشبكة - معاينة فنية &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!ملاحظة]
+<strong>المعاينة الفنية.</strong> الإمكانات التالية — <strong>مراقبة الشبكة</strong>، <strong>تدفقات الشبكة</strong>، <strong>هيكل الشبكة</strong> و
+** تعيين تبعيات التطبيق ** - يتم إرساله كمعاينات فنية. كل ما هو موصوف هنا يعمل اليوم وهو مفتوح ل
+كل مستخدم Netdata أثناء المعاينة. ما لا يزال يتحرك هو الشكل المحيط بهم: نحن نقوم بتوسيع التغطية،
+تحسين الواجهات، والعمل على كيفية تجميع هذه الإمكانات ودعمها في نهاية المطاف، لذلك توقع أن تكون كذلك
+النطاق والتوفر لمواصلة التطور خلال الإصدارات القليلة القادمة. تعليقات المعاينة لها وزن حقيقي، من فضلك قل ذلك
+لنا ما تحتاجه من خلال أي من <a href="#v2110-support-options">قنوات الدعم</a> أدناه.
+يتم عرض كل شيء أدناه من خلال مكان واحد جديد في الواجهة: علامة تبويب مخصصة <strong>مراقبة الشبكة</strong> تجلب
+مخزون الأجهزة والمقاييس والهيكل والتدفقات والفخاخ معًا بدلاً من تركها كأدوات منفصلة.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/network-monitor-dashboard.png" alt="لوحة معلومات مراقب الشبكة تعرض عدد الأجهزة حسب النوع، وصحة الشبكة، والأخطاء والانقطاعات، والأجهزة حسب البائع، وأفضل الأجهزة حسب حركة المرور، ومخزون الأجهزة" />
+| علامة التبويب الفرعية | ما يظهر |
+|:-------------|:--------------------------------------------------------------------------------------||
+| <strong>نظرة عامة</strong> | عدد الأجهزة حسب النوع، وصحة الشبكة، والأخطاء والسقطات، والأجهزة حسب البائع، وأفضل الأجهزة حسب حركة المرور، ومخزون كامل للأجهزة |
+| <strong>الأجهزة</strong> | كل جهاز شبكة يتم اكتشافه مع البائع والنوع والعنوان |
+| <strong>المقاييس</strong> | المقاييس لكل جهاز ولكل واجهة: حركة المرور الداخلة والخارجة، وسرعة الواجهة، ومعدلات الخطأ والتجاهل |
+| <strong>الطوبولوجيا</strong> | خريطة الطبقة الثانية والطبقة الثالثة المكتشفة |
+| <strong>نت فلو</strong> | تحليل التدفق، مع البحث الكامل الأوجه الموضح أدناه |
+| <strong>الفخاخ</strong> | يتم فك ترميز SNMP كمخططات وإدخالات سجل قابلة للبحث |
+| <strong>تنبيهات</strong> | تنبيهات مرفوعة على أجهزة الشبكة |
+والنتيجة أن المهندس الذي يبحث في مشكلة في الشبكة يبدأ من <em>&quot;ما هي الأجهزة التي أملكها وهل هي
+صحي&quot;</em> ويتنقل إلى التدفقات أو الهيكل أو الاعتراضات دون مغادرة الصفحة.</p>
+</blockquote>
+<h3>تدفقات الشبكة: NetFlow وIPFIX وsFlow — معاينة فنية &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</h3>
+<p>يمكن لـ Netdata الآن تلقي سجلات تدفق الشبكة وتحليلها. الجديد
+يقبل البرنامج الإضافي [تدفقات الشبكة] (https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows) <strong>NetFlow v5/v9 وIPFIX وsFlow</strong> من
+أجهزة التوجيه والمحولات وجدران الحماية، وتحولها إلى عرض متعدد الجوانب وقابل للبحث حول من يتحدث إلى من على شبكتك.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/netflow-sankey.png" alt="تتدفق مجموعة عرض Sankey لتدفقات الشبكة حسب المصدر AS والبروتوكول والوجهة AS، مع الشريط الجانبي لمرشح الأوجه" />
+يمكن تجميع التدفقات وفرزها في أي حقل وتقديمها كجدول أو مخطط سانكي أو سلسلة زمنية أو بلد أو ولاية أو
+خرائط المدينة.</p>
+<h4>ما تحصل عليه</h4>
+<p>| ميزة | التفاصيل |
+|:--------------------------------------------|:----------------------------------------------------------------------------------------------||
+| <strong>ابتلاع البروتوكولات المتعددة</strong> | NetFlow v5 وv9 وIPFIX وsFlow على المستمعين القابلين للتكوين |
+| ** سيسكو ASA NSEL ** | سجلات محاسبة جدار الحماية، بما في ذلك أحداث الاتصال وNAT |
+| <strong>مجلة محلية من أربعة مستويات</strong> | السجلات الأولية بالإضافة إلى مجموعات مدتها دقيقة واحدة و5 دقائق وساعة واحدة، مخزنة على الوكيل |
+| <strong>إثراء</strong> | نطاقات IP لموفر الخدمة السحابية، وبيانات توجيه BGP/RIPE RIS، ووضع العلامات على IP الخاص، وDNS العكسي |
+| <strong>بحث الأوجه</strong> | يتدفق التصفية والتجميع بشكل تفاعلي من علامة التبويب <strong>مباشر</strong> |
+| <strong>الرسوم البيانية المحاسبية</strong> | مقاييس لكل مستمع ولكل مصدر على السجلات المستلمة والمعالجة والمسقطة |</p>
+<h4>أين تعيش البيانات</h4>
+<p>تبقى بيانات التدفق على الوكيل. تظل المجموعة والمجلة المكونة من أربعة مستويات محلية ضمن <code>journal_dir</code> التي تم تكوينها -
+بشكل افتراضي <code>${NETDATA_CACHE_DIR}/flows</code>، عادةً <code>/var/cache/netdata/flows/</code> للحزم الأصلية.</p>
+<blockquote>
+<p>[!هام]
+أثناء <strong>المعاينة الفنية</strong>، <strong>تدفقات الشبكة</strong> متاحة أيضًا على طبقة المجتمع المجانية وتتطلب وكيلًا متصلاً بـ Netdata Cloud ومستخدمًا &gt; مسجل الدخول يسمح دوره الفضائي بوظائف حساسة. إذا رأيت <strong>قم بتوصيل هذا الوكيل بـ Netdata لاستخدام هذه الوظيفة</strong>، فإن المكون الإضافي &gt; يعمل — الكتلة عبارة عن تحكم في الوصول، وليست فاشلة.  لا يؤدي توصيل الوكيل إلى نقل أو تفريغ مخزن التدفق الخاص به. انظر
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows/installation">متطلبات الوصول</a> للحصول على التفاصيل.
+يتم شحن البرنامج المساعد في البنية الثابتة وDocker.</p>
+</blockquote>
+<h3>طبولوجيا الشبكة وتبعيات التطبيقات — المعاينة الفنية &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</h3>
+<p>تقوم Netdata الآن برسم البنية الأساسية الخاصة بك – مرتين. يقوم محرك طوبولوجيا SNMP الجديد بإنشاء <strong>خرائط الطبقة الثانية والطبقة الثالثة</strong> الخاصة بك
+الشبكة من الأجهزة نفسها. على أجهزة Linux المضيفة لديك، يقوم Network Viewer بإنشاء خريطة ثانية: **ما هي كل عملية،
+الحاوية وعبء العمل Kubernetes يتحدثان إلى **، اقرأ مباشرة من النواة.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-topology-overview.png" alt="خريطة طبولوجيا شبكة SNMP تعرض أجهزة Cisco وJuniper وAruba المكتشفة والمناطق المجاورة لها، مع أوضاع الخريطة واستراتيجيات الاستدلال" /></p>
+<h4>اكتشاف الطوبولوجيا</h4>
+<p>| طبقة | اكتشف من | ينتج |
+|:-------------|:---------------------------------------------------------||:------------------------------------------------------------||
+| <strong>الطبقة الثانية</strong> | جيران LLDP، إعادة توجيه قواعد البيانات (FDB)، STP | تقاربات التبديل إلى التبديل والتبديل إلى المضيف |
+| <strong>الطبقة 3</strong> | معالجة الواجهة وبيانات الشبكة الفرعية | قطاعات الشبكة الفرعية L3 وتقاربات الشبكة الفرعية |
+| <strong>التوجيه</strong> | جداول الجوار OSPF، جداول نظير BGP | روابط الجوار OSPF وBGP بين أجهزة التوجيه |
+يتم إثراء الأجهزة المكتشفة من خلال البحث عن بائع MAC OUI وDNS العكسي، بحيث يتم تصنيف الخريطة على أنها بائع حقيقي و
+أسماء المضيفين بدلاً من العناوين الأولية.</p>
+<h4>رسم خرائط تبعية التطبيق</h4>
+<p>نفس عرض الهيكل الذي يرسم مفاتيحك يرسم برنامجك أيضًا. على مضيف مراقب، يقرأ Netdata الملف
+جدول مقابس kernel المباشر وتحويله إلى خريطة تبعية: ما الذي تتحدث إليه كل عملية، وعلى أي منفذ -
+تُنسب، في Linux، إلى <strong>الحاوية أو الصورة أو وحدة النظام أو جراب Kubernetes ومساحة الاسم وعبء العمل</strong> التي تمتلكها.
+لا يوجد شيء للأداة. <strong>لا يوجد وكلاء لغة، ولا عربات جانبية، ولا تغييرات في التعليمات البرمجية، ولا توجد شبكة خدمة.</strong> هذه هي
+المقابس الموجودة بالفعل في النواة الخاصة بك، والتي يتم تعدادها بشكل جديد في كل مرة تفتح فيها الخريطة ويتم رسمها كرسم بياني - على الأجهزة المضيفة
+مراقبة بالفعل، مع عدم وجود الإعداد.</p>
+<ul>
+<li><strong>الإسناد إلى حجم العمل</strong> — تحمل كل عملية في الخريطة سطر الأوامر الخاص بها والمستخدم الذي يتم تشغيله به،
+بالإضافة إلى الحاوية أو الصورة أو وحدة النظام أو جراب Kubernetes ومساحة الاسم وعبء العمل خلفها.</li>
+<li><strong>قم بتجميع الخريطة بالطريقة التي تفكر بها</strong> — يمكنك طيها حسب اسم العملية أو الحاوية أو معرف المنتج (PID). خدمة تشغيل ثمانية عامل
+العمليات عبارة عن مربع واحد عندما تريد البنية، وثمانية عندما تحتاج إلى العامل الذي يسيء التصرف.</li>
+<li><strong>مجمعة أو مفصلة</strong> — الرسم البياني للتبعية بشكل افتراضي، أو نفس الرسم البياني بالإضافة إلى دليل المقبس الفردي
+وراء كل رابط</li>
+<li><strong>Linux وFreeBSD وmacOS</strong> — إسناد الحاوية وKubernetes مخصص لنظام التشغيل Linux فقط؛ على FreeBSD وmacOS، الخريطة موجودة
+مستمدة من العمليات ونقاط النهاية. في نظام التشغيل Windows، يظل جدولا اتصالات الشبكة وبروتوكولات الشبكة
+المتاحة، وهذا الأخير يحمل الشركات الصغيرة والمتوسطة.
+اليوم، يرسم كل مضيف خريطته الخاصة: ترتبط العمليات على نفس المضيف ببعضها البعض بشكل مباشر، وترتبط بنظيراتها في أماكن أخرى
+تظهر كما هي العناوين.</li>
+</ul>
+<blockquote>
+<p>[!نصيحة]
+راجع وثائق <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">طوبولوجيا الشبكة</a>.
+للإعداد والأجهزة المدعومة، و
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">تعيين تبعية التطبيق</a>
+لما تغطيه خريطة الاتصالات وعلى أي منصات.</p>
+</blockquote>
+<h3>مستمع فخ SNMP &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</h3>
+<p>يمكن لـ Netdata الآن أن يعمل كجهاز استقبال <strong>SNMP trap</strong>. الجديد
+[SNMP Trap Lister] (https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps) يقبل الاعتراضات من أجهزة الشبكة، ويقوم بفك ترميزها
+باستخدام ملفات التعريف، وتحويلها إلى مخططات وإدخالات سجل قابلة للبحث.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-trap-logs.png" alt="تم فك تشفير اعتراضات SNMP في مخطط توزيع الأحداث ورسائل السجل القابلة للقراءة، مع جوانب لاسم الاعتراض وخطورته والمورد وعنوان IP المصدر" />
+بدلاً من معرف الكائن (OID) غير الشفاف، يصل الفخ باسم <code>IF-MIB::linkDown</code> مع الرسالة <em>&quot;Link down on Interface 30 on&quot;
+MikroTik-router&quot;</em> - مُخطط حسب اسم الملاءمة، وقابل للتصفية، وقابل للبحث جنبًا إلى جنب مع سجلاتك الأخرى.
+| ميزة | التفاصيل |
+|:-------------------------------------------|:-------------------------------------------------------------------------||
+| ** 800+ ملفات تعريف البائعين ** | تعريفات الاعتراض تغطي نطاقًا واسعًا من بائعي معدات الشبكات |
+| <strong>فك التشفير على أساس الملف الشخصي</strong> | تتم مطابقة الملاءمات مع ملفات التعريف ويتم تقديمها كمخططات وحقول ذات معنى، وليست معرفات كائنات أولية |
+| <strong>إثراء</strong> | يتم إثراء مصادر الاعتراض وإلغاء تكرارها |
+| <strong>إعادة توجيه SIEM</strong> | إعادة توجيه المصائد التي تم فك تشفيرها إلى SIEM |
+| ** تكوين واجهة المستخدم ** | قم بتكوين المستمعين من خلال واجهة مستخدم التكوين الديناميكي |</p>
+<blockquote>
+<p>[!نصيحة]
+راجع [وثائق SNMP Traps] (https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps) لتكوين المستمع، الحقل
+المرجع والإثراء وإعادة توجيه SIEM.</p>
+</blockquote>
+<h3>تغطية جهاز SNMP موسعة &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</h3>
+<p>نمت ملفات تعريف جهاز SNMP من <strong>229 إلى 273</strong> في هذا الإصدار، واكتسب محرك الملفات الشخصية العديد من الإمكانات.</p>
+<ul>
+<li><strong>تحسينات البائع</strong>: Cisco Catalyst، وCisco Nexus، وFortinet FortiGate، وCheck Point، وNetgear (اكتشاف الطوبولوجيا).</li>
+<li>** مراقبة جلسة BGP ** لأجهزة الشبكة.</li>
+<li><strong>مراقبة ترخيص جهاز الشبكة</strong>، حتى تتمكن من التنبيه قبل انتهاء الترخيص.</li>
+<li><strong>دعم اسم سياق SNMPv3</strong>.</li>
+<li><strong>تكوين التعيين الهيكلي</strong> و<strong>تعيينات قيمة قناع البت</strong>، بحيث تصبح حقول البت الخاصة بحالة البائع حالات قابلة للقراءة.</li>
+<li><strong>وضع <code>ping_only</code></strong> للأجهزة التي ترغب في إمكانية الوصول إليها دون الحاجة إلى استخدام SNMP بالكامل.</li>
+<li>مجموعة أكثر موثوقية: <code>snmpEngineTime</code> كمصدر وقت التشغيل الأساسي، تم تصحيح <code>MaxOIDs</code> الافتراضي الأقل وهو 20
+أعد محاولة التسلسل، والتسامح مع قيم الصفوف المكتوبة الاختيارية غير الصالحة.</li>
+</ul>
+<h3>السجلات: استيعاب OpenTelemetry ومحرك السجل الموحد &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</h3>
+<p>لقد استوعبت Netdata بالفعل مقاييس OpenTelemetry ** عبر OTLP. يضيف v2.11.0 <strong>السجلات</strong>: يتم استلام سجلات سجل OTLP،
+يتم تخزينها من خلال مسار تخزين مخصص، ويتم الاستعلام عنها من علامة التبويب <strong>السجلات</strong> بجانب مجلة systemd وحدث Windows
+سجلات. يمكن تكوين الإعدادات الافتراضية للاحتفاظ والتخزين، كما تم الآن إنشاء <code>otel-plugin</code> وتمكينه على <strong>macOS</strong>.
+عمليًا، يمكن لمجمع OpenTelemetry إعادة توجيه السجلات إلى Netdata من <code>journald</code> و<code>filelog</code> و<code>syslog</code>
+أجهزة الاستقبال، ويمكنك تشكيلها أثناء الدخول - تحويل السجلات إلى مقاييس، أو تحليل الخطوط غير المنظمة إلى حقول
+يمكنك بعد ذلك التصفية.</p>
+<h4>محرك واحد، خمسة أنواع من الإشارات</h4>
+<p>التغيير الأكثر أهمية هو ما يكمن الآن تحته. محرك سجل Netdata ذو الأوجه العالية والعناصر الأساسية - مجلة
+الملفات، واستخراج الجوانب، والتصفية التفاعلية - أصبحت الركيزة المشتركة لكل شيء على شكل سجل:
+| المصدر | الحالة في v2.11.0 |
+|:-------------------------------------------|:----------------------------------------------------------------------------||
+| <strong>مجلة النظام</strong> | مقرر؛ يعمل هذا الإصدار على إصلاح الاحتفاظ بالذاكرة بعد الاستعلامات والتحقق من صحة الوصول إلى دفتر اليومية |
+| <strong>أحداث ويندوز</strong> | مقرر؛ إصلاحات عرض الصفوف في هذا الإصدار |
+| <strong>سجلات OpenTelemetry</strong> | <strong>جديد</strong> — استيعاب OTLP مع مسار التخزين والاستعلام الخاص به |
+| ** مصائد SNMP ** | <strong>جديد</strong> — تصبح الملاءمات التي تم فك تشفيرها إدخالات سجل قابلة للبحث، وليست مجرد مخططات |
+| <strong>تدفقات الشبكة</strong> | <strong>جديد</strong> — يتم وضع سجلات التدفق في مجلة مكونة من أربعة مستويات بنفس البحث ذي الأوجه |
+وهذا هو السبب وراء قيام سجل NetFlow وملاءمة <code>IF-MIB::linkDown</code> التي تم فك تشفيرها وخط سجل التطبيق بإجراء جميع عمليات التصفية والتجميع والبحث
+بنفس الطريقة. ويعني ذلك أيضًا أن تحسينات المحرك — الفهرسة، ومحاسبة الاحتفاظ، وسلوك الذاكرة — تعود بالنفع على الجميع
+خمسة في وقت واحد. تم وضع الأساس لوظائف السجل الافتراضي في هذا الإصدار أيضًا.</p>
+&lt;!-- الصفحات الخمس الجديدة للمستندات/opentelemetry/ (استقبال otlp، جمع المقاييس، جمع السجلات، تسجيل الدخول إلى المقاييس،
+     التحولات) تم دمجها في #23321 بتاريخ 10/08/2026 وكانت لا تزال 404 على learn.netdata.cloud في وقت كتابة هذا التقرير.
+     أضف الروابط هنا بمجرد أن يستوعبها Learn. --&gt;
+<h3>AWS CloudWatch Collector &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</h3>
+<p>راقب ملكية AWS الخاصة بك من Netdata باستخدام الإصدار الجديد
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">مجمع CloudWatch</a>. يقرأ
+مقاييس النظام الأساسي من CloudWatch API مع <strong>الاكتشاف التلقائي للموارد</strong>: قم بتوجيهها إلى حساباتك، وسوف تجدها
+مواردك، ومطابقتها لملفات التعريف المضمنة، والبدء في جمعها.
+يكمل هذا مجموعة السحابة الرئيسية - أضاف Netdata v2.10.0 Azure Monitor، ويضيف هذا الإصدار نظيره AWS.</p>
+<h4>ما تحصل عليه</h4>
+<p>| ميزة | التفاصيل |
+|:---------------------------------|:----------------------------------------------------------------------------------------------------------|
+| <strong>47 ملف تعريف خدمة مدمج</strong> | أكثر من 800 مقياس عبر الحوسبة والحاويات وقواعد البيانات والشبكات والتخزين والمراسلة والذكاء الاصطناعي/تعلم الآلة والفوترة |
+| <strong>الاكتشاف التلقائي</strong> | يكتشف الموارد ويمكّن ملفات التعريف المتطابقة دون تكوين لكل مورد |
+| <strong>حسابات متعددة</strong> | التجميع من عدة حسابات AWS في مهمة تجميع واحدة |
+| <strong>تصفية علامات الموارد</strong> | اكتشاف النطاق من خلال علامات الموارد، وإرفاق العلامات بشكل اختياري كتسميات للمخطط |
+| <strong>أهداف صريحة</strong> | أعلن عن الأهداف الدقيقة وقواعد التجميع وتحديدات المقاييس الدقيقة عندما لا تريد الاكتشاف |
+| <strong>سياسات الاستعلام</strong> | تتحكم السياسات لكل قاعدة ولكل تحديد في كيفية الاستعلام عن المقاييس المتفرقة، مما يؤدي إلى انخفاض تكلفة CloudWatch API |
+| <strong>التنبيهات المضمنة</strong> | تنبيهات صحة المخزون، بما في ذلك صحة هدف موازن التحميل وشروط مجموعة MSK |
+| ** مقاييس نشاط المجمع ** | مقاييس مدركة للملف الشخصي على استخدام API الخاص بالمجمع، حتى تتمكن من معرفة تكلفة ذلك |
+| ** تكوين واجهة المستخدم ** | قم بالتكوين من خلال واجهة مستخدم Netdata Dynamic Configuration دون تحرير الملفات |</p>
+<h4>الخدمات المدعومة</h4>
+<p>| الفئة | الخدمات عبر الملفات الشخصية |
+|:------------------------|:-----------------------------------------------------------------------------------------||
+| ** حساب ** | EC2، القياس التلقائي، Lambda، وظائف الخطوة |
+| <strong>حاويات</strong> | ECS، EKS (بما في ذلك مستوى التحكم) |
+| <strong>قواعد البيانات</strong> | RDS، DocumentDB، DynamoDB (بما في ذلك لكل عملية)، ElastiCache، Redshift، OpenSearch |
+| <strong>الشبكات</strong> | ALB (بما في ذلك صحة الهدف والهدف)، NLB، ELB، بوابة NAT، VPN من موقع إلى موقع، CloudFront، بوابة API |
+| <strong>رابط خاص</strong> | نقاط النهاية والشبكات الفرعية لنقاط النهاية، والخدمات مع أعطال لكل منطقة توافر خدمات، وموازن تحميل، ونقطة نهاية VPC |
+| <strong>التخزين</strong> | S3 (بما في ذلك مقاييس الطلب)، EBS (بما في ذلك الإدخال/الإخراج المتوقف)، EFS |
+| <strong>الرسائل</strong> | SQS، SNS، EventBridge، Kinesis، Firehose، MSK (بما في ذلك لكل مجموعة) |
+| <strong>الذكاء الاصطناعي والتعلم الآلي</strong> | حجر الأساس |
+| <strong>الفوترة</strong> | مقاييس التكلفة الإجمالية لكل خدمة ولكل حساب مرتبط ولكل حساب مرتبط لكل خدمة |</p>
+<blockquote>
+<p>[!نصيحة]
+للحصول على خيارات الإعداد والمصادقة، راجع
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">وثائق مجمع CloudWatch</a>.
+لكتابة ملفات التعريف الخاصة بك، راجع
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/aws-cloudwatch-profile-format">تنسيق ملف تعريف AWS CloudWatch</a>.</p>
+</blockquote>
+<h3>المجمعون الجدد &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>| جامع | شاشات |
+|:---------------------------------------------------------------------------------------------------------------------------||:------------------------------------------------------------------------||
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/cato-networks">شبكات كاتو</a> | مواقع كاتو SASE والأنفاق وحركة المرور |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/palo-alto-networks-pan-os">بالو ألتو PAN-OS</a> | صحة جدار الحماية PAN-OS والجلسات والإنتاجية |
+| نظام تدقيق Linux الفرعي | أحداث التدقيق من النظام الفرعي لتدقيق kernel Linux |
+| الدليل النشط (windows.plugin) | صحة وحدة تحكم المجال والنسخ المتماثل |
+| بروتوكول SMB (windows.plugin) | خادم SMB ونشاط client |
+| مكالمات نظام FreeBSD | نشاط استدعاء النظام على FreeBSD |
+| أجهزة وسجلات macOS | أجهزة استشعار ومراوح GPU وSMC وIOHID ومصادر الطاقة والضغط الحراري وصحة NVMe والسجلات الموحدة لنظام التشغيل macOS - راجع <a href="#v2110-highlight-endpoints">مراقبة نقطة النهاية</a> أدناه |
+الجديد أيضًا في إطار عمل أداة التجميع: <strong>اكتشاف خدمة HTTP</strong>، <strong>دعم أداة تجميع مثيل واحد</strong>، ومجموعات المدرج التكراري
+يتم تقديمها على هيئة <strong>خرائط حرارية للنطاق</strong>، و<strong>تجميع سلاسل المخططات</strong>، وتسميات المخططات القابلة للتغيير.</p>
+<h3>مراقبة نقطة النهاية: macOS وWindows وFreeBSD وLinux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</h3>
+<p>ينتمي العديد من المجمعات المذكورة أعلاه إلى دفعة أكبر تمتد خلال هذه الدورة بأكملها: جلب كل نقطة نهاية
+نظام تشغيل يصل إلى العمق الذي كان يتمتع به Netdata دائمًا على Linux. نفس الوكيل، نفس الدقة في الثانية، نفس الشيء
+سلوك التكوين الصفري - سواء كانت نقطة النهاية عبارة عن خادم Linux، أو جهاز Mac في مزرعة بناء، أو مجال Windows
+وحدة تحكم أو مضيف FreeBSD.
+| منصة | ما هبط في هذه الدورة |
+|:------------|:------------------------------------------------------------------------------------------------------------------------------------------||
+| <strong>ماك</strong> | إصلاح شامل: السجلات الموحدة، ووحدة معالجة الرسومات، وأجهزة الاستشعار والمراوح، والطاقة والبطارية، والضغط الحراري، وصحة NVMe، ومقاييس كل تطبيق - مفصلة أدناه |
+| <strong>ويندوز</strong> | مراقبة Active Directory وبروتوكول SMB، وطبقة perflib مُعاد صياغتها مع مقاييس الذاكرة المفقودة وترجمة المسار، وجداول اتصال وبروتوكولات Windows في Network Viewer |
+| ** فري بي إس دي ** | مراقبة مكالمات النظام ودعم خريطة الاتصال في Network Viewer وإصلاحات الإنشاء والدقة المضادة |
+| <strong>لينكس</strong> | مراقبة النظام الفرعي لتدقيق Linux، ومراقبة <code>nfds</code> (واصف الملف المفتوح) لكل تطبيق، والأساس لمكون eBPF Go الإضافي الجديد |</p>
+<h4>macOS: السجلات الأصلية، وأجهزة الاستشعار، ووحدة معالجة الرسومات، وسلامة الأجهزة</h4>
+<p>macOS هو أكبر قطعة منفردة. وضعت شركة Apple Silicon أجهزة Mac في بناء المزارع وأساطيل CI وتقديم خطوط الأنابيب، ولكن نظام التشغيل macOS
+ظلت المراقبة سطحية - بالنسبة للسجلات والقياس عن بعد للأجهزة، فقد قمت بإسقاط <code>log show</code> و<code>powermetrics</code> يدويًا و
+اقرأ الناتج بنفسك تقوم Netdata الآن بجمع ذلك محليًا، باستخدام نفس المخططات والتنبيهات والاحتفاظ مثل كل شيء
+آخر.
+| المنطقة | ما يجمعه Netdata الآن |
+|:---------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>السجلات الموحدة</strong> | اقرأ <strong>إطار عمل OSLog</strong> الخاص بشركة Apple، وليس عن طريق تحليل مخرجات <code>log show</code>. الرسوم البيانية لدرجة الخطورة، والتصفية ذات الأوجه على المستوى، والعملية، وPID، والمرسل، والنظام الفرعي، والفئة، والخيط، والنشاط وحقول الإشارة، والبحث عن النص الكامل والذيل المباشر - في نفس علامة التبويب <strong>السجلات</strong> مثل أحداث Journald وWindows |
+| <strong>وحدة معالجة الرسومات (أبل سيليكون)</strong> | استخدام الإقامة النشطة، وتردد الساعة المرجح بالوقت، وإقامة حالة الأداء، وسحب الطاقة ودرجة حرارة القالب |
+| <strong>الحساسات والمراوح</strong> | درجة الحرارة والجهد والتيار والطاقة وسرعة المروحة من <strong>SMC</strong> و <strong>IOHID</strong>، ملخصة لكل نظام فرعي مع تفاصيل اختيارية لكل مستشعر |
+| <strong>الضغط الحراري</strong> | الحالات الاسمية والمتوسطة والثقيلة والنوم والملاءمة، والمستويات الحرارية لكل نظام فرعي لوحدة المعالجة المركزية (CPU) ووحدة معالجة الرسومات (GPU) والإدخال/الإخراج (I/O)، والتأكيدات الساخنة للمعالج |
+| <strong>الطاقة والبطارية</strong> | الشحن والجهد والتيار وعدد الدورات ودرجة الحرارة لكل بطارية أو UPS - يتضاعف عدد الدورات كمؤشر للتآكل عبر أسطول أجهزة الكمبيوتر المحمول القديم |
+| ** صحة التخزين ** | تتم قراءة صحة NVMe بشكل أصلي من خلال <strong>IOKit</strong> — التحمل المقدر، والاحتياطي المتوفر، ودرجة الحرارة المركبة، وعدد مرات التشغيل ودورات الطاقة، وعمليات إيقاف التشغيل غير الآمنة، وقراءة البيانات وكتابتها، وأخطاء الوسائط — بالإضافة إلى <code>smartctl</code> من خلال <code>ndsudo</code> |
+| <strong>مقاييس لكل تطبيق</strong> | يتم تجميع وحدة المعالجة المركزية والذاكرة وإدخال/إخراج القرص بالطريقة التي يجمع بها نظام macOS نفسه الأشياء: حزم التطبيقات، ومساعدي إطار العمل، والشياطين، وملحقات برامج التشغيل، وثنائيات الطرف الثالث |
+| <strong>الشبكة</strong> | اتصالات حية مع العمليات الخاصة بها، وإحصائيات TCP وUDP، وعرض طوبولوجيا العملية إلى نقطة النهاية، على واجهة Darwin <code>libproc</code> الخلفية |
+أيضًا على نظام التشغيل macOS في هذا الإصدار: <strong>تم الآن إنشاء البرنامج الإضافي للفندق وتمكينه</strong>، بحيث يمكن لجهاز Mac استيعاب مقاييس OpenTelemetry
+والسجلات مثل أي مضيف آخر؛ اكتسبت <code>apps.plugin</code> ** تجميع العمليات ذات الأصل المحدود ** للآلات ذات الوزن الثقيل
+طحن العملية؛ تم تصحيح النسبة المئوية للقياس <code>disk.util</code>؛ و<code>nd-run</code> <code>setenv</code> SIGSEGV ومخزن مؤقت للمكدس <code>mach_smi</code>
+تم إصلاح كلا الفائض.
+نظرًا لأنه تم نقل هذا العمل إلى <strong>2.10.4</strong>، فإن العديد من مستخدمي macOS يمتلكونه بالفعل.</p>
+<blockquote>
+<p>[!نصيحة]
+<a href="https://www.netdata.cloud/blog/macos-monitoring/">مراقبة macOS الأصلية: السجلات وأجهزة الاستشعار ووحدة معالجة الرسومات وسلامة الأجهزة</a>
+يستعرض الإصلاح الشامل لنظام التشغيل macOS بالكامل، مخططًا تلو الآخر، مع السبب وراء كل مقياس.</p>
+</blockquote>
+<h4>ويندوز</h4>
+<ul>
+<li><strong>مراقبة Active Directory</strong> في <code>windows.plugin</code> — صحة وحدة تحكم المجال والنسخ المتماثل.</li>
+<li><strong>مراقبة بروتوكول الشركات الصغيرة والمتوسطة</strong> — خادم الشركات الصغيرة والمتوسطة ونشاط client.</li>
+<li><strong>إعادة صياغة Perflib</strong>، مع إضافة مقاييس الذاكرة المفقودة وترجمة المسار.</li>
+<li><strong>عارض الشبكة على نظام التشغيل Windows</strong> — جداول اتصالات الشبكة وبروتوكولات الشبكة، حيث يحمل الأخير بيانات الشركات الصغيرة والمتوسطة.</li>
+<li>تم نقله من سطر التصحيح 2.10.x: إصلاحات مثبت MSI واكتشاف أجهزة Windows وصف أحداث Windows
+تقديم.</li>
+</ul>
+<h4>فري بي إس دي</h4>
+<ul>
+<li><strong>مراقبة مكالمات النظام</strong>، ساهم بها <a href="https://github.com/DavidMarec">@DavidMarec</a>.</li>
+<li><strong>دعم عارض الشبكة</strong>، لذلك يرسم مضيفو FreeBSD خريطة اتصال من العمليات ونقاط النهاية الخاصة بهم، كما يفعل نظام التشغيل macOS.</li>
+<li>تم إصلاح تجميع الوكيل على FreeBSD، بالإضافة إلى عدم تطابق حجم العداد و<code>freebsd_ipfw</code> بشكل منفصل.</li>
+</ul>
+<h4>لينكس</h4>
+<ul>
+<li><strong>مراقبة النظام الفرعي لتدقيق Linux</strong> من خلال <code>debugfs.plugin</code> — تدقيق الأحداث من النظام الفرعي لتدقيق kernel.</li>
+<li><strong>مراقبة <code>nfds</code></strong> في <code>apps.plugin</code>، لواصفات الملفات المفتوحة لكل تطبيق، ساهم بها
+<a href="https://github.com/arch-yunus">@قوس-يونس</a>.</li>
+<li>العمل الأساسي لـ <strong>مكوّن إضافي eBPF Go الجديد</strong> (<code>ebpfgo.plugin</code>)، ونقل نقل cgroups–eBPF من الذاكرة المشتركة إلى
+netipc IPC.</li>
+<li>تمت إزالة المجمع Go <code>sensors</code>؛ تم جمع مستشعرات أجهزة Linux بواسطة وحدة C libsensors في
+<code>debugfs.plugin</code> منذ v2.2.0، لذلك لم يتغير شيء بالنسبة للمستخدمين.
+القطع عبر الأنظمة الأساسية: وظيفة <code>sensors</code> مشتركة عبر نظام التشغيل وسياق رسم بياني مشترك لدرجة الحرارة، وبالتالي فإن الأجهزة
+تبدو قراءات المستشعر وتستفسر بنفس الطريقة بغض النظر عن النظام الأساسي الذي أبلغ عنها.</li>
+</ul>
+<h3>إصلاح شامل لجامع Prometheus &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</h3>
+<p>تمت إعادة بناء المجمع Prometheus على إطار عمل المجمع V2 واكتسب القطع التي ظل المستخدمون يطلبونها:</p>
+<ul>
+<li><strong>إعادة تسمية المحرك</strong>، على مستوى الوظيفة ومستوى الملف الشخصي. تم إسقاط خيار <code>label_prefix</code> القديم لصالحه.</li>
+<li><strong>ملفات تعريف التطبيق</strong> (<code>promprofiles</code>) التي تكتشف المُصدِّر وتعطي مقاييسه سياقات الرسم البياني المناسبة، بدلاً من
+كومة واحدة غير متمايزة من الرسوم البيانية.</li>
+<li><strong>أنواع إعادة التسمية والأنواع الاحتياطية المملوكة للملف الشخصي</strong>، بحيث يحمل الملف الشخصي قواعد إعادة التسمية الخاصة به ويقرر كيفية قياسها
+لا تغطي المخططات - لا حاجة إلى تكوين لكل مهمة للحصول على نتيجة منسقة.</li>
+<li><strong>محدد الملف الشخصي التلقائي</strong> لإنشاء سياقات المخطط من ملف التعريف.</li>
+<li><strong>محلل التدفق أحادي التمرير</strong>، ليحل محل التحليل السابق متعدد التمريرات.</li>
+</ul>
+<blockquote>
+<p>[!نصيحة]
+راجع [تنسيق ملف التعريف Prometheus] (https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format) للتعرف على
+كتابة ملفات التعريف الخاصة بك، و<a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling">Prometheus إعادة تسمية المقاييس</a>
+لقواعد إعادة التسمية.</p>
+</blockquote>
+<h3>محرك الاستعلام وAPI &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</h3>
+<ul>
+<li><strong>معلمة <code>limit</code></strong> في استعلامات البيانات، لاستعلامات البعد الأعلى N الفعالة.</li>
+<li><strong>تجميع زمني جديد <code>latest</code></strong>، مع مسار سريع للتخزين المؤقت للمجمع، لذا لا تلمس استعلامات &quot;ما هو الأمر الآن&quot;
+محرك قاعدة البيانات.</li>
+<li><strong>تحديد العلاقة الأساسية الحتمية</strong>: لم يعد <code>cardinality_limit</code> يتعطل، ويحد فقط مجموعة البيانات الناتجة بشكل افتراضي،
+يقطع الروابط بشكل حتمي، ويعلن عن نتائج جزئية على طيات مختلطة. تم الكشف عن قطع الطي في <code>jsonwrap</code> v2.</li>
+<li><strong>تصحيح التجميع حسب</strong>: إصلاحات النسبة المئوية للتجميع على مستوى التجميع الثاني باستخدام مرشح الأبعاد،
+<code>view.dimensions.sts.avg</code> عبر مجموعات <code>sum</code>/<code>min</code>/<code>max</code>/<code>extremes</code>/<code>percentage</code>، ومعدل الشذوذ لكل صف مع
+حارس القاسم صفر.</li>
+<li><strong>التعليقات التوضيحية الجزئية الدقيقة</strong>: يتم إصلاح التعليقات التوضيحية الجزئية الخاطئة على البيانات الكاملة، كما يتم إصلاح البيانات الوصفية الأولية ذات التشذيب الجزئي
+مكشوفة، ويتم استبعاد نقطة تخزين النافذة السابقة من المجموعة الأولى من استعلامات الطبقة.</li>
+<li><strong>اختيار الطبقة الصحيحة</strong> للنوافذ ذات الدقة الفرعية.</li>
+<li><strong><code>csvjsonarray</code></strong> يُصدر الآن دائمًا طوابع زمنية رقمية وJSON صالحة عند تمرير <code>label-quotes</code>.</li>
+</ul>
+<h3>Netdata Cloud: استكشاف أخطاء الذكاء الاصطناعي وإصلاحها وMCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!ملاحظة]
+يتم شحن Netdata Cloud بشكل مستمر وليس وفقًا لإيقاع إصدار الوكيل. تغطي أقسام السحابة أدناه كل شيء
+التي تم شحنها بين v2.10.0 (8 أبريل 2026) وهذا الإصدار. إذا كنت تستخدم Netdata Cloud، فلديك كل ذلك بالفعل —
+لا شيء هنا يتطلب الترقية. العناصر التي تحمل علامة <strong>Beta</strong> متاحة للجميع؛ تعكس العلامة مدى حداثتها،
+ويعني أن واجهتهم ونطاقهم سيستمرون في التحرك خلال الإصدارات القليلة القادمة.
+<strong>إمكانات MCP client — تجريبية.</strong> تنبيه يخبرك بما تغير. نادرًا ما يخبرك <em>لماذا</em> — تلك الإجابة عادةً
+موجود في طلب السحب الذي تم شحنه قبل دقائق، أو أن الحادث مفتوح بالفعل في PagerDuty. مع
+[اتصالات MCP] (https://learn.netdata.cloud/docs/netdata-ai/mcp/mcp-connections)، تعمل Netdata Cloud بمثابة <strong>MCP
+client</strong> ويقرأ تلك الأنظمة مباشرة أثناء التحقيق.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/mcp-connections.png" alt="إعدادات اتصالات MCP، التي تقدم عمليات تكامل GitHub وPagerDuty وAtlassian Cloud وخادم MCP المخصص" />
+لاحظ أن هذا هو عكس التكامل الذي قد تستخدمه بالفعل. توصيل Claude أو Cursor ** بـ MCP الخاص بـ Netdata
+لقد كان الخادم ممكنا لفترة من الوقت؛ هنا، <strong>تتواصل Netdata مع خوادمك</strong>.
+| القدرة | التفاصيل |
+|:-----------------------------------------------|:-------------------------------------------------------------------------------------------|
+| ** عمليات التكامل المحددة مسبقًا ** | GitHub وPagerDuty وAtlassian Cloud لـ Jira وConfluence وBitbucket - متصلة عبر OAuth، ولا توجد رموز مميزة للصقها |
+| ** خوادم MCP المخصصة ** | قم بالإشارة إلى أي نقطة نهاية HTTPS MCP، باستخدام بيانات الاعتماد المشفرة واختبار الاتصال والفحوصات الصحية واختيار الأداة |
+| <strong>للقراءة فقط، مفروض</strong> | يتيح Netdata أدوات للقراءة فقط. يتم اكتشاف الأدوات التي تنشئ أو تعدل أو تحذف ولكن <strong>لا يمكن</strong> تمكينها من واجهة المستخدم |
+| <strong>تستخدم في التقارير والمحادثات</strong> | تتوفر الأدوات المتصلة لـ Netdata AI في كل من محادثات الذكاء الاصطناعي والتقارير التي تم إنشاؤها |
+| ** بوابة المشرف ** | تم تكوينه لكل مساحة ضمن <strong>الإعدادات → AI → اتصالات MCP</strong>، خلف إذن المسؤول فقط |
+| <strong>داخل مقر العمل</strong> | يتم الآن تمكين ميزات الذكاء الاصطناعي والرؤى في عمليات التثبيت المحلية التي تم تكوينها |
+سبب أهمية ذلك: التحقيق الذي كان يتوقف عند <em>&quot;بدأ تشبع وحدة المعالجة المركزية في الساعة 14:02&quot;</em> يمكن أن يستمر الآن في <em>&quot;...والذي
+يتزامن مع النشر في GitHub PR، وهناك بالفعل حادثة PagerDuty مفتوحة لها.&quot;</em>
+[!هام]
+تتطلب اتصالات MCP إمكانية الوصول إلى Netdata Cloud <strong>الخطة المدفوعة</strong> و<strong>Space admin</strong> للتكوين.
+إلى جانب MCP، <strong>تمت إعادة كتابة التنبؤ بالقدرة</strong> لتشغيل العديد من خوارزميات التنبؤ وتحديد الخيار تلقائيًا
+الأفضل أداءً لكل مقياس، بدلاً من تطبيق نموذج واحد في كل مكان. ارتفعت مطالبات التحقيق إلى 10000
+الشخصيات والتقارير اكتسبت أدوات تنبؤ مخصصة.</p>
+</blockquote>
+<h3>Netdata Cloud: التنبيهات والإشعارات &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</h3>
+<p>تلقت <strong>قواعد الصمت</strong> أكبر مجموعة من التغييرات:</p>
+<ul>
+<li><strong>الجدولة المرتبطة بالمنطقة الزمنية.</strong> أصبحت القاعدة الآن مرتبطة بمنطقة زمنية، لذا تعمل نوافذ الصيانة المتكررة بشكل صحيح
+عبر انتقالات التوقيت الصيفي والنوافذ متعددة الأيام لم تعد تنجرف.</li>
+<li><strong>خيارات الإشعارات بدلاً من درجات الخطورة</strong>، مما يوفر تحكمًا أفضل في ما تمنعه ​​القاعدة بالضبط.</li>
+<li><strong>الحذف التلقائي عند انتهاء الصلاحية</strong>، لذلك لا تتراكم فترات الصمت المؤقتة، مع إدخال &quot;انتهت صلاحية القاعدة&quot; في النشاط
+تغذية.</li>
+<li><strong>يتم تسجيل قاعدة التأليف</strong> وعرضها، حتى تتمكن من معرفة من أسكت ماذا.</li>
+<li><strong>اختيار العقد حسب الغرفة</strong> والاختيار المتعدد، بدلاً من اختيار العقد واحدة تلو الأخرى.
+تحمل <strong>الإشعارات</strong> الآن <strong>تصنيفات المضيف</strong> — عبر البريد الإلكتروني وSlack وMattermost وRocket.Chat والدفع على الهاتف المحمول (ما يصل إلى 100
+التسميات لكل بريد إلكتروني). يصل تنبيه يحمل بالفعل البيئة أو المنطقة أو المجموعة أو الفريق الذي تنتمي إليه العقدة،
+لذلك لم يعد التوجيه والفرز يتطلب البحث. تعرض إشعارات Slack وMattermost أيضًا معاينات للرسائل.
+<strong>التنبيهات التي تم تكوينها بشكل خاطئ</strong> لم تعد صامتة. يتم إخطار مسؤولي المساحة عند تكوين التنبيهات بشكل خاطئ — لـ
+مثال على التنبيهات عالقة في حالة مرتفعة - مع رابط مباشر إلى علامة تبويب مخصصة تدرجها.</li>
+</ul>
+&lt;!-- تم دمج مستندات البريد الإلكتروني للمجموعة كـ #23439 الساعة 12:08 بتاريخ 11-08-2026 ولم يستوعبها Learn بعد وقت كتابة هذا التقرير.
+     بمجرد البث المباشر، قم بربط الاسم أدناه بـ:
+     https://learn.netdata.cloud/docs/alerts-&amp;-notifications/notifications/centralized-cloud-notifications/group-email
+     (تم تأكيد نمط المسار مقابل الصفحات الشقيقة المنشورة؛ وكانت هذه الصفحة فقط لا تزال 404). --&gt;
+<p>يرسل تكامل إشعارات <strong>البريد الإلكتروني للمجموعة</strong> الجديد تنبيهات على مستوى الفضاء إلى مجموعة مشتركة أو عنوان قائمة بريدية،
+<strong>بشكل مستقل عن إعدادات إشعارات البريد الإلكتروني الشخصية لكل عضو</strong> — لذلك اسم مستعار عند الطلب أو قائمة توزيع للفريق
+يستقبل التنبيهات بدون
+يجب على كل عضو تكوين خاصته. قم بتكوينه لكل غرفة ولكل نوع إشعار ضمن <strong>إعدادات المساحة →
+التنبيهات والإشعارات</strong>. تم التحقق من العنوان باستخدام رمز مميز من بريد إلكتروني تجريبي، مما يعني أنك بحاجة إلى الوصول إليه
+صندوق البريد؛ يتطلب التكامل خطة مدفوعة ووصول مسؤول المساحة.
+<strong>تقييم التنبيه</strong> — اختبار تعريف التنبيه مقابل البيانات التاريخية قبل نشره، والذي تم تقديمه في v2.10.0 —
+يتم الآن تقييم <strong>تعريفات متعددة في طلب واحد</strong>، وبالتالي فإن ضبط مجموعة من التنبيهات ذات الصلة لم يعد يعني واحدًا
+ذهابا وإيابا لكل منهما. تتم ترجمة تعبيرات <code>AND</code>/<code>OR</code>/<code>NOT</code> الخاصة بـ Netdata بشكل صحيح، وتكون أخطاء النطاق الزمني أكثر وضوحًا. ال
+اكتسبت طريقة عرض التنبيهات أيضًا عوامل تصفية الحالة وبطاقات التنبيه القابلة للتكوين.
+وأخيرًا، أصبح <strong>تطبيق Netdata للهاتف المحمول متاحًا الآن للجميع في الخطط المجانية</strong>. وكان يقتصر في السابق على الدفع
+خطط.</p>
+<h3>Netdata Cloud: إدارة الأسطول وتوسيع نطاقه &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</h3>
+<p>تمت إعادة بناء طرق عرض عقدة السحابة حول الوصول إلى العقدة الصحيحة بسرعة في البنى التحتية الكبيرة جدًا.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/fleet-management.png" alt="عرض إدارة الأسطول يعرض 23495 خادمًا كأشكال سداسية للحالة، مجمعة حسب حالة الأسطول مع بطاقات لكل موقع" /></p>
+<ul>
+<li><strong>عروض إدارة أسطول العقد</strong>، مع عرض العقد على هيئة <strong>أشكال سداسية للمجموعة</strong> تعكس الحالة وتربط مباشرة
+من خلال التنبيهات ذات الصلة أو علامة التبويب العقد.</li>
+<li><strong>الصفحة الرئيسية المعاد بناؤها</strong>، بما في ذلك بطاقة الخريطة الجغرافية للأساطيل الموزعة.</li>
+<li><strong>تجميع العقد حسب حالة التنبيه</strong>، بالإضافة إلى أبعاد التجميع الموجودة.</li>
+<li><strong>علامة التبويب نظرة عامة على SNMP</strong>، التي تعرض أجهزة SNMP - بما في ذلك الأعطال لكل واجهة على عقدة واحدة.</li>
+<li><strong>تم الحفاظ على تصنيف المقاييس وفقًا للوكيل</strong>، لذلك يمكن تصفح المجمعات الجديدة لهذا الإصدار في السحابة منذ اليوم الأول —
+تحتوي كل من AWS CloudWatch وسجلات معاملات MSSQL ومجموعات vSphere ومخازن البيانات وتجمعات الموارد على إدخالات تصنيف.
+على نطاق واسع: <strong>تمت إعادة بناء طرق عرض العقد والتنبيهات لتظل فعالة في الغرف التي تحتوي على 50000 عقدة</strong>، مدعومة بإطار كبير
+إصلاح شامل لمسار الاستعلام في خدمة الرسوم البيانية - توجيه مجمع لكل عقدة ولكل سياق، وتغطية الفهارس، وتحسين الذاكرة
+التجميع والضغط العلوي N مع التوزيع العلوي k عبر الوكلاء. يتم تحميل المساحات الكبيرة وتتفاعل بشكل أسرع بشكل ملحوظ.
+في الإدارة: حصلت إعدادات المساحة على علامة تبويب مخصصة <strong>دعوات المستخدم</strong>، وتم تصحيح <strong>توفير SCIM</strong> إلى
+مطابقة RFC (مطابقة غير حساسة لحالة الأحرف للمرشحات والفرز، ومسارات <code>emails[...].value</code> PATCH التي تمت تصفيتها، وغير النشطة
+الحسابات المضمنة في عمليات بحث المستخدم)، و<strong>تقوم واجهة مستخدم التكوين الديناميكي الآن بإخفاء كلمات المرور</strong> عند تكوين أدوات التجميع
+من السحابة.</li>
+</ul>
+<h3>Netdata Cloud: لوحات المعلومات والرسوم البيانية &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>لوحات المعلومات الجديدة - إصدار تجريبي.</strong> تمت إعادة بناء تجربة لوحات المعلومات المخصصة: مكتبة بطاقات أكبر بكثير، جاهزة
+التخطيطات للبدء منها، والأدوات اللازمة لإدارة لوحات المعلومات على نطاق واسع.
+| اضافة | ماذا يفعل |
+|:-------------------------|:---------------------------------------------------------------------------------------------------|
+| <strong>بطاقة الجدول الزمني للولاية</strong> | يعرض أي سياق منفرد كجدول زمني للحالة - جيد للأعلى/الأسفل والصحة والحالة بمرور الوقت |
+| <strong>مخططات الخريطة الحرارية</strong> | عرض الخريطة الحرارية مع التخزين المؤقت، والاقتران مع الخرائط الحرارية لنطاق الرسم البياني الجديد للوكيل |
+| <strong>بطاقة عدد التنبيهات</strong> | بطاقة إحصائية مصدرها أعداد التنبيهات المباشرة |
+| <strong>بطاقات تفصيل العقد والمخزون</strong> | تكوين الأسطول والمخزون كمكونات لوحة القيادة من الدرجة الأولى |
+| <strong>بطاقة خريطة الأسطول</strong> | التوزيع الجغرافي، مع ضوابط قابلة للتكوين وعتبات قياس ثابتة |
+| <strong>قوائم التشغيل</strong> | قم بالتدوير عبر مجموعة من لوحات المعلومات تلقائيًا - لشاشات الحائط وشاشات NOC |
+| <strong>استيراد وتصدير</strong> | انقل لوحات المعلومات بين المسافات، أو احتفظ بها في التحكم في الإصدار |
+| <strong>القوالب والتخطيطات</strong> | ابدأ من تخطيط جاهز - البنية التحتية أو الحاويات أو الشبكة أو التطبيقات أو العمليات أو العقد - بدلاً من لوحة قماشية فارغة |
+تم الوصول إلى تجميعين جديدين في جانب الاستعلام: <strong>تجميع النسبة المئوية للمجموعة</strong>، والذي يعرض كل بُعد على أنه خاص به
+حصة المجموعة بدلاً من القيمة المطلقة، و<strong>تجميع الوقت <code>latest</code></strong>، النظير السحابي لـ
+التجميع الزمني الجديد للوكيل <code>latest</code>. تم إصلاح دقة البيانات المباشرة بحيث لم تعد الرسوم البيانية المباشرة مقطوعة إلى فارغة أو تظهر جزئيًا
+النوافذ الخلفية، وتم رفع العتبة التي تنهار عندها الأبعاد إلى <code>OTHERS</code> بمقدار عشرة أضعاف، لذا فإن المخططات ذات العناصر الأساسية العالية
+استمر في عرض أسماء الأبعاد الحقيقية لفترة أطول.</p>
+<h3>تشديد الأمان &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</h3>
+<p>| التغيير | التأثير |
+|:--------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------||
+| ** قائمة MCP ACL مخصصة مع تطبيق الرمز المميز لحاملها ** | لم يعد من الممكن الوصول إلى نقاط نهاية MCP بدون رمز مميز |
+| ** بيانات تعريف MCP مجهولة محدودة ** | يرى المتصلون الذين قاموا بتسجيل الخروج سطحًا صغيرًا لبيانات التعريف |
+| ** واقي قنبلة إلغاء الضغط WebSocket (CWE-409) ** | لم يعد بإمكان الإطار المضغوط الضار استنفاد الذاكرة |
+| ** فحص تصعيد الامتيازات <code>ndsudo</code> ** | تم رفض محاولات التصعيد من خلال <code>ndsudo</code> |
+| ** التحقق من صحة <code>NETDATA_HOST_PREFIX</code> ** | تم التحقق من صحته في <code>local_listeners</code>، وتم فحص التنسيق لمنع إدخال <code>%</code> في سلاسل printf |
+| <strong><code>/api/v3/settings</code> خلف <code>HTTP_ACL_DASHBOARD</code></strong> | يتم فرض قوائم الاتصال المسموح بها؛ تم حظر طلبات تغيير الحالة المجهولة |
+| ** تمت ترقية gRPC إلى CVE-2026-33186 ** | إزالة ثغرة أمنية معروفة من شجرة تبعية Go |
+| <strong>تعقيم الوسيطة <code>kickstart.sh</code></strong> | يتم التحقق من صحة أو تصحيح وسيطات برنامج التثبيت التي يمكن أن تصل إلى سياق مميز؛ لم تعد المطالبة بالتكوين مكتوبة من إدخال المستخدم كجذر، وتستخدم ملفًا مؤقتًا آمنًا |
+| ** مجموعة الأمان الموسعة CodeQL ** | تغطية أوسع للتحليل الثابت في CI |</p>
+<h3>نهاية الدعم الكامل لـ RHEL 7.x وCentOS 7.x وAmazon Linux 2 &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt;</h3>
+<p>ستكون سلسلة إصدارات 2.11.x هي آخر الإصدارات المستقرة من Netdata Agent لتوفير حزم RPM مسبقة الصنع لـ
+Red Hat Enterprise Linux 7.x، وCentOS 7.x، وAmazon Linux 2، وغيرها من الأنظمة الأساسية المتوافقة. رسميًا، وفقًا لمنصتنا المعتادة
+سياسة الدعم، كان من المفترض أن ينتهي دعمنا لـ RHEL 7.x وCentOS 7.x منذ أكثر من عامين عندما أنهت Red Hat
+مرحلة دعم الصيانة 2 للمنصة. لقد اخترنا في ذلك الوقت أن نواصل دعمنا إلى حد محدود كما فعلنا
+كان هناك عدد كبير جدًا من العملاء الذين ما زالوا يستخدمون النظام الأساسي ولم يكن لديهم طريقة جيدة لهم للتبديل إلى نظام مختلف
+نوع التثبيت. ومع ذلك، لدينا اليوم دعم لائق لتبديل أنواع التثبيت، ولدينا نسبة أقل بكثير من
+المستخدمين الذين يستخدمون النظام الأساسي، وقد بدأنا نواجه مشكلات فنية بسبب الدعم المستمر للنظام الأساسي
+الآن أكثر من عقد من الزمان. بالنظر إلى هذه العوامل ونهاية عمر نظام Amazon Linux 2 (الذي يتسبب في حدوث مشكلات مشابهة).
+المشكلات الفنية) في وقت سابق من هذا العام، قررنا إنهاء الدعم الكامل لهذه الأنظمة الأساسية أخيرًا.
+لن يتم نشر حزم RPM الأصلية لهذه الأنظمة الأساسية للإصدارات المستقرة بدءًا من الإصدار 2.12.0 من Netdata
+Agent، ومن المتوقع أن يتوقف النشر في الإصدارات الليلية في وقت ما خلال الأسابيع القليلة المقبلة بعد إصدار
+النسخة 2.11.0. ستظل الحزم الحالية متاحة في المستقبل المنظور، ولكن ستتم إزالتها في النهاية
+حسنا. ستتحول عمليات التثبيت الجديدة تلقائيًا إلى استخدام الإصدارات الثابتة في نفس الوقت الذي نتوقف فيه عن نشر RPM الأصلي
+حزم للبنيات الليلية. يتم تشجيع المستخدمين الذين لديهم عمليات تثبيت موجودة على تحويل تلك الأنظمة إلى الإصدارات الثابتة أيضًا،
+يمكن العثور على تعليمات حول كيفية القيام بذلك
+<a href="https://learn.netdata.cloud/docs/netdata-agent/installation/linux/switch-install-types-and-release-channels">هنا</a>.
+يجب أن تستمر الإصدارات المحلية لهذه المنصات في العمل على الأقل حتى إصدار الإصدار 2.12.0، ولكن بعد تلك النقطة نحن
+سيبدأ في إزالة رمز الدعم الخاص بالنظام الأساسي للإصدارات RHEL 7.x وCentOS 7.x وAmazon Linux 2.
+لا يؤثر هذا على المستخدمين الذين يستخدمون الإصدارات الأحدث من Red Hat Enterprise Linux، أو CentOS، أو Amazon Linux، أو الأنظمة الأساسية المكافئة.
+لا يؤثر هذا على المستخدمين الذين يستخدمون إصداراتنا الثابتة أو صور Docker على هذه الأنظمة الأساسية. تلك سوف تستمر في العمل
+كما هي دون أي حاجة لتدخل المستخدم، والبنيات الثابتة لدينا هي الطريقة الموصى بها لاستخدام Netdata عليها
+منصات المضي قدما.</p>
+<h2>شكر وتقدير &lt;a id=&quot;v2110-acknowledgements&quot;&gt;&lt;/a&gt;</h2>
+<p>نود أن نشكر المساهمين المتفانين والموهوبين الذين يشكلون هذا المجتمع المذهل. الوقت والخبرة
+إن تطوعك أمر ضروري لنجاحنا.</p>
+<ul>
+<li><a href="https://github.com/jmestwa-coder">@jmestwa-coder</a> لإزاحة رأس دفتر اليومية v2 قبل قراءة CRC وتجنب
+قراءة خارج الحدود في <code>url_percent_escape_decode</code>.</li>
+<li><a href="https://github.com/DavidMarec">@DavidMarec</a> لإضافة مراقبة مكالمات نظام FreeBSD وإصلاح عداد ملحق FreeBSD
+عدم تطابق الحجم.</li>
+<li><a href="https://github.com/Kelpy2004">@Kelpy2004</a> لإصلاح بحث <code>sum</code> الصحي على الأبعاد المتزايدة و
+تحليل اسم <code>/proc/interrupts</code>.</li>
+<li><a href="https://github.com/artem">@artem</a> لإصلاح تجاوز سعة المخزن المؤقت للمكدس في أداة تجميع macOS <code>mach_smi</code>.</li>
+<li><a href="https://github.com/arch-yunus">@arch-yunus</a> لإضافة مراقبة <code>nfds</code> وإصلاح خطأ في واصف الملف
+<code>apps.plugin</code>.</li>
+<li><a href="https://github.com/AJCxZ0">@AJCxZ0</a> لإسكات إخراج <code>curl</code> في <code>netdata-updater.sh</code>.</li>
+<li><a href="https://github.com/lavr">@lavr</a> للسماح لـ <code>pg_ls_dir</code> بتنفيذ امتياز ملفات فتحة النسخ المتماثل في PostgreSQL
+جامع.</li>
+<li><a href="https://github.com/wangtsingx">@wangtsingx</a> لإصلاح رسالة خطأ مضللة عند فشل فك تشفير PEM في <code>x509check</code>.</li>
+<li><a href="https://github.com/Hashim1999164">@Hashim1999164</a> لإصلاح الخطأ المطبعي في تبعية <code>python.d</code> DEB ونسخة <code>ndsudo</code>
+دخول.</li>
+<li><a href="https://github.com/Func86">@Func86</a> لتقليل حجم الصورة Docker عن طريق تعيين بتات الأذونات في مرحلة الإنشاء.</li>
+<li><a href="https://github.com/kkzhsh">@kkzhsh</a> لإصلاح خطأ في الترجمة <code>NetdataYAML.cmake</code>.</li>
+<li><a href="https://github.com/Zhao73">@Zhao73</a> لإصلاح الأخطاء المطبعية في الوثائق.</li>
+<li>OrbisAI Security لإعداد التقارير وترقية gRPC إلى العنوان CVE-2026-33186.
+&lt;!-- كان تسجيل دخول المؤلف هو orbisai0security; هذا الحساب وPR #22587 كلاهما اختفيا من GitHub (404)، لذلك هذا     تم إلغاء ربط الائتمان عمدا. --&gt;</li>
+</ul>
+&lt;!-- تم تحديد المساهمين في المجتمع بشكل رسمي، وليس تخمينيًا: تم إدراج كل علاقات عامة مدمجة في النطاق عبر
+     GitHub ابحث عن API، وتم حل تسجيل دخول المؤلف الخاص به، وتم اختبار كل تسجيل دخول مقابل `orgs/netdata/members/&lt;login&gt;`. Netdata
+     لذلك يتم استبعاد أعضاء org من هذه القائمة (stelfrag، ilyam8، ktsaou، thiagoftsm، vkalintiris، Ferroin،
+     Ancairon، shyamvalsan، kanelatechnical، juacker، car12o، netdatabot). @Copilot قام بتأليف 6 علاقات عامة ولكنه عبارة عن ترميز للذكاء الاصطناعي
+     الوكيل، لذلك يتم إضافته إلى المساهمات فقط، بما يتوافق مع كيفية تعامل v2.10.0 معه. --&gt;
+<h2>المساهمات &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</h2>
+<h3>المجمعون &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>&lt;التفاصيل مفتوحة&gt;</p>
+&lt;summary&gt;&lt;b&gt;المجمعات والمكونات الإضافية الجديدة&lt;/b&gt;&lt;/summary&gt;
+- تمت إضافة البرنامج الإضافي لتحليل التدفق NetFlow/IPFIX/sFlow مع مجلة محلية من أربعة مستويات، ومحاسبة Cisco ASA NSEL، والإثراء من نطاقات IP لموفر السحابة وبيانات BGP/RIPE RIS، والبحث متعدد الأوجه، والمخططات المحاسبية (netflow.plugin). ([#22111](https://github.com/netdata/netdata/pull/22111)، [#23201](https://github.com/netdata/netdata/pull/23201)، [#22665](https://github.com/netdata/netdata/pull/22665)، [#22703](https://github.com/netdata/netdata/pull/22703)، [#22719](https://github.com/netdata/netdata/pull/22719)، [#22925](https://github.com/netdata/netdata/pull/22925)، [#23241](https://github.com/netdata/netdata/pull/23241), [#23246](https://github.com/netdata/netdata/pull/23246), [#23313](https://github.com/netdata/netdata/pull/23313), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة أداة تجميع AWS CloudWatch مع 47 ملفًا تعريفيًا للخدمة، والاكتشاف التلقائي للموارد، ودعم الحسابات المتعددة، وتصفية علامات الموارد وتسمياتها، والأهداف الصريحة وقواعد التجميع، واختيار المقياس الدقيق، وسياسات الاستعلام لكل قاعدة ولكل تحديد، ومقاييس الاشتراك التعريفية، وتنبيهات صحة المخزون، ومقاييس نشاط المجمع (go.d/cloudwatch). ([#22874](https://github.com/netdata/netdata/pull/22874)، [#22944](https://github.com/netdata/netdata/pull/22944)، [#22948](https://github.com/netdata/netdata/pull/22948)، [#22949](https://github.com/netdata/netdata/pull/22949)، [#23004](https://github.com/netdata/netdata/pull/23004)، [#23011](https://github.com/netdata/netdata/pull/23011)، [#23024](https://github.com/netdata/netdata/pull/23024)، [#23028](https://github.com/netdata/netdata/pull/23028)، [#23031](https://github.com/netdata/netdata/pull/23031)، [#23086](https://github.com/netdata/netdata/pull/23086)، [#23090](https://github.com/netdata/netdata/pull/23090)، [#23092](https://github.com/netdata/netdata/pull/23092)، [#23094](https://github.com/netdata/netdata/pull/23094)، [#23110](https://github.com/netdata/netdata/pull/23110)، [#23113](https://github.com/netdata/netdata/pull/23113)، [#23119](https://github.com/netdata/netdata/pull/23119)، [#23122](https://github.com/netdata/netdata/pull/23122)، [#23123](https://github.com/netdata/netdata/pull/23123)، [#23125](https://github.com/netdata/netdata/pull/23125), [#23338](https://github.com/netdata/netdata/pull/23338), [#23340](https://github.com/netdata/netdata/pull/23340), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة محرك ومجمع طوبولوجيا SNMP L2/L3، واكتشاف تقاربات الطبقة الثانية من LLDP/FDB/STP، وقطاعات الشبكة الفرعية L3 والمجاورة، وروابط التقارب OSPF وBGP، مع البحث عن بائع MAC OUI وإثراء DNS العكسي (go.d/snmp_topology). ([#22109](https://github.com/netdata/netdata/pull/22109)، [#22215](https://github.com/netdata/netdata/pull/22215)، [#22780](https://github.com/netdata/netdata/pull/22780)، [#22783](https://github.com/netdata/netdata/pull/22783)، [#22790](https://github.com/netdata/netdata/pull/22790)، [#22822](https://github.com/netdata/netdata/pull/22822)، [#22988](https://github.com/netdata/netdata/pull/22988), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة مستمع مصيدة SNMP مع استيعاب الملاءمة المستندة إلى الملف الشخصي، وأكثر من 800 ملف تعريف لمصيدة البائع، والإثراء، وإعادة توجيه SIEM، ودعم التكوين الديناميكي (go.d/snmp_traps). ([#22652](https://github.com/netdata/netdata/pull/22652), [#22693](https://github.com/netdata/netdata/pull/22693), [#22702](https://github.com/netdata/netdata/pull/22702), [#22849](https://github.com/netdata/netdata/pull/22849), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة وظائف عارض الشبكة وطوبولوجيا الدفق مع عقد الحمولة النافعة للطوبولوجيا v1 الموثق، وتجميع الحاويات في طوبولوجيا الاتصال، وحقل الدور في أنواع ممثل العرض (الطوبولوجيا). ([#22110](https://github.com/netdata/netdata/pull/22110), [#22217](https://github.com/netdata/netdata/pull/22217), [#22496](https://github.com/netdata/netdata/pull/22496), [#22601](https://github.com/netdata/netdata/pull/22601), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة أداة تجميع Cato Networks لموقع SASE ومراقبة الأنفاق وحركة المرور (go.d/cato_networks). (([#22373](https://github.com/netdata/netdata/pull/22373), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة مُجمع Palo Alto PAN-OS (go.d/panos). (([#22389](https://github.com/netdata/netdata/pull/22389), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة مراقبة النظام الفرعي لتدقيق Linux (debugfs.plugin). (([#22077](https://github.com/netdata/netdata/pull/22077), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة مراقبة Active Directory إلى مكون Windows الإضافي (windows.plugin). (([#22093](https://github.com/netdata/netdata/pull/22093), [@thiagoftsm](https://github.com/thiagoftsm))
+- تمت إضافة مراقبة بروتوكول SMB إلى مكون Windows الإضافي (windows.plugin). (([#22236](https://github.com/netdata/netdata/pull/22236), [@thiagoftsm](https://github.com/thiagoftsm))
+- تمت إضافة مراقبة مكالمات النظام على FreeBSD (freebsd.plugin). (([#23082](https://github.com/netdata/netdata/pull/23082), [@DavidMarec](https://github.com/DavidMarec))
+- تمت إضافة مستشعر أجهزة macOS وجامعي السجلات: طاقة وحدة معالجة الرسومات، والساعة ودرجات الحرارة، وأجهزة استشعار ومراوح SMC وIOHID، ومصادر الطاقة والضغط الحراري، وNVMe SMART، وسجلات macOS، مع تراجع `powermetrics` عبر `ndsudo`، ووظيفة `sensors` عبر نظام التشغيل، وسياق الرسم البياني المشترك لدرجة الحرارة، وتجميع العمليات ذات الأصل المحدود لـ `apps.plugin` على الأجهزة المضيفة ذات المعالجة العالية زبد (macos.plugin، macos-logs.plugin). تم نقله إلى 2.10.4. ([#22475](https://github.com/netdata/netdata/pull/22475), [#23085](https://github.com/netdata/netdata/pull/23085), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة أساس البرنامج المساعد eBPF Go الجديد (ebpfgo.plugin). (([#22469](https://github.com/netdata/netdata/pull/22469), [@thiagoftsm](https://github.com/thiagoftsm))
+&lt;/التفاصيل&gt;
+&lt;التفاصيل مفتوحة&gt;
+&lt;summary&gt;&lt;b&gt;التحسينات&lt;/b&gt;&lt;/summary&gt;
+- تم إصلاح أداة تجميع Prometheus: تم ترحيلها إلى إطار عمل V2، وإضافة محرك إعادة تسمية مع إعادة تسمية المقاييس المملوكة للمستوى الوظيفي والملف الشخصي، وكتالوج ملفات التعريف promprofiles، واكتشاف التطبيقات المستندة إلى الملف الشخصي لسياقات المخطط، وأنواع احتياطية مملوكة للملف الشخصي، ومحدد autogen للملف الشخصي، ومحلل تدفق موحد أحادي المرور؛ أيضًا ملخصات ثابتة بدون كميات وعدادات مكتوبة محفوظة تنتهي أسماؤها بـ `info` (go.d/prometheus). ([#22640](https://github.com/netdata/netdata/pull/22640)، [#22651](https://github.com/netdata/netdata/pull/22651)، [#22660](https://github.com/netdata/netdata/pull/22660)، [#22664](https://github.com/netdata/netdata/pull/22664)، [#22668](https://github.com/netdata/netdata/pull/22668)، [#22682](https://github.com/netdata/netdata/pull/22682)، [#22694](https://github.com/netdata/netdata/pull/22694)، [#23016](https://github.com/netdata/netdata/pull/23016)، [#23255](https://github.com/netdata/netdata/pull/23255)، [#23405](https://github.com/netdata/netdata/pull/23405)، [#23410](https://github.com/netdata/netdata/pull/23410)، [#23419](https://github.com/netdata/netdata/pull/23419)، [#23441](https://github.com/netdata/netdata/pull/23441), [@ilyam8](https://github.com/ilyam8))
+- توسيع نطاق تغطية جهاز SNMP من 229 إلى 273 ملفًا شخصيًا، مع تحسينات لـ Cisco Catalyst وCisco Nexus وFortinet FortiGate وCheck Point، بالإضافة إلى مراقبة جلسة BGP ومراقبة ترخيص جهاز الشبكة (go.d/snmp). ([#22122](https://github.com/netdata/netdata/pull/22122)، [#22170](https://github.com/netdata/netdata/pull/22170)، [#22190](https://github.com/netdata/netdata/pull/22190)، [#22191](https://github.com/netdata/netdata/pull/22191)، [#22192](https://github.com/netdata/netdata/pull/22192)، [#22193](https://github.com/netdata/netdata/pull/22193)، [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة دعم اسم سياق SNMPv3، وتكوين التعيين المنظم مع تعيينات قيمة القناع النقطي، وخيار `ping_only`، ومساعدي محرك الملف الشخصي القابلين لإعادة الاستخدام (go.d/snmp). ([#22175](https://github.com/netdata/netdata/pull/22175), [#22177](https://github.com/netdata/netdata/pull/22177), [#22180](https://github.com/netdata/netdata/pull/22180), [#22181](https://github.com/netdata/netdata/pull/22181), [#22200](https://github.com/netdata/netdata/pull/22200), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة النظام الفرعي لاستيعاب السجلات والاستعلام OpenTelemetry، وتمكين مكون otel الإضافي على نظام macOS، وإضافة تصدير سجل OTLP الاختياري لأحداث الوكيل المقبولة (otel.plugin). ([#22720](https://github.com/netdata/netdata/pull/22720), [#23172](https://github.com/netdata/netdata/pull/23172), [#23184](https://github.com/netdata/netdata/pull/23184), [#23185](https://github.com/netdata/netdata/pull/23185), [#23250](https://github.com/netdata/netdata/pull/23250), [@vkalintiris](https://github.com/vkalintiris))
+- توسيع عارض الشبكة ليشمل اتصالات Windows مع بيانات SMB وFreeBSD، وتثبيت الهيكل حول المستمعين الذاتيين، ودمج البرنامج الإضافي eBPF مع عارض الشبكة (عارض الشبكة، ebpf.plugin). ([#22253](https://github.com/netdata/netdata/pull/22253)، [#22470](https://github.com/netdata/netdata/pull/22470)، [#22585](https://github.com/netdata/netdata/pull/22585)، [#22608](https://github.com/netdata/netdata/pull/22608)، [#22632](https://github.com/netdata/netdata/pull/22632)، [#22715](https://github.com/netdata/netdata/pull/22715)، [@thiagoftsm](https://github.com/thiagoftsm)، [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة اكتشاف خدمة HTTP ودعم إطار عمل المجمع أحادي المثيل، مع اختبارات تشغيلية لتكوينات HTTP وDynCfg وsecretstore (go.d). ([#22256](https://github.com/netdata/netdata/pull/22256)، [#22752](https://github.com/netdata/netdata/pull/22752)، [#23317](https://github.com/netdata/netdata/pull/23317)، [#23324](https://github.com/netdata/netdata/pull/23324)، [#23327](https://github.com/netdata/netdata/pull/23327)، [#23333](https://github.com/netdata/netdata/pull/23333)، [#23349](https://github.com/netdata/netdata/pull/23349), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة مجموعات الرسم البياني المخططة كخرائط حرارية للنطاق، وتجميع سلسلة المخططات، وتسميات المخططات القابلة للتغيير، وتسميات المثيلات الاختيارية، ودعم `context_namespace` لسياقات المخططات التي تم إنشاؤها تلقائيًا؛ تم إصلاح تقاطع المساهم غير المسمى ودقة الخوارزمية من أنواع قياسات وقت التشغيل (go.d/chartengine). ([#22642](https://github.com/netdata/netdata/pull/22642)، [#23013](https://github.com/netdata/netdata/pull/23013)، [#23087](https://github.com/netdata/netdata/pull/23087)، [#23341](https://github.com/netdata/netdata/pull/23341)، [#23414](https://github.com/netdata/netdata/pull/23414)، [#23424](https://github.com/netdata/netdata/pull/23424)، [#23425](https://github.com/netdata/netdata/pull/23425), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- تم ترحيل مُجمِّع vSphere إلى Framework v2 وتوسيع تغطيته باستخدام مساعدات تراكب الهيكل (go.d/vsphere). ([#22458](https://github.com/netdata/netdata/pull/22458), [#22625](https://github.com/netdata/netdata/pull/22625), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة مقاييس تنفيذ مهمة وكيل SQL ومراقبة سجل المعاملات إلى أداة تجميع MSSQL (go.d/mssql). ([#22319](https://github.com/netdata/netdata/pull/22319), [#22730](https://github.com/netdata/netdata/pull/22730), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة مُعدِّل `urienc` للاشتراك في النسبة المئوية لتشفير المراجع السرية، لبيانات الاعتماد التي تحتوي على أحرف محجوزة بواسطة URI (go.d). (([#22750](https://github.com/netdata/netdata/pull/22750), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة مقاييس نطاق vnode لأحمال عمل Azure Monitor (go.d/azure_monitor). (([#22402](https://github.com/netdata/netdata/pull/22402), [@ilyam8](https://github.com/ilyam8))
+- تمت إعادة صياغة الأداء وتحسينه على نظام التشغيل Windows، وإضافة مقاييس الذاكرة المفقودة وترجمة المسار (windows.plugin). ([#22164](https://github.com/netdata/netdata/pull/22164), [#22194](https://github.com/netdata/netdata/pull/22194), [#23189](https://github.com/netdata/netdata/pull/23189), [#23205](https://github.com/netdata/netdata/pull/23205), [@thiagoftsm](https://github.com/thiagoftsm))
+- تم استبدال نقل الذاكرة المشتركة cgroups-eBPF بـ netipc IPC، وإضافة مساعد Go الخاص بـ cgroup-name (cgroups.plugin، ebpf.plugin). ([#22221](https://github.com/netdata/netdata/pull/22221), [#22685](https://github.com/netdata/netdata/pull/22685), [@ktsaou](https://github.com/ktsaou))
+- جعل تجاوزات تنبيه المخزون قابلة للإزالة دون إعادة التشغيل (dyncfg/health). (([#22511](https://github.com/netdata/netdata/pull/22511), [@stelfrag](https://github.com/stelfrag))
+- تمت إضافة أمر بروتوكول `FUNCTION_DEL` إلى plugins.d (plugins.d). (([#21685](https://github.com/netdata/netdata/pull/21685), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة أوضاع اختبار الوظائف دون اتصال لـ NetFlow ومجلة systemd (netflow.plugin، systemd-journal.plugin). (([#22638](https://github.com/netdata/netdata/pull/22638), [@ktsaou](https://github.com/ktsaou))
+- تمت تسوية توفر وظيفة المثيل وسحب الوظائف المشتركة غير المتاحة، وبالتالي لم تعد لوحة المعلومات تقدم وظائف لا يمكن تشغيلها (go.d). ([#22870](https://github.com/netdata/netdata/pull/22870), [#22871](https://github.com/netdata/netdata/pull/22871), [#22853](https://github.com/netdata/netdata/pull/22853), [@ilyam8](https://github.com/ilyam8))
+- تشغيل أوامر dyncfg المجمعة بشكل متزامن على الممرات لكل مفتاح ونقل نطاقات jobmgr dyncfg إلى منفذ مُطالب به، مما يقلل من زمن وصول التكوين (go.d). ([#22964](https://github.com/netdata/netdata/pull/22964), [#22966](https://github.com/netdata/netdata/pull/22966), [#23299](https://github.com/netdata/netdata/pull/23299), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة إطار عمل تصنيف المجمع POC للتكاملات (التكاملات). (([#22489](https://github.com/netdata/netdata/pull/22489), [@ilyam8](https://github.com/ilyam8))
+&lt;/التفاصيل&gt;
+&lt;التفاصيل مفتوحة&gt;
+&lt;summary&gt;&lt;b&gt;إصلاحات الأخطاء&lt;/b&gt;&lt;/summary&gt;
+- طوبولوجيا SNMP الثابتة تعمل على عكس تسخين DNS، ونقاط النهاية المشتقة من الفهرس، وسباق بيانات اللقطة على تسميات الأجهزة، والحفاظ على نوع الممثل، واكتشاف طوبولوجيا تبديل Netgear عبر LLDP/FDB/STP (go.d/snmp_topology). ([#22366](https://github.com/netdata/netdata/pull/22366), [#22371](https://github.com/netdata/netdata/pull/22371), [#22714](https://github.com/netdata/netdata/pull/22714), [#22826](https://github.com/netdata/netdata/pull/22826), [#22839](https://github.com/netdata/netdata/pull/22839), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- إصلاح إخراج الرسم البياني للطوبولوجيا المتدفقة والبحث عن مجموعة cgroup ذات الصلة بمساحة الاسم للطوبولوجيا (الطوبولوجيا). ([#22432](https://github.com/netdata/netdata/pull/22432), [#22727](https://github.com/netdata/netdata/pull/22727), [@ktsaou](https://github.com/ktsaou))
+- إصلاح دورة حياة jobmgr وتسوية التكوين، وسباقات التقاعد قبل التنشيط، وتصنيف إيقاف الرفض (go.d/jobmgr). ([#23238](https://github.com/netdata/netdata/pull/23238), [#23279](https://github.com/netdata/netdata/pull/23279), [#23362](https://github.com/netdata/netdata/pull/23362), [@ilyam8](https://github.com/ilyam8))
+- تم إصلاح عدم إمكانية تكوين أداة تجميع CloudWatch من واجهة مستخدم dyncfg (go.d/cloudwatch). ([#23314](https://github.com/netdata/netdata/pull/23314), [@ilyam8](https://github.com/ilyam8))
+- تم إصلاح عامل القياس لـ `arubaWiredTempSensorTemperature` والتسامح مع قيم الصفوف المكتوبة الاختيارية غير الصالحة (go.d/snmp). ([#22846](https://github.com/netdata/netdata/pull/22846), [#23376](https://github.com/netdata/netdata/pull/23376), [@ilyam8](https://github.com/ilyam8))
+- تم إصلاح تغيير حجم النسبة المئوية لنظام التشغيل macOS `disk.util`، وإيقاف تسجيل خطأ في كل دورة لبرامج macOS zombies (macos.plugin، apps.plugin). ([#23292](https://github.com/netdata/netdata/pull/23292), [#23297](https://github.com/netdata/netdata/pull/23297), [@ktsaou](https://github.com/ktsaou), [@vkalintiris](https://github.com/vkalintiris))
+- مجموعة macOS NVMe SMART الثابتة: تم تصحيح دورة حياة كائن IOKit بحيث يتم تحرير الواجهات وإدخالات التسجيل في كل مسار، والاكتشاف المحدود قبل قراءات الجهاز، والسماح باستبدال الأجهزة بعد التنقيح، والاحتفاظ بالعينات المجمعة قبل خطأ التفكيك، والسماح بمسارات جهاز `IOService:/` التي يحتاجها `smartctl` من خلال `ndsudo` عبر أداة التحقق المصممة خصيصًا لهذا الغرض. تم الآن أيضًا تثبيت `ndsudo` مع إصدارات macOS الأصلية، لذلك تعمل مجموعة SMART عند تعطيل المكونات الإضافية لبرنامج Go والبرامج النصية (macos.plugin، daemon). ([#23445](https://github.com/netdata/netdata/pull/23445), [#23447](https://github.com/netdata/netdata/pull/23447), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح أداة تجميع Cato لدعم لقطات Cato SDK v0.3.2 (go.d/cato_networks). (([#23280](https://github.com/netdata/netdata/pull/23280), [@ilyam8](https://github.com/ilyam8))
+- تم تثبيت مهلات الوظائف الثابتة التي تجاوزت الحد بدلاً من إرجاع 400 (go.d/functions). (([#23258](https://github.com/netdata/netdata/pull/23258), [@ilyam8](https://github.com/ilyam8))
+- منع المكونات الإضافية من الكتابة فوق وظائف dyncfg المحجوزة (plugins.d). (([#23224](https://github.com/netdata/netdata/pull/23224), [@stelfrag](https://github.com/stelfrag))
+- أسماء أبعاد دلو الرسم البياني الموحد (go.d). (([#23021](https://github.com/netdata/netdata/pull/23021), [@ilyam8](https://github.com/ilyam8))
+- تم إصلاح التدفق الناقص لمحاسبة الاحتفاظ بـ DBEngine (netflow.plugin). (([#22914](https://github.com/netdata/netdata/pull/22914), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح حد خدمة تدقيق debugfs (debugfs.plugin). (([#22831](https://github.com/netdata/netdata/pull/22831), [@ktsaou](https://github.com/ktsaou))
+- مرشحات واجهة المجلة الثابتة الثابتة ومعالجة أخطاء الوصول إلى ملف المجلة والتحقق من صحتها (systemd-journal.plugin). ([#22310](https://github.com/netdata/netdata/pull/22310), [#22456](https://github.com/netdata/netdata/pull/22456), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- تم استبعاد إدخالات مسك الدفاتر `ND_REMAPPING` من فهرس دفتر اليومية، وتجنب `ValueGuardInUse` عند فهرسة مجلات الفندق، ومسارات دليل دفتر اليومية المطلقة المطلوبة (فهرس دفتر اليومية، وكاتب سجل دفتر اليومية). ([#22513](https://github.com/netdata/netdata/pull/22513), [#22621](https://github.com/netdata/netdata/pull/22621), [#22771](https://github.com/netdata/netdata/pull/22771), [@vkalintiris](https://github.com/vkalintiris))
+- معالجة ثابتة لإيقاف تشغيل eBPF وcgroup، ومسارات الخروج ورسائل السجل (ebpf.plugin، cgroups.plugin). ([#22242](https://github.com/netdata/netdata/pull/22242), [#22414](https://github.com/netdata/netdata/pull/22414), [#22574](https://github.com/netdata/netdata/pull/22574), [@stelfrag](https://github.com/stelfrag), [@Copilot](https://github.com/Copilot), [@thiagoftsm](https://github.com/thiagoftsm))
+- تم إصلاح سباق بيئة مهلة اسم المجموعة (cgroups.plugin). (([#23156](https://github.com/netdata/netdata/pull/23156), [@ktsaou](https://github.com/ktsaou))
+- إصلاح أخطاء ZFS في البرنامج المساعد لمساحة القرص (diskspace.plugin). (([#22188](https://github.com/netdata/netdata/pull/22188), [@thiagoftsm](https://github.com/thiagoftsm))
+- تم إصلاح إدخالات غير القرص الصلب التي يتم تحليلها كأقراص فعلية (go.d/adaptecraid). (([#22355](https://github.com/netdata/netdata/pull/22355), [@ilyam8](https://github.com/ilyam8))
+- معالجة ثابتة لمعرفات SSID التي تحتوي على مسافة بيضاء (go.d/ap). (([#22472](https://github.com/netdata/netdata/pull/22472), [@Copilot](https://github.com/Copilot))
+- إصلاح تحليل اسم `/proc/interrupts` (proc.plugin). (([#22556](https://github.com/netdata/netdata/pull/22556), [@Kelpy2004](https://github.com/Kelpy2004))
+- سمح لـ `pg_ls_dir` بتنفيذ امتياز لملفات فتحة النسخ المتماثل (go.d/postgres). (([#22488](https://github.com/netdata/netdata/pull/22488), [@lavr](https://github.com/lavr))
+- تم إصلاح رسالة خطأ مضللة تشير إلى فشل فك تشفير PEM (go.d/x509check). (([#23134](https://github.com/netdata/netdata/pull/23134), [@wangtsingx](https://github.com/wangtsingx))
+- تجميع الوكيل الثابت على FreeBSD (freebsd.plugin). (([#23221](https://github.com/netdata/netdata/pull/23221), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاح اكتشاف دليل سجل OTEL الإضافي لمجلة systemd، ثم تمت إزالة اكتشاف مجلة OTel منه بالكامل الآن بعد أن أصبح ملحق otel يمتلك هذا المسار (systemd-journal.plugin). ([#22569](https://github.com/netdata/netdata/pull/22569), [#22572](https://github.com/netdata/netdata/pull/22572), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاحه أيضًا في خط التصحيح 2.10.x وتم تضمينه هنا: مجموعة درجة الحرارة والطاقة `nvidia_smi` مع متغيرات برنامج التشغيل 580 XML، وتجاوز سعة المخزن المؤقت للمكدس macOS `mach_smi`، ومحاسبة واصف الملف `apps.plugin` مع مراقبة `nfds` الجديدة، وعدم تطابق حجم عداد FreeBSD و`freebsd_ipfw`/المطالبة بشكل منفصل، `freeipmi.plugin` تدفق المراقبة في وقت تشغيل منخفض، الاحتفاظ بالذاكرة `systemd-journal.plugin` بعد الاستعلامات، تسرب تجمع الذاكرة المشتركة لمحاسبة eBPF PID ودوران وحدة المعالجة المركزية بنسبة 100٪، تكرار خريطة eBPF FD PID، سباق تنظيف المكونات الإضافية والتحقق من حدود الفتحة، تهيئة نقطة تثبيت مساحة القرص، مصدر وقت تشغيل SNMP `snmpEngineTime` و`MaxOIDs` الافتراضي، dyncfg 503s العابر وسلوك التسليم، `powerstore` `extra_details`، حدود إزاحة رأس دفتر اليومية v2 قبل قراءة CRC، وينتقل مسار المقبس `fail2ban` إلى `ndsudo`. ([#22179](https://github.com/netdata/netdata/pull/22179)، [#22183](https://github.com/netdata/netdata/pull/22183)، [#22201](https://github.com/netdata/netdata/pull/22201)، [#22203](https://github.com/netdata/netdata/pull/22203)، [#22207](https://github.com/netdata/netdata/pull/22207)، [#22231](https://github.com/netdata/netdata/pull/22231)، [#22232](https://github.com/netdata/netdata/pull/22232)، [#22291](https://github.com/netdata/netdata/pull/22291)، [#22298](https://github.com/netdata/netdata/pull/22298)، [#22436](https://github.com/netdata/netdata/pull/22436)، [#22447](https://github.com/netdata/netdata/pull/22447)، [#22490](https://github.com/netdata/netdata/pull/22490)، [#22553](https://github.com/netdata/netdata/pull/22553), [#22598](https://github.com/netdata/netdata/pull/22598), [#22710](https://github.com/netdata/netdata/pull/22710), [#22666](https://github.com/netdata/netdata/pull/22666), [#22745](https://github.com/netdata/netdata/pull/22745), [#23044](https://github.com/netdata/netdata/pull/23044), [#23047](https://github.com/netdata/netdata/pull/23047), [#23089](https://github.com/netdata/netdata/pull/23089))
+&lt;/التفاصيل&gt;
+&lt;التفاصيل&gt;
+&lt;summary&gt;&lt;b&gt;أخرى&lt;/b&gt;&lt;/summary&gt;
+- إعادة بناء go.d job manager حول نواة أوامر لمالك واحد، وجدولة التوجيه والأوامر من خلال وصلة المنفذ، وتشغيل حظر عمل المجمع كتأثيرات خاضعة للإشراف، ونقل توجيه دورة حياة التأثير إلى نواة انتقالية، وسحب لقطات vnode عند حدود وقت التشغيل (go.d/jobmgr). ([#22951](https://github.com/netdata/netdata/pull/22951)، [#22952](https://github.com/netdata/netdata/pull/22952)، [#22979](https://github.com/netdata/netdata/pull/22979)، [#22986](https://github.com/netdata/netdata/pull/22986)، [#22990](https://github.com/netdata/netdata/pull/22990)، [#23203](https://github.com/netdata/netdata/pull/23203)، [@ilyam8](https://github.com/ilyam8))
+- إعادة هيكلة مجمع طوبولوجيا SNMP: استخراج نموذج الرسم البياني، وحزمة الشكل، وعارض v1، وحزم الإثراء والوظائف، وكتابة التفاصيل الداخلية، وترحيلها إلى مثيل واحد V2، وإزالة مسارات التعليمات البرمجية الميتة (go.d/snmp_topology). ([#22611](https://github.com/netdata/netdata/pull/22611)، [#22614](https://github.com/netdata/netdata/pull/22614)، [#22753](https://github.com/netdata/netdata/pull/22753)، [#22762](https://github.com/netdata/netdata/pull/22762)، [#22773](https://github.com/netdata/netdata/pull/22773)، [#22774](https://github.com/netdata/netdata/pull/22774)، [#22775](https://github.com/netdata/netdata/pull/22775)، [#22776](https://github.com/netdata/netdata/pull/22776)، [#22791](https://github.com/netdata/netdata/pull/22791)، [#22792](https://github.com/netdata/netdata/pull/22792)، [#22795](https://github.com/netdata/netdata/pull/22795)، [#22796](https://github.com/netdata/netdata/pull/22796)، [#22797](https://github.com/netdata/netdata/pull/22797)، [#22798](https://github.com/netdata/netdata/pull/22798)، [#22801](https://github.com/netdata/netdata/pull/22801)، [#22802](https://github.com/netdata/netdata/pull/22802)، [#22803](https://github.com/netdata/netdata/pull/22803)، [#22804](https://github.com/netdata/netdata/pull/22804)، [#22806](https://github.com/netdata/netdata/pull/22806), [#22807](https://github.com/netdata/netdata/pull/22807), [#22827](https://github.com/netdata/netdata/pull/22827), [#22829](https://github.com/netdata/netdata/pull/22829), [#22832](https://github.com/netdata/netdata/pull/22832), [#22833](https://github.com/netdata/netdata/pull/22833), [#22834](https://github.com/netdata/netdata/pull/22834), [@ilyam8](https://github.com/ilyam8))
+- إعادة هيكلة مُجمِّع مصائد SNMP لإنشاء حدود الملكية: استيعاب جهاز الاستقبال وكتالوج الملفات الشخصية ووقت تشغيل مقياس الملف الشخصي والواجهات الخلفية للمخرجات، وعزل وقت تشغيل المهمة وملاءمة dedup/القياس عن بعد، وتقليل سطح الملف الشخصي (go.d/snmp_traps). ([#23358](https://github.com/netdata/netdata/pull/23358)، [#23359](https://github.com/netdata/netdata/pull/23359)، [#23360](https://github.com/netdata/netdata/pull/23360)، [#23361](https://github.com/netdata/netdata/pull/23361)، [#23363](https://github.com/netdata/netdata/pull/23363)، [#23375](https://github.com/netdata/netdata/pull/23375)، [#23377](https://github.com/netdata/netdata/pull/23377), [#23387](https://github.com/netdata/netdata/pull/23387), [#23389](https://github.com/netdata/netdata/pull/23389), [@ilyam8](https://github.com/ilyam8))
+- إعادة صياغة الطبقة المترية للمتريكس باستخدام دورة حياة الواصف المحدود للمعاملات، وتخطيط المصدر المقسم حسب الملكية، والتخلص من التسوية المتعددة النطاقات المتكررة وتخصيصات التسوية المنظمة (go.d/metrix). ([#23053](https://github.com/netdata/netdata/pull/23053), [#23075](https://github.com/netdata/netdata/pull/23075), [#23242](https://github.com/netdata/netdata/pull/23242), [#23278](https://github.com/netdata/netdata/pull/23278), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- إعادة صياغة إعلان وظيفة go.d ونشرها: تقسيم الإعلان API، واستبدال `AgentWide` بـ `MethodScope`، وتمرير التوفيق من خلال مدير الوظائف، وربط وظائف المثيل الفردي بوظيفة وقت التشغيل (go.d). ([#22767](https://github.com/netdata/netdata/pull/22767), [#22856](https://github.com/netdata/netdata/pull/22856), [#22857](https://github.com/netdata/netdata/pull/22857), [#22868](https://github.com/netdata/netdata/pull/22868), [#22869](https://github.com/netdata/netdata/pull/22869), [@ilyam8](https://github.com/ilyam8))
+- مشاركة حالة DNS وSNMP العكسية عبر مجمعات SNMP، واختبار ping المشترك بين جامعي ping وsnmp (go.d/snmp). ([#22189](https://github.com/netdata/netdata/pull/22189), [#22770](https://github.com/netdata/netdata/pull/22770), [#23385](https://github.com/netdata/netdata/pull/23385), [@ilyam8](https://github.com/ilyam8))
+- تم تخطي الحد الأقصى لدورة الحياة المعطلة في محرك المخطط (go.d/chartengine). (([#23282](https://github.com/netdata/netdata/pull/23282), [@ktsaou](https://github.com/ktsaou))
+- ترحيل برنامج التشغيل MongoDB Go إلى الإصدار 2 واستخدام Docker API إلى وحدات Moby (go.d/mongodb، go.d). ([#22738](https://github.com/netdata/netdata/pull/22738), [#22742](https://github.com/netdata/netdata/pull/22742), [@ilyam8](https://github.com/ilyam8))
+- تم تحديث مجلة systemd الموردة SDK من خلال 0.7.8 ومكتبة NetIPC الموردة (netflow.plugin، libnetdata). ([#22649](https://github.com/netdata/netdata/pull/22649)، [#22680](https://github.com/netdata/netdata/pull/22680)، [#22713](https://github.com/netdata/netdata/pull/22713)، [#22729](https://github.com/netdata/netdata/pull/22729)، [#22731](https://github.com/netdata/netdata/pull/22731)، [#22785](https://github.com/netdata/netdata/pull/22785)، [#22859](https://github.com/netdata/netdata/pull/22859), [#22936](https://github.com/netdata/netdata/pull/22936), [#22993](https://github.com/netdata/netdata/pull/22993), [#23033](https://github.com/netdata/netdata/pull/23033), [#23093](https://github.com/netdata/netdata/pull/23093), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة تغطية اختبارية لمدير المهام، وسيناريوهات هيكل dyncfg، وSNMP، وبيانات توافق Prometheus V1، وسلوك مخطط Azure Monitor، وسلسلة المخططات (go.d). ([#22641](https://github.com/netdata/netdata/pull/22641), [#22794](https://github.com/netdata/netdata/pull/22794), [#22843](https://github.com/netdata/netdata/pull/22843), [#22851](https://github.com/netdata/netdata/pull/22851), [#22950](https://github.com/netdata/netdata/pull/22950), [#22991](https://github.com/netdata/netdata/pull/22991), [#23316](https://github.com/netdata/netdata/pull/23316), [#23319](https://github.com/netdata/netdata/pull/23319), [#23320](https://github.com/netdata/netdata/pull/23320), [#23328](https://github.com/netdata/netdata/pull/23328), [#23346](https://github.com/netdata/netdata/pull/23346), [@ilyam8](https://github.com/ilyam8))
+- تمت إزالة مُجمِّع Go `sensors`، الذي تم استبداله منذ v2.2.0 بوحدة C libsensors في `debugfs.plugin` (go.d/sensors). (([#23237](https://github.com/netdata/netdata/pull/23237), [@ilyam8](https://github.com/ilyam8))
+- تقديم القيم الكمية الموجزة غير المحدودة كفجوة، والسماح لأبعاد القالب بأن ترث التعويم من التعريف المتري للسلسلة (go.d/framework). ([#22643](https://github.com/netdata/netdata/pull/22643), [#22681](https://github.com/netdata/netdata/pull/22681), [@ilyam8](https://github.com/ilyam8))
+- تعديل توفر vnodes dyncfg والتحقق من صحة اسم وظيفة dyncfg المقسم لكل مجال (go.d). ([#22247](https://github.com/netdata/netdata/pull/22247), [#22415](https://github.com/netdata/netdata/pull/22415), [@ilyam8](https://github.com/ilyam8), [@stelfrag](https://github.com/stelfrag))
+- تحسين موضع وصف قواعد الخدمة في اكتشاف الخدمة (go.d/sd). (([#22413](https://github.com/netdata/netdata/pull/22413), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة `charttpl` `Group.Clone()` و `Spec.MarshalTemplate()` (go.d). (([#22882](https://github.com/netdata/netdata/pull/22882), [@ilyam8](https://github.com/ilyam8))
+- تحسين التعامل مع ملفات دفتر اليومية وتسجيل الدخول في DBENGINE (dbengine). (([#22152](https://github.com/netdata/netdata/pull/22152), [@stelfrag](https://github.com/stelfrag))
+- إعداد الأساس لوظائف السجلات الافتراضية (systemd-journal.plugin). (([#22584](https://github.com/netdata/netdata/pull/22584), [@ktsaou](https://github.com/ktsaou))
+&lt;/التفاصيل&gt;
+### التغليف/التركيب &lt;a id=&quot;v2110-contributions-packaging&quot;&gt;&lt;/a&gt;
+&lt;التفاصيل مفتوحة&gt;
+&lt;summary&gt;&lt;b&gt;جميع التغييرات&lt;/b&gt;&lt;/summary&gt;
+- تم إنشاء حزمة RPM التي تم ترحيلها من `netdata.spec.in` إلى CPack، وتم إنشاء حزم RPM من خلال CPack في CI (التعبئة). ([#23194](https://github.com/netdata/netdata/pull/23194), [#23290](https://github.com/netdata/netdata/pull/23290), [@vkalintiris](https://github.com/vkalintiris))
+- تمكين البرنامج المساعد netflow والمكون الإضافي scripts.d في البناء الثابت وDocker (الإنشاء). ([#22852](https://github.com/netdata/netdata/pull/22852), [#22892](https://github.com/netdata/netdata/pull/22892), [@ilyam8](https://github.com/ilyam8))
+- تم استبدال دمج SQLite المباع بالتوليد في وقت البناء، ورفع SQLite إلى 3.53.3 (الإنشاء). ([#21779](https://github.com/netdata/netdata/pull/21779), [#23218](https://github.com/netdata/netdata/pull/23218), [@vkalintiris](https://github.com/vkalintiris), [@stelfrag](https://github.com/stelfrag))
+- رفع الحد الأدنى لإصدار Go إلى 1.26.2 وتحديث سلسلة أدوات Go (الإنشاء). ([#23204](https://github.com/netdata/netdata/pull/23204), [#23210](https://github.com/netdata/netdata/pull/23210), [#23215](https://github.com/netdata/netdata/pull/23215), [@ilyam8](https://github.com/ilyam8), [@thiagoftsm](https://github.com/thiagoftsm))
+- تم نقل مساحة العمل Rust إلى إصدار 2024 باستخدام MSRV 1.91، وتبعيات مساحة العمل المركزية، والاحتفاظ بجداول الأسطر بدلاً من معلومات التصحيح الكاملة (الإنشاء). ([#22907](https://github.com/netdata/netdata/pull/22907), [#23148](https://github.com/netdata/netdata/pull/23148), [@ilyam8](https://github.com/ilyam8), [@vkalintiris](https://github.com/vkalintiris))
+- تمت إضافة علامة Cmake `ENABLE_ND_MCP` لإنشاء nd-mcp بشكل مستقل عن go.d.plugin (build). (([#22313](https://github.com/netdata/netdata/pull/22313), [@Copilot](https://github.com/Copilot))
+- تم إيقاف حالة تشغيل منشئ الحزم الثابتة، وإصلاح ملكية دليل الفندق، وإزالة عناصر عارض إشارة الفندق القديمة عند الترقية الثابتة (التعبئة). ([#23251](https://github.com/netdata/netdata/pull/23251), [#23440](https://github.com/netdata/netdata/pull/23440), [@vkalintiris](https://github.com/vkalintiris))
+- تمت إزالة Fedora 42 وopenSUSE Leap 15.6 من CI وإصدارات الحزم، ومزامنة CI مع إصدارات Alpine المدعومة رسميًا (CI). ([#22211](https://github.com/netdata/netdata/pull/22211), [#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240), [@Ferroin](https://github.com/Ferroin))
+- التعامل مع EPEL بشكل صحيح على RHEL 7، والحفاظ على `PWD` مع التأكد من تعيين الدليل المؤقت في `kickstart.sh` (التغليف). ([#23222](https://github.com/netdata/netdata/pull/23222), [#23235](https://github.com/netdata/netdata/pull/23235), [@Ferroin](https://github.com/Ferroin))
+- يتم تشغيل `systemctl daemon-reload` بشكل صريح من حزم RPM عند الحاجة، نظرًا لأن بعض الأنظمة المستندة إلى RPM لا تحتوي على مراقب ملفات لوضعه في قائمة الانتظار (التعبئة). (([#23300](https://github.com/netdata/netdata/pull/23300), [@Ferroin](https://github.com/Ferroin))
+- `kickstart.sh` المقوى: يتم الآن التحقق من صحة الوسائط التي يمكن تقييمها في سياق مميز بشكل صارم حيثما أمكن ذلك ويتم تطهيرها بخلاف ذلك، ولم يعد يتم كتابة المطالبة بالتكوين من إدخال المستخدم أثناء التشغيل كجذر، ويتم كتابته من خلال ملف مؤقت آمن (حزمة). (([#23223](https://github.com/netdata/netdata/pull/23223), [@Ferroin](https://github.com/Ferroin))
+- تحسين معالجة الأخطاء في البرنامج النصي لبدء التشغيل عند جلب الملفات، وصدم إصدار حزمة تكوين المستودع الذي يستخدمه (التعبئة). (([#22420](https://github.com/netdata/netdata/pull/22420), [#22424](https://github.com/netdata/netdata/pull/22424), [@Ferroin](https://github.com/Ferroin))
+- جعل التحذيرات والأخطاء الفادحة أكثر وضوحًا أثناء التثبيت (التعبئة). (([#23252](https://github.com/netdata/netdata/pull/23252), [@Ferroin](https://github.com/Ferroin))
+- تمت إضافة نسخة Markdown من حزمة Windows EULA (التغليف). (([#22421](https://github.com/netdata/netdata/pull/22421), [@Ferroin](https://github.com/Ferroin))
+- تم تحديث الضفيرة الثابتة المجمعة إلى 8.20.0 (الإنشاء). (([#22473](https://github.com/netdata/netdata/pull/22473), [@Copilot](https://github.com/Copilot))
+- جعل libnetdata مستقلاً وقابلاً للربط (libnetdata). (([#22528](https://github.com/netdata/netdata/pull/22528), [@vkalintiris](https://github.com/vkalintiris))
+- تم إصلاح فحص IBM MQ FetchContent الذي يعطل عمليات إعادة البناء المتزايدة، وإصلاحات CI المتنوعة لمعالجة مكتبة IBM MQ (الإنشاء، CI). ([#22223](https://github.com/netdata/netdata/pull/22223), [#22491](https://github.com/netdata/netdata/pull/22491), [@ktsaou](https://github.com/ktsaou), [@Ferroin](https://github.com/Ferroin))
+- تم إصلاح الخطأ المطبعي في تبعية `python.d` DEB وإدخال `ndsudo` المكرر (التعبئة). (([#23289](https://github.com/netdata/netdata/pull/23289), [@Hashim1999164](https://github.com/Hashim1999164))
+- تم إصلاح خطأ التجميع `NetdataYAML.cmake` (الإنشاء). (([#21295](https://github.com/netdata/netdata/pull/21295), [@kkzhsh](https://github.com/kkzhsh))
+- تم تقليل حجم الصورة Docker عن طريق تعيين بتات الأذونات في مرحلة الإنشاء (التعبئة). (([#21902](https://github.com/netdata/netdata/pull/21902), [@Func86](https://github.com/Func86))
+- تم تصحيح اسم الماكرو Rust في بوابة المواصفات `_have_rust` (العبوة). (([#22515](https://github.com/netdata/netdata/pull/22515), [@vkalintiris](https://github.com/vkalintiris))
+- تم استبعاد `go.mod` و`go.sum` من سير عمل التغليف، وتعطيل الضغط لتحميلات GHA الاصطناعية للملفات المضغوطة بالفعل، وإجبار المُحدِّث على التحديث فعليًا في عمليات فحص CI، وإضافة فحص `go fix` بالإضافة إلى سير عمل SNMP المُعاد صياغته والذي يغطي اختبارات محرك الهيكل وتحديثات وإصلاحات CI المتنوعة (CI). ([#22172](https://github.com/netdata/netdata/pull/22172)، [#22426](https://github.com/netdata/netdata/pull/22426)، [#22427](https://github.com/netdata/netdata/pull/22427)، [#22441](https://github.com/netdata/netdata/pull/22441)، [#22661](https://github.com/netdata/netdata/pull/22661)، [#22816](https://github.com/netdata/netdata/pull/22816)، [#23272](https://github.com/netdata/netdata/pull/23272), [#23422](https://github.com/netdata/netdata/pull/23422), [@ilyam8](https://github.com/ilyam8), [@Ferroin](https://github.com/Ferroin), [@stelfrag](https://github.com/stelfrag))
+- تمكين مجموعة CodeQL الأمنية الموسعة، ومحاذاة مسارات التجاهل الخاصة بها، وتصفية نتائج البناء من تحليل CodeQL (CI). ([#22245](https://github.com/netdata/netdata/pull/22245), [#23336](https://github.com/netdata/netdata/pull/23336), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- تمت إضافة إصدار SQLite لبناء التفاصيل ورسالة سجل بدء التشغيل (البرنامج الخفي). (([#22208](https://github.com/netdata/netdata/pull/22208), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاحه أيضًا في سطر التصحيح 2.10.x وتم تضمينه هنا: مشكلات تثبيت Windows MSI، المطالبة فقط عند توفير كل من الرمز المميز والغرف، والبحث عن أدوات Visual Studio عبر إصدارات متعددة، ومعالجة أخطاء جلب `netdata-updater`، وإخراج `curl` الصامت. ([#22422](https://github.com/netdata/netdata/pull/22422)، [#22639](https://github.com/netdata/netdata/pull/22639)، [#22723](https://github.com/netdata/netdata/pull/22723)، [#22751](https://github.com/netdata/netdata/pull/22751)، [#22754](https://github.com/netdata/netdata/pull/22754))
+&lt;/التفاصيل&gt;
+### التوثيق &lt;a id=&quot;v2110-contributions-documentation&quot;&gt;&lt;/a&gt;
+&lt;التفاصيل مفتوحة&gt;
+&lt;summary&gt;&lt;b&gt;جميع التغييرات&lt;/b&gt;&lt;/summary&gt;
+- تمت إضافة قسم وثائق مراقبة أداء الشبكة مع كتالوج تكامل SNMP، ونظرات عامة على القدرات، وقائمة فرعية لعمليات التكامل، ولقطات الشاشة، وأيقونات العلامة التجارية للكتالوج المصححة ومربعات SNMP (docs/npm). ([#22840](https://github.com/netdata/netdata/pull/22840), [#22854](https://github.com/netdata/netdata/pull/22854), [#22860](https://github.com/netdata/netdata/pull/22860), [#22863](https://github.com/netdata/netdata/pull/22863), [@ktsaou](https://github.com/ktsaou), [@shyamvalsan](https://github.com/shyamvalsan))
+- إعادة كتابة وثائق تدفقات الشبكة مع عمليات التكامل والمعايير وأقسام المحتوى، وإصلاح معاينة نشر MDX، وتوثيق بوابة مصادقة السحابة للوكلاء المستقلين، وتثبيت Docker، واستكشاف أخطاء عدم العثور على الحزمة وإصلاحها. ([#22439](https://github.com/netdata/netdata/pull/22439)، [#22445](https://github.com/netdata/netdata/pull/22445)، [#22449](https://github.com/netdata/netdata/pull/22449)، [#22454](https://github.com/netdata/netdata/pull/22454)، [#22925](https://github.com/netdata/netdata/pull/22925)، [#22960](https://github.com/netdata/netdata/pull/22960)، [#22982](https://github.com/netdata/netdata/pull/22982), [#23208](https://github.com/netdata/netdata/pull/23208), [@ktsaou](https://github.com/ktsaou), [@nedi-app](https://github.com/apps/nedi-app))
+- تمت إضافة وثائق اعتراضات SNMP التي تغطي التكوين والتثبيت والمرجع الميداني والإثراء وإعادة توجيه SIEM والتحقق من الصحة وجودة البيانات، بالإضافة إلى دليل بنية المطور. ([#22702](https://github.com/netdata/netdata/pull/22702), [#23391](https://github.com/netdata/netdata/pull/23391), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- اتصالات MCP الموثقة، وNetdata Cloud كـ MCP client، وحقل عنوان URL للحساب، وإعداد Claude Code ذو السطر الواحد. ([#22220](https://github.com/netdata/netdata/pull/22220), [#23049](https://github.com/netdata/netdata/pull/23049), [#23393](https://github.com/netdata/netdata/pull/23393), [@shyamvalsan](https://github.com/shyamvalsan), [@juacker](https://github.com/juacker))
+- توثيق صفحة تكامل CloudWatch وتنسيق الملف الشخصي، وتنسيق الملف الشخصي Prometheus. ([#23126](https://github.com/netdata/netdata/pull/23126), [#23248](https://github.com/netdata/netdata/pull/23248), [@ilyam8](https://github.com/ilyam8))
+- توثيق الإعدادات الافتراضية للاحتفاظ بسجلات OTel وتكوين التخزين، وإضافة مجموعة وثائق OpenTelemetry جديدة تغطي استيعاب OTLP، وجمع المقاييس، وجمع السجلات، وتحويل السجل إلى المقياس وتحويلات خطوط الأنابيب، بالإضافة إلى مرجع البرنامج الإضافي لـ otel. ([#23165](https://github.com/netdata/netdata/pull/23165), [#23321](https://github.com/netdata/netdata/pull/23321), [@vkalintiris](https://github.com/vkalintiris), [@nedi-app](https://github.com/apps/nedi-app))
+- تمت مراجعة الملف التمهيدي `cgroups.plugin` للتأكد من دقته، بما في ذلك تجاوز `cgroup.name`، ونشره للتعلم. ([@nedi-app](https://github.com/apps/nedi-app))
+- تمت إضافة مهارات مساعد الذكاء الاصطناعي وطرق التنفيذ: `query-netdata` و`integrations` و`learn` و`agent-events` و`mirror`، بالإضافة إلى مهارات التدقيق في التغطية/sonarqube/graphql، ومهارة البناء الثنائي الثابت، ومهارة الكتابة المجمعة، وخمسة تعليمات جديدة. ([#22296](https://github.com/netdata/netdata/pull/22296), [#22386](https://github.com/netdata/netdata/pull/22386), [#22423](https://github.com/netdata/netdata/pull/22423), [#22880](https://github.com/netdata/netdata/pull/22880), [#23245](https://github.com/netdata/netdata/pull/23245), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة وصفة بيان التكافؤ go.d V1-to-V2 وأنماط مُجمِّع V2، ومسار مستندات يعتمد على بيانات التعريف لاكتشاف الخدمة، ومستندات go.d ملفوفة يدويًا في 120 عمودًا. ([#22345](https://github.com/netdata/netdata/pull/22345), [#22600](https://github.com/netdata/netdata/pull/22600), [#22656](https://github.com/netdata/netdata/pull/22656), [#23249](https://github.com/netdata/netdata/pull/23249), [@ilyam8](https://github.com/ilyam8))
+- تمت إضافة مستند Netdata والأمن السيبراني، وتحديث برنامج تثبيت Windows ووثائق البرنامج الإضافي. (([#22210](https://github.com/netdata/netdata/pull/22210), [@thiagoftsm](https://github.com/thiagoftsm))
+- بيانات التعريف الثابتة تعرف على الروابط والروابط المقطوعة وتوجيه اكتشاف الخدمة ومسار التعلم المكرر وتضارب أسماء التكامل. ([#22455](https://github.com/netdata/netdata/pull/22455), [#22889](https://github.com/netdata/netdata/pull/22889), [#22895](https://github.com/netdata/netdata/pull/22895), [#22898](https://github.com/netdata/netdata/pull/22898), [#23243](https://github.com/netdata/netdata/pull/23243), [@ilyam8](https://github.com/ilyam8), [@أنكايرون](https://github.com/Ancairon))
+- الأخطاء المطبعية في الوثائق الثابتة. (([#22599](https://github.com/netdata/netdata/pull/22599), [@Zhao73](https://github.com/Zhao73))
+- ما يقرب من 170 تحسينًا إضافيًا مستهدفًا للوثائق عبر Netdata Cloud (الأدوار والمساحات والغرف والفوترة والمصادقة وMFA)، والصحة والتنبيه (مرجع حقل الإشعارات، وتنبيه الشذوذ، وإشعارات CLEAR، واستكشاف أخطاء تنبيه المخزون وإصلاحها)، والبث والمركزية (بما في ذلك عمليات نشر Docker الأصلية)، وWindows، والتثبيت والتحديثات (بما في ذلك macOS Homebrew)، وStatsD، والمصدرين، والمخططات وسلوك المجموعة، والاحتفاظ بقاعدة البيانات، الحجم ومتطلبات النظام. ([@nedi-app](https://github.com/apps/nedi-app، وغيرها)
+&lt;/التفاصيل&gt;
+### تغييرات ملحوظة أخرى &lt;a id=&quot;v2110-contributions-other&quot;&gt;&lt;/a&gt;
+&lt;التفاصيل مفتوحة&gt;
+&lt;summary&gt;&lt;b&gt;التحسينات&lt;/b&gt;&lt;/summary&gt;
+- تمت إضافة معلمة `limit` إلى استعلامات البيانات لأبعاد Top-N، وتجميع زمني جديد `latest` مع مسار سريع لذاكرة التخزين المؤقت للمجمع (api). ([#23128](https://github.com/netdata/netdata/pull/23128), [#23257](https://github.com/netdata/netdata/pull/23257), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة قائمة MCP ACL مخصصة وحماية الرمز المميز لحاملها على نقاط نهاية MCP، وبيانات التعريف المحدودة المعرضة للمتصلين المجهولين، وإضافة اختبارات الانحدار للتحقق من الوصول إلى الوظيفة (MCP). ([#21880](https://github.com/netdata/netdata/pull/21880), [#22891](https://github.com/netdata/netdata/pull/22891), [#23225](https://github.com/netdata/netdata/pull/23225), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- تمت إضافة حارس قنبلة إلغاء الضغط إلى معالجة رسائل WebSocket (CWE-409) (الويب). (([#22828](https://github.com/netdata/netdata/pull/22828), [@stelfrag](https://github.com/stelfrag))
+- تمت إضافة فحص تصعيد الامتيازات في `ndsudo` وفحص حالة التحويل JSON في `proto_2_json`، والتحقق من صحة `NETDATA_HOST_PREFIX` في `local_listeners` وتنسيقه لمنع `%` في سلاسل printf (الخفي). ([#22667](https://github.com/netdata/netdata/pull/22667), [#22923](https://github.com/netdata/netdata/pull/22923), [#23342](https://github.com/netdata/netdata/pull/23342), [@stelfrag](https://github.com/stelfrag))
+- تمت إضافة `netdata-support-bundle`، وهي طريقة ذات أمر واحد لإنتاج حزمة دعم معقمة (الأدوات). (([#23157](https://github.com/netdata/netdata/pull/23157), [@shyamvalsan](https://github.com/shyamvalsan))
+- تحميل سياق المضيف الأمثل أثناء بدء تشغيل الوكيل وتحميل المضيفين المحسنين، مما يقلل وقت بدء التشغيل (dbengine، daemon). ([#22446](https://github.com/netdata/netdata/pull/22446), [#23116](https://github.com/netdata/netdata/pull/23116), [@stelfrag](https://github.com/stelfrag))
+- تحسين عمليات البحث في قاعدة بيانات الصحة (الصحة). (([#22246](https://github.com/netdata/netdata/pull/22246), [@stelfrag](https://github.com/stelfrag))
+- إعادة استخدام ساحة onewayalloc عبر الأجهزة المضيفة في حلقة الكشف عن ML (ML). (([#22250](https://github.com/netdata/netdata/pull/22250), [@stelfrag](https://github.com/stelfrag))
+- تمت إضافة مخططات تدفق لكل طفل على الوالدين بالإضافة إلى حالة المضيف بدون قفل، وتشخيصات قطع اتصال جهاز الاستقبال باستخدام مفاتيح الانضمام لكل طفل (النبض، البث). ([#22769](https://github.com/netdata/netdata/pull/22769), [#22784](https://github.com/netdata/netdata/pull/22784), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة مخطط لمراقبة رسائل ACLK أثناء الطيران، وزيادة المخزن المؤقت MQTT الوارد عند الطلب، وتقليل نسخ الذاكرة عند معالجة الطلبات السحابية (ACLK). ([#22493](https://github.com/netdata/netdata/pull/22493), [#22757](https://github.com/netdata/netdata/pull/22757), [#22878](https://github.com/netdata/netdata/pull/22878), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة إنشاء بيان الوظيفة من خلال معالجة بيان عقدة ACLK، وتحسين موثوقية تسليم بيان العقدة وسرعتها، بحيث تتعلم Netdata Cloud الوظائف التي تكشفها العقدة دون التحقق المتكرر (daemon، ACLK). ([#23303](https://github.com/netdata/netdata/pull/23303), [#23438](https://github.com/netdata/netdata/pull/23438), [@stelfrag](https://github.com/stelfrag))
+- تم نشر علامة العقدة المؤقتة على Netdata Cloud (البرنامج الخفي). (([#23259](https://github.com/netdata/netdata/pull/23259), [@ktsaou](https://github.com/ktsaou))
+- تحسين البيانات المدربة على ML من الطفل إلى الوالدين، ومضيف ML والوصول إلى الرسم البياني، واستعلام حذف نموذج ML (ML). ([#22156](https://github.com/netdata/netdata/pull/22156), [#22530](https://github.com/netdata/netdata/pull/22530), [#22559](https://github.com/netdata/netdata/pull/22559), [#22763](https://github.com/netdata/netdata/pull/22763), [@stelfrag](https://github.com/stelfrag))
+- إعادة تطبيق نماذج التنبيه الأولية عند تغيير تسميات المضيف أو المخطط، وإزالة التسميات التي لا معنى لها بعد إعادة تحميل تسمية المضيف (الصحة). ([#22570](https://github.com/netdata/netdata/pull/22570), [#22571](https://github.com/netdata/netdata/pull/22571), [@stelfrag](https://github.com/stelfrag))
+- تمت زيادة `UUIDMAP_PARTITIONS` إلى 32 (libnetdata). (([#22675](https://github.com/netdata/netdata/pull/22675), [@stelfrag](https://github.com/stelfrag))
+- مسح بيانات تعريف المضيف المعلقة عند إيقاف التشغيل بسلاسة (البرنامج الخفي). (([#23120](https://github.com/netdata/netdata/pull/23120), [@ktsaou](https://github.com/ktsaou))
+- يبدأ الاحتفاظ بالقياس المسجل عندما تحصل صفحته الأولى على البيانات (dbengine). (([#23096](https://github.com/netdata/netdata/pull/23096), [@ktsaou](https://github.com/ktsaou))
+- تحسين التوافق مع Windows (windows.plugin). (([#21972](https://github.com/netdata/netdata/pull/21972), [@thiagoftsm](https://github.com/thiagoftsm))
+- تحسين لقطات السياق المطلوبة عند اتصال ACLK (ACLK). (([#21904](https://github.com/netdata/netdata/pull/21904), [@stelfrag](https://github.com/stelfrag))
+&lt;/التفاصيل&gt;
+&lt;التفاصيل مفتوحة&gt;
+&lt;summary&gt;&lt;b&gt;إصلاحات الأخطاء&lt;/b&gt;&lt;/summary&gt;
+- تحديد العلاقة الأساسية الثابتة: الأعطال، والحد فقط من مجموعة البيانات الناتجة بشكل افتراضي، وكسر التعادل الحتمي، والإبلاغ الجزئي عن الطيات المختلطة، وكشف قطع الطية في `jsonwrap` v2 (api). ([#23108](https://github.com/netdata/netdata/pull/23108), [#23129](https://github.com/netdata/netdata/pull/23129), [#23131](https://github.com/netdata/netdata/pull/23131), [@ktsaou](https://github.com/ktsaou))
+- صحة التجميع حسب المجموعة الثابتة: النسبة المئوية على مستوى التجميع الثاني باستخدام مرشح الأبعاد، `view.dimensions.sts.avg` عبر `sum`/`min`/`max`/`extremes` والنسبة المئوية، ومعدل الشذوذ لكل صف مع واقي مقام صفر (api). ([#23035](https://github.com/netdata/netdata/pull/23035), [#23037](https://github.com/netdata/netdata/pull/23037), [#23097](https://github.com/netdata/netdata/pull/23097), [#23104](https://github.com/netdata/netdata/pull/23104), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح التعليقات التوضيحية الجزئية الخاطئة على البيانات الكاملة، وكشف البيانات التعريفية الجزئية الأولية، واستبعاد نقطة تخزين ما قبل النافذة من المجموعة الأولى من استعلامات الطبقة (api). ([#22953](https://github.com/netdata/netdata/pull/22953), [#23114](https://github.com/netdata/netdata/pull/23114), [#23127](https://github.com/netdata/netdata/pull/23127), [@ktsaou](https://github.com/ktsaou))
+- تحديد طبقة الاستعلام الثابتة للنوافذ ذات الدقة الفرعية (dbengine). (([#22495](https://github.com/netdata/netdata/pull/22495), [@ktsaou](https://github.com/ktsaou))
+- جعل الطوابع الزمنية `csvjsonarray` رقمية دائمًا، وأسماء الأبعاد المفلتة في تنسيقات v1 JSON (api). ([#23117](https://github.com/netdata/netdata/pull/23117), [#23216](https://github.com/netdata/netdata/pull/23216), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح `method=anomaly-rate` لتضمين خيار البت الشاذ في كل مسار (أوزان). (([#23212](https://github.com/netdata/netdata/pull/23212), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح قيم `time_t` التي يتم تسجيلها باستخدام `%ld` في النظام الفرعي للبث، مما أدى إلى إنتاج طوابع زمنية ومدد غير صحيحة في السجلات على الأنظمة الأساسية 32 بت حيث يكون `time_t` أوسع من `long`؛ يستخدمون الآن `PRId64` مع مجموعات `int64_t` الصريحة (البث المباشر). (([#23397](https://github.com/netdata/netdata/pull/23397), [@stelfrag](https://github.com/stelfrag))
+- ضمان الملكية الحصرية لعقد vnodes المحلية أثناء البث (vnode). (([#23388](https://github.com/netdata/netdata/pull/23388), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاح مشكلة الاستماع المتراكمة وإضافة اختبار المستمع المتراكم لخادم النشر (البرنامج الخفي). (([#23380](https://github.com/netdata/netdata/pull/23380), [@stelfrag](https://github.com/stelfrag))
+- تم إيقاف `nd-run` لمسح بيئته الخاصة، وإصلاح macOS SIGSEGV في `setenv` (البرنامج الخفي). (([#23423](https://github.com/netdata/netdata/pull/23423), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاح تسربين للذاكرة في المخطط/الأبعاد في وضع ذاكرة الوصول العشوائي (RAM) وجميع المحركات، وتنظيف البيانات الوصفية في وضع ذاكرة الوصول العشوائي (dbengine). ([#23254](https://github.com/netdata/netdata/pull/23254), [#23256](https://github.com/netdata/netdata/pull/23256), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاح تحديث ملصق `_is_parent` على رشقات جهاز الاستقبال (البث). (([#22902](https://github.com/netdata/netdata/pull/22902), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح استبعاد المقابس من مسار استقصاء الأنابيب على نظام التشغيل Windows حتى يعمل البث المتدفق (البث). (([#22789](https://github.com/netdata/netdata/pull/22789), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاح احتياطي مقبس UDP عند فقدان معالجات `inet_diag` (عارض الشبكة). (([#23091](https://github.com/netdata/netdata/pull/23091), [@ktsaou](https://github.com/ktsaou))
+- تم إصلاح القراءة خارج الحدود في `url_percent_escape_decode` (libnetdata). (([#22965](https://github.com/netdata/netdata/pull/22965), [@jmestwa-coder](https://github.com/jmestwa-coder))
+- تم إصلاح بحث `sum` الصحي على الأبعاد المتزايدة، و`sum` على الأبعاد المتزايدة للأبعاد المؤرشفة (الصحة). ([#22554](https://github.com/netdata/netdata/pull/22554), [#22580](https://github.com/netdata/netdata/pull/22580), [@Kelpy2004](https://github.com/Kelpy2004), [@stelfrag](https://github.com/stelfrag))
+- منطق ترحيل التسمية الثابتة للتعامل مع تغييرات قيمة المفتاح وإزالة التكرارات (dbengine). (([#22586](https://github.com/netdata/netdata/pull/22586), [@stelfrag](https://github.com/stelfrag))
+- ترتيب الذاكرة الثابتة لنشر `aclk_host_config` (ACLK). (([#22429](https://github.com/netdata/netdata/pull/22429), [@stelfrag](https://github.com/stelfrag))
+- تم منع أكشاك حالة المضيف أثناء تنظيف المخطط القديم وإزالة بوابة النسخ المتماثل الزائدة لكل مضيف منها (dbengine). ([#22467](https://github.com/netdata/netdata/pull/22467), [#22539](https://github.com/netdata/netdata/pull/22539), [@stelfrag](https://github.com/stelfrag))
+- تم التحقق من وجود اسم برنامج مفقود عند قبول اتصال الدفق (الدفق). (([#22520](https://github.com/netdata/netdata/pull/22520), [@stelfrag](https://github.com/stelfrag))
+- تم تعديل تسلسل إيقاف تشغيل MCP، وإرجاع 202 بدون أي نص لـ MCP Streamable HTTP POSTs للإعلام فقط، مما يسمح برؤوسها في الاختبار المبدئي لـ CORS (MCP). ([#22258](https://github.com/netdata/netdata/pull/22258), [#22452](https://github.com/netdata/netdata/pull/22452), [#22597](https://github.com/netdata/netdata/pull/22597), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou), [@Copilot](https://github.com/Copilot))
+- تم إغلاق قاعدة بيانات ML بعد انتهاء عمال المزامنة (ML). (([#22562](https://github.com/netdata/netdata/pull/22562), [@stelfrag](https://github.com/stelfrag))
+- نقاط اتصال أمان SonarCloud الثابتة ومعالجة مساحة اسم شبكة cgroup (البرنامج الخفي). (([#22460](https://github.com/netdata/netdata/pull/22460), [@ktsaou](https://github.com/ktsaou))
+- ترقية `google.golang.org/grpc` إلى 1.79.3 لـ CVE-2026-33186 (الإصدار). ([d6fb820b](https://github.com/netdata/netdata/commit/d6fb820b52bb91790ef6c234baf1aea382a1ef86)، OrbisAI Security)
+- لم يتم إجبار العناصر على المضاعفة أثناء التسوية، وتم إصلاح رسالة مساعدة الاستجابة (otel.plugin). ([#22418](https://github.com/netdata/netdata/pull/22418), [#22820](https://github.com/netdata/netdata/pull/22820), [@vkalintiris](https://github.com/vkalintiris))
+- تم إصلاحه أيضًا في سطر التصحيح 2.10.x وتم تضمينه هنا: ACLK SIGABRT ودورات وحدة المعالجة المركزية غير المحدودة، `packet_id` غير المهيأ عند فشل النشر، سباقات DBENGINE PGC وتصلب الملفات التالفة، التحقق من صحة بيانات SQLite، الجمود في إنشاء الأبعاد، تعطل عملية الاستيلاء على العقدة، جهاز الاستقبال المتدفق الذي يتجاهل البيانات المسلمة، إطارات ZSTD كبيرة الحجم، تسرب عداد النسخ المتماثل، انتظار إشعار التنبيه، تلف قاعدة بيانات ML الضمانات، `/api/v3/settings` ACL، `csvjsonarray` JSON غير الصالح، ARAL وسباقات القاموس، وإصلاح إخفاء المعالج القاتل، وحارس المخزن المؤقت الفارغ `simple_pattern`، وعرض صف أحداث Windows، واكتشاف أجهزة Windows، ومعالجة SQLite UUID والإبلاغ عن الأخطاء، وتدوير ملف البيانات عند أخطاء الكتابة غير القابلة للاسترداد. ([#22108](https://github.com/netdata/netdata/pull/22108)، [#22212](https://github.com/netdata/netdata/pull/22212)، [#22233](https://github.com/netdata/netdata/pull/22233)، [#22294](https://github.com/netdata/netdata/pull/22294)، [#22309](https://github.com/netdata/netdata/pull/22309)، [#22324](https://github.com/netdata/netdata/pull/22324)، [#22326](https://github.com/netdata/netdata/pull/22326)، [#22367](https://github.com/netdata/netdata/pull/22367)، [#22400](https://github.com/netdata/netdata/pull/22400)، [#22417](https://github.com/netdata/netdata/pull/22417)، [#22419](https://github.com/netdata/netdata/pull/22419)، [#22428](https://github.com/netdata/netdata/pull/22428)، [#22438](https://github.com/netdata/netdata/pull/22438)، [#22448](https://github.com/netdata/netdata/pull/22448)، [#22466](https://github.com/netdata/netdata/pull/22466)، [#22478](https://github.com/netdata/netdata/pull/22478)، [#22492](https://github.com/netdata/netdata/pull/22492)، [#22504](https://github.com/netdata/netdata/pull/22504)، [#22509](https://github.com/netdata/netdata/pull/22509), [#22514](https://github.com/netdata/netdata/pull/22514), [#22626](https://github.com/netdata/netdata/pull/22626), [#22671](https://github.com/netdata/netdata/pull/22671), [#22679](https://github.com/netdata/netdata/pull/22679), [#22688](https://github.com/netdata/netdata/pull/22688), [#22725](https://github.com/netdata/netdata/pull/22725), [#22756](https://github.com/netdata/netdata/pull/22756), [#22830](https://github.com/netdata/netdata/pull/22830), [#22835](https://github.com/netdata/netdata/pull/22835), [#22872](https://github.com/netdata/netdata/pull/22872), [#22879](https://github.com/netdata/netdata/pull/22879), [#22896](https://github.com/netdata/netdata/pull/22896), [#22942](https://github.com/netdata/netdata/pull/22942), [#23048](https://github.com/netdata/netdata/pull/23048), [#23056](https://github.com/netdata/netdata/pull/23056), [#23074](https://github.com/netdata/netdata/pull/23074), [#23115](https://github.com/netdata/netdata/pull/23115), [#23118](https://github.com/netdata/netdata/pull/23118))
+&lt;/التفاصيل&gt;
+&lt;التفاصيل&gt;
+&lt;summary&gt;&lt;b&gt;أخرى&lt;/b&gt;&lt;/summary&gt;
+- قدم جهدًا كبيرًا مستمرًا في مجال الاستقرار وسلامة الذاكرة عبر محرك قاعدة البيانات، والبث، وACLK، والصحة، وML، وlibnetdata، والتي تغطي 87 جزءًا إضافيًا. (([#22900](https://github.com/netdata/netdata/pull/22900)–[#23226](https://github.com/netdata/netdata/pull/23226), [@stelfrag](https://github.com/stelfrag))
+- تم إصلاح الأخطاء المتعلقة بسلامة الذاكرة وصحتها والتي ظهرت من خلال عمليات تدقيق Coverity وSonar عبر 20 جزءًا، بالإضافة إلى عمليات تنظيف Coverity وSonar الإضافية. ([#22266](https://github.com/netdata/netdata/pull/22266)، [#22267](https://github.com/netdata/netdata/pull/22267)، [#22268](https://github.com/netdata/netdata/pull/22268)، [#22270](https://github.com/netdata/netdata/pull/22270)، [#22279](https://github.com/netdata/netdata/pull/22279)، [#22280](https://github.com/netdata/netdata/pull/22280)، [#22281](https://github.com/netdata/netdata/pull/22281), [#22293](https://github.com/netdata/netdata/pull/22293), [#22329](https://github.com/netdata/netdata/pull/22329)–[#22340](https://github.com/netdata/netdata/pull/22340), [#22760](https://github.com/netdata/netdata/pull/22760), [#22835](https://github.com/netdata/netdata/pull/22835), [@stelfrag](https://github.com/stelfrag)، [@ktsaou](https://github.com/ktsaou))
+- تمت إزالة المصفوفات ذات الطول المتغير عبر المطالبة والبرنامج الخفي وdbengine والصحة وlibnetdata والبث والويب للتوافق مع C11+ (الإنشاء). ([#22114](https://github.com/netdata/netdata/pull/22114), [#22209](https://github.com/netdata/netdata/pull/22209), [#22218](https://github.com/netdata/netdata/pull/22218), [#22276](https://github.com/netdata/netdata/pull/22276), [@thiagoftsm](https://github.com/thiagoftsm))
+- تمت إعادة هيكلة `SPINLOCK_TRACKED` لتخزين أسماء وظائف موقع الاكتساب بشكل مضمن، وإضافة اختبارات الوحدة الحتمية لـ rw-spinlock API (libnetdata). ([#22659](https://github.com/netdata/netdata/pull/22659), [#22890](https://github.com/netdata/netdata/pull/22890), [@stelfrag](https://github.com/stelfrag))
+- تم استبدال `bzero` و`usleep` المهملين بأغلفة محمولة (libnetdata). (([#22566](https://github.com/netdata/netdata/pull/22566), [@stelfrag](https://github.com/stelfrag))
+- تقسيم محرك الاستعلام إلى ملفات أصغر (api). (([#22187](https://github.com/netdata/netdata/pull/22187), [@ktsaou](https://github.com/ktsaou))
+- إعادة هيكلة وظائف تنظيف المخطط/الأبعاد/الملصق، وتنظيف كود ARAL عند تمكين `NETDATA_ARAL_INTERNAL_CHECKS` (dbengine، libnetdata). ([#22431](https://github.com/netdata/netdata/pull/22431), [#22435](https://github.com/netdata/netdata/pull/22435), [#22581](https://github.com/netdata/netdata/pull/22581), [@stelfrag](https://github.com/stelfrag))
+- مخططات alkk متصادمة ومكيفة مع تخطيط Buf v2 proto (ACLK). (([#22662](https://github.com/netdata/netdata/pull/22662), [@stelfrag](https://github.com/stelfrag))
+- إزالة رسالة حالة متكررة لحالة اتصال ACLK، وتبديل سجلات نقاط تفتيش السياق النشطة من `NOTICE` إلى `DEBUG` (ACLK، dbengine). ([#22758](https://github.com/netdata/netdata/pull/22758), [#23247](https://github.com/netdata/netdata/pull/23247), [@stelfrag](https://github.com/stelfrag))
+- تمت إزالة `mcp-web-client` و`mcp-test-client` من الشجرة (MCP). (([#22257](https://github.com/netdata/netdata/pull/22257), [@ktsaou](https://github.com/ktsaou))
+- تمت إضافة نظام بيان العمل (SOW) للمساهمين، وجعل بيانات العمل والمواصفات محلية فقط مع ربط أصل كل شجرة عمل، وتمهيد المستودع للتوافق مع وكيل الذكاء الاصطناعي عبر الأدوات، وإضافة قالب مشكلة مهمة هندسية. ([#22295](https://github.com/netdata/netdata/pull/22295)، [#22363](https://github.com/netdata/netdata/pull/22363)، [#22388](https://github.com/netdata/netdata/pull/22388)، [#22606](https://github.com/netdata/netdata/pull/22606)، [#22615](https://github.com/netdata/netdata/pull/22615)، [#22630](https://github.com/netdata/netdata/pull/22630)، [#22873](https://github.com/netdata/netdata/pull/22873), [#22899](https://github.com/netdata/netdata/pull/22899), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- استقرار اختبار إيقاف تشغيل مقاييس وقت التشغيل وإصلاح وحدة التكوين الديناميكي (الاختبارات). ([#22169](https://github.com/netdata/netdata/pull/22169), [#22506](https://github.com/netdata/netdata/pull/22506), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+&lt;/التفاصيل&gt;
+## إشعار الإهمال &lt;a id=&quot;v2110-deprecation-notice&quot;&gt;&lt;/a&gt;
+### تم التغيير في هذا الإصدار
+- تمت إزالة خيار `label_prefix` الخاص بجامع Prometheus. استخدم الجديد
+  [محرك إعادة التسمية](https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling)
+  بدلا من ذلك. (([#22668](https://github.com/netdata/netdata/pull/22668))
+- تتم إزالة مجمع Go `sensors`. تم جمع مستشعرات أجهزة Linux بواسطة وحدة C libsensors في
+  `debugfs.plugin` منذ v2.2.0، لذلك لا يلزم اتخاذ أي إجراء. (([#23237](https://github.com/netdata/netdata/pull/23237))
+- لم يعد يتم إنشاء أو اختبار Fedora 42 وopenSUSE Leap 15.6، بعد انتهاء عمر المنبع.
+  (([#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240))
+- لم يعد `systemd-journal.plugin` يكتشف مجلات OpenTelemetry؛ يمتلك `otel-plugin` الآن هذا المسار. سجلات Otel
+  الاستمرار في جمع المعلومات والاستعلام عنها كما كان من قبل، لذلك لا يلزم اتخاذ أي إجراء.
+  (([#22572](https://github.com/netdata/netdata/pull/22572))
+- بدءًا من هذا الإصدار، انتقلت Netdata إلى استخدام CPack لإنشاء حزم RPM، وبذلك أصبح RPM الخاص بنا
+  إنشاء الحزم بما يتماشى مع الطريقة التي نتعامل بها مع حزم DEB لفترة من الوقت الآن. يجب أن يكون هذا ذا صلة فقط
+  للأشخاص الذين يقومون بإنشاء حزم RPM الخاصة بهم من Netdata باستخدام كود تعبئة RPM الموجود لدينا. دورة في الدقيقة القديمة
+  يتم الاحتفاظ برمز التغليف لهذا الإصدار، ولكنه غير مستخدم لـ o
+---
+&gt; **المصدر** [netdata/netdata](https://github.com/netdata/netdata) · `v2.11.0` · 12/08/2026 · [الإصدار الأولي](https://github.com/netdata/netdata/releases/tag/v2.11.0)
+* معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.11.1"> <span class="k">← التالي</span> <span class="t">v2.11.1</span> </a> <a href="/releases/netdata/2.10.4"> <span class="k">سابق →</span> <span class="t">v2.10.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class>أبرز</a><a href="#" class>جدول المحتويات</a><a href="#" class>ملخص الإصدار &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</a><a href="#" class>أبرز الإصدار &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">لوحة تحكم مراقبة الشبكة - معاينة فنية &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">تدفقات الشبكة: NetFlow وIPFIX وsFlow — معاينة فنية &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">طبولوجيا الشبكة وتبعيات التطبيقات — المعاينة الفنية &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">مستمع فخ SNMP &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">تغطية جهاز SNMP موسعة &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">السجلات: استيعاب OpenTelemetry ومحرك السجل الموحد &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">AWS CloudWatch Collector &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">المجمعون الجدد &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">مراقبة نقطة النهاية: macOS وWindows وFreeBSD وLinux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">إصلاح شامل لجامع Prometheus &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">محرك الاستعلام وAPI &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: استكشاف أخطاء الذكاء الاصطناعي وإصلاحها وMCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: التنبيهات والإشعارات &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: إدارة الأسطول وتوسيع نطاقه &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: لوحات المعلومات والرسوم البيانية &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">تشديد الأمان &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">نهاية الدعم الكامل لـ RHEL 7.x وCentOS 7.x وAmazon Linux 2 &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt;</a><a href="#" class>شكر وتقدير &lt;a id=&quot;v2110-acknowledgements&quot;&gt;&lt;/a&gt;</a><a href="#" class>المساهمات &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">المجمعون &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0" aria-current="true"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/ar/releases/netdata" class="mono rail-all"> عرض الكل 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

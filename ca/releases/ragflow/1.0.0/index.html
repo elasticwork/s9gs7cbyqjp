@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ragflow v1.0.0 — STAGS NextStack</title><meta name="description" content="After three release candidates, we are pleased to announce the official release of RAGFlow 1.0, now ready for production. Built on a complete rewrite in Go, this release significantly reduces deployment and runtime…"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/ragflow/1.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="ragflow v1.0.0 — STAGS NextStack"><meta property="og:description" content="After three release candidates, we are pleased to announce the official release of RAGFlow 1.0, now ready for production. Built on a complete rewrite in Go, this release significantly reduces deployment and runtime…"><meta property="og:url" content="https://www.stags.cn/ca/releases/ragflow/1.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/ragflow/1.0.0/#article","headline":"ragflow v1.0.0 release notes","datePublished":"2026-11-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/infiniflow/ragflow"},"opinion":"1.0 得升但须先备份且旧版需中间版本；数据迁移不可逆，不急可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/ragflow/1.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/ragflow/ragflow_1.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/ragflow/1.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/ragflow/1.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/ragflow/1.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/ragflow/1.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/ragflow/1.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/ragflow/1.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/ragflow/1.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/ragflow/1.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/ragflow/1.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/ragflow/1.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/ragflow/1.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/ragflow/1.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/ragflow/1.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/ragflow/1.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/ragflow/1.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/ragflow/1.0.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/ragflow/1.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/ragflow/1.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/ragflow/1.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/ragflow/1.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/ragflow/1.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/ragflow/1.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/ragflow/1.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/ragflow/1.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/ragflow/1.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/ragflow/1.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/ragflow/1.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/ragflow/1.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/ragflow/1.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/ragflow/1.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/ragflow/1.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/ragflow/1.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/ragflow/1.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/ragflow">ragflow</a> </nav> <h1 class="detail-title"> <span class="p">ragflow</span> v1.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>4125 paraules · 19 lectura mínima</span>  <span class="by-mode mode-analysis">Anàlisi STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--major">major</span> <span><span class="k">Publicat</span>Nov 6, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener"> <span class="k">Font</span>infiniflow/ragflow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/ragflow/1.0.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/ragflow/1.0.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANÀLISI DE ETAPAS</p> <div class="verdict-hd"> <h2 id="verdict-h">Veredicte d&#39;actualització</h2> <span class="verdict-level level-upgrade">Actualització recomanada</span> </div> <p class="verdict-text">1.0 得升但须先备份且旧版需中间版本；数据迁移不可逆，不急可等</p> <div class="verdict-row"> <span class="verdict-k">A qui li hauria de preocupar</span> <span class="verdict-tags"> <span class="tag">Go重写</span><span class="tag">Agentic Chat</span><span class="tag">数据迁移</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Nota de risc</span> <span>v0.27.2 前升级需要中间版本且迁移不可逆，必须备份</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Evidència</span> <span class="verdict-links"> <a href="https://github.com/infiniflow/ragflow/pull/21768" target="_blank" rel="noopener">Evidència 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>ragflow v1.0.0</h1>
+<p>Després de tres candidats al llançament, ens complau anunciar el llançament oficial de RAGFlow 1.0, ara llest per a la producció. Creada a partir d'una reescriptura completa a Go, aquesta versió redueix significativament la sobrecàrrega de desplegament i temps d'execució i presenta una experiència de xat d'Agent totalment nova. Recomanem a tots els usuaris que actualitzin per millorar l'estabilitat, el rendiment i la resposta a les preguntes.</p>
+<h3>Destacats</h3>
+<ul>
+<li>Reescrit a Go per a un desplegament més lleuger: les imatges Docker són aproximadament 10 vegades més petites i l'inici és aproximadament 10 vegades més ràpid.</li>
+<li>Concurrència aproximadament 100 vegades més gran, amb millores substancials en la latència de consultes, l'ús de la memòria i la velocitat d'anàlisi de documents.</li>
+<li>Nou xat d'agent: permet el raonament en diversos passos i les respostes a preguntes complexes mitjançant la recuperació iterativa, les trucades d'eines i l'avaluació de la suficiència de l'evidència.</li>
+</ul>
+<h3>Xat i agents</h3>
+<ul>
+<li>S'ha afegit el mode de xat agent, substituint els nivells de pensament anteriors Baix, Mitjà, Alt i Ultra.</li>
+<li>S'ha introduït el model de decisió Jev al bucle de crida a l'eina d'agent per determinar si l'evidència disponible és suficient per respondre una pregunta.</li>
+<li>S'ha afegit suport per al model de decisió Jev al component Categorize agent.</li>
+<li>S'ha afegit emmagatzematge i visualització de sol·licituds, ús de testimonis i temps d'execució a l'historial de xat.</li>
+</ul>
+<h3>Ingestió i recuperació de documents</h3>
+<ul>
+<li>Unificar els 12 analitzadors de documents integrats amb els analitzadors de pipeline.</li>
+<li>S'ha afegit suport per a diverses versions DSL de pipeline d'ingesta.</li>
+</ul>
+<h3>Arquitectura i desplegament</h3>
+<ul>
+<li>S'ha migrat la cua de missatges de Redis a NATS.</li>
+<li>S'han adoptat Kvrocks per a la memòria cau i l'emmagatzematge de punts de control.</li>
+<li>S'han afegit imatges Docker per a l'arquitectura arm64.</li>
+<li>S'ha tornat a implementar el RAGFlow CLI a Go.</li>
+</ul>
+<h3>Estabilitat</h3>
+<ul>
+<li>S'han corregit diversos errors crítics informats per la comunitat i els problemes identificats durant la fase de llançament candidat, millorant encara més l'estabilitat del temps d'execució.</li>
+</ul>
+<h3>Punts de referència</h3>
+<ul>
+<li>S'ha aconseguit un 91% de precisió en el punt de referència de resposta de preguntes multi-salt de FRAMES mitjançant RAGFlow Agentic Chat amb MiniMax M3.</li>
+</ul>
+<h3>Actualització</h3>
+<ul>
+<li>Des de v1.0.0-rc1, rc2 o rc3: les dades existents són totalment compatibles. Podeu actualitzar directament.</li>
+<li>Des de v0.27.2: podeu actualitzar directament a v1.0.0. La migració de dades s'executa automàticament quan s'inicia el contenidor RAGFlow Docker.</li>
+<li>Des de versions anteriors a v0.27.2: seguiu la guia de migració per completar les actualitzacions intermèdies necessàries abans d'actualitzar a v1.0.0.</li>
+<li>Feu una còpia de seguretat de totes les dades abans d'actualitzar. La migració de dades de v0.27.2 a v1.0.0 és irreversible. Si la migració falla, restaura la còpia de seguretat completa prèvia a l'actualització abans de tornar-ho a provar.</li>
+</ul>
+<h3>Compatibilitat i limitacions</h3>
+<ul>
+<li>Ja no s'admeten els àlies API obsolets.</li>
+<li>El Python SDK no es veu afectat.</li>
+<li>Actualment, DeepDoc només admet entorns de CPU.</li>
+</ul>
+<h3>Referències relatives</h3>
+<ul>
+<li>Guia de còpia de seguretat i actualització: https://ragflow.io/docs/migration_overview</li>
+<li>S'han eliminat APIs: https://ragflow.io/docs/http_api_reference#removed-api-aliases</li>
+</ul>
+<h3>Què ha canviat</h3>
+<ul>
+<li>correcció (analitzador): manteniu les línies líders de TOC PDF recuperades fora del guardaespatlles per @jay77721 a https://github.com/infiniflow/ragflow/pull/21768</li>
+<li>CI: solucioneu la fallada del registre de sortida de @myf-bee a https://github.com/infiniflow/ragflow/pull/21791</li>
+<li>Actualitza els release note de 1.0.0.rc3 per @yingfeng a https://github.com/infiniflow/ragflow/pull/21793</li>
+<li>proesa: afegiu Wally com a proveïdor de models per @adityabatra072 a https://github.com/infiniflow/ragflow/pull/21719</li>
+<li>afegiu ganxos d'auditoria al fitxer API de @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21807</li>
+<li>afegiu ganxos de registre de @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21822</li>
+<li>i18n: tradueix la versió de pipeline i les cadenes de configuració de l'analitzador a tr-TR per @bakiburakogun a https://github.com/infiniflow/ragflow/pull/21819</li>
+<li>correcció (models): honoreu la cancel·lació del context a les sol·licituds HTTP del controlador per part de @ccclucky a https://github.com/infiniflow/ragflow/pull/21643</li>
+<li>feat (vastbase): admet Vastbase G100 com a base de dades de metadades a Go de @FengYikai710 a https://github.com/infiniflow/ragflow/pull/20913</li>
+<li>correcció: README.md per @eridan-ltu a https://github.com/infiniflow/ragflow/pull/21828</li>
+<li>fix(chunker): evita que els fragments secundaris de PDF se sobreescriguin entre ells per @jay77721 a https://github.com/infiniflow/ragflow/pull/21773</li>
+<li>prova (sdk): elimina els salts de prova explícits de Python SDK per @6ba3i a https://github.com/infiniflow/ragflow/pull/21783</li>
+<li>correcció (sincronització): conserva els punts de control de Dropbox en cas d'error de descàrrega de @Zhi-Xiang-Guo a https://github.com/infiniflow/ragflow/pull/21809</li>
+<li>correcció (api): manteniu la forma del cos de resposta d'error del conjunt de dades API per @simpleqt a https://github.com/infiniflow/ragflow/pull/21831</li>
+<li>perf(web): virtualitza les llistes de missatges de xat per @dcc123456 a https://github.com/infiniflow/ragflow/pull/21790</li>
+<li>CI: afegiu la comprovació d'ASCII, no permeteu cap registre de codi ASCII per part de @wangq8 a https://github.com/infiniflow/ragflow/pull/21784</li>
+<li>correcció (antròpica): suport de l'estructura json en els paràmetres de l'eina per @Sanderhoff-alt a https://github.com/infiniflow/ragflow/pull/21638</li>
+<li>fet (analitzador): lliura Markdown i imatges remotes HTML com a referència multimèdia per @jay77721 a https://github.com/infiniflow/ragflow/pull/21764</li>
+<li>correcció (paddleocr): gestionar els errors de creació de sol·licituds d'enviament per @QAQadws a https://github.com/infiniflow/ragflow/pull/21839</li>
+<li>fix(deepdoc): afegiu restriccions Cgo a les proves de configuració natives per @QAQadws a https://github.com/infiniflow/ragflow/pull/21837</li>
+<li>correcció: falta la pàgina web de SoMark per @fenglingxiansheng a https://github.com/infiniflow/ragflow/pull/21710</li>
+<li>fix(agent): fixa la navegació del conjunt de dades max_docs al pressupost predeterminat per @flyingwhit a https://github.com/infiniflow/ragflow/pull/21755</li>
+<li>fet (administrador): afegeix la cerca d'usuaris, el filtratge d'estat, l'ordenació i la paginació CLI per @QAQadws a https://github.com/infiniflow/ragflow/pull/21729</li>
+<li>fet (xat): afegeix el proveïdor de cerca web AnySearch per @GunaPalanivel a https://github.com/infiniflow/ragflow/pull/20633</li>
+<li>refa: consolida l'accés al model i els valors predeterminats de l'inquilí per @buua436 a https://github.com/infiniflow/ragflow/pull/21740</li>
+<li>correcció (ingestió): atura el camí de MinerU JSON des de l'inserció de bytes de xifres zip per @Souravrajvi0 a https://github.com/infiniflow/ragflow/pull/21803</li>
+<li>correcció (eina): eina de limitació dels cossos de resposta HTTP a 4 MiB a arxiv, querit, duckduckgo i yahoo_finance de @flyingwhit a https://github.com/infiniflow/ragflow/pull/21769</li>
+<li>correcció (models): publiqueu el catàleg de proveïdors a través d'un punter atòmic i deixeu anar la memòria cau del costat dao perquè els lectors i editors concurrents ja no corren per @flyingwhit a https://github.com/infiniflow/ragflow/pull/21749</li>
+<li>correcció (agent): resol les credencials DeepL i QWeather des de la configuració del node o DEEPL_API_KEY/QWEATHER_API_KEY en lloc dels paràmetres visibles pel model per @flyingwhit a https://github.com/infiniflow/ragflow/pull/21735</li>
+<li>corregir (dificar): mantenir la recuperació sense abast quan les condicions de metadades estan buides per @MoonPointer-Byte a https://github.com/infiniflow/ragflow/pull/21766</li>
+<li>prova (recuperació): afegeix proves unitàries per a la recuperació i el reclassificador per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21611</li>
+<li>correcció (agent): evita els bloquejos del punt de control i propaga els errors dels components per @6ba3i a https://github.com/infiniflow/ragflow/pull/21854</li>
+<li>correcció (agent): detecta webhook Comença en llenços desats per @6ba3i a https://github.com/infiniflow/ragflow/pull/21849</li>
+<li>correcció (fitxer): registre les supressions de confirmació sense que falti una columna d'estat per @ccclucky a https://github.com/infiniflow/ragflow/pull/21796</li>
+<li>correcció (tokenizer): substituïu els camps predeterminats en lloc d'afegir-los per @ccclucky a https://github.com/infiniflow/ragflow/pull/21799</li>
+<li>prova (mediacache): cobreix el cicle de vida real de Kvrocks i el límit de l'índex per @jay77721 a https://github.com/infiniflow/ragflow/pull/21851</li>
+<li>correcció (usuari): utilitzeu una cadena per a l'identificador d'usuari a DAO i cerques de controladors per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21792</li>
+<li>correcció (construcció): ajusteu les banderes d'enllaç estàtic onnxruntime a Darwin arm64 per @Sanderhoff-alt a https://github.com/infiniflow/ragflow/pull/21162</li>
+<li>allibera la imatge dockerhub elimina l'etiqueta innecessària de @myf-bee a https://github.com/infiniflow/ragflow/pull/21860</li>
+<li>fix(chunk): numera els trossos de paràgraf per la seva posició per @Steve-20-ai a https://github.com/infiniflow/ragflow/pull/21823</li>
+<li>perf(chunker): uneix els renders PDF i comparteix els treballadors del cultiu per @jay77721 a https://github.com/infiniflow/ragflow/pull/21850</li>
+<li>correcció (web): restaura els colors del tipus d'entitat als gràfics de coneixement per @okht a https://github.com/infiniflow/ragflow/pull/21443</li>
+<li>correcció (chunker): alineeu les previsualitzacions infantils de PDF amb les posicions d'origen per @jay77721 a https://github.com/infiniflow/ragflow/pull/21853</li>
+<li>correcció (cli): llista només les ordres acceptades a \help by @mmporong a https://github.com/infiniflow/ragflow/pull/21503</li>
+<li>correcció (canals): deixeu de filtrar una goroutina per tornar a connectar els esdeveniments de WhatsApp per @flyingwhit a https://github.com/infiniflow/ragflow/pull/21863</li>
+<li>correcció (canal): afegiu la comprovació del límit a la resposta de qqbot per @flyingwhit a https://github.com/infiniflow/ragflow/pull/21859</li>
+<li>refactor (kvrocks): elimineu Client.GetOrCreateKey no utilitzat per @Sanderhoff-alt a https://github.com/infiniflow/ragflow/pull/21298</li>
+<li>refa: elimineu els embolcalls del servei de permís per @buua436 a https://github.com/infiniflow/ragflow/pull/21856</li>
+<li>correcció (ingestió): resol l'execució oberta d'una tasca de terminal abans de ser suprimida per @ccclucky a https://github.com/infiniflow/ragflow/pull/21798</li>
+<li>fix(agent): resol les referències de variables de clau única per @6ba3i a https://github.com/infiniflow/ragflow/pull/21865</li>
+<li>Revertir &quot;CI: afegir comprovació per ASCII, no permetre cap registre de codi ASCII&quot; per @wangq8 a https://github.com/infiniflow/ragflow/pull/21873</li>
+<li>prova: porta casos d'inquilís només per a la comunitat d'EE per @buua436 a https://github.com/infiniflow/ragflow/pull/21874</li>
+<li>Actualitza els documents per @yingfeng a https://github.com/infiniflow/ragflow/pull/21876</li>
+<li>fet (ingestió): emet esdeveniments de cicle de vida estructurat per a tasques d'anàlisi de documents per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21711</li>
+<li>refactor per @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21875</li>
+<li>correcció (agent): serialitzeu els camps HTTP i preserveu els errors de @6ba3i a https://github.com/infiniflow/ragflow/pull/21857</li>
+<li>fix(agent): resol els components del subagent imbricat per @6ba3i a https://github.com/infiniflow/ragflow/pull/21872</li>
+<li>correcció (agent): normalitzeu els URL de proxy d'invocació i eviteu el pànic per part de @QAQadws a https://github.com/infiniflow/ragflow/pull/21855</li>
+<li>correcció (deepseek): validar i normalitzar l'esforç de pensament de @QAQadws a https://github.com/infiniflow/ragflow/pull/21852</li>
+<li>correcció (prova): elimina dues curses que van envermellir els paquets d'ingestió de @ccclucky a https://github.com/infiniflow/ragflow/pull/21716</li>
+<li>correcció (gmail): conserva la càrrega útil MIME completa quan es carreguen fils de @Zhi-Xiang-Guo a https://github.com/infiniflow/ragflow/pull/21811</li>
+<li>proesa: afegiu Synap com a proveïdor de models per @jimmyplup a https://github.com/infiniflow/ragflow/pull/21818</li>
+<li>fix(agentic-rag): fes que @ccclucky pugui configurar els pressupostos de finalització i reclamacions a https://github.com/infiniflow/ragflow/pull/21879</li>
+<li>prova (servei): prova d'identitat del testimoni de la porta API a partir de construccions EE per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21885</li>
+<li>fet (document): one-click cancel·la tots els documents a la cua d'anàlisi per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21861</li>
+<li>correcció (docker): evita que la alternativa de l'SPA emmascari els actius hash obsolets de @ccclucky a https://github.com/infiniflow/ragflow/pull/21878</li>
+<li>actualitzeu-me per @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21894</li>
+<li>fet (go): enviament de PDF de MonkeyOCR al camí d'ingestió de Go per @Souravrajvi0 a https://github.com/infiniflow/ragflow/pull/20469</li>
+<li>correcció (ingestió): afegiu la columna process_end_at i manteniu OSS ingest-log un no-op per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21888</li>
+<li>Correcció: augmenteu l'espai entre les etiquetes i els menús desplegables per als analitzadors de PDF i de taules. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21882</li>
+<li>refa: deriva la identitat del permís del context per @buua436 a https://github.com/infiniflow/ragflow/pull/21892</li>
+<li>Refactor: refina les dades de resposta per @wangq8 a https://github.com/infiniflow/ragflow/pull/21858</li>
+<li>Revertir &quot;fix (ingestió): afegiu la columna process_end_at i manteniu OSS ingest-log sense operació&quot; de @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21897</li>
+<li>fix(agent): utilitzeu els títols de registre emmagatzemats a les taules i exporta per @6ba3i a https://github.com/infiniflow/ragflow/pull/21890</li>
+<li>fix(agent): passa els llindars escalars a la recuperació de memòria per @6ba3i a https://github.com/infiniflow/ragflow/pull/21889</li>
+<li>afegiu un ganxo d'auditoria de sincronització de @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21901</li>
+<li>Correcció: les variables dels components &quot;Espera l'entrada&quot; i &quot;Inici&quot; d'un agent no són accessibles a la finestra flotant. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21900</li>
+<li>elimina la càrrega de codecov per @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21902</li>
+<li>refactor (comú): reverteix la col·lecció de registres d'ingestió d'OSS de #21711 (mantenir només la instrumentació) per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21893</li>
+<li>Correcció: suprimiu l'entrada del registre de l'agent de @cike8899 a https://github.com/infiniflow/ragflow/pull/21910</li>
+<li>Deixa de persistir process_end_at; recupera l'hora de finalització des de l'inici + la durada per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21906</li>
+<li>proesa: afegeix la propietat de l'usuari als recursos per @buua436 a https://github.com/infiniflow/ragflow/pull/21914</li>
+<li>Feat: afegiu un botó de cancel·lació per posar en pausa les tasques que s'estan executant o a la cua. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21917</li>
+<li>Correcció: el contingut de referència al xat i als missatges de l'agent s'està enfosquint. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21918</li>
+<li>Correcció: desactiva la ciació que no funciona al xat agent de @wangq8 a https://github.com/infiniflow/ragflow/pull/21913</li>
+<li>correcció (analitzador): detecteu contingut d'Office abans de seleccionar els analitzadors Go per @jay77721 a https://github.com/infiniflow/ragflow/pull/21909</li>
+<li>fet (web): afegiu una capa de costura empresarial (ee) per a superposicions en temps de construcció per @dcc123456 a https://github.com/infiniflow/ragflow/pull/21908</li>
+<li>refa: deriva la identitat del servei a partir del context per @buua436 a https://github.com/infiniflow/ragflow/pull/21904</li>
+<li>correcció (servei): elimina les dades del motor de RemoveDocumentKeepFile (#20659) per @Harsh23Kashyap a https://github.com/infiniflow/ragflow/pull/20768</li>
+<li>correcció (ingestió): comparteix la concurrència de l'extractor a través de l'extracció d'etiquetes per @jay77721 a https://github.com/infiniflow/ragflow/pull/21891</li>
+<li>correcció (dao): inclou espais d'habilitats a la migració automàtica per @buua436 a https://github.com/infiniflow/ragflow/pull/21921</li>
+<li>Correcció(es): conserva el conjunt de dades i l'abast del document en actualitzacions d'un sol fragment per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21842</li>
+<li>correcció (whatsapp): escape de la clau de sessió d'esdeveniments de la passarel·la una vegada per @flyingwhit a https://github.com/infiniflow/ragflow/pull/21871</li>
+<li>docs: reestructura la documentació de l'equip i alinea la configuració de compartició entre el conjunt de dades, l'agent i la memòria. per @Yannnnnnny a https://github.com/infiniflow/ragflow/pull/21922</li>
+<li>fix(fitxer): abast commit canvis a l'arbre de carpetes de destinació per @ccclucky a https://github.com/infiniflow/ragflow/pull/21795</li>
+<li>fet (ocr): feu que el temps d'espera de l'analitzador de MinerU es pugui configurar mitjançant l'entorn i la configuració de @superwiboy a https://github.com/infiniflow/ragflow/pull/21832</li>
+<li>Refactor: millor no aquest nom per @wangq8 a https://github.com/infiniflow/ragflow/pull/21925</li>
+<li>Correcció: ajusteu la disposició del component DatasetFilter per renderitzar condicionalment FilterPopover i SearchInput per @dcc123456 a https://github.com/infiniflow/ragflow/pull/21924</li>
+<li>Correcció: Agent: visualització incompleta d'exemples de plànols quan es crea una plantilla wiki al compilador per @cike8899 a https://github.com/infiniflow/ragflow/pull/21919</li>
+<li>correcció (agent): omple la sortida estructurada i resol @estructurada diferida per @huang-aoqin a https://github.com/infiniflow/ragflow/pull/20679</li>
+<li>fet (gpustack): reelaborar la configuració del proveïdor i solucionar els problemes del controlador per @lemisky a https://github.com/infiniflow/ragflow/pull/21903</li>
+<li>fix(agent): correccions en temps d'execució per a la denominació d'eines, sessions heretades, abast de l'inquilí i MCP SSRF de @techpreneur-a a https://github.com/infiniflow/ragflow/pull/20558</li>
+<li>correcció (ingestió): passa el temps d'espera de MinerU a la càrrega de file_parse de MonkeyOCR per @ccclucky a https://github.com/infiniflow/ragflow/pull/21930</li>
+<li>refa: deriva la identitat del servei a partir del context de sol·licitud per @buua436 a https://github.com/infiniflow/ragflow/pull/21923</li>
+<li>correcció (recuperació): reclassificació vinculada i finestres candidates KNN per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21907</li>
+<li>fet (ingestió): reconèixer taules d'imatges a través del canal de pàgines DeepDoc de @jay77721 a https://github.com/infiniflow/ragflow/pull/21911</li>
+<li>doc: corregeix les errades d'ortografia de @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21947</li>
+<li>Correcció: les variables inserides mitjançant dreceres no es mostren al node de missatges. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21946</li>
+<li>Correcció: xat incrustat en un lloc web: es desplaça automàticament cap avall quan es respon una pregunta. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21940</li>
+<li>refa: deriva la identitat del servei a partir del context per @buua436 a https://github.com/infiniflow/ragflow/pull/21942</li>
+<li>Correcció: els missatges llargs a les pàgines incrustades flotants desborden el quadre de missatges. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21951</li>
+<li>Correcció: el nom de la canalització és massa llarg i desborda el diàleg de llançament. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21957</li>
+<li>fix(agent): suporta els paràmetres String i Object Invoke per @6ba3i a https://github.com/infiniflow/ragflow/pull/21953</li>
+<li>feat(chunker): admet el context dels mitjans al títol i canalitzacions manuals de @ZXLyyds100 a https://github.com/infiniflow/ragflow/pull/21111</li>
+<li>refa: deriva el connector, el MCP i la identitat de memòria a partir del context per @buua436 a https://github.com/infiniflow/ragflow/pull/21952</li>
+<li>permet paraules xineses com a nom d'instància model per @JinHai-CN a https://github.com/infiniflow/ragflow/pull/21948</li>
+<li>Correcció: afegiu system_settings sembrador de @Lynn-Inf a https://github.com/infiniflow/ragflow/pull/21955</li>
+<li>perf(pdf): llegiu les directrius de la pàgina una vegada per document per @jay77721 a https://github.com/infiniflow/ragflow/pull/21950</li>
+<li>Correcció: honoreu ALLOW_ANY_HOST per @wangq8 a https://github.com/infiniflow/ragflow/pull/21949</li>
+<li>Correcció: Gestió de fitxers - Mou - El nom de la carpeta és massa llarg, provocant clipping visual (clipping a través d'elements de la IU) de @cike8899 a https://github.com/infiniflow/ragflow/pull/21962</li>
+<li>Versió de l'agent de filtre, permet filtrar amb àlies de @wangq8 a https://github.com/infiniflow/ragflow/pull/21943</li>
+<li>refactor (extractor): resol la configuració del model de xat una vegada per execució de @xugangqiang a https://github.com/infiniflow/ragflow/pull/21960</li>
+<li>Correcció: afegiu una descripció de text al botó de cancel·lació d'anàlisi. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21966</li>
+<li>Correcció: quan falla el xat agent, mostra l'error real per @wangq8 a https://github.com/infiniflow/ragflow/pull/21964</li>
+<li>refactor (deepdoc): deixa caure la rodanxa coberta + ordena a la injecció d'abast de GroupCells per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21954</li>
+<li>refactor (ingestió): consolida els ajudants de desduplicació de cadenes únics* en comú per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21961</li>
+<li>Correcció: permet moure's al directori arrel per @wangq8 a https://github.com/infiniflow/ragflow/pull/21969</li>
+<li>ci: la web no s'executa a prova de @myf-bee a https://github.com/infiniflow/ragflow/pull/21958</li>
+<li>Correcció: els missatges de la interfície de xat incrustada es col·loquen massa a prop de la vora dreta. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21974</li>
+<li>fet (observabilitat): portar nom_usuari/nom_inquilí a través d'IngestionLog de @xugangqiang a https://github.com/infiniflow/ragflow/pull/21968</li>
+<li>i18n: tradueix la configuració del proveïdor GPUStack i analitza les cadenes de cancel·lació a tr-TR per @bakiburakogun a https://github.com/infiniflow/ragflow/pull/21963</li>
+<li>fet (ingestió): enregistreu la versió del pipeline als registres d'operacions de @jay77721 a https://github.com/infiniflow/ragflow/pull/21916</li>
+<li>fix(agentic_rag): feu que el paquet decisionhead es compile sense cgo per @ccclucky a https://github.com/infiniflow/ragflow/pull/21932</li>
+<li>correcció (deepdoc): manté la prosa corporal etiquetada amb DLA fora dels subtítols de la taula de @jay77721 a https://github.com/infiniflow/ragflow/pull/21979</li>
+<li>deepdoc/pdf: esteneu TableBuilder amb FinalizeGrid i AttachSpanInfo de @xugangqiang a https://github.com/infiniflow/ragflow/pull/21980</li>
+<li>Correcció: la sessió de l'agent per defecte no hauria de tornar dsl per @wangq8 a https://github.com/infiniflow/ragflow/pull/21989</li>
+<li>Correcció: la supressió d'una canalització vinculada a un conjunt de dades no hauria de provocar un error en navegar a la pàgina de llista de fitxers d'un conjunt de dades diferent. per @cike8899 a https://github.com/infiniflow/ragflow/pull/21985</li>
+<li>correcció (sdk): guarda Session._structure_answer contra KeyError a les respostes de l'agent que no són de streaming de @sandiyochristan a https://github.com/infiniflow/ragflow/pull/21933</li>
+<li>Correcció (emmagatzematge): afegiu sol·licituds d'eliminació per lots de Content-MD5 a S3 per part de @liuzelei a https://github.com/infiniflow/ragflow/pull/21877</li>
+<li>corregir (anar): paginar la llista de models antròpics per @pcbeingused333 a https://github.com/infiniflow/ragflow/pull/21899</li>
+<li>fix(chunker): enllaça la memòria cau de la pàgina retallada per bytes i allibera pàgines quan una tasca de retall entra en pànic per @Xavierando a https://github.com/infiniflow/ragflow/pull/21880</li>
+<li>refactor (estructura): llegiu STRUCT_MAX_CHUNKS_PER_BATCH mitjançant common.GetEnvInt per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21984</li>
+<li>docs: Actualitzacions de la documentació i alineació de la interfície d'usuari per @Yannnnnnny a https://github.com/infiniflow/ragflow/pull/21986</li>
+<li>correcció (nlp): afegeix la lògica de poda de recuperació i proves per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21627</li>
+<li>Correcció: alineeu la prova del catàleg de versions amb els permisos EE per @buua436 a https://github.com/infiniflow/ragflow/pull/22011</li>
+<li>Correcció: configuració del fitxer del conjunt de dades: canviar de &quot;pipeline&quot; a &quot;built-in&quot; també activa un avís amb signe d'exclamació. per @cike8899 a https://github.com/infiniflow/ragflow/pull/22010</li>
+<li>Correcció: si el títol d'un operador d'agent és massa llarg, es desborda més enllà dels límits del full. per @cike8899 a https://github.com/infiniflow/ragflow/pull/22013</li>
+<li>correcció (web): amaga el contingut relacionat amb l'agent al diàleg de connexió del canal de xat per @dcc123456 a https://github.com/infiniflow/ragflow/pull/22015</li>
+<li>Correcció: augmenta el marge dret de la pàgina de compartició de l'agent. de @cike8899 a https://github.com/infiniflow/ragflow/pull/22016</li>
+<li>Correcció: segona clau d'ordenació per als missatges de memòria de @Lynn-Inf a https://github.com/infiniflow/ragflow/pull/22004</li>
+<li>Actualitza office_oxide a v0.1.16 i elimina les correccions temporals de subtítols/taules de @xugangqiang a https://github.com/infiniflow/ragflow/pull/21978</li>
+<li>refa: elimina els arguments d'identitat restants de @buua436 a https://github.com/infiniflow/ragflow/pull/22005</li>
+<li>Correcció(es): error de retorn en errors a nivell d'element en l'escriptura massiva de metadades per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21956</li>
+<li>correcció (ingestió): conserva les frases PDF a través dels límits de la pàgina per @jay77721 a https://github.com/infiniflow/ragflow/pull/21982</li>
+<li>refactor (ingestió): consolida els auxiliars de meta-lector duplicats a kccommon per @xugangqiang a https://github.com/infiniflow/ragflow/pull/21983</li>
+<li>Afegiu Somark VerifyOCRConnection per @fenglingxiansheng a https://github.com/infiniflow/ragflow/pull/21927</li>
+<li>correcció (compilador de coneixements): respectar la configuració del node i degradar el mapa vectorial que falta per @buua436 a https://github.com/infiniflow/ragflow/pull/22026</li>
+<li>correcció (web): passa per 413/504 respostes sense un brindis d'error duplicat per @dcc123456 a https://github.com/infiniflow/ragflow/pull/22024</li>
+<li>fix(core): imposa límits coherents de longitud de nom i àlies per @jay77721 a https://github.com/infiniflow/ragflow/pull/22020</li>
+<li>correcció (analitzador): conservar els espais de cel·les de la taula d'Office per @jay77721 a https://github.com/infiniflow/ragflow/pull/22012</li>
+<li>Correcció: el filtre de categoria de model no canvia en funció de l'idioma del sistema i no hi ha cap indicador visual clar que mostri quin element està seleccionat actualment. per @cike8899 a https://github.com/infiniflow/ragflow/pull/22038</li>
+<li>correcció (canals): propaga els errors de lliurament sense exposar les credencials per @6ba3i a https://github.com/infiniflow/ragflow/pull/22033</li>
+<li>correcció (analitzador): manteniu els paràgrafs d'una cita de bloc Markdown separats per @L4XB a https://github.com/infiniflow/ragflow/pull/21347</li>
+<li>Correcció: el nom de l'operador de l'agent és massa llarg, la qual cosa fa que la icona es comprimeixi. per @cike8899 a https://github.com/infiniflow/ragflow/pull/22042</li>
+<li>proesa (generador de documents): representa la reducció i exposa les decoracions html de @6ba3i a https://github.com/infiniflow/ragflow/pull/22040</li>
+<li>Correcció (canals): admet passarel·les de WhatsApp a través de Docker de @6ba3i a https://github.com/infiniflow/ragflow/pull/22032</li>
+<li>Refactorització: restringeix el valor màxim de mida de la pàgina 100 per @wangq8 a https://github.com/infiniflow/ragflow/pull/22036</li>
+<li>docs: registre de l'ampliació de la columna del nom al registre de canvis de la base de dades per @jay77721 a https://github.com/infiniflow/ragflow/pull/22030</li>
+<li>Feat: Anàlisi d'imatges: DeepDoc es distingeix d'altres models OCR i s'ofereix com a opció independent. per @cike8899 a https://github.com/infiniflow/ragflow/pull/22047</li>
+<li>Bump Infinity a v0.7.5 per @qinling0210 a https://github.com/infiniflow/ragflow/pull/22022</li>
+<li>correcció (administrador): retorna tots els usuaris quan @ccclucky no pagina la llista a https://github.com/infiniflow/ragflow/pull/21723</li>
+<li>docs: afegiu un tutorial a l'inici ràpid de @Yannnnnnny a https://github.com/infiniflow/ragflow/pull/22027</li>
+<li>docs: afegiu casos d'ús per a escenaris comuns per @Yannnnnnny a https://github.com/infiniflow/ragflow/pull/22054</li>
+<li>correcció (models): admet les tasques MinerU 4.1 API a ParseMinerUV1 de @ccclucky a https://github.com/infiniflow/ragflow/pull/21995</li>
+<li>Correcció: alineeu el títol de l'operador de l'agent a l'esquerra. per @cike8899 a https://github.com/infiniflow/ragflow/pull/22051</li>
+<li>correcció (pregel): conserva els tipus de rodanxes durant la reducció d'estat per @6ba3i a https://github.com/infiniflow/ragflow/pull/22014</li>
+<li>Afegiu el ganxo d'enviament de RenderVH a ConstructTable per a taules EE V/H de @xugangqiang a https://github.com/infiniflow/ragflow/pull/22055</li>
+<li>correcció: les files d'usuari llavor a les proves de servei de llogaters per @buua436 a https://github.com/infiniflow/ragflow/pull/22060</li>
+<li>Resol els comentaris de @wangq8 a https://github.com/infiniflow/ragflow/pull/22059</li>
+<li>Correcció: restaura el currículum d'interrupció de l'arnès i els esdeveniments per @buua436 a https://github.com/infiniflow/ragflow/pull/22050</li>
+<li>refactor (comú): mou IngestionLog i l'aigüera d'ingest-log fora de stub.go per @xugangqiang a https://github.com/infiniflow/ragflow/pull/22006</li>
+<li>fix(xat): sempre uneix el filtre kb_id autoritzat a la recuperació SQL per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21866</li>
+<li>correcció (web): endurir els fluxos de canvi de nom i l'UX del diàleg per @dcc123456 a https://github.com/infiniflow/ragflow/pull/22068</li>
+<li>fet (canals): donar suport als fluxos de treball dels agents i aïllar els errors d'inici per @6ba3i a https://github.com/infiniflow/ragflow/pull/22031</li>
+<li>Reverteix &quot;fix (web): amaga el contingut relacionat amb l'agent al diàleg de connexió del canal de xat&quot; de @wangq8 a https://github.com/infiniflow/ragflow/pull/22069</li>
+<li>correcció (emmagatzematge): utilitzeu sondes de salut MinIO sincròniques limitades per @liuzelei a https://github.com/infiniflow/ragflow/pull/21945</li>
+<li>refactor (ingestió): elimina els comentaris de Python/historial de migració del subpaquet d'arbres de @xugangqiang a https://github.com/infiniflow/ragflow/pull/22008</li>
+<li>Correcció: endurir les conversions de l'analitzador natiu i la sortida JSON per @buua436 a https://github.com/infiniflow/ragflow/pull/22070</li>
+<li>Correcció: endurir l'exportació de l'agent, el temps d'espera i el maneig d'artefactes per part de @buua436 a https://github.com/infiniflow/ragflow/pull/22037</li>
+<li>Correcció: netejar subgrafs d'agent i reparar les sol·licituds d'interfície de @buua436 a https://github.com/infiniflow/ragflow/pull/22048</li>
+<li>correcció (pregel): propaga els errors condicionals de vora i branca per @6ba3i a https://github.com/infiniflow/ragflow/pull/22074</li>
+<li>correcció (web): utilitzeu botons secundaris per a les accions de la taula d'inquilí per @dcc123456 a https://github.com/infiniflow/ragflow/pull/22079</li>
+<li>correcció (agent): conserva els encapçalaments i llistes de Markdown a DOCX per @6ba3i a https://github.com/infiniflow/ragflow/pull/22078</li>
+<li>Documents: elimina (opcional) de @wangq8 a https://github.com/infiniflow/ragflow/pull/22085</li>
+<li>fet (analitzador): afegiu MiniCPM-OCR com a analitzador de PDF per @Caldalis a https://github.com/infiniflow/ragflow/pull/21785</li>
+<li>afegiu més models glm de @JinHai-CN a https://github.com/infiniflow/ragflow/pull/22087</li>
+<li>Proporcioneu biblioteques natives des de la memòria cau d'usuari versionada (CI fora de línia, deixeu anar / optar prèviament al forn) per @xugangqiang a https://github.com/infiniflow/ragflow/pull/22023</li>
+<li>Correcció: gestioneu els errors de precàrrega de Vite amb la recàrrega automàtica de @cike8899 a https://github.com/infiniflow/ragflow/pull/22086</li>
+<li>Correcció: resoleu les regressions de plantilla, reclassificació i migració de @buua436 a https://github.com/infiniflow/ragflow/pull/22083</li>
+<li>correcció (agent): conserva les llistes de Markdown imbricades a les exportacions PDF per @6ba3i a https://github.com/infiniflow/ragflow/pull/22084</li>
+<li>Correcció: abast les quotes de càrrega i bloqueig de l'enllaç d'escolta de WeCom per @buua436 a https://github.com/infiniflow/ragflow/pull/22076</li>
+<li>Correcció: endurir OAuth, autenticació de passarel·la i anàlisi del proveïdor per @buua436 a https://github.com/infiniflow/ragflow/pull/22072</li>
+<li>Correcció: error de nom llarg de @wangq8 a https://github.com/infiniflow/ragflow/pull/22088</li>
+<li>Correcció(es): evita la injecció de Lucene a session_id i aplica l'àmbit del conjunt de dades a DeleteChunks per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/21981</li>
+<li>correcció (web): trunqueu els títols desbordats a les capçaleres de xat incrustades per @dcc123456 a https://github.com/infiniflow/ragflow/pull/22091</li>
+<li>Correcció: prefixa les sessions del canal de l'agent amb el nom del canal de xat per @flyingwhit a https://github.com/infiniflow/ragflow/pull/22090</li>
+<li>fet (canal de xat): transmetre les respostes de Feishu, WeCom i DingTalk de @flyingwhit a https://github.com/infiniflow/ragflow/pull/22041</li>
+<li>Correcció (canals): trunqueu els cossos d'error amunt de Telegram i Discord a 200 bytes per @flyingwhit a https://github.com/infiniflow/ragflow/pull/22075</li>
+<li>correcció (canals): aplica les actualitzacions de l'agent desades a les converses existents per @6ba3i a https://github.com/infiniflow/ragflow/pull/22093</li>
+<li>Reverteix l'opció &quot;Proporciona llibreries natives des de la memòria cau d'usuari versionada (CI fora de línia, deixa anar / optar prèviament al forn)&quot; de @xugangqiang a https://github.com/infiniflow/ragflow/pull/22097</li>
+<li>correcció (web): actualitza la llista d'usuaris de l'arrendatari després d'eliminar un membre per @dcc123456 a https://github.com/infiniflow/ragflow/pull/22096</li>
+<li>fix(test): corregeix les afirmacions sempre certes a la prova de normalització del reranker per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/22039</li>
+<li>correcció (conjunt de dades): sincronitzar el nom de la carpeta en la mateixa transacció per evitar la pèrdua d'enllaç per @zzy1017-crypto a https://github.com/infiniflow/ragflow/pull/22021</li>
+<li>refactor (ingestió): centralitzeu els noms dels components i les comprovacions d'identitat per @jay77721 a https://github.com/infiniflow/ragflow/pull/22081</li>
+<li>correcció (deepdoc): conserva les files de la taula PDF perdudes i les capçaleres combinades per @jay77721 a https://github.com/infiniflow/ragflow/pull/22073</li>
+<li>correcció (canals): elimina les cites de les respostes sortints de @6ba3i a https://github.com/infiniflow/ragflow/pull/22106</li>
+<li>correcció (sincronització): torna a provar els errors de publicació de tasques d'inici per @6ba3i a https://github.com/infiniflow/ragflow/pull/22101</li>
+<li>Correcció: alineeu les proves de permisos de ChatChannel per @buua436 a https://github.com/infiniflow/ragflow/pull/22107</li>
+<li>correcció (infinit): descodifica tag_feas a les lectures de cerca de fragments per @ccclucky a https://github.com/infiniflow/ragflow/pull/21782</li>
+<li>Release notes 1.0 GA de @wangq8 a https://github.com/infiniflow/ragflow/pull/22109</li>
+<li>Documents: actualitzeu les referències de versions de v1.0.0 a README i documents de @asiroliu a https://github.com/infiniflow/ragflow/pull/22108</li>
+<li>actualitza macos runner a macos-15 per a l'arquitectura arm64 de @myf-bee a https://github.com/infiniflow/ragflow/pull/22110</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@adityabatra072 va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21719</li>
+<li>@eridan-ltu va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21828</li>
+<li>@Zhi-Xiang-Guo va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21809</li>
+<li>@fenglingxiansheng va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21710</li>
+<li>@GunaPalanivel va fer la seva primera aportació a https://github.com/infiniflow/ragflow/pull/20633</li>
+<li>@MoonPointer-Byte va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21766</li>
+<li>@Steve-20-ai va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21823</li>
+<li>@mmporong va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21503</li>
+<li>@jimmyplup va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21818</li>
+<li>@superwiboy va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21832</li>
+<li>@sandiyochristan va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21933</li>
+<li>@liuzelei va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21877</li>
+<li>@pcbeingused333 va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21899</li>
+<li>@Caldalis va fer la seva primera contribució a https://github.com/infiniflow/ragflow/pull/21785
+** Changelog complet**: https://github.com/infiniflow/ragflow/compare/v1.0.0-rc3...v1.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a> · <code>v1.0.0</code> · 2026-11-06 · <a href="https://github.com/infiniflow/ragflow/releases/tag/v1.0.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/ragflow/1.0.0-rc3"> <span class="k">Anterior →</span> <span class="t">v1.0.0-rc3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/infiniflow/ragflow/releases/tag/v1.0.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener"> <span>infiniflow/ragflow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class="lv3">Destacats</a><a href="#" class="lv3">Xat i agents</a><a href="#" class="lv3">Ingestió i recuperació de documents</a><a href="#" class="lv3">Arquitectura i desplegament</a><a href="#" class="lv3">Estabilitat</a><a href="#" class="lv3">Punts de referència</a><a href="#" class="lv3">Actualització</a><a href="#" class="lv3">Compatibilitat i limitacions</a><a href="#" class="lv3">Referències relatives</a><a href="#" class="lv3">Què ha canviat</a><a href="#" class>Col·laboradors nous</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/ragflow/1.0.0" aria-current="true"> <span class="v">v1.0.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc3"> <span class="v">v1.0.0-rc3</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/ragflow/0.27.3"> <span class="v">v0.27.3</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc2"> <span class="v">v1.0.0-rc2</span> <span class="d">26-10-16</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc1"> <span class="v">v1.0.0-rc1</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/ragflow/0.27.2"> <span class="v">v0.27.2</span> <span class="d">26-09-10</span> </a> </li><li> <a href="/releases/ragflow/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-28</span> </a> </li><li> <a href="/releases/ragflow/0.27.0"> <span class="v">v0.27.0</span> <span class="d">26-08-19</span> </a> </li> </ul> <a href="/ca/releases/ragflow" class="mono rail-all"> Veure-ho tot 33 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

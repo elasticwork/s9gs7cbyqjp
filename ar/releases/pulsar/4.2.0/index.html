@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v4.2.0 — STAGS NextStack</title><meta name="description" content="PIP-434: Expose Netty channel configuration WRITE_BUFFER_WATER_MARK to pulsar conf and pause receive requests when channel is unwritable · PIP-437: Granular and Fixed-Delay Policies for Message Delivery"><meta name="keywords" content="مفتوح المصدر release notes، متتبع الإصدار، مجمع changelog، التغييرات العاجلة، متتبع الإهمال، إصدارات كافكا، إصدارات Spring Boot، إصدارات Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ar/releases/pulsar/4.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ar/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v4.2.0 — STAGS NextStack"><meta property="og:description" content="PIP-434: Expose Netty channel configuration WRITE_BUFFER_WATER_MARK to pulsar conf and pause receive requests when channel is unwritable · PIP-437: Granular and Fixed-Delay Policies for Message Delivery"><meta property="og:url" content="https://www.stags.cn/ar/releases/pulsar/4.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ar","description":"تقوم STAGS بفهرسة release note من مشاريع البنية التحتية والذكاء الاصطناعي - مع كسر التغييرات وعمليات الإيقاف وعمليات الترحيل - في خلاصة واحدة باللغة الإنجليزية أولاً.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ar/releases/pulsar/4.2.0/#article","headline":"pulsar v4.2.0 release notes","datePublished":"2026-03-31","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">انتقل إلى المحتوى</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ar/" class="brand" aria-label="STAGS NextStack — معلومات استخباراتية مفتوحة المصدر"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ar/releases">الإصدارات</a><a href="/ar/projects">المشاريع</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ar/releases" class="navmenu-item">الإصدارات</a><a href="/ar/projects" class="navmenu-item">المشاريع</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="إصدارات البحث"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">يبحث</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ع</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/pulsar/4.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v4.2.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/4.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/4.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/4.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/4.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/4.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/4.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/4.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/4.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/4.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/4.2.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/4.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/4.2.0/" hreflang="ar" lang="ar" aria-current="true" data-on="true"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/4.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/4.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/4.2.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/4.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/4.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/4.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/4.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/4.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/4.2.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/4.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/4.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/4.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/4.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/4.2.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/4.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/4.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/4.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/4.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/4.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/4.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/4.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ar/">بيت</a> <span class="sep">/</span> <a href="/ar/releases">الإصدارات</a> <span class="sep">/</span> <a href="/ar/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v4.2.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">افتتاحية</span>  <span class="sep" aria-hidden="true"></span> <span>5372 كلمات · 25 دقيقة قراءة</span>  <span class="by-mode mode-mirror">مرآة حرفية</span> </div> <div class="detail-meta"> <span class="chip chip--minor">صغير</span> <span><span class="k">تم النشر</span>٣١ مارس ٢٠٢٦</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">مصدر</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/4.2.0/"> الإنجليزية الأصلية </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ar/releases/pulsar/4.2.0/">نسخ الوصلة</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">هذه الصفحة مترجمة آلياً. النص الإنجليزي الأصلي هو المرجع.</p>      <section data-strength="weak" class="prose analysis-body"><h1>النجم النابض v4.2.0</h1>
+<p>####2026-04-01</p>
+<h3>النقاط المعتمدة</h3>
+<ul>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-434.md">PIP-434: كشف تكوين قناة Netty WRITE_BUFFER_WATER_MARK لمؤتمر النجم النابض وإيقاف طلبات الاستقبال مؤقتًا عندما تكون القناة غير قابلة للكتابة</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-437.md">PIP-437: سياسات التأخير الدقيقة والثابتة لتسليم الرسائل</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-439.md">PIP-439: إضافة دعم المعاملات إلى وظائف النجم النابض من خلال تغليف المعاملات المُدارة</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-442.md">PIP-442: إضافة حدود الذاكرة لـ CommandGetTopicsOfNamespace وCommandWatchTopicList على الوسيط والوكيل</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-443.md">PIP-443: التوقف عن استخدام Netty Recycler في الكود الجديد</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-444.md">PIP-444: حد معدل حذف دفتر الأستاذ لتخفيف ضغط zk.</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-446.md">PIP-446: دعم التتبع الأصلي OpenTelemetry في Pulsar Java Client</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-447.md">PIP-447: تسميات Prometheus القابلة للتخصيص لمقاييس الموضوع</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-452.md">PIP-452: قائمة موضوعات قابلة للتخصيص لمساحة الاسم مع الخصائص</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-453.md">PIP-453: تحسين نموذج ترابط مخزن البيانات الوصفية</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-454.md">PIP-454: إطار عمل ترحيل مخزن البيانات الوصفية</a></li>
+<li><a href="https://github.com/apache/pulsar/tree/master/pip/pip-464.md">PIP-464: إهمال تنسيق Jackson JsonSchema القديم لـ SchemaType.JSON</a></li>
+</ul>
+<h3>تحديثات المكتبة</h3>
+<ul>
+<li>[تحسين] [وسيط] ترقية المحاسب إلى 4.17.3 (<a href="https://github.com/apache/pulsar/pull/25166">#25166</a>)</li>
+<li>[تحسين] [مل] ترقية Oxia client إلى 0.7.0 (<a href="https://github.com/apache/pulsar/pull/24824">#24824</a>)</li>
+<li>[إصلاح] [ثانية] تمت إضافة استثناءات لـ Tomcat-embed-core وDerby وتجاوز mina-core لمعالجة التهديدات المشتركة (<a href="https://github.com/apache/pulsar/pull/24949">#24949</a>)</li>
+<li>[إصلاح] [ثانية] عثرة at.yawk.lz4:lz4-java من 1.9.0 إلى 1.10.1 في /pulsar-common (<a href="https://github.com/apache/pulsar/pull/25045">#25045</a>)</li>
+<li>[تم] [ثانية] نقل github.com/dvsekhvalnov/jose2go من 1.6.0 إلى 1.7.0 في /pulsar-function-go (<a href="https://github.com/apache/pulsar/pull/24987">#24987</a>)</li>
+<li>[تم] [ثانية] نقل google.golang.org/grpc من 1.60.0 إلى 1.79.3 في /pulsar-function-go (<a href="https://github.com/apache/pulsar/pull/25353">#25353</a>)</li>
+<li>[تم] [ثانية] نقل io.vertx:vertx-web من 4.5.10 إلى 4.5.22 (<a href="https://github.com/apache/pulsar/pull/24889">#24889</a>)</li>
+<li>[تم] [ثانية] نقل org.apache.solr:solr-core من 9.8.0 إلى 9.10.1 في /pulsar-io/solr (<a href="https://github.com/apache/pulsar/pull/25175">#25175</a>)</li>
+<li>[تم] [sec] نقل org.apache.zookeeper:zookeeper من 3.9.4 إلى 3.9.5 (<a href="https://github.com/apache/pulsar/pull/25303">#25303</a>)</li>
+<li>[إصلاح] [ثانية] إزالة تبعية المجموعات المشتركة (<a href="https://github.com/apache/pulsar/pull/25024">#25024</a>)</li>
+<li>[إصلاح] [ثانية] استبعاد org.lz4:lz4-java وتوحيد at.yawk.lz4-java لمعالجة CVE-2025-12183 وCVE-2025-66566 (<a href="https://github.com/apache/pulsar/pull/25198">#25198</a>)</li>
+<li>[إصلاح] [ثانية] تجاوز commons-beaunutils وcommons-configuration2 لمعالجة التهديدات الشائعة (<a href="https://github.com/apache/pulsar/pull/24936">#24936</a>)</li>
+<li>[تم] [ثانية] تجاوز kafka-clients في kinesis-kpl-shaded لمعالجة CVE-2024-31141 وCVE-2025-27817 (<a href="https://github.com/apache/pulsar/pull/24935">#24935</a>)</li>
+<li>[إصلاح] [ثانية] تجاوز msgpack-core إلى 0.9.11 للعنوان CVE-2026-21452 (<a href="https://github.com/apache/pulsar/pull/25233">#25233</a>)</li>
+<li>[إصلاح] [ثانية] تجاوز nimbus-jose-jwt لمعالجة CVE-2023-52428 وCVE-2025-53864 (<a href="https://github.com/apache/pulsar/pull/24937">#24937</a>)</li>
+<li>[إصلاح] [ثانية] تحديث إصدار Hbase إلى 2.6.3-hadoop3 واستبعاد Avro من hbase-client لمعالجة CVEs (<a href="https://github.com/apache/pulsar/pull/24953">#24953</a>)</li>
+<li>[إصلاح] [ثانية] ترقية ضاغط الهواء إلى 2.0.3 لحل CVE-2025-67721 (<a href="https://github.com/apache/pulsar/pull/25256">#25256</a>)</li>
+<li>[تم][ثانية] ترقية BouncyCastle FIPS إلى 2.0.10 لمعالجة CVE-2025-8916 (<a href="https://github.com/apache/pulsar/pull/24923">#24923</a>)</li>
+<li>[تم] [ثانية] ترقية إصدار hadoop3 من 3.4.0 إلى 3.4.1 (<a href="https://github.com/apache/pulsar/pull/24950">#24950</a>)</li>
+<li>[إصلاح] [ثانية] ترقية إصدار جاكسون إلى 2.18.6 (<a href="https://github.com/apache/pulsar/pull/25264">#25264</a>)</li>
+<li>[إصلاح] [ثانية] ترقية Jetty إلى 9.4.58.v20250814 للعنوان CVE-2025-5115 (<a href="https://github.com/apache/pulsar/pull/24897">#24897</a>)</li>
+<li>[إصلاح] [ثانية] ترقية jose4j إلى 0.9.6 للعنوان CVE-2024-29371 (<a href="https://github.com/apache/pulsar/pull/25095">#25095</a>)</li>
+<li>[إصلاح] [ثانية] ترقية log4j إلى 2.25.3 للعنوان CVE-2025-68161 (<a href="https://github.com/apache/pulsar/pull/25102">#25102</a>)</li>
+<li>[تم] [ثانية] ترقية Netty إلى 4.1.127.Final لمعالجة CVEs (<a href="https://github.com/apache/pulsar/pull/24717">#24717</a>)</li>
+<li>[تم] [ثانية] ترقية Netty إلى 4.1.130.Final (<a href="https://github.com/apache/pulsar/pull/25078">#25078</a>)</li>
+<li>[إصلاح] [ثانية] ترقية OpenSearch إلى 2.19.4 لمعالجة CVE-2025-9624 (<a href="https://github.com/apache/pulsar/pull/25206">#25206</a>)</li>
+<li>[إصلاح] [ثانية] ترقية إصدار Python protobuf إلى 6.33.5 للعنوان CVE-2026-0994 (<a href="https://github.com/apache/pulsar/pull/25250">#25250</a>)</li>
+<li>[إصلاح] [ثانية] ترقية Spring إلى 6.2.12 لمعالجة CVE-2025-22233 وCVE-2025-41249 (<a href="https://github.com/apache/pulsar/pull/24903">#24903</a>)</li>
+<li>[إصلاح] [ثانية] ترقية vertx إلى العنوان CVE-2026-1002 (<a href="https://github.com/apache/pulsar/pull/25152">#25152</a>)</li>
+<li>[إصلاح] [إنشاء] إصلاح دعم Eclipse/VSCode بعد ترقية Jetty 12 (<a href="https://github.com/apache/pulsar/pull/25169">#25169</a>)</li>
+<li>[إصلاح] [إنشاء] إصلاح بنية IntelliJ بعد ترقية Jetty 12 (<a href="https://github.com/apache/pulsar/pull/25155">#25155</a>)</li>
+<li>[تم] [ci] إصلاح CI لـ Java 25 بما في ذلك ترقية ملحق Gradle Develocity Maven (<a href="https://github.com/apache/pulsar/pull/24767">#24767</a>)</li>
+<li>[تحسين] [fn] ترقية إصدار Kubernetes client-java إلى 23.0.0 وإضافة اختبارات التكامل k8s e2e (<a href="https://github.com/apache/pulsar/pull/25000">#25000</a>)</li>
+<li>[تحسين] [fn] ترقية إصدار بولسار Python client إلى 3.10.0 (<a href="https://github.com/apache/pulsar/pull/25251">#25251</a>)</li>
+<li>[إصلاح] [اختبار] ترقية docker-java إلى 3.7.0 (<a href="https://github.com/apache/pulsar/pull/25209">#25209</a>)</li>
+<li>[تحسين] [io] استبدال Qpid في الاختبارات بـ RabbitMQ في حاويات الاختبار وترقية إصدار RabbitMQ client (<a href="https://github.com/apache/pulsar/pull/25085">#25085</a>)</li>
+<li>[تحسين] [io] ترقية Debezium إلى 3.4.2 وKafka Client/الاتصال بـ 4.1.1 (<a href="https://github.com/apache/pulsar/pull/25335">#25335</a>)</li>
+<li>[تحسين] [io] ترقية إصدار Debezium إلى 3.2.4.Final (<a href="https://github.com/apache/pulsar/pull/24896">#24896</a>)</li>
+<li>[تحسين] [io] ترقية إصدار Debezium إلى 3.2.5.Final (<a href="https://github.com/apache/pulsar/pull/25029">#25029</a>)</li>
+<li>[تحسين] [io] الترقية إلى Debezium 3.2.2 (<a href="https://github.com/apache/pulsar/pull/24712">#24712</a>)</li>
+<li>[تحسين] [الشاشة] ترقية OpenTelemetry إلى 1.56.0 وأجهزة Otel إلى 2.21.0 وOtel semconv إلى 1.37.0 (<a href="https://github.com/apache/pulsar/pull/24994">#24994</a>)</li>
+<li>[تحسين] [إنشاء] ترقية Apache Parent POM إلى الإصدار 35 (<a href="https://github.com/apache/pulsar/pull/24742">#24742</a>)</li>
+<li>[تحسين] [إنشاء] ترقية errorprone إلى إصدار 2.45.0 (<a href="https://github.com/apache/pulsar/pull/25054">#25054</a>)</li>
+<li>[تحسين] [إنشاء] ترقية LightProto إلى 0.6.1 (<a href="https://github.com/apache/pulsar/pull/25332">#25332</a>)</li>
+<li>[تحسين] [إنشاء] ترقية Lombok إلى 1.18.42 لدعم JDK25 بشكل كامل (<a href="https://github.com/apache/pulsar/pull/24763">#24763</a>)</li>
+<li>[تحسين] [إنشاء] ترقية Mockito وAssertJ وByteBuddy لدعم JDK25 بشكل كامل (<a href="https://github.com/apache/pulsar/pull/24764">#24764</a>)</li>
+<li>[تحسين] [إنشاء] ترقية SpotBugs إلى إصدار يدعم JDK25 (<a href="https://github.com/apache/pulsar/pull/24768">#24768</a>)</li>
+<li>[تحسين] [إنشاء] ترقية الحاويات التجريبية إلى 1.21.3 (<a href="https://github.com/apache/pulsar/pull/24982">#24982</a>)</li>
+<li>[تحسين] [ci] ترقية سير عمل إجراءات GitHub لاستخدام ubuntu-24.04 (<a href="https://github.com/apache/pulsar/pull/24841">#24841</a>)</li>
+<li>[تحسين] [متفرقات] ترقية إصدار مكتبة jjwt إلى 0.13.0 (<a href="https://github.com/apache/pulsar/pull/25043">#25043</a>)</li>
+<li>[تحسين] [متفرقات] ترقية Netty إلى 4.1.128.Final (<a href="https://github.com/apache/pulsar/pull/24911">#24911</a>)</li>
+<li>[تحسين] [متفرقات] ترقية الإصدار السريع إلى 1.1.10.8 (<a href="https://github.com/apache/pulsar/pull/25182">#25182</a>)</li>
+<li>[تحسين] [متفرقات] الترقية إلى Alpine 3.23 (<a href="https://github.com/apache/pulsar/pull/25180">#25180</a>)</li>
+<li>[تحسين] [متفرقات] الترقية إلى Jetty 12.1.x (<a href="https://github.com/apache/pulsar/pull/25100">#25100</a>)</li>
+<li>[عمل] [ميتا] ترقية إصدار أوكسيا إلى 0.7.2 (<a href="https://github.com/apache/pulsar/pull/24976">#24976</a>)</li>
+<li>[عمل] [متفرقات] ترقية إصدار oxia إلى 0.6.2 (<a href="https://github.com/apache/pulsar/pull/24689">#24689</a>)</li>
+<li>[تم] ترقية gson إلى 2.13.2 (<a href="https://github.com/apache/pulsar/pull/25022">#25022</a>)</li>
+<li>[تحسين] ترقية الصورة الأساسية لجبال الألب إلى إصدار 3.22 (<a href="https://github.com/apache/pulsar/pull/24840">#24840</a>)</li>
+<li>[تحسين] ترقية إصدارات مكتبة Apache Commons (<a href="https://github.com/apache/pulsar/pull/24983">#24983</a>)</li>
+<li>[تحسين] ترقية الكافيين إلى 3.2.3 (<a href="https://github.com/apache/pulsar/pull/24984">#24984</a>)</li>
+<li>[تحسين] ترقية Log4j2 إلى 2.25.2 وslf4j إلى 2.0.17 (<a href="https://github.com/apache/pulsar/pull/24985">#24985</a>)</li>
+<li>[تحسين] ترقية Netty إلى 4.1.131.Final (<a href="https://github.com/apache/pulsar/pull/25232">#25232</a>)</li>
+<li>[تحسين] ترقية RoaringBitmap إلى إصدار 1.6.9 (<a href="https://github.com/apache/pulsar/pull/25253">#25253</a>)</li>
+<li>[تم] تحديث gRPC إلى 1.75.0 (<a href="https://github.com/apache/pulsar/pull/24813">#24813</a>)</li>
+<li>[تم] استبعاد قسم اللغة العامة من المحاسب (<a href="https://github.com/apache/pulsar/pull/24749">#24749</a>)</li>
+<li>[تحسين] استبدال تعليقات jcip بتعليقات jsr305 (<a href="https://github.com/apache/pulsar/pull/25252">#25252</a>)</li>
+</ul>
+<h3>وسيط</h3>
+<ul>
+<li>[إصلاح] [وسيط] إضافة نسخة المخطط في بقية إنتاج api (<a href="https://github.com/apache/pulsar/pull/25004">#25004</a>)</li>
+<li>[إصلاح] [وسيط] السماح بالخطأ المتقطع من خدمة سياسات المواضيع عند تحميل المواضيع (<a href="https://github.com/apache/pulsar/pull/24829">#24829</a>)</li>
+<li>[إصلاح] [وسيط] خطأ في مقارنة AvgShedder (<a href="https://github.com/apache/pulsar/pull/24954">#24954</a>)</li>
+<li>[إصلاح] [وسيط] تجنب التحديث المتكرر في ConcurrentHashMap أثناء تنظيف ذاكرة التخزين المؤقت للسياسة (<a href="https://github.com/apache/pulsar/pull/24939">#24939</a>)</li>
+<li>[إصلاح] [وسيط] تجنب تقسيم الحزمة غير الموجودة (<a href="https://github.com/apache/pulsar/pull/25031">#25031</a>)</li>
+<li>[إصلاح] [وسيط] لا تتم إعادة تعيين BacklogMessageAge عندما يكون المؤشر mdPosition موجودًا في دفتر الأستاذ المفتوح (<a href="https://github.com/apache/pulsar/pull/24915">#24915</a>)</li>
+<li>[إصلاح] [وسيط] التأكد من أن المستهلك في الوضع الثابت KeyShared يحترم النطاقات المخصصة (<a href="https://github.com/apache/pulsar/pull/24730">#24730</a>)</li>
+<li>[إصلاح] [وسيط] التأكد من جدولة LoadSheddingTask بعد توفر خدمة البيانات الوصفية مرة أخرى (<a href="https://github.com/apache/pulsar/pull/24838">#24838</a>)</li>
+<li>[إصلاح] [وسيط] ExtensibleLoadManager: التعامل مع أحداث SessionRefounded وReconnected لإعادة تسجيل بيانات تعريف الوسيط (<a href="https://github.com/apache/pulsar/pull/24932">#24932</a>)</li>
+<li>[إصلاح] [وسيط] إعادة تعيين مؤشر السياج حسب الطابع الزمني لتجنب عمليات البحث المتزامنة عن الموضع المستندة إلى الطابع الزمني (<a href="https://github.com/apache/pulsar/pull/25151">#25151</a>)</li>
+<li>[إصلاح] [وسيط] سيتم تخطي الإدخال الأول إذا كان فتح NonDurableCursor بينما يضيف دفتر الأستاذ المقطوع الإدخال الأول. ((<a href="https://github.com/apache/pulsar/pull/24738">#24738</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح الخلل في PersistentMessageExpiryMonitor الذي يمنع المزيد من انتهاء الصلاحية (<a href="https://github.com/apache/pulsar/pull/24941">#24941</a>)</li>
+<li>[إصلاح] [وسيط] لا يمكن للإصلاح إيقاف تشغيل الوسيط بأمان بواسطة المشرف api (<a href="https://github.com/apache/pulsar/pull/24731">#24731</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح فقدان الرسائل المقسمة عند عدم توفر عملاء (<a href="https://github.com/apache/pulsar/pull/25077">#25077</a>)</li>
+<li>[إصلاح] [وسيط] قد يتم إعادة تعيين أفق الضغط الإصلاحي إلى الموضع القديم عند انقطاع المرحلة الثانية (<a href="https://github.com/apache/pulsar/pull/25119">#25119</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح خطأ التزامن في BucketDelayedDeliveryTracker (<a href="https://github.com/apache/pulsar/pull/25346">#25346</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح إنشاء الاشتراكات المكررة للموضوعات المقسمة (<a href="https://github.com/apache/pulsar/pull/24997">#24997</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح ثبات موضع المؤشر في قطع دفتر الأستاذ (<a href="https://github.com/apache/pulsar/pull/25087">#25087</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح مشكلة توقف ExtensibleLoadManagerImpl في تعيين حالة الحزمة بعد إعادة تشغيل الوسيط (<a href="https://github.com/apache/pulsar/pull/25379">#25379</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح الاختبار غير المستقر في SystemTopicBasedTopicPoliciesServiceTest (<a href="https://github.com/apache/pulsar/pull/25098">#25098</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح getMaxReadPosition في TransactionBufferDisable يجب أن يُرجع الأحدث (<a href="https://github.com/apache/pulsar/pull/24898">#24898</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح تكوين httpProxyTimeout (<a href="https://github.com/apache/pulsar/pull/25223">#25223</a>)</li>
+<li>[تم] [وسيط] إصلاح IllegalArgumentException في BucketDelayedDeliveryTracker.addMessage (<a href="https://github.com/apache/pulsar/pull/25371">#25371</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح العقود الآجلة غير المكتملة في طرق تحديث/حذف خاصية الموضوع (<a href="https://github.com/apache/pulsar/pull/25228">#25228</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح مقياس وقت الاستجابة غير الصحيح لتحميل الموضوع وقد لا يتم احترام المهلة (<a href="https://github.com/apache/pulsar/pull/24785">#24785</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح مشكلة التحقق من صحة المخطط في النسخ المتماثل الجغرافي (<a href="https://github.com/apache/pulsar/pull/25012">#25012</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح طريقة ManagedCursorImpl.asyncDelete() قد تفقد خصائص حذف العلامة غير المتزامنة السابقة في حالة السباق (<a href="https://github.com/apache/pulsar/pull/25165">#25165</a>)</li>
+<li>[تم] [وسيط] إصلاح حالة سباق markDeletedPosition في طريقة ManagedLedgerImpl.maybeUpdateCursorBeforeTrimmingConsumedLedger() (<a href="https://github.com/apache/pulsar/pull/25110">#25110</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح تسرب الذاكرة عند تحديث المقاييس في موضوع آخر غير FastThreadLocalThread (<a href="https://github.com/apache/pulsar/pull/24719">#24719</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح خطأ MultiRolesTokenAuthorizationProvider عندما لا تتطابق بادئة الاشتراك. ((<a href="https://github.com/apache/pulsar/pull/25121">#25121</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح NPE وإضافة تعليقات توضيحية لقيم الإرجاع الفارغة لـ ManagedCursorContainer (<a href="https://github.com/apache/pulsar/pull/24706">#24706</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح NPE المحتمل في InMemTransactionBuffer.appendBufferToTxn عن طريق إرجاع موضع صالح (<a href="https://github.com/apache/pulsar/pull/25039">#25039</a>)</li>
+<li>[تم] [الوسيط] إصلاح PreparInitPoliciesCacheAsync في SystemTopicBasedTopicPoliciesService (<a href="https://github.com/apache/pulsar/pull/24980">#24980</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح حالة السباق في عمليات الاسترجاعات غير المتزامنة للمنتج/المستهلك ServerCnx (<a href="https://github.com/apache/pulsar/pull/25352">#25352</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح مطابقة التعبير العادي لاسم مساحة الاسم الذي قد يحتوي على حرف عادي (<a href="https://github.com/apache/pulsar/pull/25136">#25136</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح تجاوز سعة المكدس الناتج عن حالة السباق عند إغلاق الاتصال (<a href="https://github.com/apache/pulsar/pull/24934">#24934</a>)</li>
+<li>[تم] [وسيط] إصلاح اختبار وحدة testServiceConfigurationRetentionPolicy (<a href="https://github.com/apache/pulsar/pull/24756">#24756</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح عدم تقليل إجمالي الأذونات عند إزالة المستهلك من المرسل غير المستمر (<a href="https://github.com/apache/pulsar/pull/24885">#24885</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح المعاملات MetadataFuture CompleteExceptionally بقيمة فارغة (<a href="https://github.com/apache/pulsar/pull/25231">#25231</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح الأخطاء المطبعية في PulsarClusterMetadataSetup (<a href="https://github.com/apache/pulsar/pull/24750">#24750</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح العديد من الأخطاء المكتشفة المعرضة للخطأ بشكل رئيسي في التسجيل ومعلمات String.format (<a href="https://github.com/apache/pulsar/pull/25059">#25059</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح السلوك الخاطئ عند استخدام namespace.allowed_clusters، مثل حذف مساحة الاسم وتحديث سياسات مساحة الاسم (<a href="https://github.com/apache/pulsar/pull/24860">#24860</a>)</li>
+<li>[إصلاح] [وسيط] الاختبار غير المستقر: ExtensibleLoadManagerImplTest.testDisableBroker (<a href="https://github.com/apache/pulsar/pull/24770">#24770</a>)</li>
+<li>[تم] [وسيط] الاختبار غير المستقر: TopicTransactionBufferTest.testMessagePublishInOrder (<a href="https://github.com/apache/pulsar/pull/24826">#24826</a>)</li>
+<li>[إصلاح] [وسيط] فرض EnsemblePolicies على حل موقع الشبكة بعد تحديث RackInfoMap بسبب التغييرات في / دفاتر الأستاذ / znode المتاحة (<a href="https://github.com/apache/pulsar/pull/25067">#25067</a>)</li>
+<li>[إصلاح] [وسيط] حماية AsyncTokenBucket ضد الفائض الطويل (<a href="https://github.com/apache/pulsar/pull/25262">#25262</a>)</li>
+<li>[إصلاح] [وسيط] التعامل مع النسخ المتماثل المفقود أثناء معالجة طلب اللقطة (<a href="https://github.com/apache/pulsar/pull/25266">#25266</a>)</li>
+<li>[إصلاح] [وسيط] لا يقوم اشتراك Key_Shared دائمًا بتسليم الرسائل من قائمة انتظار إعادة التشغيل بعد قطع اتصال المستهلك وترك تراكم (<a href="https://github.com/apache/pulsar/pull/24736">#24736</a>)</li>
+<li>[إصلاح] [وسيط] قم بتمرير بيانات التعريف MetadataStoreSessionTimeoutMillis إلى تكوين client المحاسبي لتكوين مهلة ZK بشكل صحيح (<a href="https://github.com/apache/pulsar/pull/24624">#24624</a>)</li>
+<li>[إصلاح] [وسيط] PIP-442: إصلاح حالة السباق في الإشارة غير المتزامنة التي تسمح بالتحديثات التي تتسبب في أن تصبح حدود الذاكرة غير فعالة (<a href="https://github.com/apache/pulsar/pull/25066">#25066</a>)</li>
+<li>[إصلاح] [وسيط] منع تغييرات الموضوع الفائتة في مراقبي المواضيع وجدولة التحديث الدوري باستخدام الفاصل الزمني PatternAutoDiscoveryPeriod (<a href="https://github.com/apache/pulsar/pull/25188">#25188</a>)</li>
+<li>[إصلاح] [وسيط] منع فشل إعادة التدوير غير المتوقع في رد اتصال القراءة الخاص بالمرسل (<a href="https://github.com/apache/pulsar/pull/24741">#24741</a>)</li>
+<li>[إصلاح] [وسيط] إرجاع المستقبل الفاشل بدلاً من طرح الاستثناء في الأساليب غير المتزامنة (<a href="https://github.com/apache/pulsar/pull/25289">#25289</a>)</li>
+<li>[إصلاح] [وسيط] تشغيل مهام ResourceGroup فقط عند تسجيل المستأجرين/مساحات الأسماء (<a href="https://github.com/apache/pulsar/pull/24859">#24859</a>)</li>
+<li>[إصلاح] [وسيط] توقف لإعادة محاولة قراءة الإدخالات إذا تم إنهاء النسخ المتماثل (<a href="https://github.com/apache/pulsar/pull/24880">#24880</a>)</li>
+<li>[إصلاح] [وسيط] دعم إلغاء الاشتراك في مساحة الاسم عند إلغاء تحميل الحزم (<a href="https://github.com/apache/pulsar/pull/25276">#25276</a>)</li>
+<li>[إصلاح] [وسيط] تشغيل حدث إنشاء الموضوع مرة واحدة فقط لموضوع غير موجود (<a href="https://github.com/apache/pulsar/pull/24802">#24802</a>)</li>
+<li>[إصلاح] [وسيط] استخدم <code>poll</code> بدلاً من <code>remove</code> لتجنب <code>NoSuchElementException</code> (<a href="https://github.com/apache/pulsar/pull/24933">#24933</a>)</li>
+<li>[إصلاح] [وسيط] استخدام أداة التحقق من صحة اسم Avro المتوافقة في JsonSchemaCompatibilityCheck (<a href="https://github.com/apache/pulsar/pull/25255">#25255</a>)</li>
+<li>[إصلاح] [وسيط] استخدم أداة التحقق من صحة اسم Avro المتوافقة للسماح بـ &quot;$&quot; في أسماء سجلات المخطط (<a href="https://github.com/apache/pulsar/pull/25193">#25193</a>)</li>
+<li>[إصلاح] [وسيط] قام المرسل بإجراء فرز غير ضروري للمستهلكين الذين انضموا مؤخرًا وقام بطباعة سجلات الأخطاء المزعجة (<a href="https://github.com/apache/pulsar/pull/24634">#24634</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح القراءة القذرة لعتبات إلغاء التحميل على مستوى مساحة الاسم (<a href="https://github.com/apache/pulsar/pull/24696">#24696</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح التراكم غير الصحيح في حالة استخدام أنواع إشعارات متعددة على نفس الاشتراك (<a href="https://github.com/apache/pulsar/pull/25047">#25047</a>)</li>
+<li>[إصلاح] [وسيط] فشل إصلاح مقبض دفتر الأستاذ في القراءة باستخدام BK API الجديد (<a href="https://github.com/apache/pulsar/pull/25199">#25199</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح تسرب الذاكرة عند استخدام تطبيق ManagedLedger المخصص (<a href="https://github.com/apache/pulsar/pull/25016">#25016</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح مشكلة الإصدار السيئ من مخزن البيانات الوصفية الذي لم يتم استرداده مطلقًا إذا تلقى استجابة كبيرة من ZK (<a href="https://github.com/apache/pulsar/pull/24580">#24580</a>)</li>
+<li>[إصلاح] [وسيط] إصلاح المنطق الخاطئ للاختبار PartitionCreationTest.testCreateMissedPartitions (<a href="https://github.com/apache/pulsar/pull/24683">#24683</a>)</li>
+<li>[إصلاح] [وسيط] تراكم غير صحيح أكبر من المتوقع (<a href="https://github.com/apache/pulsar/pull/25037">#25037</a>)</li>
+<li>[إصلاح] [وسيط] فشل بشكل لا نهائي في حذف الموضوع إذا فشلت المرة الأولى وتم تمكين المعاملة (<a href="https://github.com/apache/pulsar/pull/25073">#25073</a>)</li>
+<li>[إصلاح] [وسيط] ترك المخططات اليتيمة والسياسات على مستوى الموضوع بعد حذف الموضوع المقسم بواسطة GC (<a href="https://github.com/apache/pulsar/pull/24971">#24971</a>)</li>
+<li>[تم الإصلاح] [broker] تكون قيمة pulsar_ml_reads_inflight_bytes و pulsar_ml_reads_available_inflight_bytes 0 في نفس الوقت (<a href="https://github.com/apache/pulsar/pull/25105">#25105</a>)</li>
+<li>[إصلاح] [وسيط] تم إنشاء موضوع النظام بأقسام مختلفة عبر المجموعات بعد تمكين النسخ المتماثل على مستوى مساحة الاسم (<a href="https://github.com/apache/pulsar/pull/25312">#25312</a>)</li>
+<li>[إصلاح] [وسيط] فشل حذف الموضوع بعد إزالة المجموعة المحلية من سياسات مساحة الاسم (<a href="https://github.com/apache/pulsar/pull/25114">#25114</a>)</li>
+<li>[إصلاح] [وسيط] لا يمكن أبدًا إرسال رسائل المعاملات بنجاح في حالة أخذ لقطة المخزن المؤقت للمعاملات في نفس الوقت (<a href="https://github.com/apache/pulsar/pull/24945">#24945</a>)</li>
+<li>[إصلاح] [وسيط] تراكم خاطئ: من المتوقع 0 ولكن حصلت على 1 (<a href="https://github.com/apache/pulsar/pull/24938">#24938</a>)</li>
+<li>[تم] [admin] إصلاح asyncGetRequest للتعامل مع 204 (<a href="https://github.com/apache/pulsar/pull/25124">#25124</a>)</li>
+<li>[إصلاح] [المشرف] إصلاح مشكلة عدم التوافق مع سياسة إلغاء التحميل. ((<a href="https://github.com/apache/pulsar/pull/25149">#25149</a>)</li>
+<li>[تم الإصلاح] [المسؤول] عمليات مزامنة مجموعة تقارب وكيل المراهنات مع عدم المزامنة في بقية api (<a href="https://github.com/apache/pulsar/pull/25050">#25050</a>)</li>
+<li>[إصلاح] [المشرف] إعادة بناء عمليات مزامنة مجموعة التقارب لمساحة الاسم مع عدم المزامنة في بقية api (<a href="https://github.com/apache/pulsar/pull/25086">#25086</a>)</li>
+<li>[تم الإصلاح] [admin] يؤدي تعيين السياسات المحلية إلى استبدال &quot;عدد الحزم&quot; التي تم تمريرها أثناء إنشاء مساحة الاسم (<a href="https://github.com/apache/pulsar/pull/24762">#24762</a>)</li>
+<li>[تم] [مل] إصلاح <code>getNumberOfEntries</code> قد يشير إلى دفتر الأستاذ المحذوف (<a href="https://github.com/apache/pulsar/pull/24852">#24852</a>)</li>
+<li>[تم] [ml] إصلاح حجم تراكم المؤشر ليأخذ في الاعتبار عمليات الإدخال الفردية (<a href="https://github.com/apache/pulsar/pull/25089">#25089</a>)</li>
+<li>[تم] [مل] إصلاح سباق قطع دفتر الأستاذ الذي يتسبب في إشارة المؤشر إلى دفاتر الأستاذ المحذوفة (<a href="https://github.com/apache/pulsar/pull/24855">#24855</a>)</li>
+<li>[تم] [مل] إصلاح NoSuchElementException في EntryCountEstimator الناتج عن حالة سباق (<a href="https://github.com/apache/pulsar/pull/25177">#25177</a>)</li>
+<li>[إصلاح] [ml] عدم وجود تراكم سلبي والمواضع المقبولة وفقدان الرسالة عند احتلال مالك الموضوع بشكل متزامن (<a href="https://github.com/apache/pulsar/pull/24722">#24722</a>)</li>
+<li>[إصلاح] [مل] PIP-430: إصلاح مشكلة التزامن في التخزين المؤقت لـMessageMetadata وتحسين التخزين المؤقت (<a href="https://github.com/apache/pulsar/pull/24836">#24836</a>)</li>
+<li>[تم] [مل] إعادة محاولة إلغاء التحميل يقرأ عند مواجهة OffloadReadHandleClosedException (<a href="https://github.com/apache/pulsar/pull/25148">#25148</a>)</li>
+<li>[تم] [مل] إصلاح EOFException بعد إلغاء تحميل المواضيع الممكّنة (<a href="https://github.com/apache/pulsar/pull/24753">#24753</a>)</li>
+<li>[إصلاح] [إلغاء التحميل] إغلاق جميع الموارد في BlobStoreBackedReadHandleImplV2. CloseAsync (<a href="https://github.com/apache/pulsar/pull/25296">#25296</a>)</li>
+<li>[إصلاح] [ميتا] قد لا يصبح تحديث ذاكرة التخزين المؤقت للبيانات التعريفية ساري المفعول (<a href="https://github.com/apache/pulsar/pull/25246">#25246</a>)</li>
+<li>[تحسين] [وسيط] إضافة دعم مهلة الخمول لـ http (<a href="https://github.com/apache/pulsar/pull/25224">#25224</a>)</li>
+<li>[تحسين] [وسيط] إضافة overrideBrokerNics لتكييف بيئات الشبكة غير المتجانسة (<a href="https://github.com/apache/pulsar/pull/24883">#24883</a>)</li>
+<li>[تحسين] [وسيط] إضافة الصارمةAuthMethod لطلب طريقة مصادقة صريحة (<a href="https://github.com/apache/pulsar/pull/25185">#25185</a>)</li>
+<li>[تحسين] [وسيط] إضافة اختبارات لاستخدام FQDN المطلق للعنوان المعلن وإزالة النقطة الإضافية من BrokerId (<a href="https://github.com/apache/pulsar/pull/24787">#24787</a>)</li>
+<li>[تحسين] [وسيط] السماح بحذف المواضيع الدائمة الفارغة بغض النظر عن سياسة الاحتفاظ (<a href="https://github.com/apache/pulsar/pull/24733">#24733</a>)</li>
+<li>[تحسين] [وسيط] الطابع الزمني لآخر نشر للموضوعات الخاملة للتخزين المؤقت لتقليل قراءات التخزين (<a href="https://github.com/apache/pulsar/pull/24825">#24825</a>)</li>
+<li>[تحسين] [وسيط] تغيير مستوى السجل من التحذير إلى التصحيح عندما لا يكون دفتر الأستاذ للموضع المحذوف بعلامة المؤشر موجودًا (<a href="https://github.com/apache/pulsar/pull/25200">#25200</a>)</li>
+<li>[تحسين] [وسيط] تغيير مستوى السجل من خطأ إلى معلومات عند طرح NotAllowedException (<a href="https://github.com/apache/pulsar/pull/25130">#25130</a>)</li>
+<li>[تحسين] [وسيط] عدم تسجيل خطأ عند استدعاء updatePartitionedTopic على موضوع غير مقسم (<a href="https://github.com/apache/pulsar/pull/24943">#24943</a>)</li>
+<li>[تحسين] [وسيط] تحسين دقة العنوان المُعلن عنه من خلال الرجوع إلى المضيف المحلي (<a href="https://github.com/apache/pulsar/pull/25238">#25238</a>)</li>
+<li>[تحسين] [وسيط] تحسين التسجيل لإضافة حالات فشل المخطط في ServerCnx (<a href="https://github.com/apache/pulsar/pull/25048">#25048</a>)</li>
+<li>[تحسين] [وسيط] التأكد من رؤية حالة جلسة البيانات الوصفية وتحسين إمكانية المراقبة غير المستقرة لـ ServiceUnitStateChannelImpl (<a href="https://github.com/apache/pulsar/pull/25132">#25132</a>)</li>
+<li>[تحسين] [وسيط] إصلاح حالة سباق الاشتراكات المكررة مع تحديث علامة الحذف وإكمال اللقطة (<a href="https://github.com/apache/pulsar/pull/16651">#16651</a>)</li>
+<li>[تحسين] [وسيط] إصلاح مشكلة أمان سلسلة المحادثات في ManagedCursorImpl.removeProperty (<a href="https://github.com/apache/pulsar/pull/25104">#25104</a>)</li>
+<li>[تحسين] [وسيط] إعطاء رسالة الخطأ التفصيلية عند فشل المصادقة باستخدام AuthenticationException (<a href="https://github.com/apache/pulsar/pull/25221">#25221</a>)</li>
+<li>[تحسين] [وسيط] إذا كان هناك طريق مسدود في الخدمة، فيجب أن يُرجع المسبار فشلًا لأن الخدمة قد تكون غير متاحة (<a href="https://github.com/apache/pulsar/pull/23634">#23634</a>)</li>
+<li>[تحسين] [وسيط] تحسين ذاكرة التخزين المؤقت للقطات الاشتراك المنسوخة بحيث يمكن تكرار الاشتراكات عندما لا يكون تحديث موضع علامة الحذف متكررًا (<a href="https://github.com/apache/pulsar/pull/25044">#25044</a>)</li>
+<li>[تحسين] [وسيط] ترحيل الملفات الأولية المتبقية للوسيط من protobuf إلى LightProto (<a href="https://github.com/apache/pulsar/pull/25337">#25337</a>)</li>
+<li>[تحسين] [وسيط] تحسين حل تجاوز سعة AsyncTokenBucket بشكل أكبر لتقليل الرجوع إلى BigInteger (<a href="https://github.com/apache/pulsar/pull/25269">#25269</a>)</li>
+<li>[تحسين] [وسيط] تحسين سجل التحذير لنتائج البحث (<a href="https://github.com/apache/pulsar/pull/24942">#24942</a>)</li>
+<li>[تحسين] [وسيط] تحسين إنشاء القارئ في TopicPoliciesService (<a href="https://github.com/apache/pulsar/pull/24658">#24658</a>)</li>
+<li>[تحسين] [وسيط] الجزء 1 من PIP-434: كشف تكوين قناة Netty WRITE_BUFFER_WATER_MARK لمؤتمر النجم النابض وإيقاف تلقي الطلبات مؤقتًا عندما تكون القناة غير قابلة للكتابة (<a href="https://github.com/apache/pulsar/pull/24423">#24423</a>)</li>
+<li>[تحسين] [وسيط] الجزء 2 من PIP-434: استخدم ServerCnxThrottleTracker، بدلاً من تعديل القناة القابلة للقراءة مباشرة (<a href="https://github.com/apache/pulsar/pull/24799">#24799</a>)</li>
+<li>[تحسين] [وسيط] PIP-402: منع تسجيل الدور/الرئيسي الأصلي اختياريًا (<a href="https://github.com/apache/pulsar/pull/23386">#23386</a>)</li>
+<li>[تحسين] [وسيط] PIP-433: التأكد من إنشاء الموضوع قبل بدء GEO (<a href="https://github.com/apache/pulsar/pull/24652">#24652</a>)</li>
+<li>[تحسين] [وسيط] PIP-434: إضافة التكوينات إلى Broker.conf (<a href="https://github.com/apache/pulsar/pull/24800">#24800</a>)</li>
+<li>[تحسين] [وسيط] PIP-442: إضافة حدود الذاكرة لمراقب قائمة المواضيع (الجزء 2) (<a href="https://github.com/apache/pulsar/pull/25070">#25070</a>)</li>
+<li>[تحسين] [وسيط] PIP-444: حد المعدل لحذف دفتر الأستاذ لتخفيف ضغط zk. ((<a href="https://github.com/apache/pulsar/pull/24760">#24760</a>)</li>
+<li>[تحسين] [وسيط] PIP-464: التحقق الصارم من صحة مخطط Avro لـ SchemaType.JSON (<a href="https://github.com/apache/pulsar/pull/25362">#25362</a>)</li>
+<li>[تحسين] [وسيط] تقليل وقت إغلاق الوسيط لتجنب الانتظار غير المجدي لإغلاق حلقة الحدث (<a href="https://github.com/apache/pulsar/pull/24895">#24895</a>)</li>
+<li>[تحسين] [وسيط] تقليل التحليل غير الضروري لـMessageMetadata عن طريق تخزين المثيل الذي تم تحليله مؤقتًا في ذاكرة التخزين المؤقت للوسيط (<a href="https://github.com/apache/pulsar/pull/24682">#24682</a>)</li>
+<li>[تحسين] [وسيط] استبدل isServiceUnitActiveAsync بـ checkTopicNsOwnership (<a href="https://github.com/apache/pulsar/pull/24780">#24780</a>)</li>
+<li>[تحسين] [وسيط] تحديث حجم المجموعة الافتراضية لمخصص netty من 4 ميجابايت إلى 8 ميجابايت، ونقل اختيارات JVM الداخلية من PULSAR_EXTRA_OPTS إلى OPTS ((<a href="https://github.com/apache/pulsar/pull/25274">#25274</a>)</li>
+<li>[تحسين] [وسيط] استخدام العداد الذري لعدد المعاملات الجارية (<a href="https://github.com/apache/pulsar/pull/25053">#25053</a>)</li>
+<li>[تحسين] [وسيط] إضافة اختبار للحصول على بيانات تعريف الموضوع المقسمة باستخدام PulsarAdmin client (<a href="https://github.com/apache/pulsar/pull/25026">#25026</a>)</li>
+<li>[تحسين] [وسيط] استدعاء جدول AtFixedRateNonConcurrently للمهام المجدولة، بدلاً من جدولة AtFixedRate (<a href="https://github.com/apache/pulsar/pull/24596">#24596</a>)</li>
+<li>[تحسين] [وسيط] تحسين الاستجابة لخطأ فشل حذف الموضوع إذا كان يحتوي على نسخ متماثلة متصلة (<a href="https://github.com/apache/pulsar/pull/24975">#24975</a>)</li>
+<li>[تحسين] [وسيط] تحسين سجل NamespaceService الذي يتم طباعته عند إزالة المجموعة (<a href="https://github.com/apache/pulsar/pull/24801">#24801</a>)</li>
+<li>[تحسين] [وسيط] الجزء 2 من PIP-433 إضافة التحقق من الصحة عند تمكين النسخ الجغرافي على مستوى مساحة الاسم (<a href="https://github.com/apache/pulsar/pull/25170">#25170</a>)</li>
+<li>[تحسين] [وسيط] إزالة سجل التحذير الذي يطبع بشكل متكرر (<a href="https://github.com/apache/pulsar/pull/25018">#25018</a>)</li>
+<li>[تحسين] [وسيط] قم بالتخطي لتحديد الحذف إذا كان الموضع المستهدف لانتهاء الصلاحية... (<a href="https://github.com/apache/pulsar/pull/24881">#24881</a>)</li>
+<li>[إصلاح] [شاشة] إصلاح اسم المقاييس غير الصحيح (<a href="https://github.com/apache/pulsar/pull/21981">#21981</a>)</li>
+<li>[تحسين] [المشرف] إضافة حلقات جانبية client لتحليل الأعمال المتراكمة في المواضيع لتجنب انتهاء مهلة استدعاء HTTP المحتملة (<a href="https://github.com/apache/pulsar/pull/25127">#25127</a>)</li>
+<li>[تحسين] [admin] إضافة عداد لرسائل العلامة في PersistentTopics.analyzeSubscriptionBacklog() بقية api (<a href="https://github.com/apache/pulsar/pull/25091">#25091</a>)</li>
+<li>[إصلاح] [txn] إصلاح الخطأ المتزامن الذي يتسبب في توقف txn في TransactionBufferHandlerImpl#endTxn (<a href="https://github.com/apache/pulsar/pull/23551">#23551</a>)</li>
+<li>[تحسين] [ml] تنظيف كود دفتر الأستاذ المُدار: إلغاء تكرار المنطق واستخدام الأدوات المساعدة المشتركة (<a href="https://github.com/apache/pulsar/pull/25298">#25298</a>)</li>
+<li>[تحسين] [ml] تحسين أداء إدراج ذاكرة التخزين المؤقت عن طريق إزالة التحقق من وجوده نظرًا لأنه مغطى بالفعل بواسطة putIfAbsent (<a href="https://github.com/apache/pulsar/pull/24699">#24699</a>)</li>
+<li>[تحسين] [ml] ترحيل دفتر الأستاذ المُدار من protobuf إلى LightProto (<a href="https://github.com/apache/pulsar/pull/25336">#25336</a>)</li>
+<li>[تحسين] [إلغاء التحميل] نقل hadoop إلى 3.4.3 وhbase إلى 2.6.4 (<a href="https://github.com/apache/pulsar/pull/25396">#25396</a>)</li>
+<li>[تحسين] [ميتا] إضافة حد حجم البايت إلى ذاكرة التخزين المؤقت للأطفال الخاصة بـ AbstractMetadataStore (<a href="https://github.com/apache/pulsar/pull/24868">#24868</a>)</li>
+<li>[تحسين] [meta] PIP-453: تحسين نموذج ترابط مخزن بيانات التعريف (<a href="https://github.com/apache/pulsar/pull/25187">#25187</a>)</li>
+<li>[تنظيف] [وسيط] إزالة التكوين غير المستخدم maxMessageSizeCheckIntervalInSeconds (<a href="https://github.com/apache/pulsar/pull/24958">#24958</a>)</li>
+<li>[feat] [وسيط] إضافة سياسة وقت انتهاء الاشتراك على مستوى الموضوع (<a href="https://github.com/apache/pulsar/pull/25258">#25258</a>)</li>
+<li>[feat][broker] PIP-452: قائمة موضوعات قابلة للتخصيص لمساحة الاسم مع الخصائص (<a href="https://github.com/apache/pulsar/pull/25160">#25160</a>)</li>
+<li>[عمل] [شاشة] PIP-447 لملصقات Prometheus القابلة للتخصيص لمقاييس الموضوع (<a href="https://github.com/apache/pulsar/pull/24991">#24991</a>)</li>
+<li>[عمل] [شاشة] إضافة رسم بياني لوقت استجابة كتابة ML ورسم بياني لحجم الإدخال كمقاييس OTel (<a href="https://github.com/apache/pulsar/pull/24815">#24815</a>)</li>
+<li>[عمل] [شاشة] إضافة رسم بياني لوقت استجابة النشر كمقاييس OTel (<a href="https://github.com/apache/pulsar/pull/24810">#24810</a>)</li>
+<li>[إصلاح] [متفرقات] السماح برموز JWT المميزة في مصادقة OpenID دون المطالبة بـ nbf (<a href="https://github.com/apache/pulsar/pull/25197">#25197</a>)</li>
+<li>[الفذ] PIP-442: إضافة حدود الذاكرة لـ CommandGetTopicsOfNamespace (<a href="https://github.com/apache/pulsar/pull/24833">#24833</a>)</li>
+<li>[تم] إصلاح طلبات البيانات الوصفية للبحث/التقسيم المختلطة التي تسبب مشكلات في الموثوقية واستجابات غير صحيحة (<a href="https://github.com/apache/pulsar/pull/24832">#24832</a>)</li>
+<li>[تم] التعامل مع TLS Close_notify لتجنب SslClosedEngineException: SSLEngine مغلق بالفعل (<a href="https://github.com/apache/pulsar/pull/24986">#24986</a>)</li>
+<li>[تحسين] [client/broker] أضف DnsResolverGroup لمشاركة ذاكرة التخزين المؤقت لـ DNS عبر مثيلات PulsarClient المتعددة (<a href="https://github.com/apache/pulsar/pull/24784">#24784</a>)</li>
+<li>[تحسين] إزالة عمليات البحث عن المخططات المكررة غير الضرورية للموضوعات المقسمة في client والنسخ المتماثل الجغرافي (<a href="https://github.com/apache/pulsar/pull/25011">#25011</a>)</li>
+</ul>
+<h3>Client</h3>
+<ul>
+<li>[تم] [client] إضافة طريقة الوصف إلى ClientBuilder (<a href="https://github.com/apache/pulsar/pull/24728">#24728</a>)</li>
+<li>[تم] [client] تجنب إعادة استخدام نفس ConcurrentBitSetRecyclable بين سلاسل مختلفة (<a href="https://github.com/apache/pulsar/pull/24725">#24725</a>)</li>
+<li>[تم] [client] ControlledClusterFailover يتجنب إعادة الاتصال غير الضرورية. ((<a href="https://github.com/apache/pulsar/pull/25178">#25178</a>)</li>
+<li>[تم] [client] استبعاد io.prometheus:simpleclient_caffeine من تبعيات الجانب client (<a href="https://github.com/apache/pulsar/pull/24761">#24761</a>)</li>
+<li>[تم الإصلاح] [client] فشل الرسائل فورًا في ProducerImpl عندما تكون في الحالة الطرفية (<a href="https://github.com/apache/pulsar/pull/25317">#25317</a>)</li>
+<li>[إصلاح] [client] إصلاح عدم المزامنة API لإرجاع العقود الآجلة الفاشلة عند حدوث أخطاء في التحقق (<a href="https://github.com/apache/pulsar/pull/25287">#25287</a>)</li>
+<li>[تم] [client] إصلاح طريقة AutoProduceBytesSchema.clone() (<a href="https://github.com/apache/pulsar/pull/25015">#25015</a>)</li>
+<li>[تم] [client] إصلاح إلغاء البيانات المكررة لـ getPartitionedTopicMetadata لتضمين معلمات الطريقة (<a href="https://github.com/apache/pulsar/pull/24965">#24965</a>)</li>
+<li>[تم] [client] إصلاح الإرجاع المزدوج لـ cling للرسالة في أسلوب isValidConsumerEpoch (<a href="https://github.com/apache/pulsar/pull/25008">#25008</a>)</li>
+<li>[تم الإصلاح] [client] إصلاح getPendingQueueSize لـ PartitionedTopicProducerStatsRecorderImpl: تجنب NPE وتنفيذ التجميع (<a href="https://github.com/apache/pulsar/pull/24830">#24830</a>)</li>
+<li>[تم] [client] إصلاح نوع المعلمة غير الصالحة التي تم تمريرها إلى Map.get في طريقة TopicsImpl.getListAsync (<a href="https://github.com/apache/pulsar/pull/25069">#25069</a>)</li>
+<li>[تم] [client] إصلاح مشكلة عدم إصدار إشارة طلب البحث (<a href="https://github.com/apache/pulsar/pull/25038">#25038</a>)</li>
+<li>[تم] [client] إصلاح NPE المحتمل في TypedMessageBuilderImpl (<a href="https://github.com/apache/pulsar/pull/24691">#24691</a>)</li>
+<li>[تم] [client] إصلاح معالجة إعادة المحاولة المتزامنة للمنتج في أسلوب FailPendingMessages (<a href="https://github.com/apache/pulsar/pull/25207">#25207</a>)</li>
+<li>[تم] [client] إصلاح التحقق من وصف PulsarAdmin وإضافة اختبار (<a href="https://github.com/apache/pulsar/pull/24734">#24734</a>)</li>
+<li>[إصلاح] [client] إصلاح حالة السباق بين أسلوب isDuplicate() وflushAsync() في PersistentAcknowledgmentsGroupingTracker بسبب الاستخدام غير الصحيح لـ Netty Recycler (<a href="https://github.com/apache/pulsar/pull/25208">#25208</a>)</li>
+<li>[تم] [client] إصلاح المقياس التلقائي لقائمة انتظار جهاز الاستقبال بدون حد للذاكرة (<a href="https://github.com/apache/pulsar/pull/24743">#24743</a>)</li>
+<li>[تم] [client] إصلاح الحالة الصحية التي لا معنى لها في SameAuthParamsLookupAutoClusterFailover التي تسبب اختبارًا غير مستقر (<a href="https://github.com/apache/pulsar/pull/25388">#25388</a>)</li>
+<li>[تم] [client] إصلاح تسرب الخيط في أسلوب reloadLookUp الذي يستخدمه ServiceUrlProvider (<a href="https://github.com/apache/pulsar/pull/24794">#24794</a>)</li>
+<li>[تم] [client] إصلاح أمان مؤشر الترابط في AutoProduceBytesSchema (<a href="https://github.com/apache/pulsar/pull/25014">#25014</a>)</li>
+<li>[تم] [client] جعل تحديث الأقسام التلقائي يعمل للوسطاء القدامى الذين لا يستخدمون PIP-344 (<a href="https://github.com/apache/pulsar/pull/24822">#24822</a>)</li>
+<li>[تم الإصلاح] [client] PIP-84: تخطي معالجة رسالة في مستمع الرسائل إذا لم يعد عصر المستهلك صالحًا (<a href="https://github.com/apache/pulsar/pull/25007">#25007</a>)</li>
+<li>[تم] [client] تقليل تسجيل الدخول في مصادقة OAuth لإصلاح تحليل مخرجات أمر Pulsar cli (<a href="https://github.com/apache/pulsar/pull/25254">#25254</a>)</li>
+<li>[تم إصلاح] سلوك إعادة محاولة التراجع [client] TopicListWatcher (<a href="https://github.com/apache/pulsar/pull/24752">#24752</a>)</li>
+<li>[تم الإصلاح] [client] إرسال جميع معرفات ChunkMessageIds إلى الوسيط لإعادة التسليم (<a href="https://github.com/apache/pulsar/pull/25229">#25229</a>)</li>
+<li>[تم] [client] تخطي معالجة الرسائل في المستمع عند إغلاق المستهلك (<a href="https://github.com/apache/pulsar/pull/25006">#25006</a>)</li>
+<li>[تم][client]توقف برنامج الإنتاج أو توقف النسخ الجغرافي بسبب قيمة خاطئة للرسالة.numMessagesInBatch (<a href="https://github.com/apache/pulsar/pull/25106">#25106</a>)</li>
+<li>[تم] [client]لم يتم إغلاق TopicListWatcher عند استدعاء أسلوب PatternMultiTopicsConsumerImpl. CloseAsync() (<a href="https://github.com/apache/pulsar/pull/24698">#24698</a>)</li>
+<li>[تحسين] [client] PIP-407 إضافة رسالة جديدة مع المخطط والمعاملات (<a href="https://github.com/apache/pulsar/pull/23942">#23942</a>)</li>
+<li>[تحسين] [client] إضافة عمليات التحقق الخالية من أساليب messageAcknowledger لمنع NullPointerException (<a href="https://github.com/apache/pulsar/pull/25036">#25036</a>)</li>
+<li>[تحسين] [client] السماح بإضافة وصف مخصص إلى رأس وكيل المستخدم (<a href="https://github.com/apache/pulsar/pull/24729">#24729</a>)</li>
+<li>[تحسين] [client] السماح بتجاوز تحويل jsr310 العمومي الافتراضي (<a href="https://github.com/apache/pulsar/pull/24311">#24311</a>)</li>
+<li>[تحسين] [client] إلغاء تكرار getTopicsUnderNamespace في BinaryProtoLookupService (<a href="https://github.com/apache/pulsar/pull/24962">#24962</a>)</li>
+<li>[تحسين] [client] إلغاء تكرار طلبات البحث الجارية أيضًا لـ HttpLookupService (<a href="https://github.com/apache/pulsar/pull/25017">#25017</a>)</li>
+<li>[تحسين] [client] تمكين التحديث الوقائي لرمز OAuth2 المميز (<a href="https://github.com/apache/pulsar/pull/25363">#25363</a>)</li>
+<li>[تحسين] [client] جعل مسار بيانات تعريف خادم التفويض قابلاً للتكوين في AuthenticationOAuth2 (<a href="https://github.com/apache/pulsar/pull/25052">#25052</a>)</li>
+<li>[تحسين] [client] PIP-420: تحديث تنسيق معرف المخطط (<a href="https://github.com/apache/pulsar/pull/24798">#24798</a>)</li>
+<li>[تحسين] [client] دعم توافق مخطط protobuf v4 (<a href="https://github.com/apache/pulsar/pull/25261">#25261</a>)</li>
+<li>[تحسين] [client] اختبار عدم إمكانية طرح أي استثناء للفترة غير الصالحة في الرسالة (<a href="https://github.com/apache/pulsar/pull/25013">#25013</a>)</li>
+<li>[تحسين] [client] إضافة فحص فارغ لتكوين ساعة Pulsar client (<a href="https://github.com/apache/pulsar/pull/24848">#24848</a>)</li>
+<li>[تحسين][client]PIP-436: إضافة decryptFailListener إلى المستهلك (<a href="https://github.com/apache/pulsar/pull/24702">#24702</a>)</li>
+<li>[تحسين] [client] تقليل طلبات getPartitionedTopicMetadata غير الضرورية عند استخدام مواضيع إعادة المحاولة وDLQ. ((<a href="https://github.com/apache/pulsar/pull/25172">#25172</a>)</li>
+<li>[تنظيف] [client] إزالة منطق الإيقاف المؤقت/الاستئناف غير الضروري من MultiTopicsConsumerImpl وتنظيف منطق putIfAbsent (<a href="https://github.com/apache/pulsar/pull/25009">#25009</a>)</li>
+<li>[feat][client] تنفيذ PIP-234 لمشاركة تجمعات مؤشرات الترابط ومحلل DNS/ذاكرة التخزين المؤقت عبر مثيلات Pulsar Client المتعددة (<a href="https://github.com/apache/pulsar/pull/24790">#24790</a>)</li>
+<li>[feat][client] ملف oauth2 trustcerts والمهلة (<a href="https://github.com/apache/pulsar/pull/24944">#24944</a>)</li>
+<li>[feat][client] PIP-234: دعم الموارد المشتركة في PulsarAdmin لتقليل استخدام مؤشر الترابط (<a href="https://github.com/apache/pulsar/pull/24893">#24893</a>)</li>
+<li>[عمل] [client] PIP-446: دعم التتبع الأصلي OpenTelemetry في Pulsar Java Client (<a href="https://github.com/apache/pulsar/pull/24873">#24873</a>)</li>
+<li>[تم] التعامل مع TLS Close_notify لتجنب SslClosedEngineException: SSLEngine مغلق بالفعل (<a href="https://github.com/apache/pulsar/pull/24986">#24986</a>)</li>
+</ul>
+<h3>وظائف Pulsar IO وPulsar</h3>
+<ul>
+<li>[تم] [fn] أكمل FlushAsync قبل CloseAsync في ProducerCache وانتظر حتى الانتهاء في إغلاق ذاكرة التخزين المؤقت (<a href="https://github.com/apache/pulsar/pull/25140">#25140</a>)</li>
+<li>[تم] [fn] إصلاح إيقاف تشغيل وظيفة بولسار بحيث يتم إغلاق المستهلكين والمنتجين (<a href="https://github.com/apache/pulsar/pull/25157">#25157</a>)</li>
+<li>[إصلاح] [io] تحسين منطق مسح إزاحة مصدر Kafka Connect (<a href="https://github.com/apache/pulsar/pull/24654">#24654</a>)</li>
+<li>[تم الإصلاح] [io] [kca] تم إسقاط رؤوس كافكا بصمت (<a href="https://github.com/apache/pulsar/pull/25325">#25325</a>)</li>
+<li>[تحسين] [fn] استخدم PulsarByteBufAllocator.DEFAULT بدلاً من ByteBufAllocator.DEFAULT (<a href="https://github.com/apache/pulsar/pull/24952">#24952</a>)</li>
+<li>[تحسين] [io] إضافة دعم أسلوب PUT إلى HttpSink (<a href="https://github.com/apache/pulsar/pull/25133">#25133</a>)</li>
+<li>[تحسين] [io] تعيين فئة الموصل الافتراضية لموصلات debezium (<a href="https://github.com/apache/pulsar/pull/25215">#25215</a>)</li>
+<li>[تحسين] [io] استخدم الموارد التجريبية لبعض المواقع (<a href="https://github.com/apache/pulsar/pull/24900">#24900</a>)</li>
+<li>[تنظيف] [io] إزالة موصل Pulsar IO Flume (<a href="https://github.com/apache/pulsar/pull/25079">#25079</a>)</li>
+<li>[تنظيف] [io] إزالة موصل Pulsar IO Twitter (<a href="https://github.com/apache/pulsar/pull/25080">#25080</a>)</li>
+<li>[feat][fn] الرجوع إلى استخدام <code>STATE_STORAGE_SERVICE_URL</code> في <code>PulsarMetadataStateStoreProviderImpl.init</code> (<a href="https://github.com/apache/pulsar/pull/24721">#24721</a>)</li>
+<li>[feat][io] إضافة اختبارات ScyllaDB (<a href="https://github.com/apache/pulsar/pull/24931">#24931</a>)</li>
+<li>[feat][io] قم بتنفيذ النقطة 297 لأحواض jdbc (<a href="https://github.com/apache/pulsar/pull/25195">#25195</a>)</li>
+</ul>
+<h3>أخرى</h3>
+<ul>
+<li>[تحسين] [متفرقات] أضف log4j-layout-template-json لتوزيع الخادم لتمكينه على سبيل المثال. دعم قالب ECS في تكوينات log4j لمكونات خادم Pulsar. ((<a href="https://github.com/apache/pulsar/pull/25027">#25027</a>)</li>
+<li>[تحسين] [متفرقات] تقديم مُلحق وحدة التحكم log4j ConsoleJson (<a href="https://github.com/apache/pulsar/pull/25034">#25034</a>)</li>
+<li>[تم] [الوكيل] إغلاق اتصال client فورًا عند انتهاء صلاحية بيانات الاعتماد وتعطيل ForwardAuthorizationCredentials (<a href="https://github.com/apache/pulsar/pull/25179">#25179</a>)</li>
+<li>[إصلاح] [الوكيل] إصلاح تسرب الذاكرة في ParserProxyHandler (<a href="https://github.com/apache/pulsar/pull/25142">#25142</a>)</li>
+<li>[تحسين] [الوكيل] إضافة اختبارات الانحدار لتحميل الحزمة باستخدام 'توقع: 100-متابعة' (<a href="https://github.com/apache/pulsar/pull/25211">#25211</a>)</li>
+<li>[إصلاح] [ws] إصلاح المشكلة حيث يتم تجاهل إعداد metadataStoreAllowReadOnlyOperations بواسطة خادم WebSocket (<a href="https://github.com/apache/pulsar/pull/25281">#25281</a>)</li>
+<li>[تم] [cli] إصلاح إخراج --طباعة البيانات التعريفية في استهلاك cli (<a href="https://github.com/apache/pulsar/pull/25056">#25056</a>)</li>
+<li>[تم] [cli] إصلاح بعض أوامر pulsar-admin subjectPolicies التي يتم الخروج منها قبل اكتمال عمليات المزامنة (<a href="https://github.com/apache/pulsar/pull/25051">#25051</a>)</li>
+<li>[تم] [متنوع] إصلاح انتهاك عقد المقارنة لـ NamespaceBundleStats وTimeAverageMessageData وResourceUnitRanking (<a href="https://github.com/apache/pulsar/pull/24772">#24772</a>)</li>
+<li>[تحسين] [doc] توضيح سلوك إزالة مجموعة النسخ المتماثل الجغرافي لمخازن التكوين المشتركة مقابل مخازن التكوين المنفصلة (<a href="https://github.com/apache/pulsar/pull/24687">#24687</a>)</li>
+<li>[تحسين] [doc] اقتراح لرفع مشكلات التوثيق إلى مستودع الموقع (<a href="https://github.com/apache/pulsar/pull/25162">#25162</a>)</li>
+<li>[تحسين] [doc] تحديث توصيات إصدار Java في الملف README (<a href="https://github.com/apache/pulsar/pull/24913">#24913</a>)</li>
+<li>[تنظيف] [doc]إزالة TRACING.md لأنه تم نقله إلى موقع النجم النابض (<a href="https://github.com/apache/pulsar/pull/25213">#25213</a>)</li>
+<li>[تنظيف] PIP-457: إزالة NamespaceName.isGlobal() وTopicName.isGlobal() (<a href="https://github.com/apache/pulsar/pull/25319">#25319</a>)</li>
+<li>[تنظيف] PIP-457: إزالة الدعم لأسماء موضوعات V1 ومسؤول V1 API (<a href="https://github.com/apache/pulsar/pull/25275">#25275</a>)</li>
+<li>[تنظيف] PIP-462: إزالة الواجهة الخلفية لمخزن بيانات التعريف Etcd (<a href="https://github.com/apache/pulsar/pull/25329">#25329</a>)</li>
+<li>[تنظيف] تمت إعادة هيكلة عملية التراجع لتكون أكثر اتساقًا وسهولة في الاستخدام (<a href="https://github.com/apache/pulsar/pull/25278">#25278</a>)</li>
+<li>[الفذ] PIP-454: إطار عمل ترحيل مخزن البيانات الوصفية (التنفيذ) (<a href="https://github.com/apache/pulsar/pull/25219">#25219</a>)</li>
+<li>[عمل] [محاسب] إضافة تحديث الشهادات (<a href="https://github.com/apache/pulsar/pull/25370">#25370</a>)</li>
+<li>[تم] إصلاح الأخطاء المطبعية في رسالة الفصل والمنتج (<a href="https://github.com/apache/pulsar/pull/25265">#25265</a>)</li>
+<li>[تم الإصلاح] PIP-457: إزالة الدعم لأسماء موضوعات V1 ومسؤول V1 API (التنفيذ) (<a href="https://github.com/apache/pulsar/pull/25304">#25304</a>)</li>
+<li>[تم] تم إصلاح مشكلة getChildren('/') على الموفر المعتمد على Oxia (<a href="https://github.com/apache/pulsar/pull/24863">#24863</a>)</li>
+<li>[تحسين] إضافة دعم الفهرس الثانوي إلى MetadataStore (<a href="https://github.com/apache/pulsar/pull/25328">#25328</a>)</li>
+</ul>
+<h3>الاختبارات وCI</h3>
+<ul>
+<li>[تحسين] [متفرقات] حماية الفرع-4.1 (<a href="https://github.com/apache/pulsar/pull/24715">#24715</a>)</li>
+<li>[إصلاح] [إنشاء] تنشيط ملفات تعريف jdk21 وjdk24 على Java 25 (<a href="https://github.com/apache/pulsar/pull/25084">#25084</a>)</li>
+<li>[إصلاح] [إنشاء] إصلاح مشكلات التجميع لتغييرات العلاقات العامة <a href="https://github.com/apache/pulsar/pull/25219">#25219</a> بعد دمج العلاقات العامة المتعارضة <a href="https://github.com/apache/pulsar/pull/25278">#25278</a> (<a href="https://github.com/apache/pulsar/pull/25300">#25300</a>)</li>
+<li>[إصلاح] [إنشاء] إصلاح نشر maven باستخدام البرنامج المساعد maven-source-plugin 3.3.1 (<a href="https://github.com/apache/pulsar/pull/24811">#24811</a>)</li>
+<li>[إصلاح] [إنشاء] إزالة مستودعات Confluent وRestlet maven من المستوى الأعلى pom.xml (<a href="https://github.com/apache/pulsar/pull/24981">#24981</a>)</li>
+<li>[إصلاح] [إنشاء] إزالة ملف التعريف غير الصالح في settings.xml الذي تسبب في فشل توقيع gpg (<a href="https://github.com/apache/pulsar/pull/24812">#24812</a>)</li>
+<li>[إصلاح] [إنشاء] تعيين إصدار المشروع على 4.2.0-SNAPSHOT (<a href="https://github.com/apache/pulsar/pull/24690">#24690</a>)</li>
+<li>[إصلاح] [ci] تعطيل الإجراءات التافهة (<a href="https://github.com/apache/pulsar/pull/25373">#25373</a>)</li>
+<li>[تم] [ci] إصلاح .github/actions/ssh-access الذي يستخدم لتصحيح أخطاء Pulsar CI في الشوكات (<a href="https://github.com/apache/pulsar/pull/25075">#25075</a>)</li>
+<li>[إصلاح] [ci] نقل اختبارات asyncMarkDeleteBlocking غير المستقرة إلى المجموعة غير المستقرة (<a href="https://github.com/apache/pulsar/pull/25096">#25096</a>)</li>
+<li>[إصلاح] [اختبار] إضافة تسامح دلتا في تأكيدات الدقة المزدوجة لإصلاح تقشر التقريب (<a href="https://github.com/apache/pulsar/pull/24972">#24972</a>)</li>
+<li>[تم] [اختبار] مقبض BacklogQuotaManagerTest.backlogsAgeMetricsNoPreciseWithoutBacklogQuota كشط فارغ/مقاييس (<a href="https://github.com/apache/pulsar/pull/24887">#24887</a>)</li>
+<li>[تم] [اختبار] Bump org.assertj:assertj-core من 3.27.5 إلى 3.27.7 (<a href="https://github.com/apache/pulsar/pull/25186">#25186</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة ConnectionTimeoutTest غير المستقرة عن طريق تصحيح عدد المزلاج (<a href="https://github.com/apache/pulsar/pull/25320">#25320</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل في ConsumedLedgersTrimTest.testAdminTrimLedgers (<a href="https://github.com/apache/pulsar/pull/25342">#25342</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل في ConsumedLedgersTrimTest.testAdminTrimLedgers (<a href="https://github.com/apache/pulsar/pull/25360">#25360</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة ExtensibleLoadManagerImplTest.testLoadBalancerServiceUnitTableViewSyncer (<a href="https://github.com/apache/pulsar/pull/25378">#25378</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة KeySharedSubscriptionBrokerCacheTest.testReplayQueueReadsGettingCached (<a href="https://github.com/apache/pulsar/pull/24955">#24955</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة LookupPropertiesTest.testConcurrentLookupProperties (<a href="https://github.com/apache/pulsar/pull/24854">#24854</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة ManagedCursorTest.testSkipEntries (<a href="https://github.com/apache/pulsar/pull/25339">#25339</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل غير المستقر في messagePublishBufferThrottleTest.testBlockByPublishRateLimiting (<a href="https://github.com/apache/pulsar/pull/25365">#25365</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الخلل في MetadataStoreTest.testThreadSwitchOfZkMetadataStore (<a href="https://github.com/apache/pulsar/pull/25347">#25347</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الخلل ModularLoadManagerImplTest.testRemoveNonExistBundleData (<a href="https://github.com/apache/pulsar/pull/25143">#25143</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة NonPersistentTopicTest.testProducerRateLimit (<a href="https://github.com/apache/pulsar/pull/24951">#24951</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة تنظيف OneWayReplicatorUsingGlobalZKTest (<a href="https://github.com/apache/pulsar/pull/25313">#25313</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة OneWayReplicatorUsingGlobalZKTest.cleanup (<a href="https://github.com/apache/pulsar/pull/25389">#25389</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل المستمر في PersistentStickyKeyDispatcherMultipleConsumersClassicTest.testSkipRedeliverTemporally (<a href="https://github.com/apache/pulsar/pull/25385">#25385</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة PersistentTopicTerminateTest.testRecoverAfterTerminate (<a href="https://github.com/apache/pulsar/pull/25345">#25345</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة PersistentTopicTest.testBacklogCursor (<a href="https://github.com/apache/pulsar/pull/25348">#25348</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة PulsarDebeziumOracleSourceTest (<a href="https://github.com/apache/pulsar/pull/25314">#25314</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الخلل في وظائف PulsarFunctionsK8STest (<a href="https://github.com/apache/pulsar/pull/25108">#25108</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة PulsarFunctionTlsTest.testFunctionsCreation (<a href="https://github.com/apache/pulsar/pull/25341">#25341</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل في ReplicatorRateLimiterTest.testReplicatorRateLimiterMessageReceivedAllMessages (<a href="https://github.com/apache/pulsar/pull/25340">#25340</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الخلل في ReplicatorTest.testResumptionAfterBacklogRelaxed (<a href="https://github.com/apache/pulsar/pull/24904">#24904</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الخلل في ReplicatorTest.testResumptionAfterBacklogRelaxed (<a href="https://github.com/apache/pulsar/pull/25358">#25358</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة ResendRequestTest.testFailoverSingleAckedNormalTopic (<a href="https://github.com/apache/pulsar/pull/25343">#25343</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح مشكلة ResendRequestTest.testFailoverSingleAckedNormalTopic (<a href="https://github.com/apache/pulsar/pull/25364">#25364</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة ShadowTopicTest.testConsumeShadowMessageWithoutCache (<a href="https://github.com/apache/pulsar/pull/25354">#25354</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة SingleThreadNonConcurrentFixedRateSchedulerTest.testPeriodicTaskCancellation (<a href="https://github.com/apache/pulsar/pull/24823">#24823</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل في الاشتراك SeekTest.testSeekWillNotEncounteredFencedError من خلال حساب الاشتراك المسور فقط بعد البحث (<a href="https://github.com/apache/pulsar/pull/24865">#24865</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح اختبار الطلبات المتزامنة TopicListSizeResultCacheTest (<a href="https://github.com/apache/pulsar/pull/25357">#25357</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة TopicTernationTest.testCreatingProducerTasksCleanupWhenOnTerminatedTopic (<a href="https://github.com/apache/pulsar/pull/25355">#25355</a>)</li>
+<li>[تم] [اختبار] إصلاح اختبار غير صالح NonPersistentTopicTest.testProducerRateLimit (<a href="https://github.com/apache/pulsar/pull/24957">#24957</a>)</li>
+<li>[تم] [اختبار] إصلاح الاختبارات غير المستقرة ManagedCursorTest و NonDurableCursorTest (<a href="https://github.com/apache/pulsar/pull/25101">#25101</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح سباق Mockito في TopicListServiceTest (<a href="https://github.com/apache/pulsar/pull/25227">#25227</a>)</li>
+<li>[تم] [اختبار] إصلاح ResourceQuotaCalculatorImplTest#testNeedToReportLocalUsage (<a href="https://github.com/apache/pulsar/pull/25247">#25247</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح اختبار testBatchMetadataStoreMetrics. ((<a href="https://github.com/apache/pulsar/pull/25241">#25241</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الاختبار غير المستقر ProduceWithMessageIdTest. sendWithCallBack (<a href="https://github.com/apache/pulsar/pull/25150">#25150</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح تسرب الخيوط في ClientDeduplicationFailureTest وRackAwareTest (<a href="https://github.com/apache/pulsar/pull/25374">#25374</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح تسرب الخيوط في ManagedLedgerTest وPulsarMockBookKeeper (<a href="https://github.com/apache/pulsar/pull/25377">#25377</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح تسربات الخيط في اختبارات متعددة وKinesisSink (<a href="https://github.com/apache/pulsar/pull/25376">#25376</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الأمر غير المضمون في PoliciesDataTest.propertyAdmin (<a href="https://github.com/apache/pulsar/pull/24871">#24871</a>)</li>
+<li>[إصلاح] [اختبار] التأكيدات غير الحتمية الثابتة في KafkaAbstractSinkTest (<a href="https://github.com/apache/pulsar/pull/24877">#24877</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح ترتيب JSON غير المحدد في اختبارات متعددة (<a href="https://github.com/apache/pulsar/pull/24821">#24821</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الترتيب غير المحدد في موضوعات المستندات التي تم إنشاؤها (<a href="https://github.com/apache/pulsar/pull/24973">#24973</a>)</li>
+<li>[تم] [اختبار] تم إصلاح الترتيب غير المحدد في MongoSourceTest.testWriteBadMessage (<a href="https://github.com/apache/pulsar/pull/24835">#24835</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح الترتيب غير المحدد في SchemaInfoTest (<a href="https://github.com/apache/pulsar/pull/24969">#24969</a>)</li>
+<li>[إصلاح] [اختبار] إصلاح فحص الاستجابة في مساعد الاختبار (<a href="https://github.com/apache/pulsar/pull/24872">#24872</a>)</li>
+<li>[تم] [اختبار] الاختبار غير المستقر: BrokerServiceTest.testShutDownWithMaxConcurrentUnload (<a href="https://github.com/apache/pulsar/pull/24769">#24769</a>)</li>
+<li>[إصلاح] [اختبار] جعل ProtobufNativeSchemaTest.testSchema مستقلاً عن الترتيب (<a href="https://github.com/apache/pulsar/pull/24805">#24805</a>)</li>
+<li>[تم] [اختبار] تم إنشاء ProtobufSchemaTest.testParsingInfoProperty بشكل مستقل عن الطلب (<a href="https://github.com/apache/pulsar/pull/24807">#24807</a>)</li>
+<li>[تم] [اختبار] جعل ClusterMigrationTest.testClusterMigrationWithReplicationBacklog أكثر قوة (<a href="https://github.com/apache/pulsar/pull/25330">#25330</a>)</li>
+<li>[تم] [اختبار] استبدال LZ4FastDecompressor بـ LZ4SafeDecompressor في الاختبار (<a href="https://github.com/apache/pulsar/pull/25032">#25032</a>)</li>
+<li>[إصلاح] [اختبار] تثبيت وظيفة FunctionAssignmentTailerTest.testErrorNotifier عن طريق مزامنة التعثر الوهمي مع CountDownLatch (<a href="https://github.com/apache/pulsar/pull/24875">#24875</a>)</li>
+<li>[إصلاح] [اختبار] تثبيت PublishRateLimiterOverendingTest عن طريق محاذاة القياس واستخدام المتوسطات المتجاورة لمدة ثانيتين (<a href="https://github.com/apache/pulsar/pull/24864">#24864</a>)</li>
+<li>[إصلاح] [اختبار] تثبيت SequenceIdWithErrorTest عن طريق التسييج بعد النشر لأول مرة لتجنب حذف دفتر الأستاذ الفارغ وإرسال المهلة (<a href="https://github.com/apache/pulsar/pull/24861">#24861</a>)</li>
+<li>[إصلاح] [اختبار] تثبيت testMsgDropStat عن طريق التسبب بشكل موثوق في إسقاط الناشر غير المستمر (<a href="https://github.com/apache/pulsar/pull/24929">#24929</a>)</li>
+<li>[تم] [اختبار] استخدم AtomicBoolean.compareAndSet() لضمان الذرية في طريقة testDoIndividualBatchAckNeverAffectIsDuplicate() (<a href="https://github.com/apache/pulsar/pull/25217">#25217</a>)</li>
+<li>[تم] [اختبار] انتظر حتى يكتمل txn.abort() لتجنب اختبار AdminApiTransactionTest.testAnalyzeSubscriptionBacklogWithTransactionMarker() غير المستقر (<a href="https://github.com/apache/pulsar/pull/25125">#25125</a>)</li>
+<li>[إصلاح] [اختبار] إدراج سلاسل SharedPulsarCluster في القائمة البيضاء في كاشف تسرب الخيط (<a href="https://github.com/apache/pulsar/pull/25375">#25375</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة ExtensibleLoadManagerImplTest_testGetMetrics (<a href="https://github.com/apache/pulsar/pull/25216">#25216</a>)</li>
+<li>[تم] [اختبار] إصلاح الخلل في messagePayloadProcessorTest.testDefaultProcessor (<a href="https://github.com/apache/pulsar/pull/24710">#24710</a>)</li>
+<li>[تم] [اختبار] إصلاح مشكلة SimpleProducerConsumerTest.testReceiveAsyncCompletedWhenClosing (<a href="https://github.com/apache/pulsar/pull/24858">#24858</a>)</li>
+<li>[تم] إصلاح مشكلة OneWayReplicatorTest.testTopicPoliciesReplicationRule (<a href="https://github.com/apache/pulsar/pull/25316">#25316</a>)</li>
+<li>[تم] إصلاح الخلل في اختبار testEstimatedTimeBasedBacklogQuotaCheckWhenNoBacklog (<a href="https://github.com/apache/pulsar/pull/25307">#25307</a>)</li>
+<li>[تحسين] [إنشاء] إضافة تكامل Async Profiler لاختبارات التكامل (<a href="https://github.com/apache/pulsar/pull/24688">#24688</a>)</li>
+<li>[تحسين] [إنشاء] تعطيل فشل بناء javadoc (<a href="https://github.com/apache/pulsar/pull/24594">#24594</a>)</li>
+<li>[تحسين] [إنشاء] docker: استخدام موقع قاعدة wolfi محدث (<a href="https://github.com/apache/pulsar/pull/24708">#24708</a>)</li>
+<li>[تحسين] [إنشاء] دعم إنشاء صور docker التي تستخدم صورة Wolfi الأساسية والتي تعتمد على glibc (<a href="https://github.com/apache/pulsar/pull/24692">#24692</a>)</li>
+<li>[تحسين] [ci] نقل اختبارات النسخ إلى المجموعة الجديدة Broker Group 5 في Pulsar CI (<a href="https://github.com/apache/pulsar/pull/24917">#24917</a>)</li>
+<li>[تحسين] [ci] استبدل PULSARBOT_TOKEN بـ GITHUB_TOKEN الذي تم تكوينه بأذونات (<a href="https://github.com/apache/pulsar/pull/24916">#24916</a>)</li>
+<li>[تحسين] [ci] تحديث pulsarbot لاستخدام التنفيذ المستند إلى البرنامج النصي github (<a href="https://github.com/apache/pulsar/pull/24940">#24940</a>)</li>
+<li>[تحسين] [CI] إضافة تعليمات Copilot بناءً على اصطلاحات تشفير Pulsar Java (<a href="https://github.com/apache/pulsar/pull/25305">#25305</a>)</li>
+<li>[تحسين] [اختبار] تعطيل اختبار PatternConsumerBackPressureTest غير المستقر حتى يتم إصلاح المشكلة (<a href="https://github.com/apache/pulsar/pull/24948">#24948</a>)</li>
+<li>[تحسين] [اختبار] مثال اختبار ملف تعريف اختبار التكامل (<a href="https://github.com/apache/pulsar/pull/24701">#24701</a>)</li>
+<li>[تحسين] [اختبار] تقديم مجموعة النجم النابض المشتركة لإجراء اختبارات تكامل أسرع (<a href="https://github.com/apache/pulsar/pull/25311">#25311</a>)</li>
+<li>[تحسين] [اختبار] ضبط عدد مرات إعادة محاولة اختبار k8s على 0 (<a href="https://github.com/apache/pulsar/pull/25230">#25230</a>)</li>
+<li>[تحسين] [اختبار] استخدام حاوية docker لمشروع Oxia لاختبارات التكامل (<a href="https://github.com/apache/pulsar/pull/24995">#24995</a>)</li>
+<li>[تنظيف] تحويل 10 فئات اختبار إلى SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25327">#25327</a>)</li>
+<li>[تنظيف] تحويل 10 فئات اختبار إلى SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25338">#25338</a>)</li>
+<li>[تنظيف] تحويل 12 فئة اختبار إلى SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25392">#25392</a>)</li>
+<li>[تنظيف] تحويل 13 فئة اختبار إلى SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25331">#25331</a>)</li>
+<li>[تنظيف] تحويل 15 فئة اختبار إلى SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25318">#25318</a>)</li>
+<li>[تنظيف] تحويل 30 فئة اختبار إلى SharedPulsarBaseTest (<a href="https://github.com/apache/pulsar/pull/25381">#25381</a>)
+للحصول على القائمة الكاملة، تحقق من <a href="https://github.com/apache/pulsar/compare/45d71f8...v4.2.0">changelog الكامل</a>.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>المصدر</strong> <a href="https://github.com/apache/pulsar">Apache/pulsar</a> · <code>v4.2.0</code> · 31/03/2026 · <a href="https://github.com/apache/pulsar/releases/tag/v4.2.0">الإصدار الأولي</a></p>
+</blockquote>
+<ul>
+<li>معكوسة حرفيا للفهرسة. جميع الحقوق تنتمي إلى المشروع المنبع.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> تأتي Release notes من المشروع الأولي ويتم الاحتفاظ بها بالكامل أدناه. تمت كتابة حكم الترقية والرسم التخطيطي والتحليل الموجود في هذه الصفحة بواسطة STAGS. تبقى حقوق الطبع والنشر مع المؤلفين المنبع. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/3.0.17"> <span class="k">← التالي</span> <span class="t">v3.0.17</span> </a> <a href="/releases/pulsar/4.1.3"> <span class="k">سابق →</span> <span class="t">v4.1.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v4.2.0" target="_blank" rel="noopener"> <span>الأصلي على GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">في هذه الصفحة</summary> <nav> <a href="#" class="lv3">النقاط المعتمدة</a><a href="#" class="lv3">تحديثات المكتبة</a><a href="#" class="lv3">وسيط</a><a href="#" class="lv3">Client</a><a href="#" class="lv3">وظائف Pulsar IO وPulsar</a><a href="#" class="lv3">أخرى</a><a href="#" class="lv3">الاختبارات وCI</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">تاريخ الإصدار</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/ar/releases/pulsar" class="mono rail-all"> عرض الكل 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ar/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>معلومات استخباراتية مفتوحة المصدر، تُنشر يوميًا.</p> </div> <div class="footer-col"> <h3>مسار</h3> <ul> <li><a href="/ar/releases">الإصدارات</a></li> <li><a href="/ar/projects">المشاريع</a></li> <li><a href="/ar/releases.xml">تغذية آر إس إس</a></li> </ul> </div> <div class="footer-col"> <h3>أرشيف</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">الأرشيف الصيني</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">ملاحظات فنية</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>ميتا</h3> <ul> <li><a href="/privacy">سياسة الخصوصية</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>تنتمي Release notes إلى مشاريعهم الأولية.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="إصدارات البحث"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="بحث في الإصدارات والمشاريع والإصدارات..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

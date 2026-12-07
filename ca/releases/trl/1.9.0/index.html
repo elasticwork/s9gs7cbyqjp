@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="ca" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.9.0 — STAGS NextStack</title><meta name="description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta name="keywords" content="release notes de codi obert, rastrejador de versions, agregador de changelog, canvis de ruptura, rastrejador d'abandonaments, versions de Kafka, versions de Spring Boot, versions de Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ca/releases/trl/1.9.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ca/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.9.0 — STAGS NextStack"><meta property="og:description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta property="og:url" content="https://www.stags.cn/ca/releases/trl/1.9.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ca"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ca","description":"STAGS indexa els release note de projectes d'infraestructura i d'IA (canvis de ruptura, obsoletes i migracions) en un primer canal d'anglès.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ca/releases/trl/1.9.0/#article","headline":"trl v1.9.0 release notes","datePublished":"2026-07-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Saltar al contingut</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ca/" class="brand" aria-label="STAGS NextStack — Intel·ligència de llançament de codi obert"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ca/releases">Alliberaments</a><a href="/ca/projects">Projectes</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ca/releases" class="navmenu-item">Alliberaments</a><a href="/ca/projects" class="navmenu-item">Projectes</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Cerca llançaments"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cerca</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Llengua"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">CA</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Llengua"> <p class="langmenu-head">Llengua</p> <a class="langmenu-item" href="/releases/trl/1.9.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.9.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.9.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.9.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.9.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.9.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.9.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.9.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.9.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.9.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.9.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.9.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.9.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.9.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.9.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.9.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.9.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.9.0/" hreflang="ca" lang="ca" aria-current="true" data-on="true"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.9.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.9.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.9.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.9.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.9.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.9.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.9.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.9.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.9.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.9.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.9.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.9.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.9.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.9.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.9.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.9.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.9.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ca/">ae</a> <span class="sep">/</span> <a href="/ca/releases">Alliberaments</a> <span class="sep">/</span> <a href="/ca/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.9.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>3511 paraules · 16 lectura mínima</span>  <span class="by-mode mode-mirror">Mirall literal</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publicat</span>Jul 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">Font</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.9.0/"> original anglès </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ca/releases/trl/1.9.0/">Copia l&#39;enllaç</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Aquesta pàgina és traduïda automàticament. El text original anglès és la referència.</p>      <section data-strength="weak" class="prose analysis-body"><h1>trl v1.9.0</h1>
+<h2>Característiques</h2>
+<h3>Conjunts de dades iterables/transmissions en GRPO i RLOO</h3>
+<p>La sol·licitud de llarga durada finalment va arribar. GRPO i RLOO confien en <code>RepeatSampler</code> per repetir cada sol·licitud <code>num_generations</code> vegades i agrupar-les entre processos, però els mostrejos no es poden connectar a conjunts de dades iterables (sense longitud, sense indexació) i el comportament antic va evitar silenciosament el mostreig, corrompent silenciosament el càlcul d'avantatges.
+Un nou generador <code>repeat_iterable_dataset</code> reprodueix l'ordenació exacta de <code>RepeatSampler</code> transformant el propi flux en lloc de reordenar els índexs. Els entrenadors embolcallen conjunts de dades iterables mitjançant <code>IterableDataset.from_generator</code>, forcen <code>dispatch_batches=False</code> i fragmenten el flux per procés per preservar els grups d'indicadors després de la recopilació entre processos.</p>
+<pre><code class="language-python">from datasets import load_dataset
+from trl import GRPOConfig, GRPOTrainer
+
+dataset = load_dataset(&quot;trl-lib/DeepMath-103K&quot;, split=&quot;train&quot;, streaming=True)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(max_steps=1000),  # required for iterable datasets
+    train_dataset=dataset,
+    reward_funcs=accuracy_reward,
+)
+</code></pre>
+<p><code>max_steps</code> és necessari per a conjunts de dades iterables (sense longitud). També es dispara un error clar si <code>dispatch_batches=True</code> es combina amb un conjunt de dades iterable.
+per @albertvillanova a https://github.com/huggingface/trl/pull/6351</p>
+<h3>Conjunts de dades propietat del medi ambient</h3>
+<p>Quan es proporciona un <code>environment_factory</code>, l'entorn ara pot ser propietari de les dades. <code>train_dataset</code> esdevé opcional: <code>reset()</code> retorna la sol·licitud. No més fabricar un conjunt de dades simulat només per impulsar el bucle.</p>
+<pre><code class="language-python">class WordleEnv:
+    def reset(self, **kwargs) -&gt; str:      # returns the prompt
+        self._target = sample(words)
+        return f&quot;Guess a {len(self._target)}-letter word.&quot;
+    def get_reward(self) -&gt; float:
+        return 1.0 if self._solved else 0.0
+    def guess(self, word: str) -&gt; str:     # exposed tool
+        self._solved = word == self._target
+        return _feedback(word, self._target)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(max_steps=1000),
+    environment_factory=WordleEnv,          # no train_dataset needed
+)
+</code></pre>
+<p>S'aplica tant a <code>GRPOTrainer</code> com a <code>AsyncGRPOTrainer</code>. Un <code>train_dataset</code> proporcionat encara funciona exactament com abans; Els conjunts de dades d'encaminament multientorn ara poden ser <strong>només <code>environment</code></strong> (no cal la columna <code>prompt</code>).
+per @qgallouedec a https://github.com/huggingface/trl/pull/6349</p>
+<h3>Llançaments a nivell de missatge a AsyncGRPO</h3>
+<p>Una manera d'activar-se per crear files d'entrenament a partir d'una conversa de diversos torns. El mode de missatge manté la conversa com a missatges i <strong>torna a tokenitzar tot el tema cada torn</strong>, després comprova si les fitxes noves encara comencen amb les fitxes conservades fins ara. En cas afirmatiu → afegiu la part nova (igual que el mode testimoni). Si no → ha passat una reescriptura → tanqueu la fila i obriu-ne una de nova que coincideixi amb el que realment llegia el model.</p>
+<pre><code class="language-python">AsyncGRPOConfig(
+    rollout_protocol=&quot;message&quot;,   # &quot;token&quot; (default) | &quot;message&quot;
+    fork_threshold_tokens=1024,   # message-mode only
+)
+</code></pre>
+<p>La deriva per gir es classifica com a <strong>NETEJA</strong> (afegeix), <strong>REALINEA</strong> (bamboleig de la cua de la darrera resposta → sobreescriu la mateixa fila) o <strong>FORQUILLA</strong> (reescriptura real → fila nova). Un avantatge per conversa, estampat en cada fila que produïa; Sota una pèrdua mitjana simbòlic, una forquilla és invisible. Configura la fontaneria per al futur suport de la trajectòria de l'arbre: la puntuació ja és independent de la branca (grups de <code>rollout_id</code>).
+per @AmineDiro a https://github.com/huggingface/trl/pull/6250</p>
+<h3>AsyncGRPO: <code>VLLMClient</code> i sincronització de pes desacoblat</h3>
+<p>Un seguiment de la divisió del treballador de desplegament de v1.8. Un petit <code>VLLMClient</code> es converteix en l'únic lloc que parla HTTP al servidor vLLM (mètodes anomenats per <code>wait_for_server_ready</code>, <code>get_max_model_len</code>, <code>pause</code>/<code>resume</code>, punts finals d'actualització de pes, sense estat, de manera que es poden seleccionar). La generació es manté deliberadament a la seva pròpia sessió <code>aiohttp</code> asíncrona al fill de desplegament.
+La sincronització de pes ara es crea a partir de la configuració independent de <code>rollout_worker</code> (anteriorment un treballador de desplegament personalitzat l'establia a <code>None</code>) i es pot injectar mitjançant un nou <code>WeightTransferProtocol</code>. <code>token_budget</code> ara espera <code>/health</code> abans de passar a <code>get_max_model_len()</code> per defecte, de manera que un vLLM d'inici lent espera en comptes de fallar l'execució.
+per @AmineDiro a https://github.com/huggingface/trl/pull/6269</p>
+<h3><code>DistillationTrainer</code> refactor</h3>
+<p>Un escombrat de ~ 13-PR que remodela el <code>DistillationTrainer</code> experimental per a una futura estabilitat:</p>
+<ul>
+<li><strong>Extreu <code>ServerDistillationTrainer</code></strong> per a la ruta professor-servidor (#6454)</li>
+<li><strong>Mou IW-OPD</strong> a un entrenador experimental dedicat (#6453)</li>
+<li><strong>Elimineu la ruta de pèrdua local dispersa de la part superior 1</strong> de l'entrenador base (núm. 6455)</li>
+<li><strong>Elimineu el suport de top-k</strong> de la pèrdua generalitzada de JSD base (#6456)</li>
+<li><strong>Valida el professor per la mida del vocabulari</strong> en lloc de la identitat del tokenizer (#6457)</li>
+<li><strong>Obsoleu i suprimiu <code>lmbda</code></strong> la barreja activa/desactiva de la política i la branca de formació fora de la política (#6458, #6460); La reproducció de paper GKD ara apunta a <code>GKDTrainer</code> (#6459)</li>
+<li><strong>Accepteu una columna <code>prompt</code></strong> al costat de <code>messages</code> (#6461); <strong>Conjunts de dades de format de missatges obsolets</strong> (#6474)</li>
+<li>⚠️ <strong>Corregiu <code>num_items_in_batch</code></strong> per comptar els testimonis de finalització generats: el denominador de la pèrdua era incorrecte per a l'entrenament a la política (comptacions de conjunts de dades completades, no generades) i <strong>NaN's en conjunts de dades de sol·licitud</strong>. Això canvia els valors de pèrdua per a qualsevol persona a la ruta antiga (#6478)</li>
+<li>Pins preparatoris sobre l'objectiu i el comportament d'activació/desactivació de la política de punta a punta (#6450, #6451, #6452)
+Tot per @qgallouedec.</li>
+</ul>
+<h3>Nou objectiu de destil·lació IW-OPD</h3>
+<p>La destil·lació de la política ponderada per importància arriba com a objectiu opcional a l'experimental <code>DistillationTrainer</code>: avantatges d'IW-OPD separats construïts a partir de proves de registre de llançament de testimonis de mostreig i proves de registre (amb problemes de registre de llançament de vLLM en memòria cau quan <code>use_vllm=True</code>).</p>
+<pre><code class="language-python">DistillationConfig(
+    distillation_objective=&quot;iw_opd&quot;,
+    iw_opd_gamma=1.0,
+    iw_opd_epsilon=0.2,
+    lmbda=1.0, reverse_kl_top_1_mode=&quot;sampled&quot;,  # required
+)
+</code></pre>
+<p>Ara dividit en el seu propi entrenador experimental com a part del refactor anterior.
+de @kashif a https://github.com/huggingface/trl/pull/6191</p>
+<h3><code>log_multimodal</code> per GRPO / RLOO</h3>
+<p>Nou canvi de configuració per controlar si les imatges de les terminacions multimodals es registren als rastrejadors. També s'aplica a DPPO experimental i GRPO-with-replay-buffer.
+per @apardyl a https://github.com/huggingface/trl/pull/5408 i per @albertvillanova a https://github.com/huggingface/trl/pull/6352</p>
+<h3>Escombrat de la versió vLLM</h3>
+<ul>
+<li>Admet vLLM 0.24.0 de @qgallouedec a https://github.com/huggingface/trl/pull/6355</li>
+<li>Admet vLLM 0.25.0 i 0.25.1 de @qgallouedec a https://github.com/huggingface/trl/pull/6406</li>
+<li>Deixa anar vLLM 0.16 de @qgallouedec a https://github.com/huggingface/trl/pull/6404</li>
+</ul>
+<h3>Altres</h3>
+<ul>
+<li>Simplifica la construcció de finalització de KTO KL en un sol mapa per lots per @albertvillanova a https://github.com/huggingface/trl/pull/6335</li>
+<li>Afegiu una política de seguretat al repo de @albertvillanova a https://github.com/huggingface/trl/pull/6362</li>
+<li>Eliminat <code>generate_rollout_completions</code> per @sergiopaniego a https://github.com/huggingface/trl/pull/5870</li>
+<li>Establiu un <code>top_p</code> neutral explícit a la generació de polítiques de GKD per part de @sergiopaniego a https://github.com/huggingface/trl/pull/6337</li>
+<li>Suport <code>DatasetDict</code> i <code>IterableDatasetDict</code> com <code>eval_dataset</code> a <code>evaluate</code> de @albertvillanova a https://github.com/huggingface/trl/pull/6326</li>
+<li>Recompte d'època independent de la forquilla AsyncGRPO per @AmineDiro a https://github.com/huggingface/trl/pull/6385</li>
+<li>Alineeu el maneig dels arguments <code>AsyncGRPOTrainer</code> amb els entrenadors estables de @qgallouedec a https://github.com/huggingface/trl/pull/6377</li>
+<li>Rebutja <code>auto_find_batch_size</code> a GRPO i RLOO de @qgallouedec a https://github.com/huggingface/trl/pull/6411</li>
+<li>Eliminar exemples completament emmascarats després del truncament a SFT per @qgallouedec a https://github.com/huggingface/trl/pull/6320</li>
+<li>Eliminar exemples sense completar-se després del truncament a DPO i KTO per @qgallouedec a https://github.com/huggingface/trl/pull/6321</li>
+<li>Afegiu <code>GMPOTrainer</code> a la llista d'autoritzacions de telemetria de @qgallouedec a https://github.com/huggingface/trl/pull/6410</li>
+<li><code>[GRPO]</code> Tracta <code>max_tool_calling_iterations=0</code> explícit com a zero, no il·limitat per @Strongich a https://github.com/huggingface/trl/pull/6423</li>
+<li>Afegiu un consell a l'índex de paper sobre la lectura de documents amb el <code>hf</code> CLI de @davanstrien a https://github.com/huggingface/trl/pull/6422</li>
+</ul>
+<h2>Obsoletes i retirades</h2>
+<ul>
+<li><strong>Elimineu l'entrenador experimental DPPO</strong> de @qgallouedec a https://github.com/huggingface/trl/pull/6402</li>
+<li><strong>Obsoleu els conjunts de dades en format <code>messages</code> a <code>DistillationTrainer</code></strong> — utilitzeu la columna <code>prompt</code> en lloc d'això — per @qgallouedec a https://github.com/huggingface/trl/pull/6474</li>
+<li><strong>Desaprovar la barreja d'activació/desactivació de la política de <code>lmbda</code></strong> a <code>DistillationTrainer</code> — @qgallouedec ha eliminat completament el camí fora de la política a https://github.com/huggingface/trl/pull/6458 i https://github.com/huggingface/trl/pull/6460</li>
+</ul>
+<h2>Correccions</h2>
+<ul>
+<li><strong>Corregiu l'agregació de rang creuat esbiaixada de mètriques ponderades per testimoni</strong> a GRPO/RLOO: la mitjana de mitjans es va esbiaixar quan els recomptes de testimonis per rang difereixen; ara redueix numerador + recompte conjuntament per obtenir una mitjana global real. També corregeix <code>clip_ratio/low_min</code> / <code>high_max</code> per completar-se en lloc de per rang-batch-mean (independent de la disposició de DP). Només registre, sense canvis de pèrdua. Per @qgallouedec a https://github.com/huggingface/trl/pull/6380</li>
+<li><strong>Corregiu DPO/KTO <code>use_liger_kernel</code> a DeepSpeed ZeRO-3</strong> per @qgallouedec a https://github.com/huggingface/trl/pull/6372</li>
+<li><strong>Força <code>use_reentrant=True</code> per a PEFT + ZeRO-3 + control de gradient</strong> a tots els entrenadors de @qgallouedec a https://github.com/huggingface/trl/pull/6356</li>
+<li>** Arregla <code>precompute_ref_log_probs=True</code> amb DeepSpeed a DPO i KTO** per @qgallouedec a https://github.com/huggingface/trl/pull/6403</li>
+<li>** Arregla <code>cast_lm_head_to_fp32</code> a FSDP2 / DeepSpeed ZeRO-3** per @qgallouedec a https://github.com/huggingface/trl/pull/6330</li>
+<li><strong>Corregiu els blocs de raonament danyats a les plantilles de xat d'entrenament de la família Qwen3</strong>: el guàrdia de les dues etiquetes va trencar la reproducció de traces de pensament autogenerades (SFT / destil·lació a les sortides del model); s'ha tornat a la comprovació original només de <code>&lt;/think&gt;</code>. Per @qgallouedec a https://github.com/huggingface/trl/pull/6363</li>
+<li><strong>S'ha solucionat l'emmascarament d'EOS quan <code>pad_token_id == eos_token_id</code> a GKD i GOLD</strong> per @roycho96 a https://github.com/huggingface/trl/pull/6357</li>
+<li><strong>Corregiu la normalització de la pèrdua de finalització truncada de GRPO</strong> per @Functionhx a https://github.com/huggingface/trl/pull/6439</li>
+<li><strong>Corregeix <code>apply_chat_template</code> que deixa caure les fitxes principals de <code>chosen</code></strong> quan el prefix comú del prompt es redueix en comparació amb <code>rejected</code> de @sohumt123 a https://github.com/huggingface/trl/pull/6433</li>
+<li>Corregiu l'error quan la funció de recompensa és una instància <code>functools.partial</code> o invocable per @qgallouedec a https://github.com/huggingface/trl/pull/6313</li>
+<li>Arreglar l'error de tipus mixt QLoRA + FSDP1 a <code>prepare_peft_model</code> de @sergiopaniego a https://github.com/huggingface/trl/pull/6343</li>
+<li>Trunqueu les indicacions de la política GOLD abans de la generació, mantenint el final de l'indicador de @roycho96 a https://github.com/huggingface/trl/pull/6359</li>
+<li>Arregla <code>FileNotFoundError</code> a DPO/KTO <code>precompute_ref_log_probs</code> per @Functionhx a https://github.com/huggingface/trl/pull/6348</li>
+<li>Arreglar l'accident <code>GeometricMixtureWrapper.generate()</code> després del canvi d'optimització de descodificació de MoE dels transformadors per part d' @albertvillanova a https://github.com/huggingface/trl/pull/6413</li>
+<li>Corregiu la comprovació de GKD <code>vocab_size</code> per a les configuracions del model multimodal de @sergiopaniego a https://github.com/huggingface/trl/pull/6340</li>
+<li>Corregiu l'exemple d'arrencada d'exemple d'imatge OpenEnv docker de @sergiopaniego a https://github.com/huggingface/trl/pull/6329</li>
+<li>Corregiu el tipus d'error per a <code>IterableDataset</code> a GRPO i RLOO per @albertvillanova a https://github.com/huggingface/trl/pull/6324</li>
+<li>Arreglar l'error de l'avaluació de KTO en conjunts de dades de transmissió amb dades de preferències no aparellades per @albertvillanova a https://github.com/huggingface/trl/pull/6325</li>
+<li>Corregiu l'avaluació de l'error DPO/KTO amb un dictat <code>eval_dataset</code> i <code>precompute_ref_log_probs</code> de @albertvillanova a https://github.com/huggingface/trl/pull/6370</li>
+<li>Arreglar el doble preprocessament DPO/KTO dict <code>eval_dataset</code> passat a <code>evaluate()</code> per @albertvillanova a https://github.com/huggingface/trl/pull/6434</li>
+<li>Augmenta quan DPO/KTO no pot calcular prèviament els problemes de registre de referència correctes en el moment de l'avaluació per @albertvillanova a https://github.com/huggingface/trl/pull/6443</li>
+<li>Eviteu la mutació in situ de les indicacions d'entrada als bucles d'entorn GRPO i DPPO per @albertvillanova a https://github.com/huggingface/trl/pull/6364 i https://github.com/huggingface/trl/pull/6366</li>
+<li>Alineeu KTO amb DPO: deixeu caure els guàrdies <code>hasattr</code> a <code>lm_head.bias</code> al camí de Liger per @qgallouedec a https://github.com/huggingface/trl/pull/6425</li>
+<li>Alineeu KTO amb DPO: corregiu les mètriques <code>logits/chosen</code> i <code>logits/rejected</code> per @qgallouedec a https://github.com/huggingface/trl/pull/6424</li>
+<li>Corregiu el <code>eos_token_id</code> que faltava als talons de prova GOLD que no són vLLM de la política de @kashif a https://github.com/huggingface/trl/pull/6394</li>
+<li>Arregla la cadena de documentació <code>BEMACallback</code> <code>bias_power</code> de @DaoyuanLi2816 a https://github.com/huggingface/trl/pull/6390</li>
+</ul>
+<h2>Documentació i exemples</h2>
+<ul>
+<li>Document <code>max_steps</code> requisit per a conjunts de dades iterables a GRPO i RLOO per @albertvillanova a https://github.com/huggingface/trl/pull/6432</li>
+<li>Alineeu la descripció de <code>AsyncGRPOConfig.max_completion_length</code> amb <code>GRPOConfig</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6374</li>
+<li>Alineeu <code>AsyncGRPOTrainer.processing_class</code> docstring amb <code>GRPOTrainer</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6375</li>
+<li>Alineeu el comentari de la relació <code>AsyncGRPOTrainer</code> clip amb <code>GRPOTrainer</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6376</li>
+<li>Corregiu el format del missatge d'error per a <code>loss_type</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6373</li>
+<li>Corregiu el nom enganyós de la prova <code>BEMACallback</code> <code>bias_power=0.0</code> de @albertvillanova a https://github.com/huggingface/trl/pull/6464</li>
+</ul>
+<h2>CI</h2>
+<ul>
+<li>Destrueix el grup de processos en mode de col·locació vLLM després de cada prova de CI per @albertvillanova a https://github.com/huggingface/trl/pull/6353</li>
+<li>Prova la formació de KTO en conjunts de dades iterables amb la pèrdua de KL per @albertvillanova a https://github.com/huggingface/trl/pull/6338</li>
+<li>Proveu tots els tipus d'entrada <code>eval_dataset</code> compatibles a les proves de l'entrenador central <code>init</code> / <code>evaluate()</code> de @albertvillanova a https://github.com/huggingface/trl/pull/6336 i https://github.com/huggingface/trl/pull/6371</li>
+<li>Afegiu proves d'inici <code>eval_dataset</code> per a entrenadors GRPO experimentals / Online-DPO / SFT i destil·lació / preferència / BCO+CPO+ORPO+PRM de @albertvillanova a https://github.com/huggingface/trl/pull/6395, https://github.com/huggingface/trl/pull/6396, https://github.com/huggingface/trl/pull/6397, https://github.com/huggingface/trl/pull/6398 i https://github.com/huggingface/trl/pull/6399</li>
+<li>Silencia l'avís experimental <code>environment_factory</code> a les proves GRPO per @albertvillanova a https://github.com/huggingface/trl/pull/6445</li>
+<li>Silenci l'avís PEFT <code>ensure_weight_tying</code> sobre PEFT més recent en proves GRPO / proves DPO+KTO liger per @albertvillanova a https://github.com/huggingface/trl/pull/6446 i https://github.com/huggingface/trl/pull/6463</li>
+<li>Ignora el benigne <code>bitsandbytes</code> <code>_check_is_size</code> <code>FutureWarning</code> a CI per @albertvillanova a https://github.com/huggingface/trl/pull/6448</li>
+<li>Ignoreu l'avís benigne <code>IndexPutBackward0</code> de la pèrdua de Liger SAPO de @albertvillanova a https://github.com/huggingface/trl/pull/6436</li>
+<li>Filtre reformulat avís <code>torch.jit.script_method</code> a Python 3.14 per @albertvillanova a https://github.com/huggingface/trl/pull/6465</li>
+<li>Filtre tritó <code>AnnAssign</code> <code>DeprecationWarning</code> a Python 3.14 de @albertvillanova a https://github.com/huggingface/trl/pull/6467</li>
+<li>Corregiu l'avís de desactivació de <code>create_reference_model</code> de @albertvillanova a https://github.com/huggingface/trl/pull/6418</li>
+<li>Corregiu l'avís de VLM d'arquitectura creuada no capturat a les proves de CI d'entrenador GOLD de @albertvillanova a https://github.com/huggingface/trl/pull/6419</li>
+<li>Torneu a gravar la referència invariant <code>dpo</code> després del número 6321 de @qgallouedec a https://github.com/huggingface/trl/pull/6421</li>
+<li>Elimineu l'embolcall redundant <code>torch.tensor</code> de les etiquetes de lots a KTO per @albertvillanova a https://github.com/huggingface/trl/pull/6431</li>
+<li>Col·loqueu el grup d'accions en 1 directori amb 10 actualitzacions de @dependabot[bot] a https://github.com/huggingface/trl/pull/6442</li>
+</ul>
+<h2>Col·laboradors nous</h2>
+<ul>
+<li>@Functionhx va fer la seva primera contribució a https://github.com/huggingface/trl/pull/6348</li>
+<li>@sohumt123 va fer la seva primera contribució a https://github.com/huggingface/trl/pull/6433</li>
+</ul>
+<h2>Què ha canviat</h2>
+<ul>
+<li>⬆️ Bump dev version per @qgallouedec a https://github.com/huggingface/trl/pull/6347</li>
+<li>Corregiu FileNotFoundError a DPO/KTO precompute_ref_log_probs per @Functionhx a https://github.com/huggingface/trl/pull/6348</li>
+<li>Afegiu el paràmetre <code>log_multimodal</code> a GRPOConfig i RLOOConfig per controlar el registre d'imatges per @apardyl a https://github.com/huggingface/trl/pull/5408</li>
+<li>Establiu top_p neutral explícit a la generació de polítiques de GKD per @sergiopaniego a https://github.com/huggingface/trl/pull/6337</li>
+<li>Corregiu la comprovació GKD vocab_size per a les configuracions de models multimodals de @sergiopaniego a https://github.com/huggingface/trl/pull/6340</li>
+<li>Corregiu l'exemple d'arrencada d'exemple d'imatge OpenEnv docker de @sergiopaniego a https://github.com/huggingface/trl/pull/6329</li>
+<li>Alinear log_multimodal als entrenadors experimentals DPPO i GRPO-with-replay-buffer de @albertvillanova a https://github.com/huggingface/trl/pull/6352</li>
+<li>Arreglar l'error de tipus mixt QLoRA + FSDP1 a prepare_peft_model de @sergiopaniego a https://github.com/huggingface/trl/pull/6343</li>
+<li>Destrueix el grup de processos en mode de col·locació vLLM després de cada prova de CI per @albertvillanova a https://github.com/huggingface/trl/pull/6353</li>
+<li>Corregiu el tipus d'error per a IterableDataset a GRPO i RLOO per @albertvillanova a https://github.com/huggingface/trl/pull/6324</li>
+<li>Arreglar l'error de l'avaluació de KTO en conjunts de dades de transmissió amb dades de preferències no aparellades per @albertvillanova a https://github.com/huggingface/trl/pull/6325</li>
+<li>Admet DatasetDict i IterableDatasetDict com a eval_dataset avaluat per @albertvillanova a https://github.com/huggingface/trl/pull/6326</li>
+<li>Simplifica la construcció de finalització de KTO KL en un únic mapa per lots per @albertvillanova a https://github.com/huggingface/trl/pull/6335</li>
+<li>implementar el desplegament a nivell de missatge amb trajectòries lineals per @AmineDiro a https://github.com/huggingface/trl/pull/6250</li>
+<li>Afegiu una política de seguretat al repo de @albertvillanova a https://github.com/huggingface/trl/pull/6362</li>
+<li>Eliminat <code>generate_rollout_completions</code> per @sergiopaniego a https://github.com/huggingface/trl/pull/5870</li>
+<li>Corregiu l'error quan la funció de recompensa és una <code>functools.partial</code> o una instància cridable per @qgallouedec a https://github.com/huggingface/trl/pull/6313</li>
+<li>Eliminar exemples completament emmascarats després del truncament a SFT per @qgallouedec a https://github.com/huggingface/trl/pull/6320</li>
+<li>Arregla <code>cast_lm_head_to_fp32</code> sota FSDP2 / DeepSpeed ZeRO-3 de @qgallouedec a https://github.com/huggingface/trl/pull/6330</li>
+<li>Afegiu suport per a vLLM 0.24.0 de @qgallouedec a https://github.com/huggingface/trl/pull/6355</li>
+<li>Arregleu DPO/KTO <code>use_liger_kernel</code> a DeepSpeed ZeRO-3 de @qgallouedec a https://github.com/huggingface/trl/pull/6372</li>
+<li>Prova la formació de KTO en conjunts de dades iterables amb la pèrdua de KL per @albertvillanova a https://github.com/huggingface/trl/pull/6338</li>
+<li>Eviteu la mutació local de les sol·licituds d'entrada en bucle d'entorns GRPO per @albertvillanova a https://github.com/huggingface/trl/pull/6364</li>
+<li>Eviteu la mutació in situ de les sol·licituds d'entrada en bucle d'entorns DPPO per @albertvillanova a https://github.com/huggingface/trl/pull/6366</li>
+<li>Corregiu l'error d'avaluació de DPO/KTO amb un conjunt de dades eval_dict i precomute_ref_log_probs de @albertvillanova a https://github.com/huggingface/trl/pull/6370</li>
+<li>Proveu tots els tipus d'entrada d'eval_dataset admesos a les proves d'inici de l'entrenador bàsic de @albertvillanova a https://github.com/huggingface/trl/pull/6336</li>
+<li>Proveu tots els tipus d'entrada d'eval_dataset admesos a les proves d'avaluació de l'entrenador bàsic d'@albertvillanova a https://github.com/huggingface/trl/pull/6371</li>
+<li>Eliminar exemples sense completar-se després del truncament a DPO i KTO per @qgallouedec a https://github.com/huggingface/trl/pull/6321</li>
+<li>Arreglar l'emmascarament d'EOS quan pad_token_id és igual a eos_token_id a GKD i GOLD per @roycho96 a https://github.com/huggingface/trl/pull/6357</li>
+<li>Trunqueu les indicacions de la política GOLD abans de la generació, mantenint el final de la sol·licitud per @roycho96 a https://github.com/huggingface/trl/pull/6359</li>
+<li>Corregiu l'eos_token_id que faltava als talons de prova GOLD que no són vLLM de la política de @kashif a https://github.com/huggingface/trl/pull/6394</li>
+<li>afegiu la destil·lació iw-opd de @kashif a https://github.com/huggingface/trl/pull/6191</li>
+<li>Força <code>use_reentrant=True</code> per a PEFT + ZeRO-3 + control de gradient a tots els entrenadors per @qgallouedec a https://github.com/huggingface/trl/pull/6356</li>
+<li>Arregla l'error GeometricMixtureWrapper.generate() després del canvi d'optimització de descodificació de MoE dels transformadors per part d'@albertvillanova a https://github.com/huggingface/trl/pull/6413</li>
+<li>Afegiu proves d'inici eval_dataset per a entrenadors de famílies GRPO experimentals per @albertvillanova a https://github.com/huggingface/trl/pull/6395</li>
+<li>Afegiu proves d'inici d'eval_dataset per a entrenadors de famílies experimentals de DPO en línia per @albertvillanova a https://github.com/huggingface/trl/pull/6396</li>
+<li>Afegiu proves d'inici eval_dataset per a entrenadors experimentals de SFT i destil·lació de @albertvillanova a https://github.com/huggingface/trl/pull/6397</li>
+<li>Afegiu proves d'inici eval_dataset per a entrenadors de preferències experimentals per @albertvillanova a https://github.com/huggingface/trl/pull/6398</li>
+<li>Afegiu proves d'inici eval_dataset per a entrenadors experimentals BCO, CPO, ORPO i PRM de @albertvillanova a https://github.com/huggingface/trl/pull/6399</li>
+<li>Arregleu els blocs de raonament danyats a les plantilles de xat d'entrenament de la família Qwen3 de @qgallouedec a https://github.com/huggingface/trl/pull/6363</li>
+<li>Corregiu l'avís de VLM d'arquitectura creuada no capturat a les proves de CI d'entrenador GOLD de @albertvillanova a https://github.com/huggingface/trl/pull/6419</li>
+<li>Corregiu l'avís de desús create_reference_model de @albertvillanova a https://github.com/huggingface/trl/pull/6418</li>
+<li>Afegiu <code>GMPOTrainer</code> a la llista d'autoritzacions de telemetria de @qgallouedec a https://github.com/huggingface/trl/pull/6410</li>
+<li>Async grpo vllm client per @AmineDiro a https://github.com/huggingface/trl/pull/6269</li>
+<li>Torneu a gravar la referència invariant <code>dpo</code> després del número 6321 de @qgallouedec a https://github.com/huggingface/trl/pull/6421</li>
+<li>Afegiu un consell a l'índex de paper sobre la lectura de documents amb el hf CLI de @davanstrien a https://github.com/huggingface/trl/pull/6422</li>
+<li>[GRPO] Tracta max_tool_calling_iterations=0 explícit com a zero, no il·limitat per @Strongich a https://github.com/huggingface/trl/pull/6423</li>
+<li>Alineeu KTO amb DPO: deixeu caure els guàrdies <code>hasattr</code> a <code>lm_head.bias</code> al camí de Liger per @qgallouedec a https://github.com/huggingface/trl/pull/6425</li>
+<li>Alineeu KTO amb DPO: corregiu les mètriques <code>logits/chosen</code> i <code>logits/rejected</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6424</li>
+<li>Admet conjunts de dades iterables a GRPO i RLOO per @albertvillanova a https://github.com/huggingface/trl/pull/6351</li>
+<li>Alineeu el comentari de la relació <code>AsyncGRPOTrainer</code> clip amb <code>GRPOTrainer</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6376</li>
+<li>Ignora l'avís benigne d'IndexPutBackward0 de la pèrdua de Liger SAPO de @albertvillanova a https://github.com/huggingface/trl/pull/6436</li>
+<li>Alineeu la descripció de <code>AsyncGRPOConfig.max_completion_length</code> amb <code>GRPOConfig</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6374</li>
+<li>Corregiu el format del missatge d'error per a loss_type per @qgallouedec a https://github.com/huggingface/trl/pull/6373</li>
+<li>Alineeu <code>AsyncGRPOTrainer.processing_class</code> docstring amb <code>GRPOTrainer</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6375</li>
+<li>Elimineu l'embolcall redundant de torch.tensor d'etiquetes de lots a KTO per @albertvillanova a https://github.com/huggingface/trl/pull/6431</li>
+<li>Documenteu el requisit de max_steps per a conjunts de dades iterables a GRPO i RLOO per @albertvillanova a https://github.com/huggingface/trl/pull/6432</li>
+<li>Arreglar el doble preprocessament DPO/KTO eval_dataset dict passat a evaluate() per @albertvillanova a https://github.com/huggingface/trl/pull/6434</li>
+<li>Inclogui el grup d'accions en 1 directori amb 10 actualitzacions de @dependabot[bot] a https://github.com/huggingface/trl/pull/6442</li>
+<li>Corregiu la normalització de la pèrdua de finalització truncada de GRPO per @Functionhx a https://github.com/huggingface/trl/pull/6439</li>
+<li>Conjunt de dades propietat del medi ambient: feu que <code>train_dataset</code> sigui opcional per @qgallouedec a https://github.com/huggingface/trl/pull/6349</li>
+<li>Alineeu el maneig dels arguments <code>AsyncGRPOTrainer</code> amb els entrenadors estables de @qgallouedec a https://github.com/huggingface/trl/pull/6377</li>
+<li>Corregiu l'agregació de rang creuat esbiaixada de mètriques ponderades per testimoni (GRPO, RLOO) per @qgallouedec a https://github.com/huggingface/trl/pull/6380</li>
+<li>Silenciar l'entorn experimental_avís de fàbrica a les proves GRPO per @albertvillanova a https://github.com/huggingface/trl/pull/6445</li>
+<li>Ignora bitsandbytes benignes _check_is_size FutureWarning a CI de @albertvillanova a https://github.com/huggingface/trl/pull/6448</li>
+<li>Silenci l'avís de PEFT ensure_weight_ting a PEFT més recent a les proves GRPO de @albertvillanova a https://github.com/huggingface/trl/pull/6446</li>
+<li>Corregiu la cadena de documents BEMACallback bias_power, que descrivia el contrari del comportament real de @DaoyuanLi2816 a https://github.com/huggingface/trl/pull/6390</li>
+<li>Recompte d'època independent de la forquilla AsyncGRPO per @AmineDiro a https://github.com/huggingface/trl/pull/6385</li>
+<li>Afegiu suport per a vLLM 0.25.0 i 0.25.1 de @qgallouedec a https://github.com/huggingface/trl/pull/6406</li>
+<li>Elimina el suport de vLLM 0.16 de @qgallouedec a https://github.com/huggingface/trl/pull/6404</li>
+<li>Traieu l'entrenador DPPO experimental de @qgallouedec a https://github.com/huggingface/trl/pull/6402</li>
+<li>Rebutja <code>auto_find_batch_size</code> a GRPO i RLOO de @qgallouedec a https://github.com/huggingface/trl/pull/6411</li>
+<li>Arregla <code>precompute_ref_log_probs=True</code> amb DeepSpeed a DPO i KTO de @qgallouedec a https://github.com/huggingface/trl/pull/6403</li>
+<li>[DistillationTrainer refactor] Fixeu l'objectiu de destil·lació abans de refactoritzar per @qgallouedec a https://github.com/huggingface/trl/pull/6450</li>
+<li>[Refactor de DistillationTrainer] Fixeu-vos a la política i la formació fora de la política de punta a punta per @qgallouedec a https://github.com/huggingface/trl/pull/6451</li>
+<li>[DistillationTrainer refactor] Documenteu l'error del denominador num_items_in_batch de @qgallouedec a https://github.com/huggingface/trl/pull/6452</li>
+<li>Arregla <code>apply_chat_template</code> que deixa caure les fitxes principals de <code>chosen</code> quan el prefix comú indicatiu es redueix en comparació amb <code>rejected</code> de @sohumt123 a https://github.com/huggingface/trl/pull/6433</li>
+<li>[Refactor de DistillationTrainer] Mou IW-OPD a un entrenador experimental dedicat de @qgallouedec a https://github.com/huggingface/trl/pull/6453</li>
+<li>[DistillationTrainer refactor] Extraieu la ruta professor-servidor a ServerDistillationTrainer per @qgallouedec a https://github.com/huggingface/trl/pull/6454</li>
+<li>[Refactor de DistillationTrainer] Traieu el camí de pèrdua local escàs de la part superior 1 de l'entrenador base per @qgallouedec a https://github.com/huggingface/trl/pull/6455</li>
+<li>[Refactor de DistillationTrainer] Traieu el suport top-k de la pèrdua generalitzada de JSD de la base per @qgallouedec a https://github.com/huggingface/trl/pull/6456</li>
+<li>[DistillationTrainer refactor] Valideu el professor per la mida del vocabulari en lloc de la identitat del tokenizer per @qgallouedec a https://github.com/huggingface/trl/pull/6457</li>
+<li>[Refactor de DistillationTrainer] Obsoleta la barreja d'activació i desactivació de la política de @qgallouedec a <code>lmbda</code> a https://github.com/huggingface/trl/pull/6458</li>
+<li>[DistillationTrainer refactor] Apunteu la reproducció de paper GKD a <code>GKDTrainer</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6459</li>
+<li>[Refactor de DistillationTrainer] Traieu <code>lmbda</code> i la branca de formació fora de la política de @qgallouedec a https://github.com/huggingface/trl/pull/6460</li>
+<li>Augmenta quan DPO/KTO no pot calcular prèviament els problemes de registre de referència correctes en el moment de l'avaluació per @albertvillanova a https://github.com/huggingface/trl/pull/6443</li>
+<li>Silenci a l'advertència de garantir_peso_lligar PEFT en proves de DPO i KTO liger per @albertvillanova a https://github.com/huggingface/trl/pull/6463</li>
+<li>Corregiu el nom enganyós de la prova BEMACallback bias_power=0.0 de @albertvillanova a https://github.com/huggingface/trl/pull/6464</li>
+<li>Filtre l'advertència reformulada de torch.jit.script_method a Python 3.14 per @albertvillanova a https://github.com/huggingface/trl/pull/6465</li>
+<li>Filtre tritó AnnAssign DeprecationWarning a Python 3.14 de @albertvillanova a https://github.com/huggingface/trl/pull/6467</li>
+<li>[Refactor de DistillationTrainer] Accepteu una columna <code>prompt</code> al costat de <code>messages</code> de @qgallouedec a https://github.com/huggingface/trl/pull/6461</li>
+<li>[Refactor de DistillationTrainer] Obsoleu els conjunts de dades en format <code>messages</code> per @qgallouedec a https://github.com/huggingface/trl/pull/6474</li>
+<li>[Refactor de DistillationTrainer] Arregla <code>num_items_in_batch</code> per comptar els fitxes de finalització generats ⚠️ canvia els valors de pèrdua per @qgallouedec a https://github.com/huggingface/trl/pull/6478</li>
+<li>Llançament: v1.9 de @qgallouedec a https://github.com/huggingface/trl/pull/6495
+** Changelog complet**: https://github.com/huggingface/trl/compare/v1.8.0...v1.9.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Font</strong> <a href="https://github.com/huggingface/trl">huggingface/trl</a> · <code>v1.9.0</code> · 2026-07-21 · <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0">publicació amunt</a>
+<em>Replica textualment per a la indexació. Tots els drets pertanyen al projecte upstream.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Els Release note provenen del projecte upstream i es conserven íntegrament a continuació. El veredicte d&#39;actualització, el diagrama i l&#39;anàlisi d&#39;aquesta pàgina estan escrits per STAGS. Els drets d&#39;autor romanen amb els autors amunt. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.9.1"> <span class="k">← A continuació</span> <span class="t">v1.9.1</span> </a> <a href="/releases/trl/1.8.0"> <span class="k">Anterior →</span> <span class="t">v1.8.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0" target="_blank" rel="noopener"> <span>Original a GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">En aquesta pàgina</summary> <nav> <a href="#" class>Característiques</a><a href="#" class="lv3">Conjunts de dades iterables/transmissions en GRPO i RLOO</a><a href="#" class="lv3">Conjunts de dades propietat del medi ambient</a><a href="#" class="lv3">Llançaments a nivell de missatge a AsyncGRPO</a><a href="#" class="lv3">AsyncGRPO: VLLMClient i sincronització de pes desacoblat</a><a href="#" class="lv3">DistillationTrainer refactor</a><a href="#" class="lv3">Nou objectiu de destil·lació IW-OPD</a><a href="#" class="lv3">logmultimodal per GRPO / RLOO</a><a href="#" class="lv3">Escombrat de la versió vLLM</a><a href="#" class="lv3">Altres</a><a href="#" class>Obsoletes i retirades</a><a href="#" class>Correccions</a><a href="#" class>Documentació i exemples</a><a href="#" class>CI</a><a href="#" class>Col·laboradors nous</a><a href="#" class>Què ha canviat</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historial de versions</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/ca/releases/trl" class="mono rail-all"> Veure-ho tot 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ca/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intel·ligència de llançament de codi obert, publicada diàriament.</p> </div> <div class="footer-col"> <h3>Pe</h3> <ul> <li><a href="/ca/releases">Alliberaments</a></li> <li><a href="/ca/projects">Projectes</a></li> <li><a href="/ca/releases.xml">Font RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arxiu</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arxiu xinès</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Notes tècniques</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Política de privadesa</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Els Release note pertanyen als seus projectes upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Cerca llançaments"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cerca versions, projectes, versions..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
